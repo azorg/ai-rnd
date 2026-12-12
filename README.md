@@ -9,7 +9,7 @@
 | Версия | 0.1 (DRAFT) |
 | Дата | 2026-12-12 |
 | Статус | проект для обсуждения; после решения владельца — `ACTIVE` |
-| Среда | Linux (единственная среда разработки) |
+| Среда | текущая — Linux; Windows — возможная будущая (переносимость учитывается) |
 | База | обобщённый собственный опыт + внешние SDD-практики |
 | Дальше | возможен вынос в отдельный репозиторий |
 
@@ -26,8 +26,12 @@
 | [`playbooks/C-greenfield.md`](playbooks/C-greenfield.md) | сценарий **В**: новый проект с нуля (дерево, IDEA, SPEC, гейты, первый срез) |
 | [`templates/`](templates/) | заготовки: `AGENTS.md`, `CODING-STANDARD.md`, `IDEA.txt`, `SPEC.txt`, приложения R/S, отчёты, решения |
 | [`templates/scripts/build-docs.sh`](templates/scripts/build-docs.sh) | сборка релизных **TXT/ODT/PDF** из Markdown с подстановкой версии |
+| [`templates/scripts/index.sh`](templates/scripts/index.sh), [`templates/tools/idx/`](templates/tools/idx/) | поисковый/векторный индекс: SQLite FTS5 + опционально локальные эмбеддинги |
+| [`templates/agents/`](templates/agents/) | координация агентов: STATUS, locks, chat, sweep, watcher, HANDOFF |
+| [`templates/Makefile`](templates/Makefile), [`templates/gitignore.template`](templates/gitignore.template) | единые цели `check/gates/index/docs` и игнор артефактов |
 | [`checklists/`](checklists/) | чек-листы: сессия, дефект, возможность, выпуск |
 | [`tools/ai-rnd-check.sh`](tools/ai-rnd-check.sh) | аудит готовности проекта: оценка, P0/P1/P2, следующий шаг |
+| [`pilot/2026-12-12-cterm-xlog.md`](pilot/2026-12-12-cterm-xlog.md) | пилот на двух проектах: что сработало, какой долг появился, что исправлено в регламенте |
 
 Термины: **каркас** — готовая структура проекта; **заготовка** — шаблон
 файла; **сценарий внедрения** — пошаговая инструкция (плейбук);
@@ -78,7 +82,12 @@ cp <ai-rnd>/templates/doc-ai-README.txt  doc/ai/README.txt
 cp <ai-rnd>/templates/scripts/build-docs.sh scripts/
 cp <ai-rnd>/templates/doc/release/release.conf doc/release/
 cp <ai-rnd>/templates/doc/release/release-docs.tsv doc/release/
-chmod +x scripts/build-docs.sh
+cp <ai-rnd>/templates/Makefile                   Makefile
+cp <ai-rnd>/templates/gitignore.template         .gitignore
+cp -r <ai-rnd>/templates/agents                  agents
+cp -r <ai-rnd>/templates/tools/idx               tools/idx
+cp <ai-rnd>/templates/scripts/index.sh           scripts/index.sh
+chmod +x scripts/build-docs.sh scripts/index.sh agents/*.sh
 printf '0.0.1\n' > VERSION.txt
 ```
 

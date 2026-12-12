@@ -4,7 +4,8 @@
 # Сборка релизных документов из Markdown: TXT, ODT, PDF.
 # Подстановка версии/продукта/даты, манифест, контрольные суммы.
 #
-# Среда: Linux; bash, git, python3, make, gcc, go — предполагаются.
+# Среда: текущая — Linux; Windows — через WSL/Git Bash или нативные
+# аналоги (проверить GNU date, soffice, пути).
 # Дополнительно: pandoc (TXT/ODT), libreoffice/soffice (PDF из ODT),
 # weasyprint или xelatex (fallback PDF). Отсутствие — SKIP/FAIL по режиму.
 #
