@@ -264,7 +264,7 @@ add "$bug_pts" 2 "Дефекты" "$bugs отчёт(ов)"
 # 11. Долг/решения ---------------------------------------------------------
 dd_pts=0
 if [ -d doc/ai/debt ] || [ -d doc/ai/dept ] || any_file doc/ai/TECH-DEBT.txt doc/ai/debt/TECH-DEBT.txt; then dd_pts=$((dd_pts + 1)); else p1 "DD-01|нет реестра техдолга"; fi
-if any_file doc/ai/quality/DECISIONS.txt doc/ai/DECISIONS.txt; then dd_pts=$((dd_pts + 1)); else p1 "DD-02|нет реестра решений (D-*)"; fi
+if any_file doc/ai/quality/DECISIONS.txt doc/ai/quality/DECISIONS.md doc/ai/DECISIONS.txt doc/ai/DECISIONS.md; then dd_pts=$((dd_pts + 1)); else p1 "DD-02|нет реестра решений (D-*)"; fi
 add "$dd_pts" 2 "Долг/решения" "$dd_pts/2"
 
 # 12. Гейты ----------------------------------------------------------------
