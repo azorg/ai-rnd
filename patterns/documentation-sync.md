@@ -24,6 +24,16 @@ README/usage/man/примеры -> CHANGE/RELEASE-NOTES -> отчёт
 * CHANGE/RELEASE-NOTES — что изменилось для пользователя.
 * Отчёт — доказательства, влияние, остаток.
 
+## 2a. Легальность документов
+
+Каждый текстовый документ легален только в рамках дерева: тип (NORM,
+DERIVED, WORK, TEMP, GEN, HIST), владелец, статус, место. Новый
+каталог/файл можно создать временно в рамках плана — с ID, владельцем и
+сроком; по завершении он входит в дерево, переносится в `doc/history/YYYY.MM/`
+(по умолчанию) или `doc/history/<тема>/` с README, либо удаляется по CR
+(история в git). «Заброшенных» документов быть не должно; документ вне
+дерева без TEMP-записи — находка. Учёт — `doc/ai/DOCS-INVENTORY.txt`.
+
 ## 3. Что должен содержать план задачи
 
 1. Задача/ценность/границы.
@@ -81,4 +91,5 @@ README/usage/man/примеры -> CHANGE/RELEASE-NOTES -> отчёт
 ## 8. Шаблоны
 
 `templates/plan.txt` (разделы «Документация», «Тесты»),
+`templates/SPEC-N-doc-tree.txt`, `templates/DOCS-INVENTORY.txt`,
 `checklists/documentation.md`, `checklists/spec-review.md`.

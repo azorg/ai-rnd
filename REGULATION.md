@@ -645,6 +645,13 @@ AC-<ДОМ>-NN (MUST|STAND) <проверяемый сценарий> (<REQ/INV>
 * У пункта: симптом, место, риск, решение, объём, статус, дата пересмотра.
 * Закрытие — только с доказательством; «стало лучше» — не закрытие.
 * Принятый риск — в `DECISIONS.txt` с обоснованием, а не «забыли».
+* **История:** устаревшие/заменённые документы переносятся в
+  `doc/history/YYYY.MM/` (год.месяц) по умолчанию, а не удаляются; там
+  они неизменяемы, со ссылкой на замену/причину. Допустимы и другие
+  подкаталоги `doc/history/<тема>/` (по проекту, версии, событию), если
+  у каждого есть `README.txt`/`index` с описанием: что внутри, почему,
+  дата, замена. Общий указатель — `doc/history/README.txt`. «Удалить» —
+  только по CR, история остаётся в git.
 * **Долг не копим:** пункт либо закрывается в текущем/следующем цикле,
   либо принимается решением с датой. Открытый пункт без движения
   > 30 дней — P1; реестр пересматривается в каждой сессии. «Потом» без
@@ -704,6 +711,14 @@ man/usage/примеры → CHANGE/RELEASE) и чем проверяется с
 чек-лист: [`checklists/documentation.md`](checklists/documentation.md),
 шаблон: [`templates/plan.txt`](templates/plan.txt).
 
+**Легальность документов.** Каждый текстовый документ имеет тип
+(`NORM/DERIVED/WORK/TEMP/GEN/HIST`), владельца, статус и место в дереве
+(`templates/SPEC-N-doc-tree.txt`). Новый каталог/файл можно создать
+временно в рамках плана — с ID, владельцем и сроком; по завершении он
+входит в дерево, архивируется или удаляется (история в git). Документ
+вне дерева без TEMP-записи — находка; учёт —
+[`templates/DOCS-INVENTORY.txt`](templates/DOCS-INVENTORY.txt).
+
 ### 5.14. TODO, PLAN и актуальность документов
 
 `TODO` — единственный список текущих задач; `PLAN` — стратегические
@@ -717,7 +732,8 @@ man/usage/примеры → CHANGE/RELEASE) и чем проверяется с
 * `PLAN.md` — направления/этапы/статусы, не список задач; не дублирует
   `TODO` и `PLANS-STATUS`;
 * `[x]` удаляется при следующей правке; задача без движения >30 дней —
-  P1; документ без движения >90 дней — P2 (обновить/DEPRECATED/архив);
+  P1; документ без движения >90 дней — P2 (обновить/DEPRECATED/
+  `doc/history/YYYY.MM/` или `doc/history/<тема>/` с README);
 * ссылки на планы/отчёты/дефекты; `STATE` — снимок, не замена;
 * все документы: владелец, версия/дата, статус; README — указатель;
   генерируемое не правится;
@@ -1426,6 +1442,8 @@ RACI по активностям:
 | [`templates/githooks/`](templates/githooks/) | git-хуки: лимит размера commit/push (опция) |
 | [`templates/TODO.txt`](templates/TODO.txt), [`templates/PLAN.md`](templates/PLAN.md) | текущие задачи и направления/этапы |
 | [`templates/CLI-HELP.txt`](templates/CLI-HELP.txt) | структура встроенной справки CLI (`-h`, `--help`, ENV, коды, версия) |
+| [`templates/SPEC-N-doc-tree.txt`](templates/SPEC-N-doc-tree.txt) | дерево документов, типы/статусы/легальность |
+| [`templates/DOCS-INVENTORY.txt`](templates/DOCS-INVENTORY.txt) | инвентарь документов (тип/путь/статус/владелец) |
 | [`templates/scripts/install-hooks.sh`](templates/scripts/install-hooks.sh) | установка `core.hooksPath` |
 | [`skills/`](skills/) | библиотека скилов (SPEC, тесты, дефект, архитектура, релиз, Android, безопасность, индекс, агенты, legacy) |
 | [`templates/change-request.txt`](templates/change-request.txt), [`templates/adr.txt`](templates/adr.txt) | CR и ADR/`D-*` |

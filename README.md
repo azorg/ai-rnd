@@ -24,7 +24,7 @@
 | [`playbooks/A-legacy-to-ai.md`](playbooks/A-legacy-to-ai.md) | сценарий **А**: старый проект → ИИ-рельсы (as-built SPEC, каркас, baseline, пилот) |
 | [`playbooks/B-improve-existing.md`](playbooks/B-improve-existing.md) | сценарий **Б**: улучшение существующей схемы (оценка зрелости, roadmap 30/90/180, анти-дрейф) |
 | [`playbooks/C-greenfield.md`](playbooks/C-greenfield.md) | сценарий **В**: новый проект с нуля (дерево, IDEA, SPEC, гейты, первый срез) |
-| [`templates/`](templates/) | заготовки: `AGENTS.md`, `CODING-STANDARD.md`, `IDEA.txt`, `SPEC.txt`, приложения J/R/S/U, отчёты, решения, CR/ADR, риски/CAPA/baselines, `CLI-HELP.txt` |
+| [`templates/`](templates/) | заготовки: `AGENTS.md`, `CODING-STANDARD.md`, `IDEA.txt`, `SPEC.txt`, приложения J/R/S/U, отчёты, решения, CR/ADR, риски/CAPA/baselines, `CLI-HELP.txt`, `DOCS-INVENTORY.txt`, `SPEC-N-doc-tree.txt` |
 | [`patterns/`](patterns/) | процессные паттерны: архитектура, CR/CCB, ISO/ГОСТ, риски/CAPA, тестирование, TODO/PLAN, справка CLI |
 | [`templates/scripts/build-docs.sh`](templates/scripts/build-docs.sh) | сборка релизных **TXT/ODT/PDF** из Markdown с подстановкой версии |
 | [`templates/scripts/index.sh`](templates/scripts/index.sh), [`templates/tools/idx/`](templates/tools/idx/) | поисковый/векторный индекс: SQLite FTS5 + опционально локальные эмбеддинги |
