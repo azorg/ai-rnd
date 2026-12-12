@@ -10,6 +10,7 @@
 | Скил | Когда обязателен | Роль |
 |---|---|---|
 | [`spec-first`](spec-first/SKILL.md) | новое поведение/требование, правка SPEC | аналитик, архитектор |
+| [`rfc-requirements`](rfc-requirements/SKILL.md) | формулировки REQ/INV (RFC 2119+EARS), парсинг требований | аналитик, архитектор |
 | [`test-automation`](test-automation/SKILL.md) | любая правка кода/тестов | разработчик, QA |
 | [`go-lint`](go-lint/SKILL.md) | любая правка Go-кода, гейты L0/L1 | Go-разработчик |
 | [`bugfix-regression`](bugfix-regression/SKILL.md) | дефект, флак, регресс | разработчик |
