@@ -10,7 +10,7 @@
 | Дата | 2026-12-12 |
 | Статус | проект для обсуждения; после решения владельца — `ACTIVE` |
 | Среда | Linux (единственная среда разработки) |
-| База | пилот A, пилот B, пилот C, cterm + внешние SDD-практики |
+| База | обобщённый собственный опыт + внешние SDD-практики |
 | Дальше | возможен вынос в отдельный репозиторий |
 
 ---
@@ -41,12 +41,12 @@
 ### 2.1. Оценить текущий проект
 
 ```bash
-cd ~/work/space/ai-rnd
-./tools/ai-rnd-check.sh ~/work/<проект>
+cd <путь-к-ai-rnd>
+./tools/ai-rnd-check.sh <путь-к-проекту>
 # строгий режим: P1 тоже считаются блокирующими
-./tools/ai-rnd-check.sh --strict ~/work/<проект>
+./tools/ai-rnd-check.sh --strict <путь-к-проекту>
 # машиночитаемо
-./tools/ai-rnd-check.sh --json ~/work/<проект>
+./tools/ai-rnd-check.sh --json <путь-к-проекту>
 ```
 
 Скрипт ничего не меняет. Он печатает оценку, уровень зрелости, находки
@@ -67,17 +67,17 @@ mkdir -p <project> && cd <project>
 git init -b main
 mkdir -p SPEC doc/{ai,release,man,manual} scripts tests agents bin dist
 
-cp ~/work/space/ai-rnd/templates/AGENTS.md          AGENTS.md
-cp ~/work/space/ai-rnd/templates/CODING-STANDARD.md CODING-STANDARD.md
-cp ~/work/space/ai-rnd/templates/IDEA.txt           SPEC/IDEA.txt
-cp ~/work/space/ai-rnd/templates/SPEC.txt           SPEC/SPEC.txt
-cp ~/work/space/ai-rnd/templates/SPEC-README.txt    SPEC/README.txt
-cp ~/work/space/ai-rnd/templates/SPEC-R-tools.txt   SPEC/R.tools.txt
-cp ~/work/space/ai-rnd/templates/SPEC-S-certification.txt SPEC/S.certification.txt
-cp ~/work/space/ai-rnd/templates/doc-ai-README.txt  doc/ai/README.txt
-cp ~/work/space/ai-rnd/templates/scripts/build-docs.sh scripts/
-cp ~/work/space/ai-rnd/templates/doc/release/release.conf doc/release/
-cp ~/work/space/ai-rnd/templates/doc/release/release-docs.tsv doc/release/
+cp <ai-rnd>/templates/AGENTS.md          AGENTS.md
+cp <ai-rnd>/templates/CODING-STANDARD.md CODING-STANDARD.md
+cp <ai-rnd>/templates/IDEA.txt           SPEC/IDEA.txt
+cp <ai-rnd>/templates/SPEC.txt           SPEC/SPEC.txt
+cp <ai-rnd>/templates/SPEC-README.txt    SPEC/README.txt
+cp <ai-rnd>/templates/SPEC-R-tools.txt   SPEC/R.tools.txt
+cp <ai-rnd>/templates/SPEC-S-certification.txt SPEC/S.certification.txt
+cp <ai-rnd>/templates/doc-ai-README.txt  doc/ai/README.txt
+cp <ai-rnd>/templates/scripts/build-docs.sh scripts/
+cp <ai-rnd>/templates/doc/release/release.conf doc/release/
+cp <ai-rnd>/templates/doc/release/release-docs.tsv doc/release/
 chmod +x scripts/build-docs.sh
 printf '0.0.1\n' > VERSION.txt
 ```
@@ -152,8 +152,8 @@ PRODUCT="Мой продукт" ./scripts/build-docs.sh --formats txt,odt,pdf --
 
 ## 6. Источники
 
-* Наши проекты: `~/work/пилот A-develop`, `~/work/projB`,
-  `~/work/пилот C`, `~/work/cterm` (подробно — `COMPARISON.md` §8.2).
+* Собственный опыт нескольких проектов разного профиля (обобщённо, без
+  имён и путей — `COMPARISON.md` §2 и §8.2).
 * Внешние: GitHub Spec Kit, AWS Kiro, Tessl, AGENTS.md, Thoughtworks
   (B. Böckeler), ISO/IEC/IEEE 29148/12207/15288, ISO 9001, ADR, BDD,
   OpenAPI/CDC, SemVer/Conventional Commits, DORA, Diátaxis, OpenSSF/SLSA,
