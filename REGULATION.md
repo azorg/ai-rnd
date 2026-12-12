@@ -1557,6 +1557,12 @@ RACI по активностям:
 
 **Внешние аналоги и практики** (подробно — [`COMPARISON.md`](COMPARISON.md)):
 
+Полная коллекция источников с редакциями, областью и статусом —
+[`NORMS.md`](NORMS.md) (требования, процессы, тесты, документация,
+безопасность, функциональная безопасность, аппаратное обеспечение,
+поставка, ЕСПД/АС). Ниже — только те, из которых взяты правила
+комплекта.
+
 * GitHub Spec Kit — `specify → plan → tasks`, constitution, чек-листы.
 * AWS Kiro — requirements/design/tasks, EARS, steering.
 * Tessl Framework — spec-anchored/spec-as-source, `GENERATED FROM SPEC`.

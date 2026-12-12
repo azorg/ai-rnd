@@ -16,6 +16,7 @@ NORM | REGULATION.md | действует | владелец | CR/CCB
 NORM | doc/SPEC/SPEC.md | DRAFT | владелец | приёмка 1.0
 NORM | doc/SPEC/IDEA.md | информативный | владелец | ревью
 NORM | COMPARISON.md | действует | владелец | квартал
+NORM | NORMS.md | действует | владелец | год (сверка редакций)
 NORM | AGENTS.md | действует | владелец | CR
 DERIVED | README.md | действует | владелец | docs-check
 WORK | TODO.txt | действует | владелец | сессия
