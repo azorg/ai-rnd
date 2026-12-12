@@ -10,7 +10,7 @@ PY        ?= python3
 IDX       ?= ./scripts/index.sh
 DOCS      ?= ./scripts/build-docs.sh
 
-.PHONY: help check gates test fmt-check vet lint index index-check docs hooks clean
+.PHONY: help check gates test fmt-check fmt simplify vet lint test-race index index-check docs hooks clean
 
 help: ## эта справка
 	@grep -E '^[a-z0-9_-]+:.*##' $(MAKEFILE_LIST) | sed 's/:.*##/\t/' | column -t -s "$$(printf '\t')"
@@ -27,6 +27,12 @@ test: ## unit-тесты
 fmt-check: ## формат без перезаписи
 	@test -z "$$(gofmt -l . 2>/dev/null)" || { echo "gofmt needed"; exit 1; }
 
+fmt: ## формат с перезаписью (gofmt -w)
+	@gofmt -l -w .
+
+simplify: ## формат с упрощениями (gofmt -s -w)
+	@gofmt -l -w -s .
+
 vet: ## статический анализ
 	@$(GO) vet ./...
 
@@ -34,6 +40,9 @@ lint: ## линтер Go (golangci-lint), если установлен
 	@if command -v golangci-lint >/dev/null 2>&1; then \
 		echo ">>> golangci-lint run ./..."; golangci-lint run ./...; \
 	else echo "lint: SKIP (golangci-lint нет; обязателен прогон в CI)"; fi
+
+test-race: ## тесты с детектором гонок
+	@$(GO) test -race -count=1 ./...
 
 index: ## пересобрать поисковый/векторный индекс
 	@$(IDX) index

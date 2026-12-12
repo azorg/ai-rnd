@@ -1035,7 +1035,8 @@ man/usage/примеры → CHANGE/RELEASE) и чем проверяется с
 | `goimports` | L0 (опция) | порядок/группировка импортов |
 
 Конкретные команды и цели — в приложении R проекта и `Makefile`
-(цели `fmt`, `simplify`, `vet`, `gates`, `release`). Пакетные `Makefile`
+(цели `fmt`, `simplify`, `vet`, `lint`, `gates`, `test-race` —
+см. `templates/Makefile`). Пакетные `Makefile`
 повторяют тот же набор для своего пакета. Скил:
 [`skills/go-lint`](skills/go-lint/SKILL.md).
 
