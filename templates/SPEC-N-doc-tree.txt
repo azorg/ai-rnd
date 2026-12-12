@@ -37,7 +37,7 @@ doc/SPEC/N.doc-tree.txt                  Дата: ГГГГ-ММ-ДД
     doc/release/             DERIVED исходники релизных документов
     tests/                   WORK  сценарии/матрицы
     ChangeLog.ai             WORK  журнал агента
-    ChangeLog                HIST  дневник человека (агент не пишет)
+    ChangeLog                HIST  дневник человека (человек или по его указанию)
     doc/history/YYYY.MM/     HIST  архив по дате (по умолчанию)
     doc/history/<тема>/      HIST  именованный архив + README
     doc/history/README.txt   HIST  указатель/описание архивов

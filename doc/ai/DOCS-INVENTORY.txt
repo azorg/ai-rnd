@@ -5,6 +5,7 @@ NORM | doc/SPEC/SPEC-C-quality.md | действует | владелец | docs
 NORM | doc/SPEC/SPEC-B-process.md | действует | владелец | docs-check
 NORM | doc/SPEC/SPEC-A-artifacts.md | действует | владелец | docs-check
 WORK | ChangeLog.ai | действует | владелец | сессия
+HIST | ChangeLog | действует | владелец | человек/указание
 WORK | doc/ai/quality/AUDIT-WAIVERS.txt | действует | владелец | docs-check
 NORM | VERSION.txt | действует | владелец | docs-check
 DERIVED | doc/SPEC/README.md | действует | владелец | docs-check
