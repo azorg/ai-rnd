@@ -24,8 +24,8 @@ skills: ## проверить frontmatter/размер скилов
 links: ## проверить относительные ссылки в Markdown
 	@python3 tools/check-links.py .
 
-audit-projects: ## аудит четырёх проектов (эвристика)
-	@for p in "$(HOME)/work/пилот A-develop" "$(HOME)/work/пилот B" \
+audit-projects: ## аудит трёх проектов (эвристика)
+	@for p in "$(HOME)/work/пилот A-develop" \
 	          "$(HOME)/work/пилот C" "$(HOME)/work/cterm"; do \
 		echo "=== $$p"; ./tools/ai-rnd-check.sh "$$p" || true; done
 
