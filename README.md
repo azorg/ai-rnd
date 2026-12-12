@@ -1,0 +1,171 @@
+# ai-rnd — регламент и каркас ИИ-разработки
+
+Комплект для перевода инженерных проектов на ИИ-рельсы: единый регламент,
+сопоставление с известными аналогами, три сценария внедрения, шаблоны
+документов, чек-листы и инструмент аудита готовности.
+
+| Поле | Значение |
+|---|---|
+| Версия | 0.1 (DRAFT) |
+| Дата | 2026-12-12 |
+| Статус | проект для обсуждения; после решения владельца — `ACTIVE` |
+| Среда | Linux (единственная среда разработки) |
+| База | пилот A, пилот B, пилот C, cterm + внешние SDD-практики |
+| Дальше | возможен вынос в отдельный репозиторий |
+
+---
+
+## 1. Что внутри
+
+| Файл | Что это |
+|---|---|
+| [`REGULATION.md`](REGULATION.md) | **единый регламент**: принципы, артефакты, проект/подпроекты, формат SPEC, процессы, качество, правила агента, уроки, метрики |
+| [`COMPARISON.md`](COMPARISON.md) | **сопоставление с аналогами**: наши 4 проекта, Spec Kit, Kiro, Tessl, AGENTS.md, ISO 29148/12207/15288, ADR, BDD, OpenAPI, DORA, Diátaxis; карта «велосипед или нет» |
+| [`playbooks/A-legacy-to-ai.md`](playbooks/A-legacy-to-ai.md) | сценарий **А**: старый проект → ИИ-рельсы (as-built SPEC, каркас, baseline, пилот) |
+| [`playbooks/B-improve-existing.md`](playbooks/B-improve-existing.md) | сценарий **Б**: улучшение существующей схемы (оценка зрелости, roadmap 30/90/180, анти-дрейф) |
+| [`playbooks/C-greenfield.md`](playbooks/C-greenfield.md) | сценарий **В**: новый проект с нуля (дерево, IDEA, SPEC, гейты, первый срез) |
+| [`templates/`](templates/) | заготовки: `AGENTS.md`, `CODING-STANDARD.md`, `IDEA.txt`, `SPEC.txt`, приложения R/S, отчёты, решения |
+| [`templates/scripts/build-docs.sh`](templates/scripts/build-docs.sh) | сборка релизных **TXT/ODT/PDF** из Markdown с подстановкой версии |
+| [`checklists/`](checklists/) | чек-листы: сессия, дефект, возможность, выпуск |
+| [`tools/ai-rnd-check.sh`](tools/ai-rnd-check.sh) | аудит готовности проекта: оценка, P0/P1/P2, следующий шаг |
+
+Термины: **каркас** — готовая структура проекта; **заготовка** — шаблон
+файла; **сценарий внедрения** — пошаговая инструкция (плейбук);
+**комплект** — всё перечисленное выше. «Скелетон»/«болванка» — только
+разговорные синонимы, в документах не используются.
+
+---
+
+## 2. Быстрый старт
+
+### 2.1. Оценить текущий проект
+
+```bash
+cd ~/work/space/ai-rnd
+./tools/ai-rnd-check.sh ~/work/<проект>
+# строгий режим: P1 тоже считаются блокирующими
+./tools/ai-rnd-check.sh --strict ~/work/<проект>
+# машиночитаемо
+./tools/ai-rnd-check.sh --json ~/work/<проект>
+```
+
+Скрипт ничего не меняет. Он печатает оценку, уровень зрелости, находки
+P0/P1/P2 и следующий шаг. По находкам — соответствующий сценарий.
+
+### 2.2. Выбрать сценарий
+
+| Ситуация | Сценарий |
+|---|---|
+| код есть, SPEC/IDEA нет или устарели, агенты работают «по памяти» | **A** — [`playbooks/A-legacy-to-ai.md`](playbooks/A-legacy-to-ai.md) |
+| SPEC/AGENTS есть, но дрейф, долг, слабые гейты, несколько агентов | **Б** — [`playbooks/B-improve-existing.md`](playbooks/B-improve-existing.md) |
+| идея есть, кода нет (или пустой репозиторий) | **В** — [`playbooks/C-greenfield.md`](playbooks/C-greenfield.md) |
+
+### 2.3. Развернуть каркас в новом проекте
+
+```bash
+mkdir -p <project> && cd <project>
+git init -b main
+mkdir -p SPEC doc/{ai,release,man,manual} scripts tests agents bin dist
+
+cp ~/work/space/ai-rnd/templates/AGENTS.md          AGENTS.md
+cp ~/work/space/ai-rnd/templates/CODING-STANDARD.md CODING-STANDARD.md
+cp ~/work/space/ai-rnd/templates/IDEA.txt           SPEC/IDEA.txt
+cp ~/work/space/ai-rnd/templates/SPEC.txt           SPEC/SPEC.txt
+cp ~/work/space/ai-rnd/templates/SPEC-README.txt    SPEC/README.txt
+cp ~/work/space/ai-rnd/templates/SPEC-R-tools.txt   SPEC/R.tools.txt
+cp ~/work/space/ai-rnd/templates/SPEC-S-certification.txt SPEC/S.certification.txt
+cp ~/work/space/ai-rnd/templates/doc-ai-README.txt  doc/ai/README.txt
+cp ~/work/space/ai-rnd/templates/scripts/build-docs.sh scripts/
+cp ~/work/space/ai-rnd/templates/doc/release/release.conf doc/release/
+cp ~/work/space/ai-rnd/templates/doc/release/release-docs.tsv doc/release/
+chmod +x scripts/build-docs.sh
+printf '0.0.1\n' > VERSION.txt
+```
+
+Далее — по сценарию В: IDEA → SPEC-ядро → приложения → AGENTS/стандарт →
+гейты → первый вертикальный срез.
+
+### 2.4. Собрать релизные документы
+
+```bash
+PRODUCT="Мой продукт" ./scripts/build-docs.sh --formats txt,odt,pdf --book
+# результат: dist/docs/<версия>/{*.txt,*.odt,*.pdf,MANIFEST.txt,SHA256SUMS}
+```
+
+Подстановка: `{{VERSION}}`, `{{PRODUCT}}`, `{{DATE}}`, `{{YEAR}}`,
+`{{BUILD}}`. Исходники Markdown не изменяются. TXT собирается всегда
+(pandoc или встроенный python-конвертер); ODT/PDF требуют `pandoc` +
+`libreoffice`/`soffice` (fallback: `weasyprint`, `xelatex`). Перечень
+утилит — приложение R SPEC.
+
+---
+
+## 3. Что считается нормой (кратко)
+
+1. **IDEA → SPEC → код.** IDEA — информативная, человеко-первичная.
+   SPEC — источник истины. Нормативные требования — только в SPEC и
+   приложениях.
+2. **Проект и подпроекты.** У проекта есть корневой SPEC; подпроект
+   наследует его по умолчанию и объявляет отклонения. Форк контрактов
+   запрещён.
+3. **Доказательство, а не заявление.** PASS = команда + артефакт +
+   ревизия. Дефект без регресс-теста не закрывается.
+4. **Минимальный дифф.** Ручной код и комментарии не переписываются;
+   архитектура/контракты — отдельной задачей с `D-*`.
+5. **Сначала ошибки, потом возможности.** Остатки имеют диспозицию и дату
+   пересмотра.
+6. **AGENTS.md — тонкий индекс** (≤500 строк), SPEC — источник истины,
+   CODING-STANDARD — правила кода. Одного файла недостаточно: нужны
+   требования, конфигурационный учёт, V&V, change control и релизы.
+7. **Готовность к сертификации СЗИ/ФСТЭК** (прил. S) — с первого дня, даже
+   если сертификация не планируется.
+8. **Генерируемое не правится руками**, история не удаляется, секреты не
+   попадают в артефакты.
+
+---
+
+## 4. Сопоставление с аналогами: главное
+
+Подробно — [`COMPARISON.md`](COMPARISON.md). Коротко:
+
+* ~60% регламента — проверенная инженерия (ISO 29148/12207/15288, ADR,
+  CM, V&V, SemVer, DORA, Diátaxis);
+* ~25% — адаптация к агенту (машинная трассировка, снимки контрактов,
+  бюджет инструкций, зоны записи, протокол нескольких агентов);
+* ~15% — действительно новое (иерархия проект/подпроект с наследованием
+  SPEC, урок → гейт, связка IDEA→SPEC→агент).
+
+Мы **не** используем spec-as-source (код из SPEC) как основной режим:
+история MDD/MDA и наблюдаемый недетерминизм генерации. Мы используем
+**spec-anchored**: SPEC живёт вместе с кодом, расхождение ловится гейтами.
+
+---
+
+## 5. Как поддерживать комплект
+
+* Изменение регламента — через CR: причина, источник (проект/урок/аналог),
+  влияние, миграция. Версия: `0.x` — черновик, `1.0` — принят.
+* Изменение регламента → в том же изменении обновить шаблоны, чек-листы,
+  плейбуки и `COMPARISON.md`, если меняется сопоставление.
+* Раз в квартал — обзор: метрики, уроки, изменения аналогов, упрощение.
+* Устаревшие правила не удаляются: `DEPRECATED`, дата, замена.
+
+## 6. Источники
+
+* Наши проекты: `~/work/пилот A-develop`, `~/work/projB`,
+  `~/work/пилот C`, `~/work/cterm` (подробно — `COMPARISON.md` §8.2).
+* Внешние: GitHub Spec Kit, AWS Kiro, Tessl, AGENTS.md, Thoughtworks
+  (B. Böckeler), ISO/IEC/IEEE 29148/12207/15288, ISO 9001, ADR, BDD,
+  OpenAPI/CDC, SemVer/Conventional Commits, DORA, Diátaxis, OpenSSF/SLSA,
+  Common Criteria/ГОСТ Р 56939 (подробно — `COMPARISON.md` §8.1).
+
+## 7. Статус и следующий шаг
+
+Комплект — черновик для обсуждения. Перед принятием:
+
+1. прогнать `tools/ai-rnd-check.sh` по четырём проектам и сверить находки
+   с реальностью (скрипт эвристический);
+2. провести пилот сценария A или B на одном проекте (2–4 недели);
+3. собрать уроки пилота и обновить регламент/шаблоны;
+4. принять версию 1.0 и, при необходимости, вынести в отдельный
+   репозиторий.
