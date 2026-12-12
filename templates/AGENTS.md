@@ -30,8 +30,8 @@
 ## 1. Вход и порядок чтения
 
 1. `AGENTS.md` (этот файл).
-2. `SPEC/SPEC.md` (или `SPEC.txt` в корне) и нужные приложения
-   `SPEC/A..S` (или `SPEC-<тема>.txt`).
+2. `doc/SPEC/SPEC.md` (или `doc/SPEC/SPEC.txt`) и приложения
+   `doc/SPEC/A..U`.
 3. `doc/ai/STATE.txt` — что открыто, где стенды, что не работает.
 4. `doc/ai/index/` (карта) или поиск `<index-tool>`.
 5. `doc/ai/plans/PLANS-STATUS.txt`, открытые `bugs/audit/debt`,
@@ -55,7 +55,7 @@
 
 | Путь | Назначение |
 |---|---|
-| `SPEC/` или `SPEC.txt`+`SPEC-*` | ядро + приложения A–U, `README` (индекс/правила) |
+| `doc/SPEC/` | ядро + IDEA + приложения A–U, `README` (индекс/правила) |
 | `doc/ai/plans/` | планы крупных задач (`NNNN.plan-<тема>.txt`) |
 | `doc/ai/bugs/` | воспроизведённые дефекты (`NNNN.<тема>.txt`) |
 | `doc/ai/audit/` | находки без воспроизведения |
@@ -116,8 +116,8 @@ make index      # карты doc/ai/index
 
 ## 6. Архитектура и границы (кратко)
 
-- `<компонент>` — `<роль>`; подробно — `SPEC/A.architecture` или `SPEC-A-*`.
-- Границы слоёв/пакетов — `SPEC/O.contracts` (или `SPEC-O-*`, `@PKG`/`@ALLOW`);
+- `<компонент>` — `<роль>`; подробно — `doc/SPEC/A.architecture` или `doc/SPEC/SPEC-A-*`.
+- Границы слоёв/пакетов — `doc/SPEC/O.contracts` (или `doc/SPEC/SPEC-O-*`, `@PKG`/`@ALLOW`);
   нарушение ловится гейтом `make arch`.
 - Общие контракты принадлежат ядру; подпроекты их потребляют, а не
   форкают. Внешние модули не копировать локально — править модуль и
@@ -156,7 +156,7 @@ make index      # карты doc/ai/index
 ## 9. Чек-лист актуализации
 
 - [ ] SPEC/приложения обновлены или «не требуется».
-- [ ] Тесты: регресс/юнит/сценарий; `spec:`/`origin:`.
+- [ ] Тесты: регресс/юнит/сценарий; `spec:`/`origin:`; автоматизация прежде ручной проверки.
 - [ ] Пакетные README перегенерированы (если менялся API/go-doc).
 - [ ] `doc/ai` отчёт/план, «Пакеты», «Остаток».
 - [ ] `ChangeLog.ai` (корень + пакеты); `ChangeLog` не тронут.
@@ -177,7 +177,7 @@ make index      # карты doc/ai/index
 - Регламент: `ai-rnd/REGULATION.md` (разделы: §4 формат SPEC, §5 процессы,
   §6 качество, §7 агент).
 - Процессы: `ai-rnd/patterns/` (архитектура, CR/CCB, ISO/ГОСТ, риски/CAPA).
-- Нормы: `SPEC/J.external-norms`, `SPEC/U.normative-refs` (ISO 9000/9001,
+- Нормы: `doc/SPEC/J.external-norms`, `doc/SPEC/U.normative-refs` (ISO 9000/9001,
   безопасная разработка, ФСТЭК).
 - Сценарии: `ai-rnd/playbooks/{A,B,C}-*.md`.
 - Шаблоны: `ai-rnd/templates/`.

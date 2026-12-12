@@ -53,6 +53,9 @@
 | сопоставление с аналогом | `COMPARISON.md` §1/§3–§6 + источники |
 | сценарий внедрения | `playbooks/A|B|C-*.md` |
 | процессный паттерн | `patterns/*.md` + шаблоны/чек-листы |
+| тесты/автоматизация | `patterns/testing.md`, `templates/SPEC-G-test-basis.txt`, `checklists/testing.md` |
+| размер коммита/push | `templates/githooks/`, `templates/scripts/install-hooks.sh` |
+| скилы | `skills/<name>/SKILL.md`, `skills/README.md` |
 | нормативные ссылки | `templates/SPEC-J-*`, `templates/SPEC-U-*` |
 | заготовка документа | `templates/*` |
 | проверка/аудит | `tools/ai-rnd-check.sh`, `Makefile` |

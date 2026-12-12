@@ -1,0 +1,29 @@
+#!/usr/bin/env python3
+"""Проверка библиотеки скилов: frontmatter, имя=каталог, размер."""
+import os, re, sys
+ROOT = sys.argv[1] if len(sys.argv) > 1 else "skills"
+bad = []
+count = 0
+for d in sorted(os.listdir(ROOT)):
+    if d.startswith("_"):
+        continue
+    p = os.path.join(ROOT, d, "SKILL.md")
+    if not os.path.isfile(p):
+        continue
+    count += 1
+    text = open(p, encoding="utf-8").read()
+    m = re.match(r"^---\n(.*?)\n---\n", text, re.S)
+    if not m:
+        bad.append(f"{p}: no frontmatter"); continue
+    fm = m.group(1)
+    name = re.search(r"^name:\s*(\S+)", fm, re.M)
+    desc = re.search(r"^description:\s*(.+)", fm, re.M)
+    if not name: bad.append(f"{p}: no name")
+    elif name.group(1) != d: bad.append(f"{p}: name {name.group(1)} != dir {d}")
+    if not desc or len(desc.group(1).strip()) < 20:
+        bad.append(f"{p}: description too short/missing")
+    if len(text.splitlines()) > 200:
+        bad.append(f"{p}: {len(text.splitlines())} lines > 200")
+for b in bad: print(b, file=sys.stderr)
+print(f"skills: checked={count}, bad={len(bad)}")
+sys.exit(1 if bad else 0)

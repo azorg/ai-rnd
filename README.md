@@ -25,12 +25,14 @@
 | [`playbooks/B-improve-existing.md`](playbooks/B-improve-existing.md) | сценарий **Б**: улучшение существующей схемы (оценка зрелости, roadmap 30/90/180, анти-дрейф) |
 | [`playbooks/C-greenfield.md`](playbooks/C-greenfield.md) | сценарий **В**: новый проект с нуля (дерево, IDEA, SPEC, гейты, первый срез) |
 | [`templates/`](templates/) | заготовки: `AGENTS.md`, `CODING-STANDARD.md`, `IDEA.txt`, `SPEC.txt`, приложения J/R/S/U, отчёты, решения, CR/ADR, риски/CAPA/baselines |
-| [`patterns/`](patterns/) | процессные паттерны: изменение архитектуры, CR/CCB, ISO/ГОСТ, риски/CAPA |
+| [`patterns/`](patterns/) | процессные паттерны: изменение архитектуры, CR/CCB, ISO/ГОСТ, риски/CAPA, тестирование/автоматизация |
 | [`templates/scripts/build-docs.sh`](templates/scripts/build-docs.sh) | сборка релизных **TXT/ODT/PDF** из Markdown с подстановкой версии |
 | [`templates/scripts/index.sh`](templates/scripts/index.sh), [`templates/tools/idx/`](templates/tools/idx/) | поисковый/векторный индекс: SQLite FTS5 + опционально локальные эмбеддинги |
 | [`templates/agents/`](templates/agents/) | координация агентов: STATUS, locks, chat, sweep, watcher, HANDOFF |
-| [`templates/Makefile`](templates/Makefile), [`templates/gitignore.template`](templates/gitignore.template) | единые цели `check/gates/index/docs` и игнор артефактов |
-| [`checklists/`](checklists/) | чек-листы: сессия, дефект, возможность, архитектура, ревью SPEC, выпуск |
+| [`templates/Makefile`](templates/Makefile), [`templates/gitignore.template`](templates/gitignore.template) | единые цели `check/gates/index/docs/hooks` и игнор артефактов |
+| [`templates/githooks/`](templates/githooks/) | опция: лимит размера commit/push (16 МиБ, `AI_RND_MAX_MB`) |
+| [`skills/`](skills/) | библиотека скилов Agent Skills: `spec-first`, `test-automation`, `bugfix-regression`, `architecture-change`, `release`, `android-quality`, `security-review`, `context-index`, `multi-agent`, `legacy-adoption` |
+| [`checklists/`](checklists/) | чек-листы: сессия, дефект, возможность, архитектура, ревью SPEC, тестирование, выпуск |
 | [`tools/ai-rnd-check.sh`](tools/ai-rnd-check.sh) | аудит готовности проекта: оценка, P0/P1/P2, следующий шаг |
 | [`pilot/2026-12-12-cterm-xlog.md`](pilot/2026-12-12-cterm-xlog.md) | пилот на двух проектах: что сработало, какой долг появился, что исправлено в регламенте |
 
@@ -70,17 +72,17 @@ P0/P1/P2 и следующий шаг. По находкам — соответ�
 ```bash
 mkdir -p <project> && cd <project>
 git init -b main
-mkdir -p SPEC doc/{ai,release,man,manual} scripts tests agents bin dist
+mkdir -p doc/{SPEC,ai,release,man,manual} scripts tests agents bin dist
 
 cp <ai-rnd>/templates/AGENTS.md          AGENTS.md
 cp <ai-rnd>/templates/CODING-STANDARD.md CODING-STANDARD.md
-cp <ai-rnd>/templates/IDEA.txt           SPEC/IDEA.txt
-cp <ai-rnd>/templates/SPEC.txt           SPEC/SPEC.txt
-cp <ai-rnd>/templates/SPEC-README.txt    SPEC/README.txt
-cp <ai-rnd>/templates/SPEC-R-tools.txt   SPEC/R.tools.txt
-cp <ai-rnd>/templates/SPEC-S-certification.txt SPEC/S.certification.txt
-cp <ai-rnd>/templates/SPEC-J-external-norms.txt SPEC/J.external-norms.txt
-cp <ai-rnd>/templates/SPEC-U-normative-refs.txt SPEC/U.normative-refs.txt
+cp <ai-rnd>/templates/IDEA.txt           doc/SPEC/IDEA.txt
+cp <ai-rnd>/templates/SPEC.txt           doc/SPEC/SPEC.txt
+cp <ai-rnd>/templates/SPEC-README.txt    doc/SPEC/README.txt
+cp <ai-rnd>/templates/SPEC-R-tools.txt   doc/SPEC/R.tools.txt
+cp <ai-rnd>/templates/SPEC-S-certification.txt doc/SPEC/S.certification.txt
+cp <ai-rnd>/templates/SPEC-J-external-norms.txt doc/SPEC/J.external-norms.txt
+cp <ai-rnd>/templates/SPEC-U-normative-refs.txt doc/SPEC/U.normative-refs.txt
 cp <ai-rnd>/templates/doc-ai-README.txt  doc/ai/README.txt
 cp <ai-rnd>/templates/scripts/build-docs.sh scripts/
 cp <ai-rnd>/templates/doc/release/release.conf doc/release/
@@ -90,7 +92,11 @@ cp <ai-rnd>/templates/gitignore.template         .gitignore
 cp -r <ai-rnd>/templates/agents                  agents
 cp -r <ai-rnd>/templates/tools/idx               tools/idx
 cp <ai-rnd>/templates/scripts/index.sh           scripts/index.sh
-chmod +x scripts/build-docs.sh scripts/index.sh agents/*.sh
+cp -r <ai-rnd>/templates/githooks                .githooks
+cp <ai-rnd>/templates/scripts/install-hooks.sh   scripts/install-hooks.sh
+cp -r <ai-rnd>/skills                            .agents/skills
+chmod +x scripts/build-docs.sh scripts/index.sh scripts/install-hooks.sh agents/*.sh .githooks/*
+scripts/install-hooks.sh
 printf '0.0.1\n' > VERSION.txt
 ```
 

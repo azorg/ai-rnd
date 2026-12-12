@@ -165,8 +165,8 @@ apps=0; hasR=0; hasS=0
 if [ -n "$appdir" ]; then
     apps=$(find "$appdir" -maxdepth 1 -type f \( -name '*.txt' -o -name '*.md' \) \
         ! -name 'SPEC.*' ! -name 'README.*' ! -name 'IDEA.*' 2>/dev/null | wc -l | tr -d ' ')
-    [ -n "$(find "$appdir" -maxdepth 1 -iname 'R.*' 2>/dev/null)" ] && hasR=1
-    [ -n "$(find "$appdir" -maxdepth 1 -iname 'S.*' 2>/dev/null)" ] && hasS=1
+    if [ -n "$(find "$appdir" -maxdepth 1 \( -iname 'R.*' -o -iname 'SPEC-R-*' \) 2>/dev/null)" ]; then hasR=1; fi
+    if [ -n "$(find "$appdir" -maxdepth 1 \( -iname 'S.*' -o -iname 'SPEC-S-*' \) 2>/dev/null)" ]; then hasS=1; fi
 fi
 # корневые SPEC-<тема> считаем приложениями (компактные проекты)
 root_apps=$(find . -maxdepth 1 -type f -name 'SPEC-*' 2>/dev/null | wc -l | tr -d ' ')

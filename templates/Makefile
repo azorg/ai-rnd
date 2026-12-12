@@ -10,7 +10,7 @@ PY        ?= python3
 IDX       ?= ./scripts/index.sh
 DOCS      ?= ./scripts/build-docs.sh
 
-.PHONY: help check gates test fmt-check vet index index-check docs clean
+.PHONY: help check gates test fmt-check vet index index-check docs hooks clean
 
 help: ## эта справка
 	@grep -E '^[a-z0-9_-]+:.*##' $(MAKEFILE_LIST) | sed 's/:.*##/\t/' | column -t -s "$$(printf '\t')"
@@ -35,6 +35,9 @@ index: ## пересобрать поисковый/векторный инде�
 
 index-check: ## предупредить, если индекс устарел (не блокер)
 	@[ -x "$(IDX)" ] && $(IDX) check || true
+
+hooks: ## git-хуки: лимит размера commit/push (AI_RND_MAX_MB=16)
+	@bash scripts/install-hooks.sh
 
 docs: ## релизные документы TXT/ODT/PDF
 	@[ -x "$(DOCS)" ] && $(DOCS) --formats txt,odt,pdf --book || \

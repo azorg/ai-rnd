@@ -12,6 +12,9 @@
 > Принцип: **сначала каркас и идея, потом код**. Но не «водопад»: после
 > SPEC-ядра сразу вертикальный срез, который проверяет рамку.
 
+> Тесты: `patterns/testing.md` — автоматизация прежде ручной;
+> ручной протокол только для неавтоматизируемого.
+
 ---
 
 ## C0. Решения до создания репозитория (0,5 дня)
@@ -46,17 +49,17 @@ GNU `date`, `flock`, `soffice`, пути).
 mkdir -p <project> && cd <project>
 git init -b main
 
-mkdir -p SPEC doc/ai/{plans,bugs,audit,debt,research,quality,qa,index} \
+mkdir -p doc/SPEC doc/ai/{plans,bugs,audit,debt,research,quality,qa,index} \
          doc/man doc/manual doc/release scripts tests agents \
          cmd internal pkg bin dist
 
 printf '0.0.1\n' > VERSION.txt
 cp /path/to/ai-rnd/templates/AGENTS.md            AGENTS.md
 cp /path/to/ai-rnd/templates/CODING-STANDARD.md   CODING-STANDARD.md
-cp /path/to/ai-rnd/templates/IDEA.txt             SPEC/IDEA.txt
-cp /path/to/ai-rnd/templates/SPEC.txt             SPEC/SPEC.txt
-cp /path/to/ai-rnd/templates/SPEC-README.txt      SPEC/README.txt
-cp /path/to/ai-rnd/templates/SPEC-R-tools.txt     SPEC/R.tools.txt
+cp /path/to/ai-rnd/templates/IDEA.txt             doc/SPEC/IDEA.txt
+cp /path/to/ai-rnd/templates/SPEC.txt             doc/SPEC/SPEC.txt
+cp /path/to/ai-rnd/templates/SPEC-README.txt      doc/SPEC/README.txt
+cp /path/to/ai-rnd/templates/SPEC-R-tools.txt     doc/SPEC/R.tools.txt
 cp /path/to/ai-rnd/templates/doc-ai-README.txt    doc/ai/README.txt
 cp /path/to/ai-rnd/templates/scripts/build-docs.sh scripts/
 cp /path/to/ai-rnd/templates/doc/release/release.conf doc/release/
@@ -164,7 +167,7 @@ U (каталог ссылок).
 
 Каждое приложение — 1–3 страницы, без воды. Ссылки на код/тесты — по мере
 появления. Шаблоны приложений: `SPEC-R-tools.txt`, `SPEC-S-certification.txt`
-и разделы в `SPEC.txt`.
+и разделы в `doc/SPEC/SPEC.txt`.
 
 **DoD C4:** приложения не противоречат ядру; A/B/D/E/F прочитаны
 владельцем/архитектором.
@@ -230,11 +233,11 @@ U (каталог ссылок).
 ```bash
 mkdir -p <sub>/doc/ai/<...>
 cp templates/IDEA.txt        <sub>/IDEA.txt
-cp templates/subproject-SPEC.txt <sub>/SPEC.txt
+cp templates/subproject-SPEC.txt <sub>/doc/SPEC/SPEC.txt
 cp templates/AGENTS.md       <sub>/AGENTS.md   # локальный оверлей, кратко
 ```
 
-В `<sub>/SPEC.txt` обязательно:
+В `<sub>/doc/SPEC/SPEC.txt` обязательно:
 
 * родительский SPEC и версия;
 * «общие требования применяются по умолчанию»;

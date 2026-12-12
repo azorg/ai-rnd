@@ -1,0 +1,55 @@
+# Библиотека скилов ai-rnd
+
+Скилы — короткие процедуры для повторяющихся задач. Они **не являются
+источником истины**: требования — в SPEC, правила — в AGENTS/регламенте.
+Скил описывает порядок действий, артефакты и запреты, ссылаясь на
+документы.
+
+## Каталог
+
+| Скил | Когда обязателен | Роль |
+|---|---|---|
+| [`spec-first`](spec-first/SKILL.md) | новое поведение/требование, правка SPEC | аналитик, архитектор |
+| [`test-automation`](test-automation/SKILL.md) | любая правка кода/тестов | разработчик, QA |
+| [`bugfix-regression`](bugfix-regression/SKILL.md) | дефект, флак, регресс | разработчик |
+| [`architecture-change`](architecture-change/SKILL.md) | смена способа/границы/контракта | архитектор |
+| [`release`](release/SKILL.md) | выпуск/тег/пакеты/документы | DevOps, владелец |
+| [`android-quality`](android-quality/SKILL.md) | Android/mobile/UI | Android-разработчик |
+| [`security-review`](security-review/SKILL.md) | доверенные границы, PKI, секреты, СЗИ | безопасность, архитектор |
+| [`context-index`](context-index/SKILL.md) | навигация/поиск по репозиторию | любой агент |
+| [`multi-agent`](multi-agent/SKILL.md) | >1 агента в дереве | координатор |
+| [`legacy-adoption`](legacy-adoption/SKILL.md) | перевод старого проекта | техлид |
+
+## Правила
+
+1. Скил — процедура, а не норматив. При расхождении прав SPEC/AGENTS.
+2. Скил не дублирует регламент: ссылки, а не копии.
+3. Скил ≤ 200 строк; если больше — это документ, а не скил.
+4. У скила есть `name`, `description` (когда применять), порядок,
+   запреты, DoD. Формат — Agent Skills (`SKILL.md`).
+5. Обязательные скилы: `test-automation` — для любой правки;
+   `bugfix-regression` — для дефекта; `android-quality` — для Android/UI;
+   `release` — для выпуска; `security-review` — при изменении границ.
+6. Проект может добавить свои скилы в `.agents/skills/`; правила
+   проекта не должны существовать только в скиле.
+7. Изменение общего скила — через CR; проектная адаптация — с датой.
+8. Скил не отменяет гейты: если правило можно проверить автоматически,
+   оно должно быть в тесте/гейте, а не только в тексте скила.
+
+## Как подключить
+
+```bash
+mkdir -p .agents/skills
+cp -r <ai-rnd>/skills/* .agents/skills/
+# или только нужные:
+cp -r <ai-rnd>/skills/{test-automation,bugfix-regression} .agents/skills/
+```
+
+Pi/Agent Skills discovers `.agents/skills/*/SKILL.md`. Проверка:
+запустить агента и `/skill:test-automation` (или убедиться, что
+описание видно в системном промпте).
+
+## Новый скил
+
+`_template/SKILL.md` — заготовка. Добавить в каталог, проверить ссылки,
+DoD и что правило не дублирует SPEC/AGENTS.
