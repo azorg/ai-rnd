@@ -94,6 +94,7 @@
 ```bash
 make            # сборка
 make check      # L0+L1 (обязательно перед коммитом)
+make lint       # golangci-lint (если установлен; CI обязателен)
 make gates      # L0–L2 (+race/fuzz — если есть)
 make test       # unit
 make docs       # релизные TXT/ODT/PDF (если есть)
@@ -109,6 +110,9 @@ make index      # карты doc/ai/index
 <-race для конкурентного кода>
 <линтер/статический анализ>
 ```
+
+Go-профиль L0: `gofmt`/`go fmt -s`, `go vet`, `go build`, `golangci-lint
+run ./...` (`REGULATION` §6.13, скил `go-lint`).
 
 Правила: бинарники — только в `bin/`, временные — в `/tmp`, артефакты
 документов — в `dist/`; всё вне git — в `.gitignore`. Конкурентный код —

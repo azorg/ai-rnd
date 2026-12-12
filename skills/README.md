@@ -11,6 +11,7 @@
 |---|---|---|
 | [`spec-first`](spec-first/SKILL.md) | новое поведение/требование, правка SPEC | аналитик, архитектор |
 | [`test-automation`](test-automation/SKILL.md) | любая правка кода/тестов | разработчик, QA |
+| [`go-lint`](go-lint/SKILL.md) | любая правка Go-кода, гейты L0/L1 | Go-разработчик |
 | [`bugfix-regression`](bugfix-regression/SKILL.md) | дефект, флак, регресс | разработчик |
 | [`architecture-change`](architecture-change/SKILL.md) | смена способа/границы/контракта | архитектор |
 | [`release`](release/SKILL.md) | выпуск/тег/пакеты/документы | DevOps, владелец |
@@ -29,7 +30,7 @@
 4. У скила есть `name`, `description` (когда применять), порядок,
    запреты, DoD. Формат — Agent Skills (`SKILL.md`).
 5. Обязательные скилы: `test-automation` — для любой правки;
-   `bugfix-regression` — для дефекта; `android-quality` — для Android/UI;
+   `go-lint` — для правки Go-кода; `bugfix-regression` — для дефекта; `android-quality` — для Android/UI;
    `release` — для выпуска; `security-review` — при изменении границ.
 6. Проект может добавить свои скилы в `.agents/skills/`; правила
    проекта не должны существовать только в скиле.

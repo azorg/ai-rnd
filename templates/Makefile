@@ -10,12 +10,12 @@ PY        ?= python3
 IDX       ?= ./scripts/index.sh
 DOCS      ?= ./scripts/build-docs.sh
 
-.PHONY: help check gates test fmt-check vet index index-check docs hooks clean
+.PHONY: help check gates test fmt-check vet lint index index-check docs hooks clean
 
 help: ## эта справка
 	@grep -E '^[a-z0-9_-]+:.*##' $(MAKEFILE_LIST) | sed 's/:.*##/\t/' | column -t -s "$$(printf '\t')"
 
-check: fmt-check vet test index-check ## L0+L1, без записи
+check: fmt-check vet lint test index-check ## L0+L1, без записи
 	@echo "check: ok ($(PROJECT) $(VERSION))"
 
 gates: check ## полный локальный гейт (добавить L2/e2e)
@@ -29,6 +29,11 @@ fmt-check: ## формат без перезаписи
 
 vet: ## статический анализ
 	@$(GO) vet ./...
+
+lint: ## линтер Go (golangci-lint), если установлен
+	@if command -v golangci-lint >/dev/null 2>&1; then \
+		echo ">>> golangci-lint run ./..."; golangci-lint run ./...; \
+	else echo "lint: SKIP (golangci-lint нет; обязателен прогон в CI)"; fi
 
 index: ## пересобрать поисковый/векторный индекс
 	@$(IDX) index
