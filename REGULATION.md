@@ -1414,6 +1414,7 @@ RACI по активностям:
 | [`templates/doc/ai/quality/AUDIT-WAIVERS.txt`](templates/doc/ai/quality/AUDIT-WAIVERS.txt) | освобождения от эвристических находок аудита |
 | [`templates/githooks/`](templates/githooks/) | git-хуки: лимит размера commit/push (опция) |
 | [`templates/TODO.txt`](templates/TODO.txt), [`templates/PLAN.md`](templates/PLAN.md) | текущие задачи и направления/этапы |
+| [`templates/CLI-HELP.txt`](templates/CLI-HELP.txt) | структура встроенной справки CLI (`-h`, `--help`, ENV, коды, версия) |
 | [`templates/scripts/install-hooks.sh`](templates/scripts/install-hooks.sh) | установка `core.hooksPath` |
 | [`skills/`](skills/) | библиотека скилов (SPEC, тесты, дефект, архитектура, релиз, Android, безопасность, индекс, агенты, legacy) |
 | [`templates/change-request.txt`](templates/change-request.txt), [`templates/adr.txt`](templates/adr.txt) | CR и ADR/`D-*` |

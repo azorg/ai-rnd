@@ -16,6 +16,7 @@
 | [`release`](release/SKILL.md) | выпуск/тег/пакеты/документы | DevOps, владелец |
 | [`android-quality`](android-quality/SKILL.md) | Android/mobile/UI | Android-разработчик |
 | [`security-review`](security-review/SKILL.md) | доверенные границы, PKI, секреты, СЗИ | безопасность, архитектор |
+| [`cli-help`](cli-help/SKILL.md) | новый/изменённый CLI, выпуск | разработчик |
 | [`context-index`](context-index/SKILL.md) | навигация/поиск по репозиторию | любой агент |
 | [`multi-agent`](multi-agent/SKILL.md) | >1 агента в дереве | координатор |
 | [`legacy-adoption`](legacy-adoption/SKILL.md) | перевод старого проекта | техлид |
