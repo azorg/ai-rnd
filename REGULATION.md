@@ -210,6 +210,8 @@
 | Q | Приёмка | матрица, протоколы, стенды |
 | R | Инструменты и утилиты | чем собираем, проверяем, упаковываем, конвертируем документы; версии, обязательность, fallback/SKIP, лицензии |
 | S | Сертификация и регуляторика | класс СЗИ, функции безопасности, ОУД, модель угроз, комплект документов, испытания; «не противоречить» даже без сертификации |
+| T | Резерв | свободная буква для доменного приложения (не занимать без CR) |
+| U | Нормативные ссылки | каталог источников: редакции, что дают, где применяются; применимость и доказательства — в J |
 
 Приложения для подпроекта: те же буквы + платформенное приложение
 (например, `T.android.txt`), но **без копирования** общих разделов —
@@ -609,6 +611,12 @@ AC-<ДОМ>-NN (MUST|STAND) <проверяемый сценарий> (<REQ/INV>
 * решение владельца `D-*` и отражение в SPEC;
 * отдельный коммит/план; запрещено «попутно» с фиксом.
 
+Полная процедура, артефакты и чек-лист:
+[`patterns/architecture-change.md`](patterns/architecture-change.md),
+[`checklists/architecture-change.md`](checklists/architecture-change.md),
+шаблоны [`templates/change-request.txt`](templates/change-request.txt),
+[`templates/adr.txt`](templates/adr.txt).
+
 ### 5.5. Рефакторинг
 
 * Только по отдельной задаче и с разрешения владельца (ручной код
@@ -659,6 +667,23 @@ AC-<ДОМ>-NN (MUST|STAND) <проверяемый сценарий> (<REQ/INV>
 6. Артефакты пересобираются **из тега**, а не из рабочего дерева.
 7. После тега — повышение версии отдельным коммитом (если принято).
 8. Откат/rollback описан и проверен.
+
+### 5.11. Процессные паттерны
+
+Повторяющиеся процедуры не изобретаются заново:
+
+| Паттерн | Когда | Артефакты |
+|---|---|---|
+| [`patterns/architecture-change.md`](patterns/architecture-change.md) | меняется способ/граница/контракт/источник истины | CR, ADR/`D-*`, план, SPEC-дельта, тесты |
+| [`patterns/change-control.md`](patterns/change-control.md) | любое изменение поведения/контракта/зависимости/выпуска | CR, CCB, baselines, записи |
+| [`patterns/iso-gost.md`](patterns/iso-gost.md) | нужна управляемая разработка по ISO/ГОСТ (без сертификации) | карта соответствия, записи, аудит, обзор |
+| [`patterns/risk-capa.md`](patterns/risk-capa.md) | риск, инцидент, повторяющийся дефект | реестр рисков, CAPA, уроки |
+
+Принципы ISO 9000/9001, безопасной разработки и нормативы ФСТЭК —
+в шаблонах [`SPEC-J-external-norms.txt`](templates/SPEC-J-external-norms.txt)
+и [`SPEC-U-normative-refs.txt`](templates/SPEC-U-normative-refs.txt).
+Проект может исключить приложение J/U, если стандарты не нужны, но
+обязан записать причину (J §7).
 
 ### 5.10. Онбординг и передача
 
@@ -1236,10 +1261,11 @@ RACI по активностям:
 ├── SPEC/                      # или doc/SPEC/
 │   ├── SPEC.md|txt            # нормативное ядро (INV/REQ/AC)
 │   ├── README.md              # индекс, статусы, правила
-│   ├── A.architecture.*       # приложения (обязательный минимум A–S)
+│   ├── A.architecture.*       # приложения (обязательный минимум A–U)
 │   ├── ...
 │   ├── contracts.snapshot     # машинный снимок контрактов (генерируется)
 │   └── K.traceability.*       # матрица (генерируется)
+├── patterns/                  # процессные паттерны (ссылка/копия из ai-rnd)
 ├── doc/
 │   ├── ai/                    # рабочие документы агента
 │   │   ├── README.txt
@@ -1285,6 +1311,8 @@ RACI по активностям:
 | [`templates/subproject-SPEC.txt`](templates/subproject-SPEC.txt) | SPEC подпроекта с наследованием |
 | [`templates/SPEC-R-tools.txt`](templates/SPEC-R-tools.txt) | приложение R: инструменты и утилиты |
 | [`templates/SPEC-S-certification.txt`](templates/SPEC-S-certification.txt) | приложение S: сертификация/СЗИ |
+| [`templates/SPEC-J-external-norms.txt`](templates/SPEC-J-external-norms.txt) | приложение J: применённые нормы, ISO 9001, безопасная разработка, ФСТЭК |
+| [`templates/SPEC-U-normative-refs.txt`](templates/SPEC-U-normative-refs.txt) | приложение U: каталог источников (редакции, ссылки, статус) |
 | [`templates/doc-ai-README.txt`](templates/doc-ai-README.txt) | соглашения серии `doc/ai` |
 | [`templates/bug.txt`](templates/bug.txt) | отчёт о дефекте |
 | [`templates/plan.txt`](templates/plan.txt) | план |
@@ -1297,6 +1325,8 @@ RACI по активностям:
 | [`templates/Makefile`](templates/Makefile) | цели `check/gates/test/index/docs` без перезаписи исходников |
 | [`templates/gitignore.template`](templates/gitignore.template) | артефакты, индекс, locks, секреты |
 | [`templates/doc/ai/quality/AUDIT-WAIVERS.txt`](templates/doc/ai/quality/AUDIT-WAIVERS.txt) | освобождения от эвристических находок аудита |
+| [`templates/change-request.txt`](templates/change-request.txt), [`templates/adr.txt`](templates/adr.txt) | CR и ADR/`D-*` |
+| [`templates/risk.txt`](templates/risk.txt), [`templates/capa.txt`](templates/capa.txt), [`templates/baseline.txt`](templates/baseline.txt) | риски, CAPA, baselines |
 | [`templates/doc/release/release-docs.tsv`](templates/doc/release/release-docs.tsv) | манифест релизных документов |
 
 ### D. Чек-листы
@@ -1304,6 +1334,8 @@ RACI по активностям:
 [`checklists/session.md`](checklists/session.md) — сессия;
 [`bugfix.md`](checklists/bugfix.md) — дефект;
 [`feature.md`](checklists/feature.md) — возможность;
+[`architecture-change.md`](checklists/architecture-change.md) — архитектура;
+[`spec-review.md`](checklists/spec-review.md) — ревью SPEC (ISO 29148);
 [`release.md`](checklists/release.md) — выпуск.
 
 ### E. Источники

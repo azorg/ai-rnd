@@ -24,12 +24,13 @@
 | [`playbooks/A-legacy-to-ai.md`](playbooks/A-legacy-to-ai.md) | сценарий **А**: старый проект → ИИ-рельсы (as-built SPEC, каркас, baseline, пилот) |
 | [`playbooks/B-improve-existing.md`](playbooks/B-improve-existing.md) | сценарий **Б**: улучшение существующей схемы (оценка зрелости, roadmap 30/90/180, анти-дрейф) |
 | [`playbooks/C-greenfield.md`](playbooks/C-greenfield.md) | сценарий **В**: новый проект с нуля (дерево, IDEA, SPEC, гейты, первый срез) |
-| [`templates/`](templates/) | заготовки: `AGENTS.md`, `CODING-STANDARD.md`, `IDEA.txt`, `SPEC.txt`, приложения R/S, отчёты, решения |
+| [`templates/`](templates/) | заготовки: `AGENTS.md`, `CODING-STANDARD.md`, `IDEA.txt`, `SPEC.txt`, приложения J/R/S/U, отчёты, решения, CR/ADR, риски/CAPA/baselines |
+| [`patterns/`](patterns/) | процессные паттерны: изменение архитектуры, CR/CCB, ISO/ГОСТ, риски/CAPA |
 | [`templates/scripts/build-docs.sh`](templates/scripts/build-docs.sh) | сборка релизных **TXT/ODT/PDF** из Markdown с подстановкой версии |
 | [`templates/scripts/index.sh`](templates/scripts/index.sh), [`templates/tools/idx/`](templates/tools/idx/) | поисковый/векторный индекс: SQLite FTS5 + опционально локальные эмбеддинги |
 | [`templates/agents/`](templates/agents/) | координация агентов: STATUS, locks, chat, sweep, watcher, HANDOFF |
 | [`templates/Makefile`](templates/Makefile), [`templates/gitignore.template`](templates/gitignore.template) | единые цели `check/gates/index/docs` и игнор артефактов |
-| [`checklists/`](checklists/) | чек-листы: сессия, дефект, возможность, выпуск |
+| [`checklists/`](checklists/) | чек-листы: сессия, дефект, возможность, архитектура, ревью SPEC, выпуск |
 | [`tools/ai-rnd-check.sh`](tools/ai-rnd-check.sh) | аудит готовности проекта: оценка, P0/P1/P2, следующий шаг |
 | [`pilot/2026-12-12-cterm-xlog.md`](pilot/2026-12-12-cterm-xlog.md) | пилот на двух проектах: что сработало, какой долг появился, что исправлено в регламенте |
 
@@ -78,6 +79,8 @@ cp <ai-rnd>/templates/SPEC.txt           SPEC/SPEC.txt
 cp <ai-rnd>/templates/SPEC-README.txt    SPEC/README.txt
 cp <ai-rnd>/templates/SPEC-R-tools.txt   SPEC/R.tools.txt
 cp <ai-rnd>/templates/SPEC-S-certification.txt SPEC/S.certification.txt
+cp <ai-rnd>/templates/SPEC-J-external-norms.txt SPEC/J.external-norms.txt
+cp <ai-rnd>/templates/SPEC-U-normative-refs.txt SPEC/U.normative-refs.txt
 cp <ai-rnd>/templates/doc-ai-README.txt  doc/ai/README.txt
 cp <ai-rnd>/templates/scripts/build-docs.sh scripts/
 cp <ai-rnd>/templates/doc/release/release.conf doc/release/
@@ -130,6 +133,9 @@ PRODUCT="Мой продукт" ./scripts/build-docs.sh --formats txt,odt,pdf --
    если сертификация не планируется.
 8. **Генерируемое не правится руками**, история не удаляется, секреты не
    попадают в артефакты.
+9. **Процессы — из паттернов, а не каждый раз с нуля:** CR/CCB, ADR,
+   baselines, риски/CAPA; ISO 9000/9001, безопасная разработка и ФСТЭК —
+   в приложениях J/U (проект может исключить с причиной).
 
 ---
 

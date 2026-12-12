@@ -55,7 +55,7 @@
 
 | Путь | Назначение |
 |---|---|
-| `SPEC/` или `SPEC.txt`+`SPEC-*` | ядро + приложения A–S, `README` (индекс/правила) |
+| `SPEC/` или `SPEC.txt`+`SPEC-*` | ядро + приложения A–U, `README` (индекс/правила) |
 | `doc/ai/plans/` | планы крупных задач (`NNNN.plan-<тема>.txt`) |
 | `doc/ai/bugs/` | воспроизведённые дефекты (`NNNN.<тема>.txt`) |
 | `doc/ai/audit/` | находки без воспроизведения |
@@ -176,6 +176,9 @@ make index      # карты doc/ai/index
 
 - Регламент: `ai-rnd/REGULATION.md` (разделы: §4 формат SPEC, §5 процессы,
   §6 качество, §7 агент).
+- Процессы: `ai-rnd/patterns/` (архитектура, CR/CCB, ISO/ГОСТ, риски/CAPA).
+- Нормы: `SPEC/J.external-norms`, `SPEC/U.normative-refs` (ISO 9000/9001,
+  безопасная разработка, ФСТЭК).
 - Сценарии: `ai-rnd/playbooks/{A,B,C}-*.md`.
 - Шаблоны: `ai-rnd/templates/`.
 - Чек-листы: `ai-rnd/checklists/`.

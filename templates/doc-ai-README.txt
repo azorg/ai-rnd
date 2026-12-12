@@ -16,8 +16,9 @@ doc/ai/README.txt                        Дата: ГГГГ-ММ-ДД
     audit/     NNNN.<тема>.txt        находки без воспроизведения
     debt/      NNNN.<тема>.txt        осознанно отложенное + реестр
     research/  NNNN.<тема>.txt        исследования и эксперименты
-    quality/   реестры                DECISIONS, RISKS, baselines,
-                                      LESSONS, CHANGE-CONTROL
+    quality/   реестры                DECISIONS, RISKS, CAPA,
+                                      BASELINES, CHANGE-CONTROL,
+                                      LESSONS, AUDIT-WAIVERS
     qa/        NNNN.<тема>.md         отчёты прогонов (Markdown)
     index/     PACKAGES.txt, DOCS.txt карты (генерируются)
     STATE.txt  снимок состояния проекта

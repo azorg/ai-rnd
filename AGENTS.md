@@ -52,6 +52,8 @@
 | принцип/правило | `REGULATION.md` (+ шаблоны/чек-листы) |
 | сопоставление с аналогом | `COMPARISON.md` §1/§3–§6 + источники |
 | сценарий внедрения | `playbooks/A|B|C-*.md` |
+| процессный паттерн | `patterns/*.md` + шаблоны/чек-листы |
+| нормативные ссылки | `templates/SPEC-J-*`, `templates/SPEC-U-*` |
 | заготовка документа | `templates/*` |
 | проверка/аудит | `tools/ai-rnd-check.sh`, `Makefile` |
 | терминология | `REGULATION.md` §13.F, `README.md` §1 |
@@ -95,6 +97,7 @@ make check                 # bash -n, обязательные файлы, сс�
 - Регламент: `REGULATION.md`.
 - Сопоставление: `COMPARISON.md`.
 - Сценарии: `playbooks/`.
+- Процессы: `patterns/` (архитектура, CR/CCB, ISO/ГОСТ, риски/CAPA).
 - Шаблоны: `templates/`.
 - Чек-листы: `checklists/`.
 - База знаний, в которой живёт комплект (журнал, проверки).
