@@ -1,0 +1,50 @@
+{
+ "comprehension-openai-norms-aggregate-mdtxt.json": {
+  "md": {
+   "accuracy": 0.917,
+   "hits": 11,
+   "n": 12,
+   "prompt_tokens_mean": 6139.1,
+   "wall_s_mean": 14.94
+  },
+  "txt": {
+   "accuracy": 0.917,
+   "hits": 11,
+   "n": 12,
+   "prompt_tokens_mean": 5720.1,
+   "wall_s_mean": 17.66
+  }
+ },
+ "comprehension-openai-norms-mdtxt.json": {
+  "md": {
+   "accuracy": 1.0,
+   "hits": 10,
+   "n": 10,
+   "prompt_tokens_mean": 6137.6,
+   "wall_s_mean": 6.38
+  },
+  "txt": {
+   "accuracy": 1.0,
+   "hits": 10,
+   "n": 10,
+   "prompt_tokens_mean": 5718.6,
+   "wall_s_mean": 5.93
+  }
+ },
+ "comprehension-openai-tools-mdtxt.json": {
+  "md": {
+   "accuracy": 0.9,
+   "hits": 9,
+   "n": 10,
+   "prompt_tokens_mean": 1254.0,
+   "wall_s_mean": 4.71
+  },
+  "txt": {
+   "accuracy": 1.0,
+   "hits": 10,
+   "n": 10,
+   "prompt_tokens_mean": 1396.0,
+   "wall_s_mean": 4.68
+  }
+ }
+}

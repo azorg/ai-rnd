@@ -1,0 +1,15 @@
+doc	style	lines	headings	ordered_items	bullets	indented	table_rows	ambiguous_head_or_item	ambiguous_table_or_code	ambiguous_share_pct	heading_marker_chars	table_marker_chars
+templates/SPEC-G-test-basis.txt	txt	68	9	9	0	37	4	0	1	2.0	0	0
+templates/SPEC-J-external-norms.txt	txt	95	18	8	5	65	8	1	5	6.2	0	0
+templates/SPEC-N-doc-tree.txt	txt	67	12	6	0	46	28	0	25	29.1	0	0
+templates/SPEC-R-tools.txt	txt	87	15	7	0	61	9	0	6	7.1	0	0
+templates/SPEC-README.txt	txt	89	27	7	0	65	38	0	35	26.9	0	0
+templates/SPEC-S-certification.txt	txt	104	46	10	9	69	3	1	0	0.8	0	0
+templates/SPEC-U-normative-refs.txt	txt	66	9	4	4	50	3	0	0	0.0	0	0
+templates/SPEC.txt	txt	140	57	12	0	95	4	0	0	0.0	0	0
+REGULATION.md	md	1605	93	0	356	0	335	0	0	0.0	356	1448
+NORMS.md	md	231	15	0	16	0	143	0	0	0.0	44	822
+COMPARISON.md	md	448	26	0	56	0	114	0	0	0.0	93	557
+templates/AGENTS.md	md	192	13	0	58	0	16	0	0	0.0	38	48
+templates/CODING-STANDARD.md	md	213	17	0	11	0	8	0	0	0.0	50	24
+skills/README.md	md	58	5	0	8	0	15	0	0	0.0	14	60

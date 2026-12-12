@@ -1,4 +1,7 @@
 NORM | doc/ai/bugs/0001.readme-spec-link.md | действует | владелец | docs-check
+WORK | doc/ai/research/0001.rfc-vs-md.md | ВЫПОЛНЕНО | владелец | сессия
+WORK | doc/ai/research/README.md | действует | владелец | сессия
+DERIVED | tools/research/0001-rfc-vs-md/ | действует | владелец | по требованию
 NORM | doc/SPEC/SPEC-S-certification.md | действует | владелец | docs-check
 NORM | doc/SPEC/SPEC-R-tools.md | действует | владелец | docs-check
 NORM | doc/SPEC/SPEC-C-quality.md | действует | владелец | docs-check
