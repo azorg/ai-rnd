@@ -1,0 +1,6 @@
+*.swp
+*.swo
+.ChangeLog.swp
+bin/
+dist/
+.cache/
