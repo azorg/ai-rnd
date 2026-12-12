@@ -202,7 +202,7 @@ add "$sub_pts" 1 "Подпроекты" "$subs SPEC подпроект(ов), н
 
 # 6. Контракты --------------------------------------------------------------
 contract_pts=0
-if any_file SPEC/contracts.snapshot doc/SPEC/contracts.snapshot SPEC-contracts.snapshot contracts.snapshot; then
+if any_file SPEC/contracts.snapshot doc/SPEC/contracts.snapshot doc/SPEC/SPEC-contracts.snapshot SPEC-contracts.snapshot contracts.snapshot; then
     contract_pts=1
 elif [ -n "$(find . -maxdepth 3 \( -name '*.schema.json' -o -name 'openapi*.yaml' -o -name 'openapi*.json' \) -not -path './.git/*' 2>/dev/null | head -n1)" ]; then
     contract_pts=1
@@ -228,7 +228,7 @@ add "$tr_pts" 2 "Трассировка" "spec:$spec_tags файл(ов), origin
 
 # 8. Матрица ----------------------------------------------------------------
 matrix_pts=0
-if [ -n "$(find . -maxdepth 3 -iname '*traceability*' -o -maxdepth 3 -iname '*trace*matrix*' 2>/dev/null | grep -v '^./.git/' | head -n1)" ]; then
+if [ -n "$(find . -maxdepth 4 \( -iname '*traceability*' -o -iname '*trace*matrix*' -o -iname 'TRACE.txt' \) 2>/dev/null | grep -v '^./.git/' | head -n1)" ]; then
     matrix_pts=1
 else
     p2 "MAT-01|нет матрицы трассировки (генерируемой)"
@@ -251,7 +251,7 @@ add "$ai2" 2 "doc/ai: README/STATE" "$ai2/2"
 # 10. Дефекты ---------------------------------------------------------------
 bug_pts=0
 bugs=0
-[ -d doc/ai/bugs ] && bugs=$(find doc/ai/bugs -maxdepth 1 -name '*.txt' -o -maxdepth 1 -name '*.md' 2>/dev/null | wc -l | tr -d ' ')
+[ -d doc/ai/bugs ] && bugs=$(find doc/ai/bugs -maxdepth 1 \( -name '*.txt' -o -name '*.md' \) ! -name 'README.*' 2>/dev/null | wc -l | tr -d ' ')
 [ "$bugs" -gt 0 ] && bug_pts=$((bug_pts + 1))
 if [ "$bugs" -gt 0 ]; then
     if grep -rIq -E 'Происхождение' doc/ai/bugs 2>/dev/null; then bug_pts=$((bug_pts + 1));
@@ -316,6 +316,28 @@ add "$sec_pts" 1 "Секреты" "$([ "$sec_pts" -eq 1 ] && echo "чисто" |
 v_pts=0
 if any_file VERSION.txt VERSION; then v_pts=1; else p2 "VER-01|нет VERSION.txt — версия может дублироваться"; fi
 add "$v_pts" 1 "Версия" "$([ "$v_pts" -eq 1 ] && echo "есть" || echo "нет")"
+
+# 19. TODO/PLAN -------------------------------------------------------------
+todo_pts=0
+if any_file TODO.txt TODO.md; then todo_pts=1; else p1 "TODO-01|нет TODO — порядок задач не зафиксирован"; fi
+plan_pts=0
+if any_file PLAN.md PLAN.txt; then plan_pts=1; else p2 "PLAN-01|нет PLAN — направления/этапы не зафиксированы"; fi
+add "$todo_pts" 1 "TODO" "$([ "$todo_pts" -eq 1 ] && echo "есть" || echo "нет")"
+add "$plan_pts" 1 "PLAN" "$([ "$plan_pts" -eq 1 ] && echo "есть" || echo "нет")"
+
+# 20. Свежесть TODO/PLAN (git, >90 дней) -----------------------------------
+if [ "$USE_GIT" -eq 1 ]; then
+    now=$(date +%s)
+    for f in TODO.txt TODO.md PLAN.md PLAN.txt; do
+        [ -f "$f" ] || continue
+        ct=$(git log -1 --format=%ct -- "$f" 2>/dev/null || true)
+        [ -n "$ct" ] || continue
+        age=$(( (now - ct) / 86400 ))
+        if [ "$age" -gt 90 ]; then
+            p2 "STALE-01|$f не менялся $age дней (>90): обновить/DEPRECATED/архив"
+        fi
+    done
+fi
 
 # --- вывод -----------------------------------------------------------------
 pct=$(( MAX > 0 ? SCORE * 100 / MAX : 0 ))

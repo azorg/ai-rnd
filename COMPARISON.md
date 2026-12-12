@@ -63,6 +63,7 @@ SPEC).
 | Автоматизация тестов/UI | test pyramid, BDD, UI-инвентари, mutation | автоматизация прежде ручной; Android чек с ID, матрица, протокол только для неавтоматизируемого | гибрид |
 | Лимит размера commit/push | лимиты GitLab/GitHub, pre-receive | git-хуки 16 МиБ, настраиваемо, осознанный обход | адаптация |
 | Скилы | Agent Skills, проектные skills | библиотека процедур + обязательные для задач, без дубля SPEC | адаптация |
+| TODO/PLAN | issue tracker, roadmap, Kanban | один TODO + PLAN, без истории/дублей, проверка актуальности | адаптация |
 | AGENTS.md | README/CONTRIBUTING/onboarding, `.editorconfig` | машинное потребление, бюджет инструкций, иерархия, «что не делать» | новое (AI) |
 | CODING-STANDARD | MISRA, Google Style, внутренние стандарты | генерация README из go-doc, проверка линтером, агентские запреты | стандарт |
 | Исследования/эксперименты | Spike, prototype, experiment | ветка `research/`, отрицательный результат — актив, запрет прямого merge | адаптация |

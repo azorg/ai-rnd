@@ -693,7 +693,30 @@ AC-<ДОМ>-NN (MUST|STAND) <проверяемый сценарий> (<REQ/INV>
 [`templates/scripts/install-hooks.sh`](templates/scripts/install-hooks.sh);
 цель `make hooks`.
 
-### 5.12. Процессные паттерны
+### 5.13. TODO, PLAN и актуальность документов
+
+`TODO` — единственный список текущих задач; `PLAN` — стратегические
+направления/этапы. Оба — рабочие указатели, не архив: закрытое
+удаляется (история в git/планах), устаревшее не «висит».
+
+Правила:
+
+* `TODO.txt|md` обязателен в корне; у подпроекта — свой, если свой цикл
+  работ/релиз; общие задачи — в корне, без дублей;
+* `PLAN.md` — направления/этапы/статусы, не список задач; не дублирует
+  `TODO` и `PLANS-STATUS`;
+* `[x]` удаляется при следующей правке; задача без движения >30 дней —
+  P1; документ без движения >90 дней — P2 (обновить/DEPRECATED/архив);
+* ссылки на планы/отчёты/дефекты; `STATE` — снимок, не замена;
+* все документы: владелец, версия/дата, статус; README — указатель;
+  генерируемое не правится;
+* сверка TODO/PLAN/STATE/реестров — в начале и конце сессии.
+
+Паттерн и шаблоны: [`patterns/planning.md`](patterns/planning.md),
+[`templates/TODO.txt`](templates/TODO.txt),
+[`templates/PLAN.md`](templates/PLAN.md).
+
+### 5.14. Процессные паттерны
 
 Повторяющиеся процедуры не изобретаются заново:
 
@@ -1390,6 +1413,7 @@ RACI по активностям:
 | [`templates/gitignore.template`](templates/gitignore.template) | артефакты, индекс, locks, секреты |
 | [`templates/doc/ai/quality/AUDIT-WAIVERS.txt`](templates/doc/ai/quality/AUDIT-WAIVERS.txt) | освобождения от эвристических находок аудита |
 | [`templates/githooks/`](templates/githooks/) | git-хуки: лимит размера commit/push (опция) |
+| [`templates/TODO.txt`](templates/TODO.txt), [`templates/PLAN.md`](templates/PLAN.md) | текущие задачи и направления/этапы |
 | [`templates/scripts/install-hooks.sh`](templates/scripts/install-hooks.sh) | установка `core.hooksPath` |
 | [`skills/`](skills/) | библиотека скилов (SPEC, тесты, дефект, архитектура, релиз, Android, безопасность, индекс, агенты, legacy) |
 | [`templates/change-request.txt`](templates/change-request.txt), [`templates/adr.txt`](templates/adr.txt) | CR и ADR/`D-*` |

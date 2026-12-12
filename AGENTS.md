@@ -56,6 +56,7 @@
 | тесты/автоматизация | `patterns/testing.md`, `templates/SPEC-G-test-basis.txt`, `checklists/testing.md` |
 | размер коммита/push | `templates/githooks/`, `templates/scripts/install-hooks.sh` |
 | скилы | `skills/<name>/SKILL.md`, `skills/README.md` |
+| TODO/PLAN | `patterns/planning.md`, `templates/TODO.txt`, `templates/PLAN.md` |
 | нормативные ссылки | `templates/SPEC-J-*`, `templates/SPEC-U-*` |
 | заготовка документа | `templates/*` |
 | проверка/аудит | `tools/ai-rnd-check.sh`, `Makefile` |
