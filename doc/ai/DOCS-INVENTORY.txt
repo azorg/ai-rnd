@@ -1,0 +1,34 @@
+NORM | doc/ai/bugs/0001.readme-spec-link.md | действует | владелец | docs-check
+NORM | doc/SPEC/SPEC-S-certification.md | действует | владелец | docs-check
+NORM | doc/SPEC/SPEC-R-tools.md | действует | владелец | docs-check
+NORM | doc/SPEC/SPEC-C-quality.md | действует | владелец | docs-check
+NORM | doc/SPEC/SPEC-B-process.md | действует | владелец | docs-check
+NORM | doc/SPEC/SPEC-A-artifacts.md | действует | владелец | docs-check
+WORK | ChangeLog.ai | действует | владелец | сессия
+WORK | doc/ai/quality/AUDIT-WAIVERS.txt | действует | владелец | docs-check
+NORM | VERSION.txt | действует | владелец | docs-check
+DERIVED | doc/SPEC/README.md | действует | владелец | docs-check
+WORK | doc/ai/plans/README.md | действует | владелец | docs-check
+HIST | doc/history/README.md | действует | владелец | docs-check
+# Инвентарь документов ai-rnd (тип|путь|статус)
+NORM | REGULATION.md | действует | владелец | CR/CCB
+NORM | doc/SPEC/SPEC.md | DRAFT | владелец | приёмка 1.0
+NORM | doc/SPEC/IDEA.md | информативный | владелец | ревью
+NORM | COMPARISON.md | действует | владелец | квартал
+NORM | AGENTS.md | действует | владелец | CR
+DERIVED | README.md | действует | владелец | docs-check
+WORK | TODO.txt | действует | владелец | сессия
+WORK | PLAN.md | действует | владелец | сессия
+WORK | doc/ai/STATE.md | действует | владелец | сессия
+WORK | doc/ai/plans/0001.plan-dogfooding.md | в работе | владелец | сессия
+WORK | doc/ai/debt/TECH-DEBT.md | действует | владелец | сессия
+WORK | doc/ai/quality/DECISIONS.md | действует | владелец | сессия
+WORK | doc/ai/bugs/README.md | действует | владелец | сессия
+WORK | doc/ai/README.md | действует | владелец | сессия
+WORK | doc/ai/DOCS-INVENTORY.txt | действует | владелец | docs-check
+HIST | doc/history/ | пусто | владелец | README
+NORM | playbooks/ | действует | владелец | CR
+NORM | patterns/ | действует | владелец | CR
+NORM | templates/ | действует | владелец | CR
+NORM | checklists/ | действует | владелец | CR
+NORM | skills/ | действует | владелец | CR

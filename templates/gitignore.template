@@ -1,0 +1,26 @@
+# Артефакты и локальные файлы: не в git.
+/bin/
+/dist/
+/.cache/
+*.log
+*.out
+*.test
+__pycache__/
+.venv/
+build/
+target/
+coverage/
+test-cover.*
+
+# Координация агентов (см. templates/agents/.gitignore)
+agents/chat.log
+agents/locks/*.lock
+!agents/locks/.gitkeep
+agents/.watcher.lock
+
+# Секреты и ключи (только имена; значения — в менеджере секретов)
+*.key
+*.pem
+.env
+.env.*
+!.env.example

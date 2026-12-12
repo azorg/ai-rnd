@@ -1,0 +1,47 @@
+# Шаблон Makefile: единые цели для человека и агента.
+# Заменить <...>, лишнее удалить. Текущая среда: Linux (bash, git, make,
+# python3, go); Windows — WSL/Git Bash или аналоги.
+# Цели не должны переписывать исходники: check только проверяет.
+
+PROJECT   ?= <project>
+VERSION   := $(shell cat VERSION.txt 2>/dev/null)
+GO        ?= go
+PY        ?= python3
+IDX       ?= ./scripts/index.sh
+DOCS      ?= ./scripts/build-docs.sh
+
+.PHONY: help check gates test fmt-check vet index index-check docs hooks clean
+
+help: ## эта справка
+	@grep -E '^[a-z0-9_-]+:.*##' $(MAKEFILE_LIST) | sed 's/:.*##/\t/' | column -t -s "$$(printf '\t')"
+
+check: fmt-check vet test index-check ## L0+L1, без записи
+	@echo "check: ok ($(PROJECT) $(VERSION))"
+
+gates: check ## полный локальный гейт (добавить L2/e2e)
+	@echo "gates: ok"
+
+test: ## unit-тесты
+	@$(GO) test ./...
+
+fmt-check: ## формат без перезаписи
+	@test -z "$$(gofmt -l . 2>/dev/null)" || { echo "gofmt needed"; exit 1; }
+
+vet: ## статический анализ
+	@$(GO) vet ./...
+
+index: ## пересобрать поисковый/векторный индекс
+	@$(IDX) index
+
+index-check: ## предупредить, если индекс устарел (не блокер)
+	@[ -x "$(IDX)" ] && $(IDX) check || true
+
+hooks: ## git-хуки: лимит размера commit/push (AI_RND_MAX_MB=16)
+	@bash scripts/install-hooks.sh
+
+docs: ## релизные документы TXT/ODT/PDF
+	@[ -x "$(DOCS)" ] && $(DOCS) --formats txt,odt,pdf --book || \
+		echo "docs: skip (no $(DOCS))"
+
+clean: ## артефакты вне git
+	@rm -rf bin dist .cache/idx

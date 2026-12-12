@@ -1,0 +1,22 @@
+ПРОЕКТ                                  ИНВЕНТАРЬ ДОКУМЕНТОВ
+doc/ai/DOCS-INVENTORY.txt                Дата: ГГГГ-ММ-ДД
+Статус: действует
+
+    Формат: ТИП | ПУТЬ | СТАТУС | ВЛАДЕЛЕЦ | ПРОВЕРКА/ПЕРЕСМОТР
+    Типы: NORM, DERIVED, WORK, TEMP, GEN, HIST.
+
+    NORM    | doc/SPEC/SPEC.txt | действует | <...> | spec-review 2027-01-31
+    NORM    | doc/SPEC/SPEC-A..U | действует | <...> | spec-review
+    DERIVED | README.md | действует | <...> | docs-check
+    DERIVED | doc/man/<...>.1 | действует | <...> | docs-check
+    WORK    | TODO.txt | действует | <...> | сессия
+    WORK    | PLAN.md | действует | <...> | сессия
+    WORK    | doc/ai/... | <статус> | <...> | <проверка>
+    GEN     | doc/ai/index/TRACE.txt | генерируется | инструмент | trace-check
+    HIST    | doc/history/YYYY.MM/<...> или doc/history/<тема>/<...> | DEPRECATED | <...> | README архива
+
+    Правила:
+    - каждый текстовый документ имеет запись;
+    - TEMP: план/ID, владелец, срок; просроченный TEMP — находка;
+    - GEN не правится руками; HIST не удаляется;
+    - новый файл вне дерева — TEMP с датой, иначе находка.

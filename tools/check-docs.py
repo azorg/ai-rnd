@@ -1,0 +1,35 @@
+#!/usr/bin/env python3
+"""Проверка учтённости/актуальности документов ai-rnd."""
+import os, re, sys
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+os.chdir(ROOT)
+need = [
+ 'README.md','AGENTS.md','REGULATION.md','COMPARISON.md','TODO.txt','PLAN.md',
+ 'VERSION.txt','doc/SPEC/SPEC.md','doc/SPEC/IDEA.md','doc/SPEC/README.md',
+ 'doc/ai/README.md','doc/ai/STATE.md','doc/ai/DOCS-INVENTORY.txt',
+ 'doc/ai/plans/README.md','doc/ai/plans/0001.plan-dogfooding.md',
+ 'doc/ai/bugs/README.md','doc/ai/debt/TECH-DEBT.md',
+ 'doc/ai/quality/DECISIONS.md','doc/history/README.md',
+]
+bad=[]
+for f in need:
+    if not os.path.isfile(f) or os.path.getsize(f)==0:
+        bad.append(f'missing: {f}')
+inv = open('doc/ai/DOCS-INVENTORY.txt', encoding='utf-8').read()
+for f in need:
+    if f not in inv:
+        bad.append(f'inventory: no {f}')
+version = open('VERSION.txt', encoding='utf-8').read().strip()
+readme = open('README.md', encoding='utf-8').read()
+if version not in readme:
+    bad.append(f'README: no version {version}')
+spec = open('doc/SPEC/SPEC.md', encoding='utf-8').read()
+if version not in spec:
+    bad.append(f'SPEC: no version {version}')
+for root_file in ('SPEC.txt','IDEA.txt'):
+    if os.path.exists(root_file):
+        bad.append(f'stale root: {root_file}')
+for line in bad:
+    print(line, file=sys.stderr)
+print(f'docs: checked={len(need)}, bad={len(bad)}, version={version}')
+sys.exit(1 if bad else 0)

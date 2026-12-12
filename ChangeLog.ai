@@ -1,0 +1,9 @@
+2026.12.12 [Сб] (модель AI-ассистент, pi) <AI/pi>
+ * ДОБАВЛЕНО (самоприменение): doc/SPEC/IDEA.md, SPEC.md, README.md;
+   TODO.txt, PLAN.md, VERSION.txt 0.2.0; doc/ai (README, STATE, планы,
+   баги, долг, решения, DOCS-INVENTORY), doc/history/README.md.
+ * ДОБАВЛЕНО: tools/check-docs.py, make docs-check; AGENTS — раздел
+   «Самоприменение».
+ * ДОКУМЕНТИРОВАНО: ai-rnd ведётся по своим правилам; нормативное —
+   REGULATION.md, мета-спека — doc/SPEC/SPEC.md.
+ * ПРОВЕРЕНО: make check, make docs-check, tools/ai-rnd-check.sh .

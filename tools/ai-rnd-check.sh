@@ -1,0 +1,428 @@
+#!/usr/bin/env bash
+# File: "ai-rnd-check.sh"
+#
+# Аудит готовности проекта к ИИ-разработке по регламенту ai-rnd.
+# Ничего не меняет; печатает оценку, находки и следующие шаги.
+#
+# Использование:
+#   tools/ai-rnd-check.sh [--strict] [--json] [--quiet] <путь-к-проекту>
+#
+# Коды возврата:
+#   0 — критичных (P0) находок нет
+#   1 — есть P0 (--strict: также P1)
+#   2 — ошибка использования/путь не найден
+#
+# Среда: текущая — Linux; Windows — WSL/Git Bash (GNU grep/find).
+
+set -uo pipefail
+
+PROG=${0##*/}
+STRICT=0
+JSON=0
+QUIET=0
+ROOT=""
+
+while [ $# -gt 0 ]; do
+    case "$1" in
+        --strict) STRICT=1; shift ;;
+        --json)   JSON=1; shift ;;
+        --quiet)  QUIET=1; shift ;;
+        -h|--help)
+            sed -n '2,20p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+        -*) echo "$PROG: unknown option $1" >&2; exit 2 ;;
+        *)  ROOT=$1; shift ;;
+    esac
+done
+[ -n "$ROOT" ] || { echo "usage: $PROG [--strict] [--json] <path>" >&2; exit 2; }
+[ -d "$ROOT" ] || { echo "$PROG: not a directory: $ROOT" >&2; exit 2; }
+cd "$ROOT" || exit 2
+
+EXCLUDES=(--exclude-dir=.git --exclude-dir=vendor --exclude-dir=node_modules
+          --exclude-dir=dist --exclude-dir=build --exclude-dir=target
+          --exclude-dir=bin --exclude-dir=.venv --exclude-dir=__pycache__)
+
+USE_GIT=0
+git rev-parse --is-inside-work-tree >/dev/null 2>&1 && USE_GIT=1
+
+have_file() { [ -f "$1" ]; }
+any_file() { local p; for p in "$@"; do [ -f "$p" ] && return 0; done; return 1; }
+any_dir()  { local p; for p in "$@"; do [ -d "$p" ] && return 0; done; return 1; }
+lines()    { wc -l < "$1" 2>/dev/null | tr -d ' '; }
+
+# Быстрый поиск по отслеживаемым файлам (git grep), с fallback на grep.
+scan_l() { # pattern [pathspec...]
+    local pat=$1; shift
+    if [ "$USE_GIT" -eq 1 ]; then
+        git grep -l -E "$pat" -- . ':!vendor' ':!node_modules' ':!dist' \
+            ':!build' ':!target' ':!bin' ':!.venv' 2>/dev/null
+    else
+        grep -rIl "${EXCLUDES[@]}" -E "$pat" "${@:-.}" 2>/dev/null
+    fi
+}
+scan_q() {
+    local out
+    out=$(scan_l "$@" | head -n1)
+    [ -n "$out" ]
+}
+has_target() { [ -f Makefile ] && grep -qE "^$1[[:space:]]*:" Makefile; }
+
+SCORE=0
+MAX=0
+P0=(); P1=(); P2=(); WAIVED=()
+DETAIL=()
+
+add() { # points max name detail
+    SCORE=$((SCORE + $1)); MAX=$((MAX + $2))
+    DETAIL+=("$1/$2|$3|$4")
+}
+
+# Освобождения: doc/ai/quality/AUDIT-WAIVERS.txt
+#   КОД | причина | владелец | до ГГГГ-ММ-ДД
+WAIVER_FILE=${AI_RND_WAIVERS:-doc/ai/quality/AUDIT-WAIVERS.txt}
+declare -A WAIVED_CODES=()
+if [ -f "$WAIVER_FILE" ]; then
+    while IFS='|' read -r code reason owner until; do
+        code=$(printf '%s' "$code" | tr -d '[:space:]')
+        case "$code" in ''|'#'*) continue ;; esac
+        WAIVED_CODES[$code]=1
+    done < "$WAIVER_FILE"
+fi
+waived() { [ -n "${WAIVED_CODES[$1]:-}" ]; }
+
+finding() { # level code text
+    local lvl=$1 code=$2 text=$3
+    if waived "$code"; then WAIVED+=("$code: $text"); return; fi
+    local item="$code: $text"
+    case "$lvl" in
+        P0) P0+=("$item") ;;
+        P1) P1+=("$item") ;;
+        P2) P2+=("$item") ;;
+    esac
+}
+p0() { finding P0 "${1%%|*}" "${1#*|}"; }
+p1() { finding P1 "${1%%|*}" "${1#*|}"; }
+p2() { finding P2 "${1%%|*}" "${1#*|}"; }
+
+# 1. AGENTS.md ---------------------------------------------------------------
+agents_pts=0
+if any_file AGENTS.md; then
+    agents_pts=1
+    alines=$(lines AGENTS.md)
+    if [ "$alines" -le 500 ]; then agents_pts=$((agents_pts + 1));
+    else p2 "AGENTS-01|AGENTS.md разрастается ($alines строк > 500): сократить, вынести в SPEC/ссылки"; fi
+else
+    p0 "AGENTS-02|нет AGENTS.md — агенту не с чего начинать"
+fi
+quality=0
+if any_file AGENTS.md; then
+    if grep -qE 'make (check|test|gates)|go test|cargo test|pytest' AGENTS.md; then quality=$((quality + 1));
+    else p1 "AGENTS-03|в AGENTS.md нет точных команд сборки/тестов"; fi
+    if grep -qE 'Запрет|запрещ|Не делать|MUST NOT|нельзя' AGENTS.md; then :;
+    else p1 "AGENTS-04|в AGENTS.md нет раздела запретов («что нельзя делать»)"; fi
+fi
+add "$agents_pts" 2 "AGENTS.md" "$([ -f AGENTS.md ] && echo "$(lines AGENTS.md) строк" || echo "нет")"
+add "$quality" 1 "AGENTS: команды и запреты" "$quality/1"
+
+# 2. IDEA -------------------------------------------------------------------
+idea_pts=0
+if any_file SPEC/IDEA.txt SPEC/IDEA.md doc/SPEC/IDEA.txt doc/SPEC/IDEA.md IDEA.md IDEA.txt; then
+    idea_pts=1
+else
+    # идея подпроекта не заменяет идею проекта, но отмечаем
+    if [ "$(find . -maxdepth 3 -name 'IDEA.*' -not -path './.git/*' 2>/dev/null | wc -l)" -gt 0 ]; then
+        p1 "IDEA-01|IDEA есть только у подпроектов; нет IDEA проекта"
+    else
+        p1 "IDEA-02|нет IDEA — не зафиксировано «зачем»"
+    fi
+fi
+add "$idea_pts" 1 "IDEA" "$([ "$idea_pts" -eq 1 ] && echo "есть" || echo "нет")"
+
+# 3. SPEC core --------------------------------------------------------------
+spec_pts=0
+SPEC=""
+for c in SPEC/SPEC.md SPEC/SPEC.txt doc/SPEC/SPEC.md doc/SPEC/SPEC.txt SPEC.md SPEC.txt; do
+    [ -f "$c" ] && { SPEC=$c; break; }
+done
+if [ -n "$SPEC" ]; then
+    spec_pts=1
+    reqs=$(grep -oE '\b(REQ|INV)-[A-Z0-9]+-[0-9]+' "$SPEC" 2>/dev/null | wc -l | tr -d ' ')
+    musts=$(grep -oE '\b(MUST|SHOULD|MAY)\b' "$SPEC" 2>/dev/null | wc -l | tr -d ' ')
+    legacy=$(grep -cE '^[[:space:]]*[A-Z][0-9]{1,2}[[:space:]]' "$SPEC" 2>/dev/null || true)
+    [ "$reqs" -eq 0 ] && reqs=$musts
+    [ "$reqs" -eq 0 ] && reqs=$legacy
+    if [ "$reqs" -ge 5 ]; then spec_pts=$((spec_pts + 1));
+    else p1 "SPEC-01|в SPEC мало требований ($reqs): ядро неполное"; fi
+else
+    p0 "SPEC-02|нет корневого SPEC — поведение нигде не зафиксировано"
+fi
+add "$spec_pts" 2 "SPEC-ядро" "${SPEC:-нет}"
+
+# 4. Приложения -------------------------------------------------------------
+app_pts=0
+appdir=""
+for d in SPEC doc/SPEC; do [ -d "$d" ] && { appdir=$d; break; }; done
+apps=0; hasR=0; hasS=0
+if [ -n "$appdir" ]; then
+    apps=$(find "$appdir" -maxdepth 1 -type f \( -name '*.txt' -o -name '*.md' \) \
+        ! -name 'SPEC.*' ! -name 'README.*' ! -name 'IDEA.*' 2>/dev/null | wc -l | tr -d ' ')
+    if [ -n "$(find "$appdir" -maxdepth 1 \( -iname 'R.*' -o -iname 'SPEC-R-*' \) 2>/dev/null)" ]; then hasR=1; fi
+    if [ -n "$(find "$appdir" -maxdepth 1 \( -iname 'S.*' -o -iname 'SPEC-S-*' \) 2>/dev/null)" ]; then hasS=1; fi
+fi
+# корневые SPEC-<тема> считаем приложениями (компактные проекты)
+root_apps=$(find . -maxdepth 1 -type f -name 'SPEC-*' 2>/dev/null | wc -l | tr -d ' ')
+[ "$root_apps" -gt "$apps" ] && apps=$root_apps
+[ -n "$(find . -maxdepth 1 -iname 'SPEC-R-*' 2>/dev/null)" ] && hasR=1
+[ -n "$(find . -maxdepth 1 -iname 'SPEC-S-*' 2>/dev/null)" ] && hasS=1
+[ "$apps" -ge 3 ] && app_pts=1
+[ "$hasR" -eq 1 ] && app_pts=$((app_pts + 1))
+[ "$apps" -lt 3 ] && p1 "APP-01|приложений к SPEC мало ($apps): нужен минимум A–G, I, N, R"
+[ "$hasR" -eq 0 ] && p2 "APP-02|нет приложения R (инструменты/утилиты)"
+if [ "$hasS" -eq 0 ] && [ -n "$(scan_l 'СЗИ|ФСТЭК|сертификац' SPEC doc 2>/dev/null | head -n1)" ]; then
+    p1 "APP-03|упоминается сертификация/СЗИ, но нет приложения S"
+fi
+add "$app_pts" 2 "Приложения SPEC" "$apps файл(ов)$([ "$hasR" -eq 1 ] && echo ", R есть")$([ "$hasS" -eq 1 ] && echo ", S есть")"
+
+# 5. Подпроекты и наследование ---------------------------------------------
+subs=$(find . -mindepth 2 -maxdepth 3 \( -name 'SPEC.txt' -o -name 'SPEC.md' \) 2>/dev/null \
+       | grep -vE '^./\.git/|^./doc/|/templates?/|/testdata/|/examples?/|/fixtures?/|/pkg/|/internal/|/cmd/|/tools/' | wc -l | tr -d ' ')
+sub_pts=0
+if [ "$subs" -eq 0 ]; then
+    sub_pts=1   # подпроектов нет - требование не применимо
+elif [ "$subs" -gt 0 ]; then
+    if [ "$USE_GIT" -eq 1 ]; then
+        inh=$(git grep -l -E 'НАСЛЕДОВАНИЕ|Родительский SPEC|inherits|родительский SPEC' -- '*SPEC.txt' '*SPEC.md' 2>/dev/null | wc -l | tr -d ' ')
+    else
+        inh=$(grep -rIl "${EXCLUDES[@]}" -E 'НАСЛЕДОВАНИЕ|Родительский SPEC|inherits|родительский SPEC' \
+              --include='SPEC.txt' --include='SPEC.md' . 2>/dev/null | wc -l | tr -d ' ')
+    fi
+    if [ "$inh" -gt 0 ]; then sub_pts=1;
+    else p1 "SUB-01|у подпроектов ($subs) нет объявленного наследования SPEC"; fi
+fi
+add "$sub_pts" 1 "Подпроекты" "$subs SPEC подпроект(ов), наследование: $sub_pts/1"
+
+# 6. Контракты --------------------------------------------------------------
+contract_pts=0
+if any_file SPEC/contracts.snapshot doc/SPEC/contracts.snapshot doc/SPEC/SPEC-contracts.snapshot SPEC-contracts.snapshot contracts.snapshot; then
+    contract_pts=1
+elif [ -n "$(find . -maxdepth 3 \( -name '*.schema.json' -o -name 'openapi*.yaml' -o -name 'openapi*.json' \) -not -path './.git/*' 2>/dev/null | head -n1)" ]; then
+    contract_pts=1
+else
+    p1 "CON-01|нет снимка контрактов/схемы — контракты не защищены"
+fi
+add "$contract_pts" 1 "Контракты" "$([ "$contract_pts" -eq 1 ] && echo "есть" || echo "нет")"
+
+# 7. Трассировка ------------------------------------------------------------
+tr_pts=0
+if [ "$USE_GIT" -eq 1 ]; then
+    spec_tags=$(git grep -l -E '(//|#) *spec:' -- '*_test.go' '*.sh' 2>/dev/null | wc -l | tr -d ' ')
+    orig_tags=$(git grep -l -E '(//|#) *origin:' -- '*_test.go' '*.sh' 2>/dev/null | wc -l | tr -d ' ')
+else
+    spec_tags=$(grep -rIl "${EXCLUDES[@]}" -E '(//|#) *spec:' --include='*_test.go' --include='*.sh' . 2>/dev/null | wc -l | tr -d ' ')
+    orig_tags=$(grep -rIl "${EXCLUDES[@]}" -E '(//|#) *origin:' --include='*_test.go' --include='*.sh' . 2>/dev/null | wc -l | tr -d ' ')
+fi
+[ "$spec_tags" -gt 0 ] && tr_pts=$((tr_pts + 1))
+[ "$orig_tags" -gt 0 ] && tr_pts=$((tr_pts + 1))
+[ "$spec_tags" -eq 0 ] && p1 "TR-01|нет тегов 'spec:' — требования не связаны с тестами"
+[ "$orig_tags" -eq 0 ] && p2 "TR-02|нет тегов 'origin:' — регресс не связан с происхождением"
+add "$tr_pts" 2 "Трассировка" "spec:$spec_tags файл(ов), origin:$orig_tags"
+
+# 8. Матрица ----------------------------------------------------------------
+matrix_pts=0
+if [ -n "$(find . -maxdepth 4 \( -iname '*traceability*' -o -iname '*trace*matrix*' -o -iname 'TRACE.txt' \) 2>/dev/null | grep -v '^./.git/' | head -n1)" ]; then
+    matrix_pts=1
+else
+    p2 "MAT-01|нет матрицы трассировки (генерируемой)"
+fi
+add "$matrix_pts" 1 "Матрица" "$([ "$matrix_pts" -eq 1 ] && echo "есть" || echo "нет")"
+
+# 9. doc/ai ----------------------------------------------------------------
+ai_pts=0
+ai_dirs=$(find doc/ai -maxdepth 1 -type d 2>/dev/null | wc -l | tr -d ' ')
+[ "$ai_dirs" -ge 4 ] && ai_pts=1
+if [ ! -d doc/ai ]; then p1 "AI-01|нет doc/ai — отчётам агента негде жить"
+elif [ "$ai_dirs" -lt 4 ]; then p2 "AI-02|doc/ai неполон ($ai_dirs каталогов)"; fi
+add "$ai_pts" 1 "doc/ai" "$ai_dirs каталог(ов)"
+
+ai2=0
+if any_file doc/ai/README.txt doc/ai/README.md; then ai2=$((ai2 + 1)); else p2 "AI-03|нет doc/ai/README (соглашения серии)"; fi
+if any_file doc/ai/STATE.txt doc/ai/STATE.md; then ai2=$((ai2 + 1)); else p2 "AI-04|нет doc/ai/STATE.txt (снимок состояния)"; fi
+add "$ai2" 2 "doc/ai: README/STATE" "$ai2/2"
+
+# 10. Дефекты ---------------------------------------------------------------
+bug_pts=0
+bugs=0
+[ -d doc/ai/bugs ] && bugs=$(find doc/ai/bugs -maxdepth 1 \( -name '*.txt' -o -name '*.md' \) ! -name 'README.*' 2>/dev/null | wc -l | tr -d ' ')
+[ "$bugs" -gt 0 ] && bug_pts=$((bug_pts + 1))
+if [ "$bugs" -gt 0 ]; then
+    if grep -rIq -E 'Происхождение' doc/ai/bugs 2>/dev/null; then bug_pts=$((bug_pts + 1));
+    else p1 "BUG-01|в отчётах о дефектах нет раздела «Происхождение»"; fi
+else
+    p1 "BUG-02|нет отчётов о дефектах (doc/ai/bugs) — дисциплина не начата"
+fi
+add "$bug_pts" 2 "Дефекты" "$bugs отчёт(ов)"
+
+# 11. Долг/решения ---------------------------------------------------------
+dd_pts=0
+if [ -d doc/ai/debt ] || [ -d doc/ai/dept ] || any_file doc/ai/TECH-DEBT.txt doc/ai/debt/TECH-DEBT.txt; then dd_pts=$((dd_pts + 1)); else p1 "DD-01|нет реестра техдолга"; fi
+if any_file doc/ai/quality/DECISIONS.txt doc/ai/quality/DECISIONS.md doc/ai/DECISIONS.txt doc/ai/DECISIONS.md; then dd_pts=$((dd_pts + 1)); else p1 "DD-02|нет реестра решений (D-*)"; fi
+add "$dd_pts" 2 "Долг/решения" "$dd_pts/2"
+
+# 12. Гейты ----------------------------------------------------------------
+gate_pts=0
+if has_target check || has_target test; then gate_pts=$((gate_pts + 1)); else p0 "GATE-01|нет цели make check/test — нечего запускать"; fi
+if has_target gates || has_target sdd-check || any_file .gitlab-ci.yml .github/workflows/*.yml 2>/dev/null; then
+    gate_pts=$((gate_pts + 1))
+else
+    p1 "GATE-02|нет полного гейта (make gates/sdd-check) и CI"
+fi
+add "$gate_pts" 2 "Гейты" "$gate_pts/2"
+
+# 13. Храповики/baseline ---------------------------------------------------
+ratchet=0
+if [ -n "$(find . -maxdepth 4 \( -iname '*baseline*' -o -iname '*ratchet*' \) -not -path './.git/*' 2>/dev/null | head -n1)" ] \
+   || [ -n "$(scan_l 'храповик|ratchet' doc 2>/dev/null | head -n1)" ]; then ratchet=1; else p2 "RAT-01|нет baselines/храповиков (покрытие, SAST, флаки)"; fi
+add "$ratchet" 1 "Храповики" "$([ "$ratchet" -eq 1 ] && echo "есть" || echo "нет")"
+
+# 14. Документы ------------------------------------------------------------
+doc_pts=0
+if [ -n "$(find . -maxdepth 4 \( -name 'build-docs.sh' -o -name 'release-docs.tsv' -o -name 'build-manual.sh' \) -not -path './.git/*' 2>/dev/null | head -n1)" ] \
+   || has_target docs || [ -d doc/release ]; then
+    doc_pts=1
+else
+    p2 "DOC-01|нет сборки релизных документов (TXT/ODT/PDF)"
+fi
+add "$doc_pts" 1 "Сборка документов" "$([ "$doc_pts" -eq 1 ] && echo "есть" || echo "нет")"
+
+# 15. Журналы --------------------------------------------------------------
+j_pts=0
+if any_file ChangeLog.ai; then j_pts=1; else p1 "J-01|нет ChangeLog.ai — история действий агента теряется"; fi
+add "$j_pts" 1 "Журнал агента" "$([ "$j_pts" -eq 1 ] && echo "есть" || echo "нет")"
+
+# 16. Несколько агентов ----------------------------------------------------
+ag_pts=0
+if [ -d agents ]; then ag_pts=1; else p2 "AG-01|нет agents/ (нужно при >1 сессии)"; fi
+add "$ag_pts" 1 "Координация агентов" "$([ "$ag_pts" -eq 1 ] && echo "есть" || echo "нет")"
+
+# 17. Секреты --------------------------------------------------------------
+sec_pts=0
+leaks=$(scan_l 'BEGIN [A-Z ]*PRIVATE KEY|sk-[A-Za-z0-9]{16,}' 2>/dev/null \
+        | grep -vE '(testdata|/test/|fixtures|/examples?/|ai-rnd-check\.sh|_test\.go$)' | head -n5)
+if [ -z "$leaks" ]; then sec_pts=1; else
+    p1 "SEC-01|похоже на секреты (проверить вручную): $(echo "$leaks" | tr '\n' ' ')"
+fi
+add "$sec_pts" 1 "Секреты" "$([ "$sec_pts" -eq 1 ] && echo "чисто" || echo "ЕСТЬ НАХОДКИ")"
+
+# 18. Версия ---------------------------------------------------------------
+v_pts=0
+if any_file VERSION.txt VERSION; then v_pts=1; else p2 "VER-01|нет VERSION.txt — версия может дублироваться"; fi
+add "$v_pts" 1 "Версия" "$([ "$v_pts" -eq 1 ] && echo "есть" || echo "нет")"
+
+# 19. TODO/PLAN -------------------------------------------------------------
+todo_pts=0
+if any_file TODO.txt TODO.md; then todo_pts=1; else p1 "TODO-01|нет TODO — порядок задач не зафиксирован"; fi
+plan_pts=0
+if any_file PLAN.md PLAN.txt; then plan_pts=1; else p2 "PLAN-01|нет PLAN — направления/этапы не зафиксированы"; fi
+add "$todo_pts" 1 "TODO" "$([ "$todo_pts" -eq 1 ] && echo "есть" || echo "нет")"
+add "$plan_pts" 1 "PLAN" "$([ "$plan_pts" -eq 1 ] && echo "есть" || echo "нет")"
+
+# 20. Свежесть TODO/PLAN (git, >90 дней) -----------------------------------
+if [ "$USE_GIT" -eq 1 ]; then
+    now=$(date +%s)
+    for f in TODO.txt TODO.md PLAN.md PLAN.txt; do
+        [ -f "$f" ] || continue
+        ct=$(git log -1 --format=%ct -- "$f" 2>/dev/null || true)
+        [ -n "$ct" ] || continue
+        age=$(( (now - ct) / 86400 ))
+        if [ "$age" -gt 90 ]; then
+            p2 "STALE-01|$f не менялся $age дней (>90): обновить/DEPRECATED/архив"
+        fi
+    done
+fi
+
+# --- вывод -----------------------------------------------------------------
+pct=$(( MAX > 0 ? SCORE * 100 / MAX : 0 ))
+if   [ "$pct" -ge 85 ]; then LVL=5
+elif [ "$pct" -ge 70 ]; then LVL=4
+elif [ "$pct" -ge 50 ]; then LVL=3
+elif [ "$pct" -ge 30 ]; then LVL=2
+elif [ "$pct" -ge 15 ]; then LVL=1
+else LVL=0; fi
+
+# Потолок уровня по ключевым артефактам: оценка не должна обгонять реальность.
+CAP=""
+if [ ${#P0[@]} -gt 0 ] || [ -z "$SPEC" ] || [ ! -f AGENTS.md ]; then
+    [ "$LVL" -gt 1 ] && CAP="нет SPEC/AGENTS или есть P0"
+    [ "$LVL" -gt 1 ] && LVL=1
+fi
+if [ "$tr_pts" -eq 0 ] && [ "$LVL" -gt 2 ]; then CAP="нет трассировки spec:/origin:"; LVL=2; fi
+if [ "$gate_pts" -eq 0 ] && [ "$LVL" -gt 2 ]; then CAP="нет гейтов check/gates"; LVL=2; fi
+if [ ${#P1[@]} -gt 0 ] && [ "$LVL" -gt 4 ]; then CAP="есть P1-находки"; LVL=4; fi
+case "$LVL" in
+    5) level="L5 (measured)";;
+    4) level="L4 (gated)";;
+    3) level="L3 (spec-anchored)";;
+    2) level="L2 (spec-first)";;
+    1) level="L1 (documented)";;
+    *) level="L0 (ad-hoc)";;
+esac
+[ -n "$CAP" ] && level="$level; уровень ограничен: $CAP"
+
+if [ "$JSON" -eq 1 ]; then
+    esc() { printf '%s' "$1" | sed 's/\\/\\\\/g; s/"/\\"/g'; }
+    printf '{"path":"%s","score":%d,"max":%d,"percent":%d,"level":"%s",' \
+        "$(esc "$ROOT")" "$SCORE" "$MAX" "$pct" "$level"
+    printf '"p0":['
+    for i in "${!P0[@]}"; do [ "$i" -gt 0 ] && printf ','; printf '"%s"' "$(esc "${P0[$i]}")"; done
+    printf '],"p1":['
+    for i in "${!P1[@]}"; do [ "$i" -gt 0 ] && printf ','; printf '"%s"' "$(esc "${P1[$i]}")"; done
+    printf '],"p2":['
+    for i in "${!P2[@]}"; do [ "$i" -gt 0 ] && printf ','; printf '"%s"' "$(esc "${P2[$i]}")"; done
+    printf '],"waived":['
+    for i in "${!WAIVED[@]}"; do [ "$i" -gt 0 ] && printf ','; printf '"%s"' "$(esc "${WAIVED[$i]}")"; done
+    printf ']}\n'
+else
+    if [ "$QUIET" -eq 0 ]; then
+        echo "ai-rnd-check: $ROOT"
+        echo "Оценка: $SCORE/$MAX ($pct%) — $level"
+        echo
+        printf '%-8s %-28s %s\n' "БАЛЛ" "ИЗМЕРЕНИЕ" "ДЕТАЛИ"
+        printf '%-8s %-28s %s\n' "-----" "----------" "-------"
+        for row in "${DETAIL[@]}"; do
+            IFS='|' read -r sc name det <<< "$row"
+            printf '%-8s %-28s %s\n' "$sc" "$name" "$det"
+        done
+        echo
+    fi
+    if [ ${#P0[@]} -gt 0 ]; then
+        echo "P0 (критично, блокирует внедрение):"
+        for x in "${P0[@]}"; do echo "  - $x"; done
+    fi
+    if [ ${#P1[@]} -gt 0 ]; then
+        echo "P1 (важно, без этого схема не живёт):"
+        for x in "${P1[@]}"; do echo "  - $x"; done
+    fi
+    if [ ${#P2[@]} -gt 0 ]; then
+        echo "P2 (улучшения):"
+        for x in "${P2[@]}"; do echo "  - $x"; done
+    fi
+    if [ ${#WAIVED[@]} -gt 0 ]; then
+        echo "Освобождено (AUDIT-WAIVERS.txt):"
+        for x in "${WAIVED[@]}"; do echo "  - $x"; done
+    fi
+    if [ "$QUIET" -eq 0 ]; then
+        echo
+        echo "Дальше:"
+        if [ ${#P0[@]} -gt 0 ]; then
+            echo "  playbooks/A-legacy-to-ai.md — этапы A0–A3 (каркас и SPEC)."
+        elif [ "$pct" -lt 70 ]; then
+            echo "  playbooks/B-improve-existing.md — оценка зрелости и roadmap 30/90/180."
+        else
+            echo "  playbooks/B-improve-existing.md §B5–B6 — зрелость и анти-дрейф."
+        fi
+        echo "  REGULATION.md §2–§7; шаблоны: ai-rnd/templates/."
+    fi
+fi
+
+if [ ${#P0[@]} -gt 0 ]; then exit 1; fi
+if [ "$STRICT" -eq 1 ] && [ ${#P1[@]} -gt 0 ]; then exit 1; fi
+exit 0
