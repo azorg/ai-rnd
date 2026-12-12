@@ -693,7 +693,18 @@ AC-<ДОМ>-NN (MUST|STAND) <проверяемый сценарий> (<REQ/INV>
 [`templates/scripts/install-hooks.sh`](templates/scripts/install-hooks.sh);
 цель `make hooks`.
 
-### 5.13. TODO, PLAN и актуальность документов
+### 5.13. План задачи, тесты и документация
+
+Каждая задача (дефект, фича, правка поведения) оформляется **планом и
+тестами**. План обязан содержать разделы «Пакеты», «Документация»,
+«Тесты»: какие документы меняются (IDEA → SPEC/приложения → README →
+man/usage/примеры → CHANGE/RELEASE) и чем проверяется согласованность.
+Без этого задача не берётся в работу; закрытие без проверки документов
+и тестов запрещено. Паттерн: [`patterns/documentation-sync.md`](patterns/documentation-sync.md),
+чек-лист: [`checklists/documentation.md`](checklists/documentation.md),
+шаблон: [`templates/plan.txt`](templates/plan.txt).
+
+### 5.14. TODO, PLAN и актуальность документов
 
 `TODO` — единственный список текущих задач; `PLAN` — стратегические
 направления/этапы. Оба — рабочие указатели, не архив: закрытое
@@ -716,7 +727,7 @@ AC-<ДОМ>-NN (MUST|STAND) <проверяемый сценарий> (<REQ/INV>
 [`templates/TODO.txt`](templates/TODO.txt),
 [`templates/PLAN.md`](templates/PLAN.md).
 
-### 5.14. Процессные паттерны
+### 5.15. Процессные паттерны
 
 Повторяющиеся процедуры не изобретаются заново:
 
