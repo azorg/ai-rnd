@@ -37,7 +37,7 @@ doc/SPEC/R.tools.txt                         Дата: ГГГГ-ММ-ДД
     --------|------------|-------|----------|----------------
     golangci-lint | линт Go (агрегатор); обязателен для Go | да (Go) | golangci-lint --version | FAIL (CI) / SKIP локально, если CI гоняет | MIT
     goimports | импорты Go | optional | goimports --help | SKIP | BSD
-    gomarkdoc | генерация README из go-doc | optional | gomarkdoc --help | SKIP | MIT
+    gomarkdoc | генерация README из go-doc | да (Go) | gomarkdoc --help | FAIL (Go) / fallback `go doc -all` | MIT
     staticcheck | статика Go | optional | staticcheck -version | SKIP
     clang-tidy | статика C/C++ | optional | clang-tidy --version | SKIP
     cargo | сборка Rust | по проекту | cargo --version | FAIL
