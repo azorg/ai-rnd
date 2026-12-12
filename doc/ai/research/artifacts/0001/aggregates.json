@@ -1,0 +1,76 @@
+{
+ "n_docs": 16,
+ "tiktoken_cl100k": {
+  "mean": 2.99,
+  "median": 3.8,
+  "min": -5.59,
+  "max": 10.27
+ },
+ "tiktoken_o200k": {
+  "mean": 4.04,
+  "median": 5.3,
+  "min": -6.34,
+  "max": 12.37
+ },
+ "model_qwen4": {
+  "mean": 2.95,
+  "median": 2.96,
+  "min": -6.87,
+  "max": 14.82
+ },
+ "edit": {
+  "word_in_paragraph": {
+   "md": {
+    "n": 16,
+    "changed_lines": 2.56,
+    "diff_tokens": 192.7
+   },
+   "txt": {
+    "n": 16,
+    "changed_lines": 4.31,
+    "diff_tokens": 222.4
+   }
+  },
+  "append_sentence": {
+   "md": {
+    "n": 16,
+    "changed_lines": 2.56,
+    "diff_tokens": 209.9
+   },
+   "txt": {
+    "n": 16,
+    "changed_lines": 4.44,
+    "diff_tokens": 223.9
+   }
+  },
+  "add_table_row": {
+   "md": {
+    "n": 14,
+    "changed_lines": 1.0,
+    "diff_tokens": 23.0
+   },
+   "txt": {
+    "n": 6,
+    "changed_lines": 2.33,
+    "diff_tokens": 90.5
+   }
+  },
+  "add_list_item": {
+   "md": {
+    "n": 8,
+    "changed_lines": 1.0,
+    "diff_tokens": 33.0
+   },
+   "txt": {
+    "n": 5,
+    "changed_lines": 1.0,
+    "diff_tokens": 34.0
+   }
+  }
+ },
+ "parseability": {
+  "txt_ambiguous_mean_pct": 9.0,
+  "txt_ambiguous_max_pct": 29.1,
+  "md_ambiguous_max_pct": 0.0
+ }
+}
