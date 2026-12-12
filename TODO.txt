@@ -1,7 +1,7 @@
 # TODO — только открытые/текущие задачи. История — git, планы, ChangeLog.
-[ ] AR-0001  Принять версию 1.0 после пилотов (projB/cdialog/cterm/xlog).
+[ ] AR-0001  Принять версию 1.0 после пилотов (cdialog/cterm/xlog).
 [ ] AR-0002  Добавить языковые профили CODING-STANDARD (Go/Rust/C++/Python/Kotlin, HDL/PCB).
 [ ] AR-0003  Проверить/подстроить tools/ai-rnd-check.sh на реальных проектах; waivers.
-[ ] AR-0004  Вынести комплект в отдельный репозиторий (LICENSE, CI, теги, README).
+[ ] AR-0004  Отдельный репозиторий вынесен (LICENSE, README); осталось — CI и релизные теги.
 [ ] AR-0005  Квартальный обзор COMPARISON (Spec Kit/Kiro/Tessl/AGENTS.md).
 [ ] AR-0006  Пилот P2 в cdialog: полировка паритета (CD-0020) и уроки в регламент.
