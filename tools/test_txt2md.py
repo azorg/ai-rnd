@@ -20,7 +20,10 @@ class TestConvert(unittest.TestCase):
         src = "1.  Раздел\n\n    1.1. Подраздел\n\n    Текст.\n"
         md = txt2md.convert(src)
         self.assertIn("## 1. Раздел", md)
-        self.assertIn("### 1.1. Подраздел", md)
+        # подпункты в консервативном режиме не становятся заголовками
+        self.assertNotIn("### 1.1.", md)
+        md2 = txt2md.convert(src, conservative=False)
+        self.assertIn("### 1.1. Подраздел", md2)
         self.assertIn("Текст.", md)
 
     def test_table_from_padded_columns(self):

@@ -23,7 +23,7 @@ import re
 import sys
 
 HEADING = re.compile(r"^(\d+(?:\.\d+)*)\.\s{1,3}(\S.*)$")
-RULE_ROW = re.compile(r"^[\s\-|=]+$")
+RULE_ROW = re.compile(r"^[\s\-|=+]+$")
 
 
 def words(text):
@@ -59,31 +59,109 @@ def split_table(lines, i):
     return rows, i
 
 
-def convert(text):
+
+DASH_SEP = re.compile(r"^\s*[-+]{2,}(?:[\s+]+[-+]{2,})+\s*$")
+
+
+def _spans(sep_line):
+    """Колоночные интервалы из строки-разделителя «---- ---- ----»."""
+    return [(m.start(), m.end()) for m in re.finditer(r"[-+]{2,}", sep_line)]
+
+
+def _slice(line, spans):
+    if "|" in line:
+        return [c.strip() for c in line.split("|")]
+    cells = []
+    for idx, (a, b) in enumerate(spans):
+        end = spans[idx + 1][0] if idx + 1 < len(spans) else None
+        cells.append(line[a:end].strip() if a < len(line) else "")
+    return cells
+
+
+def fixed_width_table(lines, i):
+    """Таблица с строкой-разделителем («---- ----» / «----+----»).
+
+    Колонки режутся по «|», если он есть в строке, иначе по 2+ пробелам;
+    строки-продолжения (пустая первая колонка) клеятся к предыдущей
+    записи. Возвращает (rows, next_index) либо (None, i).
+    """
+    if i + 1 >= len(lines) or not DASH_SEP.match(lines[i + 1]):
+        return None, i
+    mode = "pipe" if "|" in lines[i] else "spaces"
+
+    def cells(raw):
+        if mode == "pipe":
+            return [c.strip() for c in raw.split("|")]
+        return [c.strip() for c in re.split(r"\s{2,}", raw.strip())]
+
+    rows = [cells(lines[i])]
+    j = i + 2
+    while j < len(lines):
+        raw = lines[j].rstrip()
+        if not raw.strip() or DASH_SEP.match(raw):
+            j += 1 if DASH_SEP.match(raw) else 0
+            break
+        cs = cells(raw)
+        if not any(cs):
+            break
+        if mode == "spaces" and not cs[0] and len(rows) > 1:
+            for k, c in enumerate(cs):
+                if not c:
+                    continue
+                if k < len(rows[-1]):
+                    rows[-1][k] = (rows[-1][k] + " " + c).strip()
+                else:
+                    rows[-1].append(c)
+        elif mode == "pipe" and not cs[0].strip() and len(rows) > 1 \
+                and len(cs) <= len(rows[-1]):
+            for k, c in enumerate(cs):
+                if c:
+                    rows[-1][k] = (rows[-1][k] + " " + c).strip()
+        else:
+            rows.append(cs)
+        j += 1
+
+    width = max(len(r) for r in rows)
+    rows = [r + [""] * (width - len(r)) for r in rows]
+    return (rows, j) if len(rows) > 1 else (None, i)
+
+
+def convert(text, conservative=True):
     lines = text.splitlines()
     out, i = [], 0
 
     # --- шапка: строки до первого «N. Заголовок» ---
     head = []
     while i < len(lines) and not HEADING.match(lines[i].strip()):
+        if not lines[i].strip() and head:
+            i += 1
+            break
+        if len(head) >= 8:
+            break
         head.append(lines[i])
         i += 1
     head = [h for h in head if h.strip()]
     if head:
-        title = [h for h in head if re.search(r"\s{2,}", h.strip())]
-        if title:
-            cells = [re.split(r"\s{2,}", h.strip()) for h in title]
-            width = max(len(c) for c in cells)
+        # первая строка — заголовок документа: "<проект>   <ТИП ДОКУМЕНТА>"
+        first = re.split(r"\s{2,}", head[0].strip())
+        title = " — ".join(first) if len(first) > 1 else first[0]
+        out += ["# " + title.strip(), ""]
+        rows, extra = [], []
+        for h in head[1:]:
+            cells = re.split(r"\s{2,}", h.strip())
+            if len(cells) >= 2:
+                for k in range(0, len(cells) - 1, 2):
+                    rows.append([cells[k].strip(), cells[k + 1].strip()])
+            else:
+                extra.append(h.strip())
+        if rows:
             out.append("| Поле | Значение |")
             out.append("|---|---|")
-            for c in cells:
-                c = c + [""] * (width - len(c))
-                out.append("| " + " | ".join(x.strip() for x in c[:2]) + " |")
-        for h in head:
-            if h not in title:
-                out.append("")
-                out.append("> " + h.strip())
-        out.append("")
+            for r in rows:
+                out.append("| " + " | ".join(r) + " |")
+            out.append("")
+        for h in extra:
+            out += [h, ""]
 
     while i < len(lines):
         raw = lines[i].rstrip()
@@ -94,13 +172,61 @@ def convert(text):
             i += 1
             continue
 
+        # Setext-заголовки: «Текст» + строка из === или ---
+        nxt_line = lines[i + 1].rstrip() if i + 1 < len(lines) else ""
+        if (len(stripped) <= 72 and re.match(r"^[=-]{3,}$", nxt_line.strip())
+                and stripped and not RULE_ROW.match(stripped)):
+            out += ["## " + stripped, ""]
+            i += 2
+            continue
+
+        # декоративная линия (=== / ---) вне заголовка — горизонтальная черта
+        if re.match(r"^[=-]{3,}$", stripped):
+            if out and out[-1].strip():
+                out.append("")
+            out.append("---")
+            out.append("")
+            i += 1
+            continue
+
         m = HEADING.match(stripped)
-        if m and len(stripped) <= 100:
+        # заголовок: короткая строка, и следующая строка либо пустая, либо
+        # с отступом (тело пункта). «1.2. Предложение.» + продолжение с
+        # нуля — это нумерованный абзац, а не заголовок.
+        nxt = lines[i + 1].rstrip() if i + 1 < len(lines) else ""
+        cont_at_zero = bool(nxt.strip()) and not nxt.startswith((" ", "\t"))
+        top_level = conservative and m is not None and "." not in m.group(1)
+        if ((not conservative or top_level) and m and len(stripped) <= 72
+                and not stripped.endswith(".") and not cont_at_zero):
             depth = m.group(1).count(".") + 1
             out.append("")
             out.append("#" * min(depth + 1, 6) + " " + m.group(1) + ". " +
                        m.group(2).strip())
             out.append("")
+            i += 1
+            continue
+
+        # таблица фиксированной ширины («---- ---- ----»)
+        fw_rows, fw_next = fixed_width_table(lines, i)
+        if fw_rows and len(fw_rows) >= 2:
+            cols = len(fw_rows[0])
+            out.append("")
+            out.append("| " + " | ".join(c.replace("|", "\\|")
+                                         for c in fw_rows[0]) + " |")
+            out.append("|" + "|".join(["---"] * cols) + "|")
+            for row in fw_rows[1:]:
+                out.append("| " + " | ".join(c.replace("|", "\\|")
+                                            for c in row) + " |")
+            out.append("")
+            i = fw_next
+            continue
+
+        # пункт-путь («pkg/vt  описание» / «cterm/ описание») -> список
+        pm = (None if conservative else re.match(
+            r"^([A-Za-z0-9_][A-Za-z0-9_./-]*/|[A-Za-z0-9_][A-Za-z0-9_.-]*\.go)\s+(\S.*)$",
+            stripped))
+        if pm:
+            out.append(f"- `{pm.group(1).rstrip('/')}` — {pm.group(2).strip()}")
             i += 1
             continue
 
@@ -115,7 +241,8 @@ def convert(text):
         if (re.search(r"\s{2,}", stripped) or " | " in stripped) and not \
                 stripped.startswith(("*", "- ")):
             rows, j = split_table(lines, i)
-            if len(rows) >= 2:
+            has_rule = any(RULE_ROW.match(lines[k]) for k in range(i, j))
+            if len(rows) >= 2 and (has_rule or not conservative):
                 widths = {len(r) for r in rows}
                 if len(widths) == 1:
                     cols = widths.pop()
@@ -134,6 +261,22 @@ def convert(text):
                         out.append(raw_line.rstrip())
                     out.append("```")
                     out.append("")
+                i = j
+                continue
+
+        if conservative and re.search(r"\s{2,}", stripped):
+            # выровненный блок (без разделителя) — «дерево»/реестр: блок кода;
+            # блок берём до пустой строки, вместе со строками-продолжениями
+            block, j = [], i
+            while j < len(lines) and lines[j].strip():
+                block.append(lines[j].rstrip())
+                j += 1
+            aligned = sum(1 for b in block if re.search(r"\s{2,}", b.strip()))
+            if aligned >= 2:
+                out.append("```")
+                out.extend(block)
+                out.append("```")
+                out.append("")
                 i = j
                 continue
 
@@ -156,7 +299,12 @@ def convert(text):
 
     while out and not out[-1].strip():
         out.pop()
-    return "\n".join(out) + "\n"
+    clean = []
+    for line in out:
+        if line == "" and clean and clean[-1] == "":
+            continue
+        clean.append(line)
+    return "\n".join(clean) + "\n"
 
 
 def verify(src_text, md_text):
