@@ -11,6 +11,8 @@
   session/feature/bugfix/release, поля «Ветка» в plan/bug.
  * ОБНОВЛЕНО: §5.1, §5.12, §13.F, AGENTS.md, templates/AGENTS.md,
   COMPARISON §4.3, NORMS, README, SPEC (REQ-SELF-014).
+ * ИСКЛЮЧЕНИЕ: норма введена bootstrap-коммитом напрямую в ствол;
+  далее — тема-ветка + `merge --no-ff` (D-25, §5.12.1).
 
 ## 2026-12-13 [Вс] (модель AI-ассистент, pi) <AI/pi>
 
