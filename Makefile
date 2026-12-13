@@ -35,7 +35,8 @@ check: links skills docs doc-metrics trace-check tools-check readme-check ## ÑÐ
 	          templates/gitlab-ci.yml templates/acceptance.md \
 	          templates/load-report.md \
 	          templates/doc/ai/quality/SAST-EXCEPTIONS.tsv \
-	          templates/TOOLS.md checklists/agent-loop.md \
+	          templates/TOOLS.md templates/GLOSSARY.md \
+	          checklists/agent-loop.md \
 	          templates/githooks/commit-msg \
 	          doc/ai/quality/DOC-WIDTH.tsv; do \
 		[ -s "$$f" ] || { echo "missing: $$f" >&2; exit 1; }; done; echo "ok: files"

@@ -92,6 +92,7 @@ NORM | templates/gitlab-ci.yml | действует | владелец | рев�
 NORM | templates/acceptance.md | действует | владелец | ревью
 NORM | templates/SPEC-<A..U>.md | действует | владелец | docs-check
 NORM | templates/load-report.md | действует | владелец | ревью
+NORM | templates/GLOSSARY.md | действует | владелец | ревью
 NORM | templates/TOOLS.md | действует | владелец | ревью
 NORM | patterns/ | действует | владелец | CR
 NORM | templates/ | действует | владелец | CR
