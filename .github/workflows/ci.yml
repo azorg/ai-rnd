@@ -1,0 +1,54 @@
+# CI комплекта: тот же набор, что локально (REGULATION §6.3) —
+# make check + самоаудит. Второго набора правил нет.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 6 * * 1"   # недельный самоконтроль состояния
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  gates:
+    name: gates (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "stable"
+          cache: false
+
+      - name: Инструменты (make, bash, git, column)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq make bash git util-linux >/dev/null
+          python3 --version && make --version | head -1 && go version
+
+      - name: Гейт + самоаудит (make ci)
+        run: make ci
+
+      - name: Самоаудит комплекта (tools/ai-rnd-check.sh --strict)
+        run: ./tools/ai-rnd-check.sh --strict --json . | tee audit.json
+
+      - name: Сохранить отчёт аудита
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: audit-json
+          path: audit.json
+          if-no-files-found: warn

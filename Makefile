@@ -4,6 +4,10 @@
 gates: check
 	@echo "gates: ok (ai-rnd)"
 
+ci: check ## то же, что в CI: гейт + самоаудит (--strict)
+	@./tools/ai-rnd-check.sh --strict .
+	@echo "ci: ok"
+
 hooks: ## git-хуки комплекта: commit-msg (§5.12.1) и размер (§5.11)
 	@chmod +x templates/githooks/*
 	@git config core.hooksPath templates/githooks
@@ -86,11 +90,14 @@ readme-check: ## гейт: README.md/README.txt Go-пакетов соответ
 links: ## проверить относительные ссылки в Markdown
 	@python3 tools/check-links.py .
 
-PROJECTS ?= $(HOME)/work/xlog $(HOME)/work/cterm $(HOME)/work/cdialog \
-            $(HOME)/work/пилот C $(HOME)/work/пилот B $(HOME)/work/пилот A \
-            $(HOME)/work/space
+# Проекты-пилоты задаются снаружи: PUBLIC-комплект не знает чужих имён и
+# путей. Пример: make audit-projects PROJECTS="$HOME/work/a $HOME/work/b"
+PROJECTS ?=
 
-audit-projects: ## аудит проектов-пилотов (PROJECTS=... переопределяет список)
+audit-projects: ## аудит проектов-пилотов: PROJECTS="путь ..." (обязательно)
+	@[ -n "$(PROJECTS)" ] || { \
+		echo 'PROJECTS не задан. Пример:'; \
+		echo '  make audit-projects PROJECTS="$$HOME/work/a $$HOME/work/b"'; exit 2; }
 	@for p in $(PROJECTS); do \
 		echo "=== $$p"; ./tools/ai-rnd-check.sh "$$p" || true; done
 
