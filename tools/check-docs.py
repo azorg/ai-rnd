@@ -8,8 +8,11 @@ need = [
  'VERSION.txt','AGENT-LOG.md','doc/SPEC/SPEC.md','doc/SPEC/IDEA.md','doc/SPEC/README.md',
  'doc/ai/README.md','doc/ai/STATE.md','doc/ai/DOCS-INVENTORY.txt',
  'doc/ai/plans/README.md','doc/ai/plans/0001.plan-dogfooding.md',
+ 'doc/ai/plans/0002.plan-txt-to-md.md','doc/ai/adr/README.md',
+ 'doc/ai/quality/DOC-WIDTH.tsv','playbooks/D-txt-to-md.md',
+ 'templates/tracker-export.md','pilot/2026-12-13-txt-migration.md',
  'doc/ai/bugs/README.md','doc/ai/debt/TECH-DEBT.md',
- 'doc/ai/quality/DECISIONS.md','doc/ai/adr/README.md','doc/history/README.md',
+ 'doc/ai/quality/DECISIONS.md','doc/history/README.md',
 ]
 bad=[]
 for f in need:

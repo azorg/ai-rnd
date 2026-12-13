@@ -45,6 +45,8 @@ WORK | doc/ai/README.md | действует | владелец | сессия
 WORK | doc/ai/DOCS-INVENTORY.txt | действует | владелец | docs-check
 HIST | doc/history/ | пусто | владелец | README
 NORM | playbooks/ | действует | владелец | CR
+NORM | playbooks/D-txt-to-md.md | действует | владелец | ревью
+NORM | playbooks/E-changelog-migration.md | действует | владелец | ревью
 NORM | playbooks/E-changelog-migration.md | действует | владелец | по требованию
 NORM | patterns/ | действует | владелец | CR
 NORM | templates/ | действует | владелец | CR
