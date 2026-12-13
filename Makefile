@@ -1,17 +1,18 @@
 # ai-rnd — проверки комплекта (Linux: bash, python3, make).
-.PHONY: check links docs skills doc-metrics audit-projects list
+.PHONY: check links docs skills doc-metrics tools-check audit-projects list
 
 gates: check
 	@echo "gates: ok (ai-rnd)"
 
-check: links skills docs doc-metrics ## синтаксис скриптов + файлы + ссылки + скилы + документы + метрики
+check: links skills docs doc-metrics tools-check ## синтаксис скриптов + файлы + ссылки + скилы + документы + метрики
 	@for f in tools/*.sh templates/scripts/*.sh; do bash -n "$$f" && echo "ok: $$f"; done
 	@for f in README.md AGENTS.md REGULATION.md COMPARISON.md \
 	          playbooks/A-legacy-to-ai.md playbooks/B-improve-existing.md playbooks/C-greenfield.md \
 	          playbooks/D-txt-to-md.md playbooks/E-changelog-migration.md \
 	          templates/AGENTS.md templates/CODING-STANDARD.md templates/SPEC.md \
 	          templates/IDEA.md templates/scripts/build-docs.sh \
-	          tools/doc-metrics.py tools/txt2md.py doc/ai/quality/DOC-WIDTH.tsv; do \
+	          tools/doc-metrics.py tools/txt2md.py tools/md2txt.py \
+	          templates/tracker-export.md doc/ai/quality/DOC-WIDTH.tsv; do \
 		[ -s "$$f" ] || { echo "missing: $$f" >&2; exit 1; }; done; echo "ok: files"
 	@! grep -rInE 'BEGIN [A-Z ]*PRIVATE KEY|sk-[A-Za-z0-9]{16,}' \
 		--exclude-dir=.git --exclude='*.enc' . && echo "ok: no plaintext secrets"
@@ -23,8 +24,14 @@ docs: ## проверить учтённость/актуальность док
 skills: ## проверить frontmatter/размер скилов
 	@python3 tools/check-skills.py skills
 
+doc-export: ## экспорт рабочих документов в трекер (FILE=..., STYLE=jira|rfc|plain)
+	@python3 tools/md2txt.py --style=$(or $(STYLE),jira) --verify --outdir=dist/tracker $(FILE)
+
 doc-metrics: ## метрики документов: токены на 100 слов, ширина строк/ячеек (храповик)
 	@python3 tools/doc-metrics.py --baseline=doc/ai/quality/DOC-WIDTH.tsv .
+
+tools-check: ## регрессионные тесты инструментов
+	@python3 tools/test_md2txt.py
 
 links: ## проверить относительные ссылки в Markdown
 	@python3 tools/check-links.py .

@@ -9,8 +9,13 @@ GO        ?= go
 PY        ?= python3
 IDX       ?= ./scripts/index.sh
 DOCS      ?= ./scripts/build-docs.sh
+MODULE    ?= example.com/<project>
+GIT_HASH  := $(shell git rev-parse --short=7 HEAD 2>/dev/null)
+DIRTY     := $(shell git diff --quiet 2>/dev/null || echo .dirty)
+LDFLAGS   := -X $(MODULE)/version.Version=$(VERSION) \
+             -X $(MODULE)/version.GitHash=$(GIT_HASH)$(DIRTY)
 
-.PHONY: help check gates test fmt-check fmt simplify vet lint test-race index index-check docs hooks clean
+.PHONY: help check gates test build fmt-check fmt simplify vet lint test-race index index-check docs hooks clean
 
 help: ## эта справка
 	@grep -E '^[a-z0-9_-]+:.*##' $(MAKEFILE_LIST) | sed 's/:.*##/\t/' | column -t -s "$$(printf '\t')"
@@ -23,6 +28,10 @@ gates: check ## полный локальный гейт (добавить L2/e2
 
 test: ## unit-тесты
 	@$(GO) test ./...
+
+build: ## сборка с версией и git hash (+<sha>)
+	@mkdir -p bin
+	@$(GO) build -trimpath -ldflags "$(LDFLAGS)" -o bin/$(PROJECT) ./cmd/$(PROJECT)
 
 fmt-check: ## формат без перезаписи
 	@test -z "$$(gofmt -l . 2>/dev/null)" || { echo "gofmt needed"; exit 1; }

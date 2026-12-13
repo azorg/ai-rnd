@@ -130,6 +130,7 @@ def convert(text, style="plain"):
                 level = lvl
             else:
                 out += [title.upper() if lvl <= 2 else title, ""]
+            i += 1
             continue
 
         m = CHECK.match(raw)
@@ -228,7 +229,8 @@ def main():
         src = open(path, encoding="utf-8").read()
         txt = convert(src, a.style)
         if a.verify:
-            missing = [w for w in words(src) if w not in words(txt)]
+            got = {w.lower() for w in words(txt)}
+            missing = [w for w in words(src) if w.lower() not in got]
             ok = not missing
             print(f'{"OK  " if ok else "WARN"} {path}: words_lost={len(missing)}'
                   + ("" if ok else f" ({missing[:8]})"), file=sys.stderr)

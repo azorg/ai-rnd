@@ -38,5 +38,5 @@ description: Навигация по репозиторию через инде�
 
 ## Ссылки
 
-`../../REGULATION.md` §7.5; `../../templates/tools/idx/README.txt`,
+`../../REGULATION.md` §7.5; `../../templates/tools/idx/README.md`,
 `../../templates/scripts/index.sh`.

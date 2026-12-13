@@ -33,7 +33,7 @@
 | Лицензия | проприетарная / MIT / … |
 | Репозиторий | имя, владелец, приватность |
 | CI | GitLab/GitHub/локально |
-| Версия | `0.0.1`, схема `X.Y.Z` или `YYYY.i.b` |
+| Версия | `0.0.1`, схема `MAJOR.MINOR.BUILD[-pre]`: BUILD — по правке, MAJOR/MINOR — по указанию владельца, `-pre` — опционально |
 | Кто утверждает | владелец, ревьюер, QA |
 
 Не начинать с выбора фреймворка: сначала границы и способ проверки.
@@ -49,7 +49,7 @@ GNU `date`, `flock`, `soffice`, пути).
 mkdir -p <project> && cd <project>
 git init -b main
 
-mkdir -p doc/SPEC doc/ai/{plans,bugs,audit,debt,research,quality,qa,index} \
+mkdir -p doc/SPEC doc/ai/{plans,bugs,audit,debt,research,adr,quality,qa,index} \
          doc/man doc/manual doc/release scripts tests agents \
          cmd internal pkg bin dist
 

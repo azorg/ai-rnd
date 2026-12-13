@@ -191,7 +191,7 @@ IDEA пишет **человек**, агент задаёт вопросы и о
 
 1. Создать дерево:
    ```bash
-   mkdir -p doc/ai/{plans,bugs,audit,debt,research,quality,qa,index}
+   mkdir -p doc/ai/{plans,bugs,audit,debt,research,adr,quality,qa,index}
    cp ../ai-rnd/templates/doc-ai-README.md doc/ai/README.md
    cp ../ai-rnd/templates/bug.md doc/ai/bugs/0000.template.txt
    cp ../ai-rnd/templates/plan.md doc/ai/plans/0000.template.txt

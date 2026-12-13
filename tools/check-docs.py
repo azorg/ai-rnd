@@ -9,7 +9,7 @@ need = [
  'doc/ai/README.md','doc/ai/STATE.md','doc/ai/DOCS-INVENTORY.txt',
  'doc/ai/plans/README.md','doc/ai/plans/0001.plan-dogfooding.md',
  'doc/ai/bugs/README.md','doc/ai/debt/TECH-DEBT.md',
- 'doc/ai/quality/DECISIONS.md','doc/history/README.md',
+ 'doc/ai/quality/DECISIONS.md','doc/ai/adr/README.md','doc/history/README.md',
 ]
 bad=[]
 for f in need:
