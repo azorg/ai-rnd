@@ -71,6 +71,7 @@ NORM | playbooks/E-changelog-migration.md | действует | владеле�
 NORM | playbooks/E-changelog-migration.md | действует | владелец | по требованию
 WORK | doc/ai/bugs/0003.no-agent-coordination.md | ИСПРАВЛЕН | владелец | ревью
 WORK | doc/ai/research/0005.borrowings-gap.md | ВЫПОЛНЕНО | владелец | сессия
+WORK | doc/ai/research/0006.joel-test.md | ВЫПОЛНЕНО | владелец | сессия
 NORM | agents/ | действует | владелец | ai-rnd-check.sh
 NORM | patterns/adoption.md | действует | владелец | CR
 NORM | templates/scripts/ | действует | владелец | make check
