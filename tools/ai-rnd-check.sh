@@ -357,7 +357,7 @@ fi
 # Документы — Markdown; TXT — только артефакт сборки/машинный реестр.
 # Здесь ищем «документы в TXT»: SPEC/приложения/рабочие документы агента.
 fmt_txt=$(find doc/SPEC doc/ai -maxdepth 2 -type f -name '*.txt' 2>/dev/null \
-    | grep -vE 'DOCS-INVENTORY|AUDIT-WAIVERS|TECH-DEBT|PLANS-STATUS|PACKAGES|DOCS\.txt|RELEASE-NOTES' \
+    | grep -vE 'DOCS-INVENTORY|AUDIT-WAIVERS|TECH-DEBT|COVERAGE-BASELINE|BASELINES|TRACE|PACKAGES|DOCS\.txt|RELEASE-NOTES|VERSION' \
     | head -n 5)
 if [ -n "$fmt_txt" ]; then
     p2 "FMT-01|документы в TXT: $(echo "$fmt_txt" | tr '\n' ' ')— Markdown по §4.10; миграция: playbooks/D-txt-to-md.md"

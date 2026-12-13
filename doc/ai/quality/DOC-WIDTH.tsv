@@ -6,7 +6,7 @@
 ./PLAN.md	0	0
 ./README.md	39	27
 ./REGULATION.md	149	109
-./TODO.md	0	2
+./TODO.md	0	3
 ./VERSION.txt	0	0
 ./templates/AGENTS.md	5	1
 ./templates/CLI-HELP.md	0	0
@@ -99,7 +99,7 @@
 ./doc/ai/plans/README.md	1	0
 ./doc/ai/bugs/0001.readme-spec-link.md	0	0
 ./doc/ai/bugs/README.md	0	0
-./doc/ai/debt/TECH-DEBT.md	3	1
+./doc/ai/debt/TECH-DEBT.md	5	2
 ./doc/SPEC/IDEA.md	0	0
 ./doc/SPEC/README.md	0	0
 ./doc/SPEC/SPEC-A-artifacts.md	0	0
