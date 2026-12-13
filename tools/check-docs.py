@@ -11,6 +11,8 @@ need = [
  'doc/ai/plans/0002.plan-txt-to-md.md','doc/ai/adr/README.md',
  'doc/ai/quality/DOC-WIDTH.tsv','playbooks/D-txt-to-md.md',
  'templates/tracker-export.md','pilot/2026-12-13-txt-migration.md',
+ 'patterns/agent-loop.md','templates/loop-prompt.md','checklists/agent-loop.md',
+ 'doc/ai/research/0003.agent-loop-failures.md',
  'doc/ai/bugs/README.md','doc/ai/debt/TECH-DEBT.md',
  'doc/ai/quality/DECISIONS.md','doc/history/README.md',
 ]

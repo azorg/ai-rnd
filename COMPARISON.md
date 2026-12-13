@@ -58,6 +58,7 @@ SPEC).
 | Релиз и версия | SemVer, release engineering, CM | единственный `VERSION.txt`, тег↔версия, сборка из тега, релизные документы | стандарт |
 | Уроки | Postmortem, retrospective, CAPA (ISO 9001) | урок обязан стать гейтом/тестом, а не текстом | гибрид |
 | Несколько агентов | Branching/locking, team coordination | `STATUS`/`chat.log`/`locks`/`sweep`/`HANDOFF` для сессий | адаптация |
+| Цикл агента и автономность | ReAct (Yao 2022), Reflexion (Shinn 2023), context engineering (Anthropic 2025), MAST — таксономия отказов (Cemri 2025) | правило «развилка A решается экспериментом, B — человеком», чекпоинты в файлы, перезапуск при деградации контекста (§7.12, `patterns/agent-loop.md`) | гибрид |
 | Поисковый/векторный индекс | ctags/LSP, полнотекстовый поиск, RAG/embeddings | SQLite FTS5 + опционально локальные векторы, 0600, redaction, `check` свежести | гибрид |
 | Процессные паттерны | ISO 12207/15288, ISO 9001, CMMI, ADR | CR/CCB, ADR, baselines, CAPA, карта ISO/ГОСТ/ФСТЭК в шаблонах | адаптация |
 | Автоматизация тестов/UI | test pyramid, BDD, UI-инвентари, mutation | автоматизация прежде ручной; Android чек с ID, матрица, протокол только для неавтоматизируемого | гибрид |

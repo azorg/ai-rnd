@@ -1,3 +1,20 @@
+## 2026-12-13 [Вс] (модель AI-ассистент, pi) <AI/pi>
+
+ * ДОБАВЛЕНО (RSCH-0003, D-18): нормирован цикл агента.
+  Причины обрыва длинных планов («устал», «продолжай», уход в сторону):
+  деградация контекста (attention budget, context rot, lost-in-the-middle),
+  развилка без критерия, состояние в чате вместо файлов.
+  Нормы: REGULATION §7.12 (шаг/чекпоинт, развилки A/B/C, контекст,
+  бюджеты, несколько агентов, роль человека), уточнение §7.8 (класс A не
+  эскалируется); процедура `patterns/agent-loop.md`; промпт
+  `templates/loop-prompt.md`; чек-лист `checklists/agent-loop.md`;
+  исследование `doc/ai/research/0003.agent-loop-failures.md` (источники:
+  Anthropic context engineering 2025, Building effective agents 2024,
+  Liu et al. TACL 2023, Cemri et al. MAST 2025).
+  Сопоставление/источники: COMPARISON §1, NORMS §?; README/AGENTS/
+  инвентарь/make check обновлены.
+ * ПРОВЕРЕНО: make check PASS (docs 30/0, links 182/0).
+
 # AGENT-LOG — журнал ИИ-агента (ai-rnd)
 
 Формат: `ГГГГ-ММ-ДД [Дн] (модель/инструмент) <AI/имя>`, затем пункты `*`

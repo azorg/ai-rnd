@@ -25,3 +25,9 @@
 Шаблоны: `templates/change-request.md`, `templates/adr.md`,
 `templates/risk.md`, `templates/capa.md`, `templates/baseline.md`.
 Чек-листы: `checklists/architecture-change.md`, `checklists/spec-review.md`.
+
+## Цикл агента
+
+[`agent-loop.md`](agent-loop.md) — как вести план до конца: шаг, чекпоинт,
+развилки A/B/C, бюджеты, контекст, один/несколько агентов
+(основание — RSCH-0003).

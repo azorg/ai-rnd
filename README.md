@@ -29,15 +29,15 @@
 | [`playbooks/C-greenfield.md`](playbooks/C-greenfield.md) | сценарий **В**: новый проект с нуля (дерево, IDEA, SPEC, гейты, первый срез) |
 | [`playbooks/D-txt-to-md.md`](playbooks/D-txt-to-md.md) | сценарий **D**: перевод документов с TXT на Markdown (инвентарь, порог, пофайлово, гейты, откат) |
 | [`playbooks/E-changelog-migration.md`](playbooks/E-changelog-migration.md) | сценарий **E**: миграция журналов (`ChangeLog.ai` и др.) к нормативу §2.7 (инвентарь, карта, переименование, гейты) |
-| [`templates/`](templates/) | заготовки: `AGENTS.md`, `CODING-STANDARD.md`, `IDEA.md`, `SPEC.md`, приложения J/R/S/U/G/N, отчёты, решения, CR/ADR, риски/CAPA/baselines, `CLI-HELP.md`, `DOCS-INVENTORY.txt`, `SPEC-N-doc-tree.md`, `IDEA.md`, `plan.md`, `bug.md`, `adr.md`, `tracker-export.md` (экспорт в JIRA) |
-| [`patterns/`](patterns/) | процессные паттерны: архитектура, CR/CCB, ISO/ГОСТ, риски/CAPA, тестирование, TODO/PLAN, справка CLI |
+| [`templates/`](templates/) | заготовки: `AGENTS.md`, `CODING-STANDARD.md`, `IDEA.md`, `SPEC.md`, приложения J/R/S/U/G/N, отчёты, решения, CR/ADR, риски/CAPA/baselines, `CLI-HELP.md`, `DOCS-INVENTORY.txt`, `SPEC-N-doc-tree.md`, `IDEA.md`, `plan.md`, `bug.md`, `adr.md`, `tracker-export.md` (экспорт в JIRA), `loop-prompt.md` (промпт цикла) |
+| [`patterns/`](patterns/) | процессные паттерны: архитектура, CR/CCB, ISO/ГОСТ, риски/CAPA, тестирование, TODO/PLAN, справка CLI, **цикл агента (loop)** |
 | [`templates/scripts/build-docs.sh`](templates/scripts/build-docs.sh) | сборка релизных **TXT/ODT/PDF** из Markdown с подстановкой версии |
 | [`templates/scripts/index.sh`](templates/scripts/index.sh), [`templates/tools/idx/`](templates/tools/idx/) | поисковый/векторный индекс: SQLite FTS5 + опционально локальные эмбеддинги |
 | [`templates/agents/`](templates/agents/) | координация агентов: STATUS, locks, chat, sweep, watcher, HANDOFF |
 | [`templates/Makefile`](templates/Makefile), [`templates/gitignore.template`](templates/gitignore.template) | единые цели `check/gates/index/docs/hooks` и игнор артефактов |
 | [`templates/githooks/`](templates/githooks/) | опция: лимит размера commit/push (16 МиБ, `AI_RND_MAX_MB`) |
 | [`skills/`](skills/) | библиотека скилов Agent Skills: `spec-first`, `test-automation`, `bugfix-regression`, `architecture-change`, `release`, `android-quality`, `security-review`, `context-index`, `multi-agent`, `legacy-adoption` |
-| [`checklists/`](checklists/) | чек-листы: сессия, дефект, возможность, архитектура, ревью SPEC, тестирование, выпуск |
+| [`checklists/`](checklists/) | чек-листы: сессия, дефект, возможность, архитектура, ревью SPEC, тестирование, выпуск, **цикл агента** |
 | [`tools/ai-rnd-check.sh`](tools/ai-rnd-check.sh) | аудит готовности проекта: оценка, P0/P1/P2, следующий шаг |
 | [`pilot/2026-12-12-cterm-xlog.md`](pilot/2026-12-12-cterm-xlog.md) | пилот на двух проектах: что сработало, какой долг появился, что исправлено в регламенте |
 | [`pilot/2026-12-12-cdialog.md`](pilot/2026-12-12-cdialog.md) | пилот на Go-проекте: паритет, гейты, уроки |

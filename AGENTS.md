@@ -87,6 +87,7 @@ ai-rnd ведётся по своим правилам: `doc/SPEC/SPEC.md` (ме
 | сопоставление с аналогом | `COMPARISON.md` §1/§3–§6 + источники |
 | сценарий внедрения | `playbooks/A|B|C|D|E-*.md` |
 | формат документов (MD/TXT) | `REGULATION.md` §4.10, `tools/doc-metrics.py`, `tools/txt2md.py` |
+| цикл агента (loop), развилки, контекст | `REGULATION.md` §7.12, `patterns/agent-loop.md`, `templates/loop-prompt.md` |
 | процессный паттерн | `patterns/*.md` + шаблоны/чек-листы |
 | тесты/автоматизация | `patterns/testing.md`, `templates/SPEC-G-test-basis.md`, `checklists/testing.md` |
 | размер коммита/push | `templates/githooks/`, `templates/scripts/install-hooks.sh` |

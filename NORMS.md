@@ -43,6 +43,9 @@
 | ISO/IEC/IEEE 29148 | 2018 | атрибуты и качество требований, StRS/SyRS/SRS, трассировка | §4, `checklists/spec-review.md` | БАЗА |
 | IEEE 830 → 29148 | 1998 → 2018 | историческая база SRS (замещена) | §4 (для legacy-проектов) | ОРИЕНТИР |
 | EARS | 2009 | шаблоны требований (ubiquitous/event/state/unwanted/optional) | §4.3, скил `rfc-requirements` | БАЗА |
+| Lost in the Middle (Liu et al.) | 2023 | позиция информации в длинном контексте | §7.12, `patterns/agent-loop.md` | БАЗА (метод) |
+| Context engineering (Anthropic) | 2025 | attention budget, context rot, компакция | §7.12 | БАЗА (метод) |
+| MAST: Why Do Multi-Agent LLM Systems Fail? | 2025 | 14 режимов отказов MAS | §7.12, `skills/multi-agent` | ОРИЕНТИР |
 | RFC 2119 / RFC 8174 | 1997 / 2017 | MUST/SHOULD/MAY, чувствительность к регистру | §4.3, `templates/SPEC.md` | БАЗА |
 | RFC 7322 | 2014 | структура и стиль нормативного документа | §4.3 (RFC-стиль) | ОРИЕНТИР |
 | ISO/IEC/IEEE 24765 | 2017 | словарь терминов SE | §13.F, глоссарий проекта | ОРИЕНТИР |
