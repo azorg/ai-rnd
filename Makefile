@@ -37,9 +37,11 @@ tools-check: ## регрессионные тесты инструментов
 links: ## проверить относительные ссылки в Markdown
 	@python3 tools/check-links.py .
 
-audit-projects: ## аудит трёх проектов (эвристика)
-	@for p in "$(HOME)/work/пилот A-develop" \
-	          "$(HOME)/work/пилот C" "$(HOME)/work/cterm"; do \
+PROJECTS ?= $(HOME)/work/cterm $(HOME)/work/пилот A $(HOME)/work/пилот B \
+            $(HOME)/work/пилот C $(HOME)/work/space
+
+audit-projects: ## аудит проектов-пилотов (PROJECTS=... переопределяет список)
+	@for p in $(PROJECTS); do \
 		echo "=== $$p"; ./tools/ai-rnd-check.sh "$$p" || true; done
 
 list: ## состав комплекта
