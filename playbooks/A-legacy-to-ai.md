@@ -204,7 +204,9 @@ IDEA пишет **человек**, агент задаёт вопросы и о
    (не копия чужого). Шаблон:
    [`../templates/CODING-STANDARD.md`](../templates/CODING-STANDARD.md).
 4. `doc/ai/STATE.md` — снимок состояния.
-5. `agents/` — если ожидается >1 агента (STATUS/chat/locks/HANDOFF).
+5. `agents/` — обязательно (§7.6): `cp -r ../ai-rnd/templates/agents/* agents/`;
+   `STATUS`/`coord.sh`/`locks/`/`README.md` + `.gitignore` (`chat.log`,
+   локи не в git).
 6. Процессы: `patterns/change-control.md`, `architecture-change.md`,
    `iso-gost.md`, `risk-capa.md`; завести `doc/ai/quality/{CHANGE-CONTROL,
    DECISIONS,RISKS,CAPA,BASELINES}.txt` по шаблонам.

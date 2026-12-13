@@ -347,9 +347,29 @@ if [ -n "$jp_missing" ]; then
     p2 "J-02|подпроекты без AGENT-LOG.md:$jp_missing — детали теряются (§2.7, D-10)"
 fi
 
-# 16. Несколько агентов ----------------------------------------------------
+# 16. Координация агентов (REGULATION §7.6, templates/agents) ---------------
+# agents/ обязателен: вторая сессия появляется внезапно (дефект 0003).
+# Состав/гигиена — без влияния на балл (оценки проектов не «едут»).
 ag_pts=0
-if [ -d agents ]; then ag_pts=1; else p2 "AG-01|нет agents/ (нужно при >1 сессии)"; fi
+if [ -d agents ] && any_file agents/STATUS; then
+    ag_pts=1
+    [ -f agents/coord.sh ] || p2 "AG-02|agents/: нет coord.sh (минимум §7.6)"
+    [ -f agents/README.md ] || p2 "AG-02|agents/: нет README.md (минимум §7.6)"
+    [ -d agents/locks ] || p2 "AG-02|agents/: нет locks/ (по-файловые лочки)"
+    if [ -f agents/coord.sh ]; then
+        [ -x agents/coord.sh ] || p2 "AG-02|agents/coord.sh не исполняемый (chmod +x)"
+        bash -n agents/coord.sh 2>/dev/null || p2 "AG-02|agents/coord.sh не проходит bash -n"
+    fi
+    st=$(head -n1 agents/STATUS 2>/dev/null | awk '{print $1}')
+    case "$st" in
+        IDLE|WORKING|DONE|WAIT) : ;;
+        *) p2 "AG-02|agents/STATUS: '$st' не из IDLE|WORKING|DONE|WAIT (§7.6)" ;;
+    esac
+    stale=$(find agents/locks -maxdepth 1 -name '*.lock' -mmin +1440 2>/dev/null | head -n5)
+    [ -n "$stale" ] && p2 "AG-03|брошенные лочки >24ч ($(echo "$stale" | tr '\n' ' ')): coord.sh sweep --apply"
+else
+    p1 "AG-01|нет agents/STATUS — координация не готова ко второй сессии (§7.6)"
+fi
 add "$ag_pts" 1 "Координация агентов" "$([ "$ag_pts" -eq 1 ] && echo "есть" || echo "нет")"
 
 # 17. Секреты --------------------------------------------------------------

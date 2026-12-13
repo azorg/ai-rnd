@@ -178,10 +178,21 @@ run ./...` (`REGULATION` §6.13, скил `go-lint`).
 
 ## 10. Несколько агентов
 
-Если в дереве >1 сессии: `agents/STATUS` (IDLE/WORKING/DONE/WAIT),
-`agents/chat.log` (append-only), `agents/locks/<файл>.lock`, `HANDOFF`.
-Перед правкой файла — лочка; чужую не снимать; важное — в чат. Коммит/пуш
-и `make clean` — по правилам проекта.
+`agents/` есть в дереве **всегда** (REGULATION §7.6), даже с одним
+агентом: вторая сессия появляется внезапно. Минимум: `STATUS`,
+`coord.sh`, `locks/`, `README.md`; шаблон —
+`ai-rnd/templates/agents/` (`coord.sh`, `wait-continue.sh`, `HANDOFF`).
+
+```bash
+bash agents/coord.sh status                  # кто в дереве
+bash agents/coord.sh status WORKING <me> "что делаю"
+bash agents/coord.sh claim <me> <файл>       # перед правкой
+bash agents/coord.sh done <me> "итог"        # DONE + все мои локи
+```
+
+Файл с чужой лочкой не правится; `chat.log` — append-only; коммит —
+только свои файлы (`git add <путь>`), не `git add -A`; брошенные лочки —
+`sweep --apply`; один watcher на дерево; при паузе — `HANDOFF`.
 
 ## 11. Ссылки
 

@@ -62,6 +62,9 @@ cp /path/to/ai-rnd/templates/SPEC-README.md      doc/SPEC/README.md
 cp /path/to/ai-rnd/templates/SPEC-R-tools.md     doc/SPEC/R.tools.txt
 cp /path/to/ai-rnd/templates/doc-ai-README.md    doc/ai/README.md
 cp /path/to/ai-rnd/templates/scripts/build-docs.sh scripts/
+cp /path/to/ai-rnd/templates/agents/{coord.sh,wait-continue.sh,.gitignore} agents/
+cp /path/to/ai-rnd/templates/agents/README.md agents/
+printf 'IDLE\n' > agents/STATUS && : > agents/locks/.gitkeep
 cp /path/to/ai-rnd/templates/doc/release/release.conf doc/release/
 cp /path/to/ai-rnd/templates/doc/release/release-docs.tsv doc/release/
 chmod +x scripts/build-docs.sh
