@@ -173,7 +173,7 @@ func (r *renderer) typ(b *bytes.Buffer, t *doc.Type) error {
 	}
 	writeFence(b, src)
 
-	if err := r.examples(b, t.Examples, "####"); err != nil {
+	if err := r.examples(b, t.Examples, "###"); err != nil {
 		return err
 	}
 

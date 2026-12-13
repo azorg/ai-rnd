@@ -27,4 +27,12 @@ func ExampleThing_Add() {
 	// Output: 1
 }
 
+// ExampleThing — пример уровня типа.
+func ExampleThing() {
+	t := item(7)
+	fmt.Println(t.Name)
+
+	// Output: 7
+}
+
 // EOF: "example_test.go"

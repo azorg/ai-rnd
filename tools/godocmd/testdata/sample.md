@@ -109,6 +109,36 @@ type Thing struct {
 }
 ```
 
+### Example Thing
+
+ExampleThing — пример уровня типа.
+
+```go
+package main
+
+import (
+	"example.com/sample"
+	"fmt"
+)
+
+func item(n int) *sample.Thing {
+	t := sample.New()
+	t.Name = fmt.Sprint(n)
+	return t
+}
+
+func main() {
+	t := item(7)
+	fmt.Println(t.Name)
+}
+```
+
+Output:
+
+```
+7
+```
+
 <a name="New"></a>
 ### func New
 
