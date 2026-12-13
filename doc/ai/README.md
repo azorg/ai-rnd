@@ -1,7 +1,7 @@
 # doc/ai — рабочие документы ai-rnd
 
 Правила: один документ — одна тема, `NNNN`, статусы, без удаления
-истории. Каталоги: `plans/`, `bugs/`, `audit/`, `debt/`, `research/`,
+истории. Каталоги: `plans/`, `bugs/`, `audit/`, `debt/`, `research/`, `adr/`,
 `quality/`, `index/`, `STATE.md`, `DOCS-INVENTORY.txt`. Нормативное — в
 `REGULATION.md`/`doc/SPEC/`.
 
@@ -10,5 +10,6 @@
 - `bugs/` — дефекты (реестр в `bugs/README.md`).
 - `debt/` — техдолг.
 - `research/` — исследования и эксперименты (стенд в `tools/research/`).
+- `adr/` — архитектурные решения (ADR `NNNN`, ссылка на `D-*`).
 - `quality/` — решения/риски/уроки.
 - `index/` — генерируемые карты.

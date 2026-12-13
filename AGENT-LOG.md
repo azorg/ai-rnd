@@ -11,6 +11,44 @@
 
 ## 2026-12-13 [Вс] (модель AI-ассистент, pi) <AI/pi>
 
+ * ДОБАВЛЕНО (D-12): `doc/ai/adr/` — архитектурные решения (ADR):
+  `NNNN.<тема>.md`, контекст/альтернативы/решение/последствия/риск,
+  статусы и замена. `DECISIONS.md` — реестр `D-*` со ссылкой на ADR.
+ * ДОБАВЛЕНО: ADR-0001 (SemVer + githash, D-11), шаблон `adr.md`
+  переписан как ADR (ранее был формой `D-*`); обновлены REGULATION
+  §2.6/§2.9/§5.4/§13, SPEC-N, doc-ai-README, patterns, skills,
+  чек-листы, плейбуки A/C, COMPARISON/NORMS, инвентарь.
+ * ПРОВЕРЕНО: make check, `docs-check`.
+
+## 2026-12-13 [Вс] (модель AI-ассистент, pi) <AI/pi>
+
+ * ИСПРАВЛЕНО: `tools/md2txt.py` — `convert()` зацикливался на первом
+   заголовке (не инкрементировался `i`), из-за чего jira/plain/rfc-экспорт
+   висел и жёг CPU. Добавлен `i += 1`; тест
+   `tools/test_md2txt.py` (заголовки, таблицы, код, 500 заголовков).
+ * ДОБАВЛЕНО: `make tools-check` в составе `make check`.
+ * ПРОВЕРЕНО: `make check`, экспорт трёх стилей, `--verify`.
+
+## 2026-12-13 [Вс] (модель AI-ассистент, pi) <AI/pi>
+
+ * ДОБАВЛЕНО (D-11): нормативное версионирование — SemVer 2.0.0,
+  линии `X.Y.Z` (projB/cterm) или `YYYY.i.b` (пилот A); `VERSION.txt` —
+  база без `+build`; каждая сборка несёт `+<githash>` (грязное дерево —
+  `.dirty`), инъекция через `-ldflags -X`.
+ * ДОБАВЛЕНО: REGULATION §5.9.1, `templates/SPEC.md` §8.5
+  (`REQ-VER-001..007`), `REQ-SELF-010`, `templates/Makefile` (цель
+  `build`, `LDFLAGS`), чек-листы, COMPARISON.
+ * ПРОВЕРЕНО: make check, `docs-check`.
+
+## 2026-12-13 [Вс] (модель AI-ассистент, pi) <AI/pi>
+
+ * ИСПРАВЛЕНО: версия проекта — **0.0.2**, а не 0.2.0. Приведены
+   `README`, `REGULATION`, `doc/SPEC/SPEC`, `STATE`, `PLAN`, `NORMS`,
+   план 0001; в `AGENTS.md` уточнена схема версий (`X.Y.Z`/`YYYY.i.b`).
+ * ПРОВЕРЕНО: make check, `docs-check`.
+
+## 2026-12-13 [Вс] (модель AI-ассистент, pi) <AI/pi>
+
  * ДОБАВЛЕНО: `playbooks/E-changelog-migration.md` — миграция журналов
    (`ChangeLog.ai`, несколько `ChangeLog`/`CHANGELOG.md`, смешанные роли)
    к §2.7: инвентарь, карта, переименование, сжатие истории, ссылки,
@@ -59,7 +97,7 @@
 ## 2026-12-12 [Сб]
 
  * ДОБАВЛЕНО (самоприменение): `doc/SPEC/{IDEA,SPEC,README}.md`,
-   `TODO.md`, `PLAN.md`, `VERSION.txt` 0.2.0; `doc/ai` (README, STATE,
+   `TODO.md`, `PLAN.md`, `VERSION.txt` 0.0.2; `doc/ai` (README, STATE,
    планы, баги, долг, решения, инвентарь), `doc/history/README.md`.
  * ДОБАВЛЕНО: `tools/check-docs.py`, `make docs-check`; AGENTS —
    раздел «Самоприменение».

@@ -2,8 +2,11 @@ NORM | doc/ai/bugs/0001.readme-spec-link.md | действует | владел�
 WORK | doc/ai/research/0001.rfc-vs-md.md | ВЫПОЛНЕНО | владелец | сессия
 WORK | doc/ai/research/README.md | действует | владелец | сессия
 DERIVED | tools/research/0001-rfc-vs-md/ | действует | владелец | по требованию
+WORK | doc/ai/research/artifacts/0001/ | действует | владелец | по требованию
 DERIVED | tools/doc-metrics.py | действует | владелец | make doc-metrics
 DERIVED | tools/txt2md.py | действует | владелец | по требованию
+DERIVED | tools/md2txt.py | действует | владелец | make doc-export
+NORM | templates/tracker-export.md | действует | владелец | ревью
 WORK | doc/ai/quality/DOC-WIDTH.tsv | действует | владелец | make doc-metrics
 WORK | doc/ai/plans/0002.plan-txt-to-md.md | ЧЕРНОВИК | владелец | сессия
 NORM | doc/SPEC/SPEC-S-certification.md | действует | владелец | docs-check
@@ -31,6 +34,8 @@ WORK | PLAN.md | действует | владелец | сессия
 WORK | doc/ai/STATE.md | действует | владелец | сессия
 WORK | doc/ai/plans/0001.plan-dogfooding.md | в работе | владелец | сессия
 WORK | doc/ai/debt/TECH-DEBT.md | действует | владелец | сессия
+NORM | doc/ai/adr/README.md | действует | владелец | docs-check
+WORK | doc/ai/adr/0001.semver-githash.md | ПРИНЯТО | владелец | ревью
 WORK | doc/ai/quality/DECISIONS.md | действует | владелец | сессия
 WORK | doc/ai/bugs/README.md | действует | владелец | сессия
 WORK | doc/ai/README.md | действует | владелец | сессия

@@ -2,7 +2,7 @@
 
 | Поле | Значение |
 |---|---|
-| Версия | 0.2.0 (DRAFT) |
+| Версия | 0.0.2 (DRAFT) |
 | Дата | 2026-12-12 |
 | Статус | проект для обсуждения/принятия |
 | Нормативное ядро | `REGULATION.md` |
@@ -28,6 +28,7 @@
 | templates/, checklists/, skills/ | NORM (заготовки) | REGULATION/SPEC |
 | README.md | DERIVED | обзор |
 | TODO.md, PLAN.md | WORK | порядок работ |
+| doc/ai/adr/ | WORK | архитектурные решения (ADR) |
 | doc/ai/ | WORK | планы/баги/долг/решения |
 | doc/history/ | HIST | архив |
 | VERSION.txt | NORM | версия проекта |
@@ -44,8 +45,12 @@
   — `doc/history/YYYY.MM` или `<тема>/` с README.
 - REQ-SELF-005 (MUST) Пилоты и уроки возвращаются в регламент; без
   «где исправлено» урок не закрыт.
-- REQ-SELF-006 (MUST) Версия проекта — `VERSION.txt`; тег — по решению
-  владельца, на чистое дерево.
+- REQ-SELF-006 (MUST) Версия проекта — `VERSION.txt`, линия
+  `MAJOR.MINOR.BUILD` (`REGULATION.md` §5.9.1). Принятая законченная
+  правка увеличивает только BUILD; MAJOR/MINOR — только по отдельному
+  указанию владельца (запись `D-*`). Предрелиз `-dev.N`/`-rc.N` —
+  необязательный суффикс версии. Тег — на чистое дерево.
+  Verification: `make docs` (версия в README/SPEC = `VERSION.txt`).
 - REQ-SELF-007 (SHOULD) Сравнение с аналогами обновляется раз в квартал.
 - REQ-SELF-008 (MUST) Документы комплекта и его шаблонов ведутся в
   Markdown; TXT допустим только как артефакт сборки (`build-docs.sh`)
@@ -58,11 +63,26 @@
   `python3 tools/doc-metrics.py --check-width <файлы>`; рост > 10 % за
   редакцию — повод разобрать структуру, а не менять формат.
   Verification: GATE (`make doc-metrics`) + PROC (обзор).
+- REQ-SELF-010 (MUST) Версионирование — SemVer 2.0.0: классическая
+  `X.Y.Z`, корпоративная `YYYY.i.b` или `MAJOR.MINOR.BUILD` (по умолчанию
+  для этого комплекта: BUILD — по каждой принятой правке, MAJOR/MINOR —
+  только по отдельному указанию владельца, §5.9.1); `VERSION.txt` —
+  версия с необязательным `-pre` (`-dev.N`/`-rc.N`), без `+`; каждая
+  сборка содержит `+<githash>`. `MAJOR.MINOR` — версия протокола; BUILD
+  не ломает контракты. REQUIREMENTS:
+  REGULATION §5.9.1, `templates/SPEC.md` §8.5; Verification: `make check`
+  + релизный гейт.
+- REQ-SELF-011 (MUST) Экспорт документа в трекер (JIRA и аналоги) —
+  односторонний артефакт: источник — Markdown в репозитории, карточка
+  содержит `origin: <файл>@<commit>`, собирается
+  `python3 tools/md2txt.py --style=jira`, в git не попадает.
+  Verification: PROC (`templates/tracker-export.md`), `--verify`.
 
 ## 4. Приёмка
 
 - `make check` PASS; `tools/ai-rnd-check.sh .` — без P0.
 - `make doc-metrics` PASS (ширина строк/ячеек в пределах, метрики сняты).
+- Сборка печатает `версия+<githash>`; `VERSION.txt`/тег без `+build`.
 - Все обязательные документы в `DOCS-INVENTORY`; ссылки живые.
 - Пилот хотя бы на одном проекте; уроки внесены.
 - Владелец принял версию (1.0 — после пилотов).

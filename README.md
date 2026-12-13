@@ -6,7 +6,7 @@
 
 | Поле | Значение |
 |---|---|
-| Версия | 0.2.0 (DRAFT) |
+| Версия | 0.0.2 (DRAFT) |
 | Дата | 2026-12-13 |
 | Статус | проект для обсуждения; после решения владельца — `ACTIVE` |
 | Среда | текущая — Linux; Windows — возможная будущая (переносимость учитывается) |
@@ -29,7 +29,7 @@
 | [`playbooks/C-greenfield.md`](playbooks/C-greenfield.md) | сценарий **В**: новый проект с нуля (дерево, IDEA, SPEC, гейты, первый срез) |
 | [`playbooks/D-txt-to-md.md`](playbooks/D-txt-to-md.md) | сценарий **D**: перевод документов с TXT на Markdown (инвентарь, порог, пофайлово, гейты, откат) |
 | [`playbooks/E-changelog-migration.md`](playbooks/E-changelog-migration.md) | сценарий **E**: миграция журналов (`ChangeLog.ai` и др.) к нормативу §2.7 (инвентарь, карта, переименование, гейты) |
-| [`templates/`](templates/) | заготовки: `AGENTS.md`, `CODING-STANDARD.md`, `IDEA.md`, `SPEC.md`, приложения J/R/S/U/G/N, отчёты, решения, CR/ADR, риски/CAPA/baselines, `CLI-HELP.md`, `DOCS-INVENTORY.txt`, `SPEC-N-doc-tree.md`, `IDEA.md`, `plan.md`, `bug.md`, `adr.md` |
+| [`templates/`](templates/) | заготовки: `AGENTS.md`, `CODING-STANDARD.md`, `IDEA.md`, `SPEC.md`, приложения J/R/S/U/G/N, отчёты, решения, CR/ADR, риски/CAPA/baselines, `CLI-HELP.md`, `DOCS-INVENTORY.txt`, `SPEC-N-doc-tree.md`, `IDEA.md`, `plan.md`, `bug.md`, `adr.md`, `tracker-export.md` (экспорт в JIRA) |
 | [`patterns/`](patterns/) | процессные паттерны: архитектура, CR/CCB, ISO/ГОСТ, риски/CAPA, тестирование, TODO/PLAN, справка CLI |
 | [`templates/scripts/build-docs.sh`](templates/scripts/build-docs.sh) | сборка релизных **TXT/ODT/PDF** из Markdown с подстановкой версии |
 | [`templates/scripts/index.sh`](templates/scripts/index.sh), [`templates/tools/idx/`](templates/tools/idx/) | поисковый/векторный индекс: SQLite FTS5 + опционально локальные эмбеддинги |
@@ -178,6 +178,9 @@ PRODUCT="Мой продукт" ./scripts/build-docs.sh --formats txt,odt,pdf --
   плейбуки и `COMPARISON.md`, если меняется сопоставление.
 * Раз в квартал — обзор: метрики, уроки, изменения аналогов, упрощение.
 * Устаревшие правила не удаляются: `DEPRECATED`, дата, замена.
+* Версии — `MAJOR.MINOR.BUILD` (`REGULATION.md` §5.9.1): обычная
+  законченная правка увеличивает только BUILD; MAJOR/MINOR — только по
+  отдельному указанию владельца. Агент версию не «округляет».
 * Коммит — по политике проекта (`REGULATION.md` §5.12). Для ai-rnd — **P2**:
   auto-commit атомарных законченных правок после `make check`; `push` и
   релиз — по указанию владельца (D-05).
@@ -199,6 +202,6 @@ PRODUCT="Мой продукт" ./scripts/build-docs.sh --formats txt,odt,pdf --
    с реальностью (скрипт эвристический);
 2. провести пилот сценария A или B на одном проекте (2–4 недели);
 3. собрать уроки пилота и обновить регламент/шаблоны;
-4. принять версию 1.0 (сейчас 0.2.0 DRAFT).
+4. принять версию 1.0 (сейчас 0.0.2 DRAFT).
 
 Репозиторий вынесен; остаток по AR-0004 — CI и релизные теги.

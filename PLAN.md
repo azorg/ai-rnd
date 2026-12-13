@@ -2,7 +2,7 @@
 
 ## Сейчас
 
-- 0.2.0 DRAFT: самоприменение (doc/SPEC, TODO/PLAN, doc/ai, история).
+- 0.0.2 DRAFT: самоприменение (doc/SPEC, TODO/PLAN, doc/ai, история).
 - Пилоты: cterm, xlog, cdialog; уроки → регламент.
 
 ## Далее
