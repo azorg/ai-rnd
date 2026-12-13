@@ -136,11 +136,24 @@ func (p *mdPrinter) text(seq []comment.Text) {
 			p.plain(string(t))
 			p.out.WriteString("*")
 		case *comment.Link:
+			// Markdown-ссылка [текст](url) в doc-комментарии: Go-разбор
+			// видит в ней автолинк URL. Рамку `](` уже дал текст, поэтому
+			// адрес печатается как есть — иначе получится ссылка в ссылке.
+			if isAutolink(t) && strings.HasSuffix(p.out.String(), "](") {
+				p.out.WriteString(t.URL)
+				p.lineStart = false
+				continue
+			}
 			p.link(t.Text, t.URL)
 		case *comment.DocLink:
 			p.link(t.Text, docLinkURL(p.importPath, t))
 		}
 	}
+}
+
+// isAutolink сообщает, что текст ссылки — это её адрес (автолинк).
+func isAutolink(l *comment.Link) bool {
+	return len(l.Text) == 1 && string(l.Text[0].(comment.Plain)) == l.URL
 }
 
 // link печатает ссылку. Адрес — в угловых скобках: так не ломаются

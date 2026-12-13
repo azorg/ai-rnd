@@ -2,6 +2,10 @@ NORM | doc/ai/bugs/0001.readme-spec-link.md | действует | владел�
 WORK | doc/ai/research/0001.rfc-vs-md.md | ВЫПОЛНЕНО | владелец | сессия
 WORK | pilot/2026-12-13-txt-migration.md | действует | владелец | сессия
 WORK | doc/ai/research/README.md | действует | владелец | сессия
+WORK | doc/ai/research/0002.godoc-to-md.md | ВЫПОЛНЕНО | владелец | сессия
+DERIVED | tools/godocmd/ | действует | владелец | make tools-check
+DERIVED | tools/research/0002-godoc-md/ | действует | владелец | по требованию
+WORK | doc/ai/research/artifacts/0002/ | действует | владелец | по требованию
 DERIVED | tools/research/0001-rfc-vs-md/ | действует | владелец | по требованию
 WORK | doc/ai/research/artifacts/0001/ | действует | владелец | по требованию
 DERIVED | tools/doc-metrics.py | действует | владелец | make doc-metrics

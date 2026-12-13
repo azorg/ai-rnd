@@ -24,6 +24,7 @@ import (
 	"go/printer"
 	"go/token"
 	"path/filepath"
+	"sort"
 	"strings"
 )
 
@@ -272,23 +273,35 @@ func (r *renderer) examples(b *bytes.Buffer, exs []*doc.Example, hashes string) 
 // для остальных собираем программу сами: package main + импорты
 // файла примера + func main {...}.
 func (r *renderer) exampleCode(ex *doc.Example) (string, error) {
-	if ex.Play != nil {
-		return r.printNode(ex.Play)
+	// go/doc отдаёт ex.Code либо телом (*ast.BlockStmt), либо готовым
+	// *ast.File (play-версия). В обоих случаях берём исходный текст
+	// функции Example*: печать AST теряет комментарии примера.
+	fd, file := r.findExampleFunc(ex)
+	codeNode := ast.Node(ex.Code)
+	if fd != nil && fd.Body != nil {
+		codeNode = fd.Body
 	}
-	if ex.Code == nil {
-		return "", nil
+	body, err := r.nodeText(codeNode)
+	if err != nil || body == "" {
+		if body, err = r.printNode(codeNode); err != nil {
+			return "", err
+		}
 	}
-	body, err := r.printNode(ex.Code)
-	if err != nil {
-		return "", err
-	}
+	body = trimOutputComment(body, ex.Output)
 
 	var b strings.Builder
-	b.WriteString("package main\n")
-	if imports := r.exampleImports(ex.Code); imports != "" {
-		b.WriteString("\n" + imports + "\n")
+	b.WriteString("package main\n\n")
+
+	helpers, helperNodes := r.exampleHelpers(file)
+	used := usedImports(codeNode, helperNodes)
+	if imports := r.exampleImports(file, used); imports != "" {
+		b.WriteString(imports + "\n")
 	}
-	b.WriteString("\nfunc main() " + body + "\n")
+	for _, h := range helpers {
+		b.WriteString(h + "\n\n")
+	}
+	b.WriteString("func main() " + body + "\n")
+
 	// Собранная программа должна выглядеть как gofmt-вывод: иначе
 	// перед закрывающей скобкой остаётся пустая строка из тела примера.
 	if formatted, err := format.Source([]byte(b.String())); err == nil {
@@ -297,27 +310,140 @@ func (r *renderer) exampleCode(ex *doc.Example) (string, error) {
 	return b.String(), nil
 }
 
-// exampleImports печатает блок импортов файла, из которого взят пример.
-func (r *renderer) exampleImports(node ast.Node) string {
-	if node == nil {
-		return ""
+// findExampleFunc находит объявление функции примера (Example<Name>)
+// и файл, в котором она лежит.
+func (r *renderer) findExampleFunc(ex *doc.Example) (*ast.FuncDecl, *ast.File) {
+	want := "Example" + ex.Name
+	var first *ast.File
+	// Порядок обхода фиксирован: вывод не должен зависеть от порядка map.
+	names := make([]string, 0, len(r.files))
+	for name := range r.files {
+		names = append(names, name)
 	}
-	pos := r.fset.Position(node.Pos())
-	file, ok := r.files[pos.Filename]
-	if !ok || len(file.Imports) == 0 {
-		return ""
-	}
-	var b strings.Builder
-	b.WriteString("import (\n")
-	for _, imp := range file.Imports {
-		b.WriteString("\t")
-		if imp.Name != nil {
-			b.WriteString(imp.Name.Name + " ")
+	sort.Strings(names)
+	for _, name := range names {
+		file := r.files[name]
+		if !strings.HasSuffix(r.fset.Position(file.Pos()).Filename, "_test.go") {
+			continue
 		}
-		b.WriteString(imp.Path.Value + "\n")
+		if first == nil {
+			first = file
+		}
+		for _, decl := range file.Decls {
+			fd, ok := decl.(*ast.FuncDecl)
+			if ok && fd.Name.Name == want && len(fd.Body.List) > 0 {
+				return fd, file
+			}
+		}
 	}
-	b.WriteString(")")
-	return b.String()
+	// Пример мог быть собран не из файла: вернуть файл-источник позиции.
+	if ex.Code != nil {
+		if f := r.files[r.fset.Position(ex.Code.Pos()).Filename]; f != nil {
+			return nil, f
+		}
+	}
+	return nil, first
+}
+
+// trimOutputComment убирает из тела примера концевой комментарий
+// `// Output:`: ожидаемый вывод печатается отдельным блоком, дублировать
+// его внутри кода не нужно.
+func trimOutputComment(body, output string) string {
+	if output == "" {
+		return body
+	}
+	lines := strings.Split(body, "\n")
+	for i, line := range lines {
+		t := strings.TrimSpace(line)
+		if strings.HasPrefix(t, "// Output:") || strings.HasPrefix(t, "// Unordered output:") {
+			return strings.TrimRight(strings.Join(lines[:i], "\n"), " \t\n") + "\n}"
+		}
+	}
+	return body
+}
+
+// exampleHelpers возвращает исходный текст вспомогательных объявлений
+// файла примера: типа, функции и константы, которые использует пример,
+// и которых нет в Play-версии. Тестовые и примерные функции
+// (Test*/Benchmark*/Fuzz*/Example*) не входят.
+func (r *renderer) exampleHelpers(file *ast.File) ([]string, []ast.Node) {
+	if file == nil {
+		return nil, nil
+	}
+	var texts []string
+	var nodes []ast.Node
+	for _, decl := range file.Decls {
+		switch d := decl.(type) {
+		case *ast.FuncDecl:
+			name := d.Name.Name
+			if strings.HasSuffix(d.Name.Name, "_test") ||
+				strings.HasPrefix(name, "Test") ||
+				strings.HasPrefix(name, "Benchmark") ||
+				strings.HasPrefix(name, "Fuzz") ||
+				strings.HasPrefix(name, "Example") {
+				continue
+			}
+		case *ast.GenDecl:
+			if d.Tok == token.IMPORT {
+				continue
+			}
+		}
+		text, err := r.nodeText(decl)
+		if err != nil || text == "" {
+			continue
+		}
+		texts = append(texts, text)
+		nodes = append(nodes, decl)
+	}
+	return texts, nodes
+}
+
+// usedImports собирает имена пакетов, к которым обращается пример
+// (по селекторам `pkg.Name`), чтобы в блок импортов не попал лишний.
+func usedImports(body ast.Node, decls []ast.Node) map[string]bool {
+	used := make(map[string]bool)
+	visit := func(n ast.Node) bool {
+		if sel, ok := n.(*ast.SelectorExpr); ok {
+			if id, ok := sel.X.(*ast.Ident); ok {
+				used[id.Name] = true
+			}
+		}
+		return true
+	}
+	ast.Inspect(body, visit)
+	for _, d := range decls {
+		ast.Inspect(d, visit)
+	}
+	return used
+}
+
+// exampleImports печатает блок импортов файла примера, оставляя только
+// используемые пакеты (иначе скопированный пример не компилируется).
+func (r *renderer) exampleImports(file *ast.File, used map[string]bool) string {
+	if file == nil || len(file.Imports) == 0 {
+		return ""
+	}
+	var lines []string
+	for _, imp := range file.Imports {
+		path := strings.Trim(imp.Path.Value, `"`)
+		name := path[strings.LastIndex(path, "/")+1:]
+		if imp.Name != nil {
+			name = imp.Name.Name
+		}
+		// Импорт без имени («_») и точечный импорт нужны всегда.
+		if name != "_" && name != "." && !used[name] {
+			continue
+		}
+		line := "\t" + imp.Path.Value
+		if imp.Name != nil {
+			line = "\t" + imp.Name.Name + " " + imp.Path.Value
+		}
+		lines = append(lines, line)
+	}
+	if len(lines) == 0 {
+		return ""
+	}
+	return "import (\n" + strings.Join(lines, "\n") + "\n)"
 }
 
 // printNode печатает AST-узел (пример) как исходный текст.

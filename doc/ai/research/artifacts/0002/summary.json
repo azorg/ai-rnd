@@ -3,40 +3,40 @@
     "пилот B": {
       "packages": 225,
       "skipped": 0,
-      "time_godocmd": 2.903226852416992,
-      "time_gomarkdoc": 7.432942152023315,
+      "time_godocmd": 2.8585517406463623,
+      "time_gomarkdoc": 7.274460077285767,
       "failed": 0
     },
     "пилот C": {
       "packages": 126,
       "skipped": 1,
-      "time_godocmd": 1.5805480480194092,
-      "time_gomarkdoc": 3.733447313308716,
+      "time_godocmd": 1.5945534706115723,
+      "time_gomarkdoc": 3.7276787757873535,
       "failed": 1
     },
     "пилот A": {
       "packages": 54,
       "skipped": 1,
-      "time_godocmd": 0.7131490707397461,
-      "time_gomarkdoc": 1.6592416763305664,
+      "time_godocmd": 0.6936259269714355,
+      "time_gomarkdoc": 1.627861499786377,
       "failed": 1
     }
   },
   "total": {
     "packages": 405,
-    "time_godocmd": 5.2,
-    "time_gomarkdoc": 12.81,
-    "lines_godocmd": 179591,
+    "time_godocmd": 5.14,
+    "time_gomarkdoc": 12.63,
+    "lines_godocmd": 180124,
     "lines_gomarkdoc": 158878,
-    "words_godocmd": 147849,
-    "words_gomarkdoc": 143110,
-    "only_in_gomarkdoc": 136,
-    "only_in_godocmd": 4930,
+    "words_godocmd": 148014,
+    "words_gomarkdoc": 143097,
+    "only_in_gomarkdoc": 48,
+    "only_in_godocmd": 5008,
     "decls_godocmd": 8861,
     "decls_gomarkdoc": 8853,
-    "funcs_godocmd": 6932,
+    "funcs_godocmd": 6972,
     "funcs_gomarkdoc": 6945,
-    "types_godocmd": 1980,
+    "types_godocmd": 1986,
     "types_gomarkdoc": 1980,
     "escapes_godocmd": 252,
     "escapes_gomarkdoc": 78038,
@@ -55,9 +55,9 @@
     "api_missing_in_godocmd": 0,
     "api_missing_in_gomarkdoc": 8,
     "api_exact_packages": 400,
-    "identical_words": 233,
+    "identical_words": 234,
     "exact_api": 398,
-    "packages_with_loss": 5,
+    "packages_with_loss": 2,
     "packages_with_gain": 170
   }
 }

@@ -134,6 +134,37 @@ m.Add(1)
 func (t *Thing) Add(n int)
 ```
 
+#### Example Thing_Add
+
+ExampleThing_Add показывает накопление значения.
+
+```go
+package main
+
+import (
+	"example.com/sample"
+	"fmt"
+)
+
+func item(n int) *sample.Thing {
+	t := sample.New()
+	t.Name = fmt.Sprint(n)
+	return t
+}
+
+func main() {
+	t := item(1)
+	t.Add(2)
+	fmt.Println(t.Name)
+}
+```
+
+Output:
+
+```
+1
+```
+
 <a name="Thing.String"></a>
 ### func (*Thing) String
 

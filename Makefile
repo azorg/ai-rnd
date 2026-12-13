@@ -1,5 +1,5 @@
 # ai-rnd — проверки комплекта (Linux: bash, python3, make).
-.PHONY: check links docs skills doc-metrics tools-check audit-projects list
+.PHONY: check links docs skills doc-metrics tools-check godocmd audit-projects list
 
 gates: check
 	@echo "gates: ok (ai-rnd)"
@@ -33,6 +33,14 @@ doc-metrics: ## метрики документов: токены на 100 сл�
 tools-check: ## регрессионные тесты инструментов
 	@python3 tools/test_md2txt.py
 	@python3 tools/test_txt2md.py
+	@if command -v go >/dev/null 2>&1; then \
+		( cd tools/godocmd && go vet ./... && go test ./... ); \
+	else echo "skip: go not found (tools/godocmd)"; fi
+
+godocmd: ## собрать генератор README (Go-пакеты) в bin/godocmd
+	@mkdir -p bin
+	@( cd tools/godocmd && go build -o ../../bin/godocmd . )
+	@echo "built: bin/godocmd"
 
 links: ## проверить относительные ссылки в Markdown
 	@python3 tools/check-links.py .

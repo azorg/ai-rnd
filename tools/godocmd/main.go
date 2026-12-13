@@ -47,7 +47,7 @@ import (
 func main() {
 	cfg := config{Index: true}
 	var dir, out string
-	var noSource bool
+	var noSource, check bool
 
 	flag.StringVar(&dir, "dir", ".", "package directory")
 	flag.StringVar(&out, "o", "", "output file (default: stdout)")
@@ -56,17 +56,22 @@ func main() {
 	flag.StringVar(&cfg.Header, "header", "", "header comment (default: generated marker)")
 	flag.BoolVar(&cfg.Index, "index", true, "include table of contents")
 	flag.BoolVar(&noSource, "no-source", false, "do not link to source files")
+	flag.BoolVar(&check, "check", false, "verify that the output file is up to date")
 	flag.Parse()
 	cfg.SourceLinks = !noSource
 
-	if err := run(dir, out, cfg); err != nil {
+	if check && out == "" {
+		fmt.Fprintln(os.Stderr, "godocmd: -check requires -o")
+		os.Exit(2)
+	}
+	if err := run(dir, out, cfg, check); err != nil {
 		fmt.Fprintln(os.Stderr, "godocmd:", err)
 		os.Exit(1)
 	}
 }
 
 // run — полный цикл: найти пакет, разобрать, отрендерить, записать.
-func run(dir, out string, cfg config) error {
+func run(dir, out string, cfg config, check bool) error {
 	meta, err := packageMeta(dir)
 	if err != nil {
 		return err
@@ -94,6 +99,18 @@ func run(dir, out string, cfg config) error {
 	if out == "" || out == "-" {
 		_, err = os.Stdout.Write(data)
 		return err
+	}
+	if check {
+		// Режим проверки для гейта: README.md должен совпадать с кодом.
+		// Без него «сгенерированное» быстро расходится с doc-комментариями.
+		old, err := os.ReadFile(out)
+		if err != nil {
+			return fmt.Errorf("check %s: %v", out, err)
+		}
+		if !bytes.Equal(old, data) {
+			return fmt.Errorf("check %s: out of date (run with -o %s)", out, out)
+		}
+		return nil
 	}
 	return os.WriteFile(out, data, 0o644)
 }
