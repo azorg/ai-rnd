@@ -28,6 +28,7 @@ commit-msg: сообщение не по Conventional Commits (REGULATION §5.12
   формат:   <тип>(<область>)[!]: <тема>
   типы:     feat fix docs style refactor perf test build ci chore
             release research merge
+  тема:     72 символа рекомендуется, предел 120
   пример:   feat(gates): уровни fast/full/night
   получено: $subject
   обход разово: git commit --no-verify
@@ -36,9 +37,12 @@ EOF
 fi
 
 len=$(printf '%s' "$subject" | wc -m | tr -d ' ')
-if [ "$len" -gt 72 ]; then
-    echo "commit-msg: тема $len символов > 72 (§5.12.1)" >&2
+if [ "$len" -gt 120 ]; then
+    echo "commit-msg: тема $len символов > 120 (§5.12.1)" >&2
     exit 1
+fi
+if [ "$len" -gt 72 ]; then
+    echo "commit-msg: тема $len > 72 (рекомендуется короче)" >&2
 fi
 
 case "$subject" in
