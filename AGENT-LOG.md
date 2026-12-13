@@ -560,3 +560,17 @@
  * ЗАВЕДЕНО: AR-0024..0028; кандидаты PR-J1..J5 — на решение владельца.
  * ОБНОВЛЕНО: COMPARISON §4.5/§6.1/§8.1, PLAN, STATE, TODO,
   DOCS-INVENTORY, research/README.
+
+## 2026-12-13 [Вс] (модель AI-ассистент, pi) <AI/pi>
+
+ * ДОБАВЛЕНО (PR-02, MAT-01): `tools/trace.py` — матрица трассировки из
+  тегов `spec:`/`origin:` (`doc/ai/index/TRACE.txt`), цели `make trace` и
+  `make trace-check`; `trace-check` входит в `make check`, расхождение —
+  FAIL. Освобождение `MAT-01` снято.
+ * ОБНОВЛЕНО: §4.6 — матрица генерируется и проверяется гейтом; PR-02 в
+  портфеле — с матрицей и `trace-check`.
+ * ГИГИЕНА: пилот A `AGENTS.md` 861 → 498 (`TOOLS.md`,
+  `doc/ai/README.md`, `doc/ai/quality/CHECKLISTS.md`), пилот B 711 → 471
+  (`TOOLS.md`); `AGENTS-01` снят в обоих.
+ * СОСТОЯНИЕ: ai-rnd 29/30 (96%), пилот A 31/32 (96%), пилот B 31/32 (96%),
+  пилот C 29/32 (90%) — все **L5**.

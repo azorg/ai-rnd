@@ -1,0 +1,7 @@
+ai-rnd - матрица трассировки (сгенерировано tools/trace.py; DO NOT EDIT)
+
+Требование | Тест | Происхождение
+-----------|-----|--------------
+REQ-SELF-008 | tools/test_journal2md.py:test_header_names_legacy | bugs/0003
+REQ-SELF-008 | tools/test_txt2md.py:test_rfc_notes_protected | bugs/0002
+REQ-SELF-011 | tools/test_md2txt.py:test_heading_advances | bugs/0002

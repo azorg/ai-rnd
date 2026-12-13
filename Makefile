@@ -9,7 +9,7 @@ hooks: ## git-хуки комплекта: commit-msg (§5.12.1) и размер
 	@git config core.hooksPath templates/githooks
 	@echo "hooks: core.hooksPath=templates/githooks"
 
-check: links skills docs doc-metrics tools-check readme-check ## синтаксис скриптов + файлы + ссылки + скилы + документы + README пакетов
+check: links skills docs doc-metrics trace-check tools-check readme-check ## синтаксис скриптов + файлы + ссылки + скилы + документы + README пакетов
 	@for f in tools/*.sh templates/scripts/*.sh templates/githooks/*; do bash -n "$$f" && echo "ok: $$f"; done
 	@for f in README.md AGENTS.md REGULATION.md COMPARISON.md \
 	          playbooks/A-legacy-to-ai.md playbooks/B-improve-existing.md playbooks/C-greenfield.md \
@@ -17,7 +17,7 @@ check: links skills docs doc-metrics tools-check readme-check ## синтакс�
 	          templates/AGENTS.md templates/CODING-STANDARD.md templates/SPEC.md \
 	          templates/IDEA.md templates/scripts/build-docs.sh \
 	          tools/doc-metrics.py tools/txt2md.py tools/md2txt.py \
-	          tools/journal2md.py \
+	          tools/journal2md.py tools/trace.py \
 	          templates/tracker-export.md templates/loop-prompt.md templates/qa-report.md \
 	          patterns/agent-loop.md patterns/adoption.md \
 	          agents/coord.sh templates/agents/README.md \
@@ -47,10 +47,17 @@ doc-export: ## экспорт рабочих документов в треке�
 doc-metrics: ## метрики документов: токены на 100 слов, ширина строк/ячеек (храповик)
 	@python3 tools/doc-metrics.py --baseline=doc/ai/quality/DOC-WIDTH.tsv .
 
+trace: ## перегенерировать матрицу трассировки (doc/ai/index/TRACE.txt)
+	@python3 tools/trace.py --write
+
+trace-check: ## гейт: матрица трассировки соответствует тегам spec:/origin:
+	@python3 tools/trace.py
+
 tools-check: ## регрессионные тесты инструментов
 	@python3 tools/test_md2txt.py
 	@python3 tools/test_txt2md.py
 	@python3 tools/test_journal2md.py
+	@python3 tools/trace.py --write >/dev/null
 	@bash templates/scripts/check-external.sh --self-test
 	@if command -v go >/dev/null 2>&1; then \
 		( cd tools/godocmd && go vet ./... && go test ./... ); \

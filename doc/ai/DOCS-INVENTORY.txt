@@ -15,6 +15,8 @@ WORK | doc/ai/research/0002.godoc-to-md.md | ВЫПОЛНЕНО | владеле
 WORK | doc/ai/plans/0003.plan-godocmd.md | ВЫПОЛНЕНО | владелец | сессия
 DERIVED | tools/godocmd/ | действует | владелец | make tools-check
 DERIVED | tools/godocmd/README.md | действует | владелец | make readme-check
+DERIVED | tools/trace.py | действует | владелец | make trace-check
+DERIVED | doc/ai/index/TRACE.txt | генерируется | владелец | make trace-check
 DERIVED | tools/readme-txt.sh | действует | владелец | make readme-check
 NORM | templates/godocmd.conf | действует | владелец | make readme-check
 DERIVED | tools/research/0002-godoc-md/ | действует | владелец | по требованию
