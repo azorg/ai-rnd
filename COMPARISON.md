@@ -305,7 +305,7 @@ AGENTS.md: «правила есть, но агент их не выполняе
 
 | Источник | Что даёт | Как использован |
 |---|---|---|
-| SemVer | смысл версий | §5.9.1: SemVer 2.0.0, `+githash` |
+| SemVer | смысл версий | §5.9.1: `X.Y.Z` — SemVer, своя — иная |
 | Conventional Commits | префиксы коммитов | §5.12.1 (`feat/fix/docs/…`) |
 | Conventional Branch | имена веток `<type>/<desc>` | §5.12.1: `<тип>/<NNNN>-<slug>` |
 | Git Flow (Driessen, 2010) | develop/release/hotfix, долгие ветки | вариант для поддержки релизов |
