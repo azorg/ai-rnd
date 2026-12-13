@@ -109,7 +109,7 @@ if any_file AGENTS.md; then
     agents_pts=1
     alines=$(lines AGENTS.md)
     if [ "$alines" -le 500 ]; then agents_pts=$((agents_pts + 1));
-    else p2 "AGENTS-01|AGENTS.md разрастается ($alines строк > 500): сократить, вынести в SPEC/ссылки"; fi
+    else p2 "AGENTS-01|AGENTS.md разрастается ($alines строк > 500): вынести окружение в TOOLS.md, правила — в SPEC/ссылки (§7.3, PR-03)"; fi
 else
     p0 "AGENTS-02|нет AGENTS.md — агенту не с чего начинать"
 fi
@@ -225,6 +225,41 @@ fi
 [ "$spec_tags" -eq 0 ] && p1 "TR-01|нет тегов 'spec:' — требования не связаны с тестами"
 [ "$orig_tags" -eq 0 ] && p2 "TR-02|нет тегов 'origin:' — регресс не связан с происхождением"
 add "$tr_pts" 2 "Трассировка" "spec:$spec_tags файл(ов), origin:$orig_tags"
+
+# 7a. Фантомные ссылки spec: (PR-02, §4.6) — балл не меняется.
+# Ссылка на ID, которого нет ни в одном документе SPEC, — ошибка гейта.
+if command -v python3 >/dev/null 2>&1; then
+    phantom=$(python3 - <<'PY' 2>/dev/null
+import glob, os, re
+IDRE = re.compile(r'^(REQ|INV|AC|FEAT)-[A-Z0-9]+-[0-9]+$')
+IDSCAN = re.compile(r'\b(REQ|INV|AC|FEAT)-[A-Z0-9]+-[0-9]+\b')
+defined = set()
+for d in ('doc/SPEC', 'SPEC'):
+    for p in glob.glob(d + '/*.md') + glob.glob(d + '/*.txt'):
+        defined |= {m.group(0) for m in IDSCAN.finditer(
+            open(p, encoding='utf-8', errors='replace').read())}
+if defined:
+    refs = set()
+    files = glob.glob('**/*_test.go', recursive=True) + \
+        glob.glob('**/*.sh', recursive=True)
+    for p in files:
+        if '/vendor/' in p or '/node_modules/' in p:
+            continue
+        for line in open(p, encoding='utf-8', errors='replace'):
+            m = re.search(r'(?://|#)\s*spec:\s*(.+)$', line)
+            if not m:
+                continue
+            for tok in re.split(r'[,\s]+', m.group(1)):
+                tok = tok.strip('`"\'().;:')
+                if IDRE.match(tok):
+                    refs.add(tok)
+    missing = sorted(refs - defined)
+    if missing:
+        print(' '.join(missing[:5]))
+PY
+)
+    [ -n "$phantom" ] && p1 "TR-03|ссылки spec: на несуществующие ID: $phantom — фантомная ссылка (§4.6, PR-02)"
+fi
 
 # 8. Матрица ----------------------------------------------------------------
 matrix_pts=0

@@ -11,6 +11,7 @@
 | [`iso-gost.md`](iso-gost.md) | нужна управляемая разработка «по ISO/ГОСТ» без сертификации | карта соответствия, записи, аудит, обзор |
 | [`risk-capa.md`](risk-capa.md) | риск, инцидент, повторяющийся дефект, аудит | реестр рисков, CAPA, уроки |
 | [`testing.md`](testing.md) | тесты, автоматизация, Android/UI, повторяющиеся дефекты | тесты/гейты/матрица, протокол ручного |
+| [`adoption.md`](adoption.md) | перенос практики в проект | портфель `PR-NN`, план |
 
 Правила:
 
@@ -25,6 +26,12 @@
 Шаблоны: `templates/change-request.md`, `templates/adr.md`,
 `templates/risk.md`, `templates/capa.md`, `templates/baseline.md`.
 Чек-листы: `checklists/architecture-change.md`, `checklists/spec-review.md`.
+
+## Портфель практик
+
+[`adoption.md`](adoption.md) — решение «переносить/не переносить»
+становится проверяемым: реестр `PR-NN`, процедура «код → практика →
+план», что не берём (§12.8).
 
 ## Цикл агента
 

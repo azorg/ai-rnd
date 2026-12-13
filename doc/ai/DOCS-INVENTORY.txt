@@ -67,6 +67,8 @@ NORM | playbooks/ | действует | владелец | CR
 NORM | playbooks/D-txt-to-md.md | действует | владелец | ревью
 NORM | playbooks/E-changelog-migration.md | действует | владелец | ревью
 NORM | playbooks/E-changelog-migration.md | действует | владелец | по требованию
+NORM | patterns/adoption.md | действует | владелец | CR
+NORM | templates/TOOLS.md | действует | владелец | ревью
 NORM | patterns/ | действует | владелец | CR
 NORM | templates/ | действует | владелец | CR
 NORM | checklists/ | действует | владелец | CR

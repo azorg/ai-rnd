@@ -2,6 +2,8 @@
 
 ## Сейчас
 
+- 0.0.2 DRAFT: портфель практик `PR-NN` (`patterns/adoption.md`), триада
+  инварианта, слой `TOOLS.md`, детектор фантомных `spec:` (`TR-03`).
 - 0.0.2 DRAFT: самоприменение (doc/SPEC, TODO/PLAN, doc/ai, история).
 - Пилоты: cterm, xlog, cdialog; уроки → регламент.
 
