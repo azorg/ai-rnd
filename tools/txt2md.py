@@ -307,6 +307,23 @@ def convert(text, conservative=True):
     return "\n".join(clean) + "\n"
 
 
+def layout_sensitive(text):
+    """Похоже ли, что смысл документа в точной вёрстке (ASCII-схемы,
+    выровненные колонки)? Тогда Markdown-конвертация вредна: абзацы
+    схлопывают пробелы и рисунок рассыпается."""
+    lines = [l for l in text.splitlines() if l.strip()]
+    if not lines:
+        return False, 0.0
+    art = 0
+    for l in lines:
+        s = l.rstrip()
+        if re.search(r"(\S\s{2,}\S)", s) or re.search(r"[|+][-=]{1,}", s) \
+                or len(s) - len(l.strip()) >= 8:
+            art += 1
+    share = art / len(lines)
+    return share >= 0.3, round(share, 2)
+
+
 def verify(src_text, md_text):
     """Конвертация не должна терять слова: норма — missing == 0.
     `extra` — слова, добавленные разметкой (разделители, заголовки
@@ -324,9 +341,17 @@ def main():
     ap.add_argument("--in-place", action="store_true",
                     help="переименовать .txt → .md и записать (git mv делает playbook D)")
     ap.add_argument("--verify", action="store_true")
+    ap.add_argument("--force", action="store_true",
+                    help="разрешить обработку исторических/архивных файлов")
     a = ap.parse_args()
     rc = 0
     for path in a.files:
+        if not a.force and re.search(r"\bdoc/(history|legacy)/", path):
+            print(f"skip: {path} — исторический документ не конвертируется "
+                  f"(REGULATION §4.10; --force для осознанного обхода)",
+                  file=sys.stderr)
+            rc = 1
+            continue
         src = open(path, encoding="utf-8").read()
         md = convert(src)
         if a.verify:
@@ -334,6 +359,11 @@ def main():
             print(f"{'OK  ' if ok else 'WARN'} {path}: words_eq={ok} "
                   f"missing={miss} extra={extra}")
             rc |= 0 if ok else 1
+            risky, share = layout_sensitive(src)
+            if risky:
+                print(f"WARN {path}: вёрстка значима ({share:.0%} строк "
+                      f"выровнены) — не конвертировать: документ-схема "
+                      f"остаётся TXT (playbook D §3)", file=sys.stderr)
         if a.in_place:
             dst = path[:-4] + ".md" if path.endswith(".txt") else path
             open(dst, "w", encoding="utf-8").write(md)
