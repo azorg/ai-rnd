@@ -182,6 +182,31 @@ if [ "$hasS" -eq 0 ] && [ -n "$(scan_l 'СЗИ|ФСТЭК|сертификац' 
 fi
 add "$app_pts" 2 "Приложения SPEC" "$apps файл(ов)$([ "$hasR" -eq 1 ] && echo ", R есть")$([ "$hasS" -eq 1 ] && echo ", S есть")"
 
+# 4a. Процессные разделы SPEC (роли/изменения/дефекты/аудит) ---------------
+# Эвристика: ядро по ГОСТ 19.201/34.602 обязано содержать не только
+# требования, но и порядок работы. Ищем маркеры в SPEC и приложениях.
+proc_scope=""
+[ -n "$SPEC" ] && proc_scope="$SPEC"
+if [ -n "$appdir" ]; then
+    while IFS= read -r _f; do proc_scope="$proc_scope $_f"; done \
+        < <(find "$appdir" -maxdepth 1 -type f \
+            \( -name '*.md' -o -name '*.txt' \) 2>/dev/null)
+fi
+proc_missing=""
+check_proc() { # label pattern
+    if [ -z "$(grep -El "$2" $proc_scope 2>/dev/null | head -n1)" ]; then
+        proc_missing="$proc_missing $1"
+    fi
+}
+if [ -n "$proc_scope" ]; then
+    check_proc "роли" 'REQ-ROLE|RACI|ответственност'
+    check_proc "изменения" 'REQ-CHG|CR-|изменени'
+    check_proc "дефекты" 'REQ-DEF|BUG-|дефект'
+    check_proc "аудит" 'REQ-AUD|AUD-|аудит'
+    [ -n "$proc_missing" ] && p1 \
+        "PROC-01|в SPEC нет процессных разделов:$proc_missing (роли, изменения, дефекты, аудит — REGULATION §2.3)"
+fi
+
 # 5. Подпроекты и наследование ---------------------------------------------
 subs=$(find . -mindepth 2 -maxdepth 3 \( -name 'SPEC.txt' -o -name 'SPEC.md' \) 2>/dev/null \
        | grep -vE '^./\.git/|^./doc/|/templates?/|/testdata/|/examples?/|/fixtures?/|/pkg/|/internal/|/cmd/|/tools/' | wc -l | tr -d ' ')

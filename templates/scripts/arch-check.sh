@@ -7,7 +7,10 @@
 # Нет файла правил или go.mod — SKIP (границы не объявлены/не Go-проект).
 set -uo pipefail
 SELF=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
-ROOT=$SELF; [ "$(basename "$SELF")" = scripts ] && ROOT=$(dirname "$SELF")
+ROOT=$SELF
+while [ "$ROOT" != "/" ] && [ ! -d "$ROOT/.git" ] && [ ! -f "$ROOT/VERSION.txt" ]; do
+    ROOT=$(dirname "$ROOT")
+done
 cd "$ROOT" || exit 2
 RULES=${ARCH_RULES:-doc/ai/quality/ARCH-RULES.tsv}
 [ -f "$RULES" ] || { echo "arch: skip (нет $RULES)"; exit 0; }

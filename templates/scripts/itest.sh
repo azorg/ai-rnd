@@ -8,7 +8,10 @@
 # дата = FAIL (список не амнистия). Нет набора — SKIP.
 set -uo pipefail
 SELF=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
-ROOT=$SELF; [ "$(basename "$SELF")" = scripts ] && ROOT=$(dirname "$SELF")
+ROOT=$SELF
+while [ "$ROOT" != "/" ] && [ ! -d "$ROOT/.git" ] && [ ! -f "$ROOT/VERSION.txt" ]; do
+    ROOT=$(dirname "$ROOT")
+done
 cd "$ROOT" || exit 2
 SUITE=${1:-${SUITE:-smoke}}
 KNOWN=${KNOWN_FAILURES:-doc/ai/quality/KNOWN-FAILURES.tsv}

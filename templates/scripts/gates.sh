@@ -7,7 +7,10 @@
 set -uo pipefail
 LEVEL=${1:-full}
 SELF=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
-ROOT=$SELF; [ "$(basename "$SELF")" = scripts ] && ROOT=$(dirname "$SELF")
+ROOT=$SELF
+while [ "$ROOT" != "/" ] && [ ! -d "$ROOT/.git" ] && [ ! -f "$ROOT/VERSION.txt" ]; do
+    ROOT=$(dirname "$ROOT")
+done
 cd "$ROOT" || exit 2
 HIST=${GATES_HISTORY:-doc/ai/quality/GATES-TIME.tsv}
 mkdir -p "$(dirname "$HIST")"

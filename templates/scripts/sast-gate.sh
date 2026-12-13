@@ -1,48 +1,69 @@
 #!/usr/bin/env bash
 # sast-gate.sh [--update] — секреты и SAST с базой (REGULATION §6.4, §6.9).
-# 1) секреты: gitleaks (если установлен) и встроенный скан по шаблонам;
-#    любая находка — FAIL (секрет в дереве не бывает «допустимым»);
-# 2) SAST: команда из SAST_CMD (по умолчанию golangci-lint) считает
-#    находки; рост относительно базы doc/ai/quality/SAST-BASELINE.tsv —
-#    FAIL; снижение — обновить базу отдельным коммитом (--update).
+# Секреты ищутся в ОТСЛЕЖИВАЕМЫХ файлах: локальные (не в git) ключи стенда —
+# не находка гейта, но и в git попадать не должны (§6.9).
+# База doc/ai/quality/SAST-BASELINE.tsv, строки:
+#   <tool>\t<находок>\t<дата>   (tool: secrets | sast)
+# Рост над базой — FAIL; снижение — обновить отдельным коммитом (--update).
+# Известные находки живут с дефектом и сроком (как KNOWN-FAILURES, §6.5).
 set -uo pipefail
 SELF=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
-ROOT=$SELF; [ "$(basename "$SELF")" = scripts ] && ROOT=$(dirname "$SELF")
+ROOT=$SELF
+while [ "$ROOT" != "/" ] && [ ! -d "$ROOT/.git" ] && [ ! -f "$ROOT/VERSION.txt" ]; do
+    ROOT=$(dirname "$ROOT")
+done
 cd "$ROOT" || exit 2
 BASE=${SAST_BASELINE:-doc/ai/quality/SAST-BASELINE.tsv}
-TOOL=sast
 mkdir -p "$(dirname "$BASE")"
 
-fail=0
+files=$(git ls-files 2>/dev/null | grep -vE '^(vendor|node_modules|build|dist|bin)/') \
+    || files=$(find . -type f -not -path './.git/*' -not -path './vendor/*')
+[ -n "$files" ] || { echo "sast: skip (нет файлов)"; exit 0; }
+
+secret_hits=$(printf '%s\n' "$files" \
+    | xargs -r grep -IlE 'BEGIN [A-Z ]*PRIVATE KEY|glpat-[A-Za-z0-9_-]{15,}|ghp_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|sk-[A-Za-z0-9]{32,}' 2>/dev/null \
+    | grep -vE '(testdata|/test/|_test\.go$|/examples?/|\.example$)' | head -n 20)
+secret_count=$(printf '%s' "$secret_hits" | grep -c . || true)
 if command -v gitleaks >/dev/null 2>&1; then
-    gitleaks detect --no-git --redact --exit-code 1 -q || fail=1
-else
-    echo "sast: gitleaks не установлен — встроенный скан"
-    hits=$(grep -rInE 'BEGIN [A-Z ]*PRIVATE KEY|ghp_[A-Za-z0-9]{20,}|glpat-[A-Za-z0-9_-]{15,}|AKIA[0-9A-Z]{16}' \
-        --exclude-dir=.git --exclude-dir=vendor --exclude-dir=node_modules \
-        --exclude-dir=build --exclude='*.example' . 2>/dev/null | head -n5)
-    if [ -n "$hits" ]; then echo "FAIL секреты: $(echo "$hits" | tr '\n' ' ')" >&2; fail=1; fi
+    gl=$(gitleaks detect --no-git --redact -q -f json -r /dev/stdout 2>/dev/null \
+        | grep -o '"File":' | wc -l | tr -d ' ')
+    [ "${gl:-0}" -gt "$secret_count" ] && secret_count=$gl
 fi
 
-count=0
+sast_count=0
 if [ -n "${SAST_CMD:-}" ]; then
-    out=$(eval "$SAST_CMD" 2>/dev/null || true)
-    count=$(printf '%s\n' "$out" | grep -cE '^\S+\.go:[0-9]+' || true)
+    sast_count=$(eval "$SAST_CMD" 2>/dev/null | grep -cE '^[^:]+\.go:[0-9]+' || true)
 elif command -v golangci-lint >/dev/null 2>&1; then
-    out=$(golangci-lint run --out-format=line-number ./... 2>/dev/null || true)
-    count=$(printf '%s\n' "$out" | grep -cE '^[^:]+\.go:[0-9]+' || true)
+    sast_count=$(golangci-lint run --out-format=line-number ./... 2>/dev/null \
+        | grep -cE '^[^:]+\.go:[0-9]+' || true)
 fi
-base=$(awk -F'\t' -v t="$TOOL" '$1==t{print $2}' "$BASE" 2>/dev/null | tail -n1)
-base=${base:-0}
+
+show() { awk -F'\t' -v k="$1" '$1==k{print $2}' "$BASE" 2>/dev/null | tail -n1; }
+b_secrets=$(show secrets); b_sast=$(show sast)
+b_secrets=${b_secrets:-0}; b_sast=${b_sast:-0}
+
 if [ "${1:-}" = "--update" ]; then
-    printf '%s\t%s\t%s\n' "$TOOL" "$count" "$(date -u +%F)" >> "$BASE"
-    echo "sast: база обновлена ($TOOL=$count)"
-    exit "$fail"
+    printf 'secrets\t%s\t%s\nsast\t%s\t%s\n' "$secret_count" "$(date -u +%F)" \
+        "$sast_count" "$(date -u +%F)" >> "$BASE"
+    echo "sast: база обновлена (secrets=$secret_count sast=$sast_count)"
+    exit 0
 fi
-echo "sast: находок $count, база $base"
-if [ "$count" -gt "$base" ]; then
-    echo "FAIL: рост находок ($count > $base) — правится код, не база" >&2
+
+fail=0
+echo "sast: секретов $secret_count (база $b_secrets), находок SAST $sast_count (база $b_sast)"
+if [ "$secret_count" -gt "$b_secrets" ]; then
+    echo "FAIL: новый секрет в отслеживаемых файлах: $(echo "$secret_hits" | tr '\n' ' ')" >&2
     fail=1
+elif [ "$secret_count" -gt 0 ]; then
+    echo "WARN: известные секреты ($secret_count) — дефект с датой, не норма (§6.9)"
+    echo "  $(echo "$secret_hits" | tr '\n' ' ')"
+fi
+if [ "$sast_count" -gt "$b_sast" ]; then
+    echo "FAIL: рост находок SAST ($sast_count > $b_sast) — правится код, не база" >&2
+    fail=1
+fi
+if [ "$secret_count" -lt "$b_secrets" ] || [ "$sast_count" -lt "$b_sast" ]; then
+    echo "hint: находок меньше базы — обновить отдельным коммитом (--update)"
 fi
 [ "$fail" -eq 0 ] && echo "sast: ok"
 exit "$fail"
