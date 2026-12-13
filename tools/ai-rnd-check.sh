@@ -242,11 +242,11 @@ add "$contract_pts" 1 "Контракты" "$([ "$contract_pts" -eq 1 ] && echo 
 # 7. Трассировка ------------------------------------------------------------
 tr_pts=0
 if [ "$USE_GIT" -eq 1 ]; then
-    spec_tags=$(git grep -l -E '(//|#) *spec:' -- '*_test.go' '*.sh' 2>/dev/null | wc -l | tr -d ' ')
-    orig_tags=$(git grep -l -E '(//|#) *origin:' -- '*_test.go' '*.sh' 2>/dev/null | wc -l | tr -d ' ')
+    spec_tags=$(git grep -l -E '(//|#) *spec:' -- '*_test.go' '*_test.py' '*.sh' 2>/dev/null | wc -l | tr -d ' ')
+    orig_tags=$(git grep -l -E '(//|#) *origin:' -- '*_test.go' '*_test.py' '*.sh' 2>/dev/null | wc -l | tr -d ' ')
 else
-    spec_tags=$(grep -rIl "${EXCLUDES[@]}" -E '(//|#) *spec:' --include='*_test.go' --include='*.sh' . 2>/dev/null | wc -l | tr -d ' ')
-    orig_tags=$(grep -rIl "${EXCLUDES[@]}" -E '(//|#) *origin:' --include='*_test.go' --include='*.sh' . 2>/dev/null | wc -l | tr -d ' ')
+    spec_tags=$(grep -rIl "${EXCLUDES[@]}" -E '(//|#) *spec:' --include='*_test.go' --include='*_test.py' --include='*.sh' . 2>/dev/null | wc -l | tr -d ' ')
+    orig_tags=$(grep -rIl "${EXCLUDES[@]}" -E '(//|#) *origin:' --include='*_test.go' --include='*_test.py' --include='*.sh' . 2>/dev/null | wc -l | tr -d ' ')
 fi
 [ "$spec_tags" -gt 0 ] && tr_pts=$((tr_pts + 1))
 [ "$orig_tags" -gt 0 ] && tr_pts=$((tr_pts + 1))
