@@ -1,0 +1,41 @@
+# CI = те же цели, что локально (REGULATION §6.3): второго набора правил нет,
+# CI может быть только строже. Замените image/переменные на свои.
+stages: [static, unit, protocol, gate]
+
+variables:
+  GOFLAGS: "-mod=readonly"
+
+g0-static:
+  stage: static
+  image: golang:1.27
+  script:
+    - make fmt-check vet lint
+  rules:
+    - if: $CI_PIPELINE_SOURCE != "schedule"
+
+g1-unit:
+  stage: unit
+  image: golang:1.27
+  script:
+    - make test
+    - make arch-check
+
+g2-protocol:
+  stage: protocol
+  image: golang:1.27
+  script:
+    - make itest
+  allow_failure: false
+  rules:
+    - if: $CI_PIPELINE_SOURCE != "schedule"
+
+g3-gate:
+  stage: gate
+  image: golang:1.27
+  script:
+    - make gates
+    - make sast-gate
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "schedule"
+      when: never
+    - when: on_success

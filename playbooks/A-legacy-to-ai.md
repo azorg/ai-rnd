@@ -204,6 +204,10 @@ IDEA пишет **человек**, агент задаёт вопросы и о
    (не копия чужого). Шаблон:
    [`../templates/CODING-STANDARD.md`](../templates/CODING-STANDARD.md).
 4. `doc/ai/STATE.md` — снимок состояния.
+4a. Гейты и артефакты: скопировать скрипты из `templates/scripts/`
+   (`gates`, `arch-check`, `itest`, `sast-gate`, `quality-metrics`,
+   `checksums`), `templates/gitlab-ci.yml` и базы
+   `templates/doc/ai/quality/*.tsv` (§6.3–§6.5, §6.9, §10).
 5. `agents/` — обязательно (§7.6): `cp -r ../ai-rnd/templates/agents/* agents/`;
    `STATUS`/`coord.sh`/`locks/`/`README.md` + `.gitignore` (`chat.log`,
    локи не в git).

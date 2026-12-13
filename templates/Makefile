@@ -18,7 +18,7 @@ LDFLAGS   := -X $(MODULE)/version.Version=$(VERSION) \
 # Комплект ai-rnd: генераторы README пакетов (REGULATION §2.8).
 AI_RND    ?= $(HOME)/work/ai-rnd
 
-.PHONY: help check gates test build fmt-check fmt simplify vet lint test-race index index-check docs hooks clean readme readme-check check-external
+.PHONY: help check gates gates-fast gates-full gates-night test build fmt-check fmt simplify vet lint test-race index index-check docs hooks clean readme readme-check check-external arch-check itest sast-gate sast-update metrics checksums
 
 help: ## эта справка
 	@grep -E '^[a-z0-9_-]+:.*##' $(MAKEFILE_LIST) | sed 's/:.*##/\t/' | column -t -s "$$(printf '\t')"
@@ -26,8 +26,40 @@ help: ## эта справка
 check: fmt-check vet lint test index-check readme-check ## L0+L1, без записи
 	@echo "check: ok ($(PROJECT) $(VERSION))"
 
-gates: check ## полный локальный гейт (добавить L2/e2e)
+gates: check ## полный локальный гейт (быстрый; см. gates-full/night)
 	@echo "gates: ok"
+
+# Уровни гейта (REGULATION §6.3): состав целей один, время разное.
+gates-fast: ## секунды: формат, статика, unit
+	@bash scripts/gates.sh fast
+
+gates-full: ## минуты: статика + race + интеграция + SAST + границы
+	@bash scripts/gates.sh full
+
+gates-night: ## часы: полный набор, fuzz/mutation/нагрузка
+	@bash scripts/gates.sh night
+
+# Архитектурные границы (REGULATION §6.2): правила в ARCH-RULES.tsv.
+arch-check: ## гейт архитектурных границ
+	@bash scripts/arch-check.sh
+
+# Интеграционные наборы (REGULATION §6.5): tests/itest/<suite>.sh
+itest: ## интеграционный набор (SUITE=smoke)
+	@bash scripts/itest.sh $(or $(SUITE),smoke)
+
+# Секреты и SAST (REGULATION §6.4, §6.9): база в doc/ai/quality.
+sast-gate: ## скан секретов + SAST против базы
+	@bash scripts/sast-gate.sh
+
+sast-update: ## осознанно обновить базу SAST (отдельный коммит)
+	@bash scripts/sast-gate.sh --update
+
+# Метрики и артефакты (REGULATION §10, §5.9).
+metrics: ## дописать строку метрик в историю
+	@bash scripts/quality-metrics.sh
+
+checksums: ## суммы и подпись артефактов dist/
+	@bash scripts/checksums.sh sign $(or $(DIST),dist)
 
 test: ## unit-тесты + гейт реестра внешних модулей
 	@$(GO) test ./...

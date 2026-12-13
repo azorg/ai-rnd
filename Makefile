@@ -16,6 +16,11 @@ check: links skills docs doc-metrics tools-check readme-check ## синтакс�
 	          templates/tracker-export.md templates/loop-prompt.md templates/qa-report.md \
 	          patterns/agent-loop.md patterns/adoption.md \
 	          agents/coord.sh templates/agents/README.md \
+	          templates/scripts/gates.sh templates/scripts/arch-check.sh \
+	          templates/scripts/itest.sh templates/scripts/sast-gate.sh \
+	          templates/scripts/quality-metrics.sh templates/scripts/checksums.sh \
+	          templates/gitlab-ci.yml templates/acceptance.md \
+	          templates/load-report.md \
 	          templates/TOOLS.md checklists/agent-loop.md \
 	          doc/ai/quality/DOC-WIDTH.tsv; do \
 		[ -s "$$f" ] || { echo "missing: $$f" >&2; exit 1; }; done; echo "ok: files"

@@ -318,6 +318,13 @@ if [ -n "$(find . -maxdepth 4 \( -iname '*baseline*' -o -iname '*ratchet*' \) -n
    || [ -n "$(scan_l 'храповик|ratchet' doc 2>/dev/null | head -n1)" ]; then ratchet=1; else p2 "RAT-01|нет baselines/храповиков (покрытие, SAST, флаки)"; fi
 add "$ratchet" 1 "Храповики" "$([ "$ratchet" -eq 1 ] && echo "есть" || echo "нет")"
 
+# 13a. История метрик (REGULATION §10, PR-20) — балл не меняется.
+if [ -d doc/ai ] && [ -f go.mod ]; then
+    if [ -z "$(find . -maxdepth 4 -name 'METRICS-HISTORY*' -not -path './.git/*' 2>/dev/null | head -n1)" ]; then
+        p2 "MET-01|нет истории метрик (METRICS-HISTORY) — тренд не виден (§10, PR-20)"
+    fi
+fi
+
 # 14. Документы ------------------------------------------------------------
 doc_pts=0
 if [ -n "$(find . -maxdepth 4 \( -name 'build-docs.sh' -o -name 'release-docs.tsv' -o -name 'build-manual.sh' \) -not -path './.git/*' 2>/dev/null | head -n1)" ] \
@@ -380,6 +387,13 @@ if [ -z "$leaks" ]; then sec_pts=1; else
     p1 "SEC-01|похоже на секреты (проверить вручную): $(echo "$leaks" | tr '\n' ' ')"
 fi
 add "$sec_pts" 1 "Секреты" "$([ "$sec_pts" -eq 1 ] && echo "чисто" || echo "ЕСТЬ НАХОДКИ")"
+
+# 17a. Гейт секретов/SAST (REGULATION §6.4, §6.9, PR-19) — балл не меняется.
+if [ -f go.mod ]; then
+    if ! has_target sast && ! has_target sast-gate && ! has_target sast-secret; then
+        p2 "SEC-02|нет цели sast/sast-gate — секреты и SAST не в гейте (§6.9, PR-19)"
+    fi
+fi
 
 # 18. Версия ---------------------------------------------------------------
 v_pts=0
@@ -448,6 +462,11 @@ rfc_md=$(find . -not -path './.git/*' -not -path './doc/history/*' \
 if [ -n "$rfc_md" ]; then
     p2 "FMT-03|RFC-стиль переведён в Markdown: $(echo "$rfc_md" | tr '\n' ' ')— вернуть TXT (§4.10)"
 fi
+# 21a. Служебные маркеры в документах (REGULATION §2, PR-16).
+# Маркеры `File:`/`EOF` допустимы в исходниках, но не в тексте документов.
+markers=$(scan_l '^EOF$' 2>/dev/null | grep -E '\.(md|txt)$' | head -n3)
+[ -n "$markers" ] && p2 "DOC-02|«хвост» EOF в документах: $(echo "$markers" | tr '\n' ' ')— §2, PR-16"
+
 if command -v python3 >/dev/null 2>&1 && [ -f tools/doc-metrics.py ]; then
     if ! python3 tools/doc-metrics.py --baseline=doc/ai/quality/DOC-WIDTH.tsv . >/dev/null 2>&1; then
         p2 "FMT-02|ширины таблиц выросли относительно doc/ai/quality/DOC-WIDTH.tsv"
