@@ -34,7 +34,7 @@
    `doc/SPEC/A..U`.
 3. `doc/ai/STATE.md` — что открыто, где стенды, что не работает.
 4. `doc/ai/index/` (карта) или поиск `<index-tool>`.
-5. `doc/ai/plans/PLANS-STATUS.md`, открытые `bugs/audit/debt`,
+5. `doc/ai/plans/README.md`, открытые `bugs/audit/debt`,
    `quality/DECISIONS.md`.
 6. Последние записи `AGENT-LOG.md` (корень и затронутые пакеты).
 
@@ -169,7 +169,7 @@ run ./...` (`REGULATION` §6.13, скил `go-lint`).
 - [ ] `doc/ai` отчёт/план, «Пакеты», «Остаток».
 - [ ] `AGENT-LOG.md` (корень + каждый затронутый пакет);
       `CHANGELOG.md`/`ChangeLog` не тронуты без указания.
-- [ ] `STATE`/`TODO`/`PLANS-STATUS` актуальны.
+- [ ] `STATE`/`TODO`/реестр планов актуальны.
 - [ ] Гейты и артефакты; храповики не ухудшены.
 - [ ] Секреты не попали в артефакты.
 - [ ] Сборка содержит `+<githash>` (если был build), `--version` проверен.

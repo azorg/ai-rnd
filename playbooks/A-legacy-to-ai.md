@@ -37,7 +37,7 @@
 
 ## A1. Инвентаризация (1–3 дня)
 
-Цель — факты, а не мнения. Заполнить `doc/ai/audit/0001.as-built-baseline.txt`.
+Цель — факты, а не мнения. Заполнить `doc/ai/audit/0001.as-built-baseline.md`.
 Команды — для Linux; на Windows — WSL/Git Bash, пути и GNU-утилиты проверить.
 
 ### A1.1. Код и сборка
@@ -193,9 +193,9 @@ IDEA пишет **человек**, агент задаёт вопросы и о
    ```bash
    mkdir -p doc/ai/{plans,bugs,audit,debt,research,adr,quality,qa,index}
    cp ../ai-rnd/templates/doc-ai-README.md doc/ai/README.md
-   cp ../ai-rnd/templates/bug.md doc/ai/bugs/0000.template.txt
-   cp ../ai-rnd/templates/plan.md doc/ai/plans/0000.template.txt
-   cp ../ai-rnd/templates/debt.md doc/ai/debt/0000.template.txt
+   cp ../ai-rnd/templates/bug.md doc/ai/bugs/0000.template.md
+   cp ../ai-rnd/templates/plan.md doc/ai/plans/0000.template.md
+   cp ../ai-rnd/templates/debt.md doc/ai/debt/0000.template.md
    ```
 2. `AGENTS.md` — из шаблона, **тонкий** (≤500 строк), с точными командами
    сборки/тестов и ссылками на SPEC. Шаблон:
@@ -231,7 +231,7 @@ IDEA пишет **человек**, агент задаёт вопросы и о
 3. **L2**: существующие интеграционные/e2e — подключить.
 4. **Один гейт** `make check` = L0+L1; позже `make gates` = +L2.
 5. Baseline: покрытие, время, число тестов, флаки — в
-   `doc/ai/quality/COVERAGE-BASELINE.txt` с датой/ревизией.
+   `doc/ai/quality/COVERAGE-BASELINE.md` с датой/ревизией.
 6. Храповики: «не хуже baseline», а не «идеальные цифры».
 
 **DoD A6:** `make check` зелёный (или явно перечислены известные
