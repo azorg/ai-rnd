@@ -78,6 +78,7 @@ NORM | playbooks/D-txt-to-md.md | действует | владелец | рев
 NORM | playbooks/E-changelog-migration.md | действует | владелец | ревью
 NORM | playbooks/E-changelog-migration.md | действует | владелец | по требованию
 WORK | doc/ai/bugs/0003.no-agent-coordination.md | ИСПРАВЛЕН | владелец | ревью
+WORK | doc/ai/research/0009.norms-usage-audit.md | ВЫПОЛНЕНО | владелец | сессия
 WORK | doc/ai/research/0008.harvest-more-pilots.md | ВЫПОЛНЕНО | владелец | сессия
 WORK | doc/ai/research/0007.harvest-pilots.md | ВЫПОЛНЕНО | владелец | сессия
 WORK | doc/ai/research/0005.borrowings-gap.md | ВЫПОЛНЕНО | владелец | сессия
