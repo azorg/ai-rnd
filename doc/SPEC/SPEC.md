@@ -67,9 +67,9 @@
   `X.Y.Z`, корпоративная `YYYY.i.b` или `MAJOR.MINOR.BUILD` (по умолчанию
   для этого комплекта: BUILD — по каждой принятой правке, MAJOR/MINOR —
   только по отдельному указанию владельца, §5.9.1); `VERSION.txt` —
-  версия с необязательным `-pre` (`-dev.N`/`-rc.N`), без `+`; каждая
-  сборка содержит `+<githash>`. `MAJOR.MINOR` — версия протокола; BUILD
-  не ломает контракты. REQUIREMENTS:
+  версия с необязательным корпоративным `-pre` (`-dev.N`/`-rc.N`),
+  без `+`; каждая сборка содержит `+<githash>`. `MAJOR.MINOR` — версия
+  протокола; BUILD и `-pre` контракты не ломают. REQUIREMENTS:
   REGULATION §5.9.1, `templates/SPEC.md` §8.5; Verification: `make check`
   + релизный гейт.
 - REQ-SELF-011 (MUST) Экспорт документа в трекер (JIRA и аналоги) —

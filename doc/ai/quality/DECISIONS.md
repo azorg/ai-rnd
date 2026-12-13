@@ -57,7 +57,8 @@
   build metadata `+<short-sha>`** (норматив, не опция; грязное дерево —
   `.dirty`); инъекция через `-ldflags -X`, без хардкода. `MAJOR.MINOR` —
   версия протокола; BUILD/предрелиз/build metadata контракты не ломают.
-  Требования:
+  Корпоративные суффиксы `-dev.N`/`-rc.N` приняты (не отраслевой
+  стандарт, но SemVer-совместимы). Требования:
   REGULATION §5.9.1, `templates/SPEC.md` §8.5, `REQ-SELF-010`,
   `templates/Makefile` (`build`).
 
