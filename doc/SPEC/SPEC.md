@@ -88,9 +88,10 @@
   есть шаблон `templates/SPEC-<буква>-<тема>.md`; нет шаблона —
   отклонение `D-*` с причиной и сроком.
   Verification: `make check` (файлы), `tools/ai-rnd-check.sh`.
-- REQ-SELF-014 (MUST) Git-поток (§5.12.1): Conventional Commits, тема-ветки
-  `<тип>/<NNNN>-<slug>`, merge `--no-ff`, rebase своей ветки до push.
-  Формат проверяет `commit-msg`; аудит — `GIT-01`/`GIT-02`.
+- REQ-SELF-014 (MUST) Git-поток (§5.12.1): формат коммита
+  Conventional Commits (тема ≤ 120, 72 рекомендуется); схема веток и
+  merge `--no-ff` — рекомендации, проект вправе объявить свои. Формат
+  проверяет `commit-msg`; аудит — `GIT-01`/`GIT-02`.
   Verification: `make hooks`, `tools/ai-rnd-check.sh`.
 
 ## 4. Приёмка

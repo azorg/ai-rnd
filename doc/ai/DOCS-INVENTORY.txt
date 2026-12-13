@@ -1,5 +1,6 @@
 NORM | doc/ai/bugs/0001.readme-spec-link.md | действует | владелец | docs-check
 WORK | doc/ai/research/0001.rfc-vs-md.md | ВЫПОЛНЕНО | владелец | сессия
+WORK | pilot/2026-12-13-пилот C-spec.md | ВЫПОЛНЕНО | владелец | сессия
 WORK | pilot/2026-12-13-norms-port.md | ВЫПОЛНЕНО | владелец | сессия
 WORK | pilot/2026-12-13-txt-migration.md | действует | владелец | сессия
 WORK | pilot/2026-12-13-godocmd.md | ВЫПОЛНЕНО | владелец | сессия

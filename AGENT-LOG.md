@@ -488,3 +488,16 @@
  * ДОБАВЛЕНО: `templates/doc/ai/quality/SAST-EXCEPTIONS.tsv`,
   `sast-gate.sh` читает исключения и печатает `EXC: путь — причина
   (D-*, до даты)`.
+
+## 2026-12-13 [Вс] (модель AI-ассистент, pi) <AI/pi>
+
+ * ВЫПОЛНЕНО (AR-0021, пилот C): корневой SPEC — `doc/SPEC/` (IDEA,
+  ядро 0.1 as-built, приложения I/N/R/S), наследование в `gui` и
+  `android`, `scripts/trace.sh` + `make trace|trace-check`, первые теги
+  `spec:`, `pkg/EXTERNAL.md`, `doc/ai/STATE.md`, обоснованные
+  освобождения, хук `commit-msg`; `AGENTS.md` 746 → 301 (окружение в
+  `TOOLS.md`, процедуры в `docs/ai/quality/CHECKLISTS.md`).
+ * РЕЗУЛЬТАТ: аудит пилот C 18/32 (L1) → 29/32 (L5); снят P0
+  `SPEC-02` и ещё семь находок. Отчёт: `pilot/2026-12-13-пилот C-spec.md`.
+ * ДАЛЬШЕ У ПРОЕКТА: приложения A–H/O/U, расширение `spec:`-тегов (O-6),
+  снимок контрактов как инструмент (CON-01).
