@@ -12,6 +12,7 @@ need = [
  'doc/ai/quality/DOC-WIDTH.tsv','playbooks/D-txt-to-md.md',
  'templates/tracker-export.md','pilot/2026-12-13-txt-migration.md',
  'patterns/agent-loop.md','templates/loop-prompt.md','checklists/agent-loop.md',
+ 'playbooks/F-audit-and-harvest.md','templates/audit-report.md','checklists/audit.md',
  'doc/ai/research/0003.agent-loop-failures.md','doc/ai/research/0004.pilot-a-borrowings.md',
  'templates/qa-report.md',
  'doc/ai/bugs/README.md','doc/ai/debt/TECH-DEBT.md',

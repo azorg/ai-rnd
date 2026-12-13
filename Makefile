@@ -18,6 +18,8 @@ check: links skills docs doc-metrics trace-check tools-check readme-check ## —Å–
 	@for f in README.md AGENTS.md REGULATION.md COMPARISON.md \
 	          playbooks/A-legacy-to-ai.md playbooks/B-improve-existing.md playbooks/C-greenfield.md \
 	          playbooks/D-txt-to-md.md playbooks/E-changelog-migration.md \
+	          playbooks/F-audit-and-harvest.md templates/audit-report.md \
+	          checklists/audit.md \
 	          templates/AGENTS.md templates/CODING-STANDARD.md templates/SPEC.md \
 	          templates/IDEA.md templates/scripts/build-docs.sh \
 	          tools/doc-metrics.py tools/txt2md.py tools/md2txt.py \

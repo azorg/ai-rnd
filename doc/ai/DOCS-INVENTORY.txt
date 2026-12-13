@@ -8,6 +8,9 @@ WORK | pilot/2026-12-13-godocmd.md | ВЫПОЛНЕНО | владелец | с�
 WORK | doc/ai/research/README.md | действует | владелец | сессия
 WORK | doc/ai/research/0003.agent-loop-failures.md | ВЫПОЛНЕНО | владелец | сессия
 WORK | doc/ai/research/0004.pilot-a-borrowings.md | ВЫПОЛНЕНО | владелец | сессия
+NORM | playbooks/F-audit-and-harvest.md | действует | владелец | ревью
+NORM | templates/audit-report.md | действует | владелец | ревью
+NORM | checklists/audit.md | действует | владелец | ревью
 NORM | templates/qa-report.md | действует | владелец | ревью
 NORM | patterns/agent-loop.md | действует | владелец | ревью
 NORM | templates/loop-prompt.md | действует | владелец | ревью
