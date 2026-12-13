@@ -29,6 +29,7 @@ check: links skills docs doc-metrics trace-check tools-check readme-check ## —Å–
 	          agents/coord.sh templates/agents/README.md \
 	          templates/scripts/gates.sh templates/scripts/arch-check.sh \
 	          templates/scripts/itest.sh templates/scripts/sast-gate.sh \
+	          templates/scripts/api-snapshot.sh templates/scripts/api-packages.txt \
 	          templates/scripts/quality-metrics.sh templates/scripts/checksums.sh \
 	          templates/gitlab-ci.yml templates/acceptance.md \
 	          templates/load-report.md \

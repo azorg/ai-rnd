@@ -20,7 +20,7 @@ case "$LEVEL" in
     fast)  BUDGET=${GATES_FAST_BUDGET:-120}
            TARGETS="fmt-check vet lint test" ;;
     full)  BUDGET=${GATES_FULL_BUDGET:-900}
-           TARGETS="check test-race arch-check itest sast-gate" ;;
+           TARGETS="check test-race arch-check itest sast-gate contracts-check" ;;
     night) BUDGET=${GATES_NIGHT_BUDGET:-10800}
            TARGETS="check gates-full fuzz mutation bench" ;;
     *) echo "usage: gates.sh [fast|full|night]" >&2; exit 2 ;;

@@ -18,7 +18,7 @@ LDFLAGS   := -X $(MODULE)/version.Version=$(VERSION) \
 # Комплект ai-rnd: генераторы README пакетов (REGULATION §2.8).
 AI_RND    ?= $(HOME)/work/ai-rnd
 
-.PHONY: help check gates gates-fast gates-full gates-night test build fmt-check fmt simplify vet lint test-race index index-check docs hooks clean readme readme-check check-external arch-check itest sast-gate sast-update metrics checksums
+.PHONY: help check gates gates-fast gates-full gates-night test build fmt-check fmt simplify vet lint test-race index index-check docs hooks clean readme readme-check check-external arch-check itest sast-gate sast-update contracts contracts-check metrics checksums
 
 help: ## эта справка
 	@grep -E '^[a-z0-9_-]+:.*##' $(MAKEFILE_LIST) | sed 's/:.*##/\t/' | column -t -s "$$(printf '\t')"
@@ -53,6 +53,13 @@ sast-gate: ## скан секретов + SAST против базы
 
 sast-update: ## осознанно обновить базу SAST (отдельный коммит)
 	@bash scripts/sast-gate.sh --update
+
+# Снимок контрактов (REGULATION §4.6): публичный API под гейтом.
+contracts:
+	@bash scripts/api-snapshot.sh --write
+
+contracts-check:
+	@bash scripts/api-snapshot.sh
 
 # Метрики и артефакты (REGULATION §10, §5.9).
 metrics: ## дописать строку метрик в историю
