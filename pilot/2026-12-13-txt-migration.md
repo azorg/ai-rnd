@@ -45,12 +45,37 @@
 | cterm | 15 SPEC + 65 `doc/ai` + TODO + agents/tasks + пакетные SPEC + harness/tools; журналы → `AGENT-LOG.md`/`CHANGELOG.md` | `make check`, `make test` — PASS |
 | xlog | 14 SPEC + `doc/ai` + TODO/OVERVIEW/CODING-STANDARD; журналы (в т.ч. `logx/`, `signal/`) | `make check`, `make doc` — PASS |
 | cdialog | 17 SPEC + `doc/ai` + TODO/CODING-STANDARD/HANDOFF.template; журнал → `AGENT-LOG.md`; гейты `tests/docs.sh` переведены на `.md` | `make check` (docs-check: 34 документа) — PASS |
+| пилот B | 17 SPEC + корневые доки + `doc/ai` (491) + подпроекты android/cchat/cdrop/desktop/openwrt/proxy (200); журналы `AGENT-LOG.md`/`CHANGELOG.md` + `scripts/AGENT-LOG.md` | `make gates`: G0/G1/G2 PASS; G4 — нет `gosec` в окружении; `trace.sh` ok |
+| пилот C | 647 файлов: `doc/` (SPEC, приложения, `doc/ai`), `android/doc` (81), `gui/doc` (21), agents/provider/tests/tools; журналы `AGENT-LOG.md`/`CHANGELOG.md` | `go build` ok, `check-markers` ok, G1c PASS; G0 — нет `JAVA_HOME` (Android-сборка), окружение |
 
 Не мигрированы (по правилу D-15/D-16): рукописные черновики (напр.
 `doc/history/tiles-layouts/tiles.txt`), история (`doc/legacy/`), лицензии,
 реестры/снимки, README пакетов (две формы, D-14).
 
-Остаток очереди: пилот C, пилот B, пилот A (по указанию Автора).
+Не мигрировано в projB/пилот C (по правилам): `doc/history/**`,
+`testdata/golden` и golden-экраны, `tests/regress/manifest.txt` (данные
+тестов), снимки/реестры, лицензии, README пакетов (go doc, две формы).
+
+Остаток очереди: пилот A (по указанию владельца).
+
+## 2б. Инструментарий сборки Android (2026-12-13)
+
+Для прохождения гейтов G0 в пилот B и пилот C установлено окружение:
+
+| Компонент | Где |
+|---|---|
+| OpenJDK 21 (`openjdk-21-jdk-headless`) | `/usr/lib/jvm/java-21-openjdk-amd64`, `JAVA_HOME` |
+| Android SDK: `build-tools;35.0.0`, `platforms;android-35`, `platform-tools` | `~/Android/Sdk` (`ANDROID_HOME`) |
+| Gradle 8.9 | wrapper проектов (скачивается при первом запуске) |
+| gosec, gitleaks (SAST для гейта G4 пилот B) | `~/go/bin` |
+
+Результаты: `пилот C/android` — `:app:assembleDebug` PASS; `projB/android` —
+`:client:assembleDebug` PASS (понадобился lab-PKI: `scripts/pki.sh init-root`,
+`init-ca`, `make -C android pki-seed`). Гейты: пилот C G0 PASS, G1 PASS,
+G2a 4 падения — окружение/предсуществующее (нет GOST-провайдера; в манифесте
+остался `pkg/yconf`, удалённый планом 0065); пилот B G0/G1/G2 PASS, G4 —
+рост находок относительно baseline из-за версий gosec/gitleaks (нужен пин
+версий или `--update` с обоснованием).
 
 ## 3. Порядок миграции (по цене и риску)
 

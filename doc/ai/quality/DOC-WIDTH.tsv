@@ -46,12 +46,824 @@
 ./templates/agents/README.md	1	0
 ./pilot/2026-12-12-cdialog.md	1	0
 ./pilot/2026-12-12-cterm-xlog.md	23	14
-./pilot/2026-12-13-txt-migration.md	17	14
+./pilot/2026-12-13-txt-migration.md	24	17
 ./playbooks/A-legacy-to-ai.md	5	4
 ./playbooks/B-improve-existing.md	8	9
 ./playbooks/C-greenfield.md	6	2
 ./playbooks/D-txt-to-md.md	27	12
 ./playbooks/E-changelog-migration.md	0	0
+./build/research/0002/gomarkdoc/projB/messenger/README.md	0	59
+./build/research/0002/gomarkdoc/projB/messenger/secure/README.md	0	72
+./build/research/0002/gomarkdoc/projB/ping/README.md	0	18
+./build/research/0002/gomarkdoc/projB/mobile/provision/README.md	0	4
+./build/research/0002/gomarkdoc/projB/mobile/internal/report/README.md	0	13
+./build/research/0002/gomarkdoc/projB/mobile/internal/inspect/README.md	0	6
+./build/research/0002/gomarkdoc/projB/mobile/internal/reply/README.md	0	2
+./build/research/0002/gomarkdoc/projB/mobile/client/README.md	0	61
+./build/research/0002/gomarkdoc/projB/mobile/issuer/README.md	0	28
+./build/research/0002/gomarkdoc/projB/config/README.md	0	63
+./build/research/0002/gomarkdoc/projB/point/README.md	0	37
+./build/research/0002/gomarkdoc/projB/trace/README.md	0	21
+./build/research/0002/gomarkdoc/projB/metrics/README.md	0	6
+./build/research/0002/gomarkdoc/projB/cchat/README.md	0	25
+./build/research/0002/gomarkdoc/projB/cchat/ccgate/README.md	0	0
+./build/research/0002/gomarkdoc/projB/cchat/ccgate/gw/README.md	0	19
+./build/research/0002/gomarkdoc/projB/cchat/bots/fortune/README.md	0	1
+./build/research/0002/gomarkdoc/projB/cchat/cgate/README.md	0	0
+./build/research/0002/gomarkdoc/projB/cchat/cgate/gw/README.md	0	18
+./build/research/0002/gomarkdoc/projB/cchat/tools/soundanalyze/README.md	0	1
+./build/research/0002/gomarkdoc/projB/cchat/tools/gensounds/README.md	0	1
+./build/research/0002/gomarkdoc/projB/cchat/tools/medianetem/README.md	0	2
+./build/research/0002/gomarkdoc/projB/cchat/tools/mediaquality/README.md	0	2
+./build/research/0002/gomarkdoc/projB/cchat/tools/tuiscreens/README.md	0	3
+./build/research/0002/gomarkdoc/projB/node/README.md	0	79
+./build/research/0002/gomarkdoc/projB/cmd/пилот B-tui/README.md	0	1
+./build/research/0002/gomarkdoc/projB/cmd/projB/README.md	0	2
+./build/research/0002/gomarkdoc/projB/app/mineid/README.md	0	1
+./build/research/0002/gomarkdoc/projB/app/config/README.md	0	0
+./build/research/0002/gomarkdoc/projB/app/point/README.md	0	0
+./build/research/0002/gomarkdoc/projB/app/service/README.md	0	1
+./build/research/0002/gomarkdoc/projB/app/pki/README.md	0	32
+./build/research/0002/gomarkdoc/projB/app/argv0/README.md	0	4
+./build/research/0002/gomarkdoc/projB/app/node/README.md	0	0
+./build/research/0002/gomarkdoc/projB/app/id/README.md	0	2
+./build/research/0002/gomarkdoc/projB/app/apprun/README.md	0	6
+./build/research/0002/gomarkdoc/projB/app/leaf/README.md	0	3
+./build/research/0002/gomarkdoc/projB/app/run/README.md	0	4
+./build/research/0002/gomarkdoc/projB/app/hello/README.md	0	2
+./build/research/0002/gomarkdoc/projB/app/certcache/README.md	0	2
+./build/research/0002/gomarkdoc/projB/app/cli/README.md	0	6
+./build/research/0002/gomarkdoc/projB/app/maskpass/README.md	0	9
+./build/research/0002/gomarkdoc/projB/app/console/README.md	0	3
+./build/research/0002/gomarkdoc/projB/proxy/README.md	0	64
+./build/research/0002/gomarkdoc/projB/pass/README.md	0	36
+./build/research/0002/gomarkdoc/projB/desktop/tui/README.md	0	2
+./build/research/0002/gomarkdoc/projB/desktop/pki/README.md	0	98
+./build/research/0002/gomarkdoc/projB/desktop/uiaudit/README.md	0	5
+./build/research/0002/gomarkdoc/projB/desktop/uiaudit/cmd/uitabs/README.md	0	1
+./build/research/0002/gomarkdoc/projB/desktop/controls/README.md	0	9
+./build/research/0002/gomarkdoc/projB/desktop/client/README.md	0	9
+./build/research/0002/gomarkdoc/projB/desktop/i18n/README.md	0	2
+./build/research/0002/gomarkdoc/projB/desktop/autostart/README.md	0	4
+./build/research/0002/gomarkdoc/projB/desktop/single/README.md	0	4
+./build/research/0002/gomarkdoc/projB/desktop/settings/README.md	0	21
+./build/research/0002/gomarkdoc/projB/leaf/README.md	0	51
+./build/research/0002/gomarkdoc/projB/android/controls/README.md	0	16
+./build/research/0002/gomarkdoc/projB/addr/README.md	0	33
+./build/research/0002/gomarkdoc/projB/fid/README.md	0	23
+./build/research/0002/gomarkdoc/projB/identifier/README.md	0	45
+./build/research/0002/gomarkdoc/projB/route/README.md	0	35
+./build/research/0002/gomarkdoc/projB/route/orp/README.md	0	125
+./build/research/0002/gomarkdoc/projB/route/orp/cleaner/README.md	0	6
+./build/research/0002/gomarkdoc/projB/route/orp/batcher/README.md	0	11
+./build/research/0002/gomarkdoc/projB/route/orp/avg/README.md	0	3
+./build/research/0002/gomarkdoc/projB/route/orp2/README.md	0	134
+./build/research/0002/gomarkdoc/projB/registry/README.md	0	157
+./build/research/0002/gomarkdoc/projB/internal/update/README.md	0	2
+./build/research/0002/gomarkdoc/projB/internal/qr/README.md	0	5
+./build/research/0002/gomarkdoc/projB/internal/control/README.md	0	6
+./build/research/0002/gomarkdoc/projB/internal/tui/README.md	0	40
+./build/research/0002/gomarkdoc/projB/internal/outbox/README.md	0	16
+./build/research/0002/gomarkdoc/projB/internal/projBid/README.md	0	2
+./build/research/0002/gomarkdoc/projB/internal/cmd/README.md	0	18
+./build/research/0002/gomarkdoc/projB/internal/cmd/app/README.md	0	16
+./build/research/0002/gomarkdoc/projB/internal/configs/README.md	0	11
+./build/research/0002/gomarkdoc/projB/internal/peer/README.md	0	20
+./build/research/0002/gomarkdoc/projB/internal/cdrop/README.md	0	3
+./build/research/0002/gomarkdoc/projB/internal/artinfo/README.md	0	1
+./build/research/0002/gomarkdoc/projB/internal/host/README.md	0	124
+./build/research/0002/gomarkdoc/projB/internal/relay/README.md	0	28
+./build/research/0002/gomarkdoc/projB/cdrop/server/README.md	0	1
+./build/research/0002/gomarkdoc/projB/cdrop/binstore/README.md	0	7
+./build/research/0002/gomarkdoc/projB/cdrop/cmd/cdrop/README.md	0	0
+./build/research/0002/gomarkdoc/projB/cdrop/artifact/README.md	0	6
+./build/research/0002/gomarkdoc/projB/cdrop/store/README.md	0	4
+./build/research/0002/gomarkdoc/projB/cdrop/internal/config/README.md	0	10
+./build/research/0002/gomarkdoc/projB/cdrop/web/README.md	0	0
+./build/research/0002/gomarkdoc/projB/cdrop/publish/README.md	0	4
+./build/research/0002/gomarkdoc/projB/cdrop/secret/README.md	0	3
+./build/research/0002/gomarkdoc/projB/connector/README.md	0	10
+./build/research/0002/gomarkdoc/projB/qos/README.md	0	3
+./build/research/0002/gomarkdoc/projB/iptun/README.md	0	13
+./build/research/0002/gomarkdoc/projB/leafmap/README.md	0	33
+./build/research/0002/gomarkdoc/projB/receive/README.md	0	17
+./build/research/0002/gomarkdoc/projB/uid/README.md	0	27
+./build/research/0002/gomarkdoc/projB/transport/README.md	0	17
+./build/research/0002/gomarkdoc/projB/transport/api/README.md	0	3
+./build/research/0002/gomarkdoc/projB/transport/local/README.md	0	16
+./build/research/0002/gomarkdoc/projB/transport/remote/README.md	0	36
+./build/research/0002/gomarkdoc/projB/send/README.md	0	13
+./build/research/0002/gomarkdoc/projB/version/README.md	0	4
+./build/research/0002/gomarkdoc/projB/doc/rnd/bufsize/README.md	0	5
+./build/research/0002/gomarkdoc/projB/tools/confdocs/README.md	0	4
+./build/research/0002/gomarkdoc/projB/tools/mkenvassets/README.md	0	2
+./build/research/0002/gomarkdoc/projB/tools/ktdoc/README.md	0	2
+./build/research/0002/gomarkdoc/projB/tools/projBidx/README.md	0	4
+./build/research/0002/gomarkdoc/projB/tools/lucimock/README.md	0	13
+./build/research/0002/gomarkdoc/projB/streamer/README.md	0	78
+./build/research/0002/gomarkdoc/projB/streamer/secure/README.md	0	26
+./build/research/0002/gomarkdoc/projB/packet/README.md	0	80
+./build/research/0002/gomarkdoc/projB/e2e/README.md	0	136
+./build/research/0002/gomarkdoc/projB/console/README.md	0	65
+./build/research/0002/gomarkdoc/projB/pkg/tun/README.md	0	62
+./build/research/0002/gomarkdoc/projB/pkg/tun/tunapi/README.md	0	12
+./build/research/0002/gomarkdoc/projB/pkg/tun/android/README.md	0	3
+./build/research/0002/gomarkdoc/projB/pkg/env/README.md	0	35
+./build/research/0002/gomarkdoc/projB/pkg/hostname/README.md	0	3
+./build/research/0002/gomarkdoc/projB/pkg/consolepath/README.md	0	8
+./build/research/0002/gomarkdoc/projB/pkg/throttler/README.md	0	12
+./build/research/0002/gomarkdoc/projB/pkg/bandwidth/README.md	0	20
+./build/research/0002/gomarkdoc/projB/pkg/bloom/README.md	0	1
+./build/research/0002/gomarkdoc/projB/pkg/logscale/README.md	0	10
+./build/research/0002/gomarkdoc/projB/pkg/deadline/README.md	0	22
+./build/research/0002/gomarkdoc/projB/pkg/controlclient/README.md	0	14
+./build/research/0002/gomarkdoc/projB/pkg/cchat/deeplink/README.md	0	24
+./build/research/0002/gomarkdoc/projB/pkg/cchat/api/README.md	0	16
+./build/research/0002/gomarkdoc/projB/pkg/cchat/botapi/README.md	0	22
+./build/research/0002/gomarkdoc/projB/pkg/cchat/control/README.md	0	20
+./build/research/0002/gomarkdoc/projB/pkg/cchat/tui/README.md	0	55
+./build/research/0002/gomarkdoc/projB/pkg/cchat/botlib/README.md	0	25
+./build/research/0002/gomarkdoc/projB/pkg/cchat/call/README.md	0	22
+./build/research/0002/gomarkdoc/projB/pkg/cchat/sound/README.md	0	9
+./build/research/0002/gomarkdoc/projB/pkg/cchat/sound/synth/README.md	0	10
+./build/research/0002/gomarkdoc/projB/pkg/cchat/spell/README.md	0	11
+./build/research/0002/gomarkdoc/projB/pkg/cchat/core/README.md	0	390
+./build/research/0002/gomarkdoc/projB/pkg/cchat/markdown/README.md	0	4
+./build/research/0002/gomarkdoc/projB/pkg/cchat/dao/README.md	0	342
+./build/research/0002/gomarkdoc/projB/pkg/cchat/crypto/README.md	0	51
+./build/research/0002/gomarkdoc/projB/pkg/cchat/card/README.md	0	7
+./build/research/0002/gomarkdoc/projB/pkg/cchat/stickers/README.md	0	1
+./build/research/0002/gomarkdoc/projB/pkg/cchat/media/README.md	0	16
+./build/research/0002/gomarkdoc/projB/pkg/cchat/i18n/README.md	0	5
+./build/research/0002/gomarkdoc/projB/pkg/cchat/transport/README.md	0	59
+./build/research/0002/gomarkdoc/projB/pkg/cchat/dsp/README.md	0	5
+./build/research/0002/gomarkdoc/projB/pkg/cchat/codec/README.md	0	4
+./build/research/0002/gomarkdoc/projB/pkg/cchat/audio/README.md	0	13
+./build/research/0002/gomarkdoc/projB/pkg/cchat/proto/README.md	0	66
+./build/research/0002/gomarkdoc/projB/pkg/csv/README.md	0	0
+./build/research/0002/gomarkdoc/projB/pkg/proxy/README.md	0	68
+./build/research/0002/gomarkdoc/projB/pkg/proxy/socks5/README.md	0	168
+./build/research/0002/gomarkdoc/projB/pkg/notifier/README.md	0	16
+./build/research/0002/gomarkdoc/projB/pkg/ddd/README.md	0	0
+./build/research/0002/gomarkdoc/projB/pkg/ddd/demo/README.md	0	0
+./build/research/0002/gomarkdoc/projB/pkg/stringtobool/README.md	0	2
+./build/research/0002/gomarkdoc/projB/pkg/queue/README.md	0	36
+./build/research/0002/gomarkdoc/projB/pkg/binarydata/README.md	0	39
+./build/research/0002/gomarkdoc/projB/pkg/num/vector/README.md	0	12
+./build/research/0002/gomarkdoc/projB/pkg/graph/README.md	0	3
+./build/research/0002/gomarkdoc/projB/pkg/crc/crc8/README.md	0	2
+./build/research/0002/gomarkdoc/projB/pkg/flow/README.md	0	160
+./build/research/0002/gomarkdoc/projB/pkg/flow/simchan/README.md	0	88
+./build/research/0002/gomarkdoc/projB/pkg/flow/ring/README.md	0	77
+./build/research/0002/gomarkdoc/projB/pkg/timer/README.md	0	8
+./build/research/0002/gomarkdoc/projB/pkg/system/README.md	0	5
+./build/research/0002/gomarkdoc/projB/pkg/flaglist/README.md	0	17
+./build/research/0002/gomarkdoc/projB/pkg/list/README.md	0	7
+./build/research/0002/gomarkdoc/projB/pkg/flowconn/README.md	0	29
+./build/research/0002/gomarkdoc/projB/pkg/bufpool/README.md	0	12
+./build/research/0002/gomarkdoc/projB/pkg/consoleclient/README.md	0	28
+./build/research/0002/gomarkdoc/projB/pkg/waker/README.md	0	13
+./build/research/0002/gomarkdoc/projB/pkg/pmux/README.md	0	33
+./build/research/0002/gomarkdoc/projB/pkg/xterm/README.md	0	81
+./build/research/0002/gomarkdoc/projB/pkg/xterm/demo/README.md	0	1
+./build/research/0002/gomarkdoc/projB/pkg/xterm/ansi/README.md	0	0
+./build/research/0002/gomarkdoc/projB/auth/genkey/README.md	0	2
+./build/research/0002/gomarkdoc/projB/auth/aeskey/README.md	0	0
+./build/research/0002/gomarkdoc/projB/auth/verify/README.md	0	15
+./build/research/0002/gomarkdoc/projB/auth/eds/README.md	0	12
+./build/research/0002/gomarkdoc/projB/auth/pki/README.md	0	57
+./build/research/0002/gomarkdoc/projB/auth/pki/store/README.md	0	34
+./build/research/0002/gomarkdoc/projB/auth/pki/maskpass/README.md	0	8
+./build/research/0002/gomarkdoc/projB/auth/jsigned/README.md	0	22
+./build/research/0002/gomarkdoc/projB/auth/cred/README.md	0	9
+./build/research/0002/gomarkdoc/projB/auth/mpa/README.md	0	83
+./build/research/0002/gomarkdoc/projB/auth/trust/README.md	0	206
+./build/research/0002/gomarkdoc/projB/auth/hpke/README.md	0	18
+./build/research/0002/gomarkdoc/projB/auth/host/README.md	0	10
+./build/research/0002/gomarkdoc/projB/auth/bsigned/README.md	0	50
+./build/research/0002/gomarkdoc/projB/auth/mjwt/README.md	0	13
+./build/research/0002/gomarkdoc/projB/auth/ident/README.md	0	29
+./build/research/0002/gomarkdoc/projB/auth/mining/README.md	0	15
+./build/research/0002/gomarkdoc/projB/conn/README.md	0	44
+./build/research/0002/gomarkdoc/projB/conn/link/README.md	0	37
+./build/research/0002/gomarkdoc/projB/conn/link/scheme/tty/README.md	0	48
+./build/research/0002/gomarkdoc/projB/conn/link/scheme/unix/README.md	0	20
+./build/research/0002/gomarkdoc/projB/conn/link/scheme/hijack/README.md	0	40
+./build/research/0002/gomarkdoc/projB/conn/link/scheme/ws/README.md	0	37
+./build/research/0002/gomarkdoc/projB/conn/link/scheme/udp/README.md	0	56
+./build/research/0002/gomarkdoc/projB/conn/link/scheme/udp/udptest/README.md	0	7
+./build/research/0002/gomarkdoc/projB/conn/link/scheme/tcp/README.md	0	67
+./build/research/0002/gomarkdoc/projB/conn/link/scheme/tcp/ipdial/README.md	0	22
+./build/research/0002/gomarkdoc/projB/conn/link/scheme/inproc/README.md	0	42
+./build/research/0002/gomarkdoc/projB/conn/link/scheme/quic/README.md	0	22
+./build/research/0002/gomarkdoc/projB/conn/link/tlsconfig/README.md	0	21
+./build/research/0002/gomarkdoc/projB/conn/link/portrange/README.md	0	10
+./build/research/0002/gomarkdoc/projB/conn/link/httpreq/README.md	0	7
+./build/research/0002/gomarkdoc/projB/conn/link/options/README.md	0	0
+./build/research/0002/gomarkdoc/projB/conn/connect/README.md	0	60
+./build/research/0002/gomarkdoc/projB/conn/rate/README.md	0	4
+./build/research/0002/gomarkdoc/projB/conn/frame/README.md	0	44
+./build/research/0002/gomarkdoc/projB/tests/README.md	0	13
+./build/research/0002/gomarkdoc/projB/tests/load/cmd/projBload/README.md	0	0
+./build/research/0002/gomarkdoc/projB/tests/load/internal/config/README.md	0	34
+./build/research/0002/gomarkdoc/projB/tests/load/internal/metrics/README.md	0	12
+./build/research/0002/gomarkdoc/projB/tests/load/internal/report/README.md	0	7
+./build/research/0002/gomarkdoc/projB/tests/load/internal/role/README.md	0	32
+./build/research/0002/gomarkdoc/projB/tests/load/internal/shape/README.md	0	7
+./build/research/0002/gomarkdoc/projB/tests/load/internal/keys/README.md	0	6
+./build/research/0002/gomarkdoc/projB/tests/load/internal/plan/README.md	0	2
+./build/research/0002/gomarkdoc/projB/tests/cmd/echostream/README.md	0	2
+./build/research/0002/gomarkdoc/projB/tests/cmd/echoserver/README.md	0	1
+./build/research/0002/gomarkdoc/projB/tests/cmd/echoclient/README.md	0	1
+./build/research/0002/gomarkdoc/projB/tests/testkeys/README.md	0	7
+./build/research/0002/gomarkdoc/projB/tunnel/README.md	0	20
+./build/research/0002/gomarkdoc/пилот C/gui/README.md	0	4
+./build/research/0002/gomarkdoc/пилот C/gui/harness/sftpsrv/README.md	0	2
+./build/research/0002/gomarkdoc/пилот C/config/README.md	0	14
+./build/research/0002/gomarkdoc/пилот C/pilot-cd/README.md	0	303
+./build/research/0002/gomarkdoc/пилот C/rnd/tpm/README.md	0	44
+./build/research/0002/gomarkdoc/пилот C/cmd/gui/README.md	0	0
+./build/research/0002/gomarkdoc/пилот C/cmd/pilot-cd/README.md	0	2
+./build/research/0002/gomarkdoc/пилот C/cmd/pilot-c/README.md	0	3
+./build/research/0002/gomarkdoc/пилот C/forked/github.com/pkg/sftp/README.md	0	228
+./build/research/0002/gomarkdoc/пилот C/forked/github.com/pkg/sftp/internal/encoding/ssh/filexfer/README.md	0	381
+./build/research/0002/gomarkdoc/пилот C/forked/github.com/pkg/sftp/internal/encoding/ssh/filexfer/openssh/README.md	0	118
+./build/research/0002/gomarkdoc/пилот C/forked/github.com/gliderlabs/ssh/README.md	0	106
+./build/research/0002/gomarkdoc/пилот C/forked/crypto/tls/README.md	0	220
+./build/research/0002/gomarkdoc/пилот C/forked/crypto/tls/internal/boring/README.md	0	4
+./build/research/0002/gomarkdoc/пилот C/forked/crypto/tls/internal/rand/README.md	0	1
+./build/research/0002/gomarkdoc/пилот C/forked/crypto/tls/internal/cpu/README.md	0	3
+./build/research/0002/gomarkdoc/пилот C/forked/crypto/tls/internal/godebug/README.md	0	6
+./build/research/0002/gomarkdoc/пилот C/forked/crypto/tls/internal/cryptotest/README.md	0	5
+./build/research/0002/gomarkdoc/пилот C/forked/crypto/tls/internal/testenv/README.md	0	11
+./build/research/0002/gomarkdoc/пилот C/forked/crypto/tls/internal/byteorder/README.md	0	3
+./build/research/0002/gomarkdoc/пилот C/forked/crypto/tls/internal/fips140/tls13/README.md	0	33
+./build/research/0002/gomarkdoc/пилот C/forked/crypto/tls/internal/fips140/tls12/README.md	0	4
+./build/research/0002/gomarkdoc/пилот C/forked/crypto/tls/internal/fips140/aes/gcm/README.md	0	2
+./build/research/0002/gomarkdoc/пилот C/forked/crypto/tls/internal/tlsprovider/README.md	0	18
+./build/research/0002/gomarkdoc/пилот C/forked/crypto/tls/internal/fips140tls/README.md	0	5
+./build/research/0002/gomarkdoc/пилот C/forked/golang.org/x/crypto/ssh/README.md	0	340
+./build/research/0002/gomarkdoc/пилот C/forked/golang.org/x/crypto/ssh/agent/README.md	0	26
+./build/research/0002/gomarkdoc/пилот C/forked/golang.org/x/crypto/ssh/terminal/README.md	0	17
+./build/research/0002/gomarkdoc/пилот C/forked/golang.org/x/crypto/ssh/internal/bcrypt_pbkdf/README.md	0	3
+./build/research/0002/gomarkdoc/пилот C/forked/golang.org/x/crypto/ssh/knownhosts/README.md	0	17
+./build/research/0002/gomarkdoc/пилот C/forked/golang.org/x/crypto/ssh/test/README.md	0	0
+./build/research/0002/gomarkdoc/пилот C/android/mobile/log/README.md	0	15
+./build/research/0002/gomarkdoc/пилот C/android/bridge/share/README.md	0	19
+./build/research/0002/gomarkdoc/пилот C/android/bridge/defaults/README.md	0	4
+./build/research/0002/gomarkdoc/пилот C/android/bridge/password/README.md	0	4
+./build/research/0002/gomarkdoc/пилот C/android/bridge/keys/README.md	0	6
+./build/research/0002/gomarkdoc/пилот C/android/bridge/copyid/README.md	0	8
+./build/research/0002/gomarkdoc/пилот C/internal/configschema/README.md	0	12
+./build/research/0002/gomarkdoc/пилот C/internal/agentsock/README.md	0	10
+./build/research/0002/gomarkdoc/пилот C/internal/gui/model/README.md	0	17
+./build/research/0002/gomarkdoc/пилот C/internal/gui/config/README.md	0	21
+./build/research/0002/gomarkdoc/пилот C/internal/gui/state/README.md	0	15
+./build/research/0002/gomarkdoc/пилот C/internal/gui/log/README.md	0	38
+./build/research/0002/gomarkdoc/пилот C/internal/gui/forwards/README.md	0	13
+./build/research/0002/gomarkdoc/пилот C/internal/gui/diag/README.md	0	20
+./build/research/0002/gomarkdoc/пилот C/internal/gui/flood/README.md	0	9
+./build/research/0002/gomarkdoc/пилот C/internal/gui/itest/README.md	0	3
+./build/research/0002/gomarkdoc/пилот C/internal/gui/arch/README.md	0	3
+./build/research/0002/gomarkdoc/пилот C/internal/gui/perf/README.md	0	6
+./build/research/0002/gomarkdoc/пилот C/internal/gui/reconnect/README.md	0	12
+./build/research/0002/gomarkdoc/пилот C/internal/gui/keys/README.md	0	50
+./build/research/0002/gomarkdoc/пилот C/internal/gui/redact/README.md	0	17
+./build/research/0002/gomarkdoc/пилот C/internal/gui/sftp/README.md	0	76
+./build/research/0002/gomarkdoc/пилот C/internal/gui/vault/README.md	0	15
+./build/research/0002/gomarkdoc/пилот C/internal/gui/conn/README.md	0	35
+./build/research/0002/gomarkdoc/пилот C/internal/gui/actions/README.md	0	22
+./build/research/0002/gomarkdoc/пилот C/internal/gui/matrix/README.md	0	3
+./build/research/0002/gomarkdoc/пилот C/internal/sshtest/README.md	0	25
+./build/research/0002/gomarkdoc/пилот C/internal/portforward/README.md	0	25
+./build/research/0002/gomarkdoc/пилот C/internal/transfer/README.md	0	23
+./build/research/0002/gomarkdoc/пилот C/internal/cmd/README.md	0	54
+./build/research/0002/gomarkdoc/пилот C/internal/cmd/app/README.md	0	60
+./build/research/0002/gomarkdoc/пилот C/internal/sshsession/README.md	0	16
+./build/research/0002/gomarkdoc/пилот C/internal/krl/README.md	0	11
+./build/research/0002/gomarkdoc/пилот C/internal/mux/README.md	0	33
+./build/research/0002/gomarkdoc/пилот C/internal/client/README.md	0	206
+./build/research/0002/gomarkdoc/пилот C/internal/providerlist/README.md	0	5
+./build/research/0002/gomarkdoc/пилот C/internal/cryptopolicy/README.md	0	34
+./build/research/0002/gomarkdoc/пилот C/internal/sftp/README.md	0	44
+./build/research/0002/gomarkdoc/пилот C/internal/buildinfo/README.md	0	22
+./build/research/0002/gomarkdoc/пилот C/internal/remote/README.md	0	8
+./build/research/0002/gomarkdoc/пилот C/gostx509/README.md	0	39
+./build/research/0002/gomarkdoc/пилот C/provider/README.md	0	57
+./build/research/0002/gomarkdoc/пилот C/provider/tpm/README.md	0	0
+./build/research/0002/gomarkdoc/пилот C/provider/libcrypto1_cgo/README.md	0	3
+./build/research/0002/gomarkdoc/пилот C/provider/pkcs11/README.md	0	47
+./build/research/0002/gomarkdoc/пилот C/provider/vipnet/README.md	0	119
+./build/research/0002/gomarkdoc/пилот C/provider/libcrypto1/README.md	0	103
+./build/research/0002/gomarkdoc/пилот C/provider/registry/README.md	0	37
+./build/research/0002/gomarkdoc/пилот C/provider/internal/gostacpkm/README.md	0	12
+./build/research/0002/gomarkdoc/пилот C/provider/internal/pkcs8enc/README.md	0	5
+./build/research/0002/gomarkdoc/пилот C/provider/internal/gosttest/README.md	0	43
+./build/research/0002/gomarkdoc/пилот C/provider/builtin/README.md	0	7
+./build/research/0002/gomarkdoc/пилот C/provider/libcrypto/README.md	0	108
+./build/research/0002/gomarkdoc/пилот C/provider/gocrypto/README.md	0	93
+./build/research/0002/gomarkdoc/пилот C/provider/libcrypto_cgo/README.md	0	105
+./build/research/0002/gomarkdoc/пилот C/tools/confdocs/README.md	0	3
+./build/research/0002/gomarkdoc/пилот C/tools/yamldocs/README.md	0	3
+./build/research/0002/gomarkdoc/пилот C/pilot-c/keyscan/README.md	0	13
+./build/research/0002/gomarkdoc/пилот C/pilot-c/tpm/README.md	0	4
+./build/research/0002/gomarkdoc/пилот C/pilot-c/keygen/README.md	0	24
+./build/research/0002/gomarkdoc/пилот C/pilot-c/pkcs11/README.md	0	13
+./build/research/0002/gomarkdoc/пилот C/pilot-c/agent/README.md	0	29
+./build/research/0002/gomarkdoc/пилот C/pilot-c/argv0/README.md	0	12
+./build/research/0002/gomarkdoc/пилот C/pilot-c/add/README.md	0	13
+./build/research/0002/gomarkdoc/пилот C/pilot-c/passwd/README.md	0	11
+./build/research/0002/gomarkdoc/пилот C/pilot-c/hello/README.md	0	10
+./build/research/0002/gomarkdoc/пилот C/pilot-c/ssh/README.md	0	20
+./build/research/0002/gomarkdoc/пилот C/pilot-c/sshfs/README.md	0	12
+./build/research/0002/gomarkdoc/пилот C/pilot-c/autossh/README.md	0	15
+./build/research/0002/gomarkdoc/пилот C/pilot-c/sftp/README.md	0	12
+./build/research/0002/gomarkdoc/пилот C/pilot-c/key/README.md	0	10
+./build/research/0002/gomarkdoc/пилот C/pilot-c/copyid/README.md	0	12
+./build/research/0002/gomarkdoc/пилот C/pilot-c/scp/README.md	0	13
+./build/research/0002/gomarkdoc/пилот C/pilot-c/token/README.md	0	8
+./build/research/0002/gomarkdoc/пилот C/pkg/tpm/README.md	0	0
+./build/research/0002/gomarkdoc/пилот C/pkg/hostname/README.md	0	4
+./build/research/0002/gomarkdoc/пилот C/pkg/passwordfile/README.md	0	8
+./build/research/0002/gomarkdoc/пилот C/pkg/pki/README.md	0	111
+./build/research/0002/gomarkdoc/пилот C/pkg/sftpfs/README.md	0	43
+./build/research/0002/gomarkdoc/пилот C/pkg/vfs/README.md	0	4
+./build/research/0002/gomarkdoc/пилот C/pkg/fuse/README.md	0	11
+./build/research/0002/gomarkdoc/пилот C/pkg/p11/README.md	0	50
+./build/research/0002/gomarkdoc/пилот C/pkg/p11/pkcs11/README.md	0	11
+./build/research/0002/gomarkdoc/пилот C/pkg/pam/README.md	0	17
+./build/research/0002/gomarkdoc/пилот C/pkg/crc/crc8/README.md	0	9
+./build/research/0002/gomarkdoc/пилот C/pkg/version/README.md	0	8
+./build/research/0002/gomarkdoc/пилот C/pkg/confdoc/README.md	0	8
+./build/research/0002/gomarkdoc/пилот C/pkg/genconf/README.md	0	32
+./build/research/0002/gomarkdoc/пилот C/pkg/touchscroll/README.md	0	16
+./build/research/0002/gomarkdoc/пилот C/pkg/xterm/README.md	0	156
+./build/research/0002/gomarkdoc/пилот C/pkg/xterm/demo/README.md	0	1
+./build/research/0002/gomarkdoc/пилот C/pkg/xterm/ansi/README.md	0	0
+./build/research/0002/gomarkdoc/пилот C/tests/interop/README.md	0	1
+./build/research/0002/gomarkdoc/пилот C/tests/tools/x11fake/README.md	0	2
+./build/research/0002/gomarkdoc/пилот C/tests/tools/echosrv/README.md	0	2
+./build/research/0002/gomarkdoc/пилот A/cmd/blockctl/README.md	0	18
+./build/research/0002/gomarkdoc/пилот A/cmd/gopkcs11/README.md	0	5
+./build/research/0002/gomarkdoc/пилот A/cmd/bluectl/README.md	0	0
+./build/research/0002/gomarkdoc/пилот A/cmd/devlist/README.md	0	2
+./build/research/0002/gomarkdoc/пилот A/cmd/pcictl/README.md	0	0
+./build/research/0002/gomarkdoc/пилот A/cmd/devmon/README.md	0	2
+./build/research/0002/gomarkdoc/пилот A/cmd/пилот Ac/README.md	0	24
+./build/research/0002/gomarkdoc/пилот A/cmd/ttyctl/README.md	0	0
+./build/research/0002/gomarkdoc/пилот A/cmd/videoctl/README.md	0	0
+./build/research/0002/gomarkdoc/пилот A/cmd/inpctl/README.md	0	0
+./build/research/0002/gomarkdoc/пилот A/cmd/sndctl/README.md	0	0
+./build/research/0002/gomarkdoc/пилот A/cmd/lstok/README.md	0	1
+./build/research/0002/gomarkdoc/пилот A/cmd/gousers/README.md	0	6
+./build/research/0002/gomarkdoc/пилот A/cmd/usbctl/README.md	0	11
+./build/research/0002/gomarkdoc/пилот A/cmd/пилот Ad/README.md	0	13
+./build/research/0002/gomarkdoc/пилот A/cmd/netctl/README.md	0	0
+./build/research/0002/gomarkdoc/пилот A/forked/miekg/pkcs11-2025-forked/README.md	0	163
+./build/research/0002/gomarkdoc/пилот A/forked/miekg/pkcs11-2026.07.14/README.md	0	171
+./build/research/0002/gomarkdoc/пилот A/internal/acl_notify/README.md	0	19
+./build/research/0002/gomarkdoc/пилот A/internal/config/README.md	0	34
+./build/research/0002/gomarkdoc/пилот A/internal/bluedev/README.md	0	4
+./build/research/0002/gomarkdoc/пилот A/internal/misc/README.md	0	21
+./build/research/0002/gomarkdoc/пилот A/internal/legacytrust/README.md	0	27
+./build/research/0002/gomarkdoc/пилот A/internal/certsupport/README.md	0	8
+./build/research/0002/gomarkdoc/пилот A/internal/devmon/README.md	0	87
+./build/research/0002/gomarkdoc/пилот A/internal/blockdev/README.md	0	22
+./build/research/0002/gomarkdoc/пилот A/internal/acl/README.md	0	127
+./build/research/0002/gomarkdoc/пилот A/internal/maintenancemode/README.md	0	4
+./build/research/0002/gomarkdoc/пилот A/internal/devman/README.md	0	7
+./build/research/0002/gomarkdoc/пилот A/internal/devices/README.md	0	141
+./build/research/0002/gomarkdoc/пилот A/internal/mnt/README.md	0	32
+./build/research/0002/gomarkdoc/пилот A/internal/com/README.md	0	13
+./build/research/0002/gomarkdoc/пилот A/internal/trayicon/README.md	0	15
+./build/research/0002/gomarkdoc/пилот A/internal/uplink/README.md	0	20
+./build/research/0002/gomarkdoc/пилот A/internal/disp/README.md	0	57
+./build/research/0002/gomarkdoc/пилот A/internal/migrate/README.md	0	2
+./build/research/0002/gomarkdoc/пилот A/internal/integrity/README.md	0	2
+./build/research/0002/gomarkdoc/пилот A/dto/README.md	0	129
+./build/research/0002/gomarkdoc/пилот A/dto/icon/README.md	0	37
+./build/research/0002/gomarkdoc/пилот A/dto/devman/README.md	0	22
+./build/research/0002/gomarkdoc/пилот A/tools/пилот Aidx/README.md	0	2
+./build/research/0002/gomarkdoc/пилот A/pkg/throttler/README.md	0	16
+./build/research/0002/gomarkdoc/пилот A/pkg/pcsc/README.md	0	14
+./build/research/0002/gomarkdoc/пилот A/pkg/p11/README.md	0	63
+./build/research/0002/gomarkdoc/пилот A/pkg/dsign/README.md	0	120
+./build/research/0002/gomarkdoc/пилот A/pkg/queue/README.md	0	60
+./build/research/0002/gomarkdoc/пилот A/pkg/recv/README.md	0	7
+./build/research/0002/gomarkdoc/пилот A/pkg/utmp/README.md	0	89
+./build/research/0002/gomarkdoc/пилот A/pkg/list/README.md	0	27
+./build/research/0002/gomarkdoc/пилот A/pkg/cprocsp/README.md	0	31
+./build/research/0002/gomarkdoc/пилот A/pkg/certinfo/README.md	0	16
+./build/research/0002/gomarkdoc/пилот A/pkg/waker/README.md	0	23
+./build/research/0002/gomarkdoc/пилот A/pkg/token/README.md	0	9
+./build/research/0002/gomarkdoc/пилот A/pkg/uds/README.md	0	53
+./build/research/0002/godocmd/projB/messenger/README.md	0	19
+./build/research/0002/godocmd/projB/messenger/secure/README.md	0	41
+./build/research/0002/godocmd/projB/ping/README.md	0	0
+./build/research/0002/godocmd/projB/mobile/provision/README.md	0	0
+./build/research/0002/godocmd/projB/mobile/internal/report/README.md	0	9
+./build/research/0002/godocmd/projB/mobile/internal/inspect/README.md	0	3
+./build/research/0002/godocmd/projB/mobile/internal/reply/README.md	0	1
+./build/research/0002/godocmd/projB/mobile/client/README.md	0	36
+./build/research/0002/godocmd/projB/mobile/issuer/README.md	0	19
+./build/research/0002/godocmd/projB/config/README.md	0	11
+./build/research/0002/godocmd/projB/point/README.md	0	11
+./build/research/0002/godocmd/projB/trace/README.md	0	3
+./build/research/0002/godocmd/projB/metrics/README.md	0	1
+./build/research/0002/godocmd/projB/cchat/README.md	0	5
+./build/research/0002/godocmd/projB/cchat/ccgate/README.md	0	0
+./build/research/0002/godocmd/projB/cchat/ccgate/gw/README.md	0	12
+./build/research/0002/godocmd/projB/cchat/bots/fortune/README.md	0	0
+./build/research/0002/godocmd/projB/cchat/cgate/README.md	0	0
+./build/research/0002/godocmd/projB/cchat/cgate/gw/README.md	0	13
+./build/research/0002/godocmd/projB/cchat/tools/soundanalyze/README.md	0	0
+./build/research/0002/godocmd/projB/cchat/tools/gensounds/README.md	0	0
+./build/research/0002/godocmd/projB/cchat/tools/medianetem/README.md	0	0
+./build/research/0002/godocmd/projB/cchat/tools/mediaquality/README.md	0	0
+./build/research/0002/godocmd/projB/cchat/tools/tuiscreens/README.md	0	0
+./build/research/0002/godocmd/projB/node/README.md	0	16
+./build/research/0002/godocmd/projB/cmd/пилот B-tui/README.md	0	0
+./build/research/0002/godocmd/projB/cmd/projB/README.md	0	0
+./build/research/0002/godocmd/projB/app/mineid/README.md	0	0
+./build/research/0002/godocmd/projB/app/config/README.md	0	0
+./build/research/0002/godocmd/projB/app/point/README.md	0	0
+./build/research/0002/godocmd/projB/app/service/README.md	0	0
+./build/research/0002/godocmd/projB/app/pki/README.md	0	17
+./build/research/0002/godocmd/projB/app/argv0/README.md	0	0
+./build/research/0002/godocmd/projB/app/node/README.md	0	0
+./build/research/0002/godocmd/projB/app/id/README.md	0	0
+./build/research/0002/godocmd/projB/app/apprun/README.md	0	0
+./build/research/0002/godocmd/projB/app/leaf/README.md	0	0
+./build/research/0002/godocmd/projB/app/run/README.md	0	0
+./build/research/0002/godocmd/projB/app/hello/README.md	0	0
+./build/research/0002/godocmd/projB/app/certcache/README.md	0	0
+./build/research/0002/godocmd/projB/app/cli/README.md	0	0
+./build/research/0002/godocmd/projB/app/maskpass/README.md	0	1
+./build/research/0002/godocmd/projB/app/console/README.md	0	1
+./build/research/0002/godocmd/projB/proxy/README.md	0	14
+./build/research/0002/godocmd/projB/pass/README.md	0	4
+./build/research/0002/godocmd/projB/desktop/tui/README.md	0	0
+./build/research/0002/godocmd/projB/desktop/pki/README.md	0	42
+./build/research/0002/godocmd/projB/desktop/uiaudit/README.md	0	3
+./build/research/0002/godocmd/projB/desktop/uiaudit/cmd/uitabs/README.md	0	0
+./build/research/0002/godocmd/projB/desktop/controls/README.md	0	6
+./build/research/0002/godocmd/projB/desktop/client/README.md	0	1
+./build/research/0002/godocmd/projB/desktop/i18n/README.md	0	0
+./build/research/0002/godocmd/projB/desktop/autostart/README.md	0	0
+./build/research/0002/godocmd/projB/desktop/single/README.md	0	1
+./build/research/0002/godocmd/projB/desktop/settings/README.md	0	10
+./build/research/0002/godocmd/projB/leaf/README.md	0	12
+./build/research/0002/godocmd/projB/android/controls/README.md	0	7
+./build/research/0002/godocmd/projB/addr/README.md	0	12
+./build/research/0002/godocmd/projB/fid/README.md	0	0
+./build/research/0002/godocmd/projB/identifier/README.md	0	18
+./build/research/0002/godocmd/projB/route/README.md	0	4
+./build/research/0002/godocmd/projB/route/orp/README.md	0	33
+./build/research/0002/godocmd/projB/route/orp/cleaner/README.md	0	3
+./build/research/0002/godocmd/projB/route/orp/batcher/README.md	0	5
+./build/research/0002/godocmd/projB/route/orp/avg/README.md	0	0
+./build/research/0002/godocmd/projB/route/orp2/README.md	0	42
+./build/research/0002/godocmd/projB/registry/README.md	0	48
+./build/research/0002/godocmd/projB/internal/update/README.md	0	0
+./build/research/0002/godocmd/projB/internal/qr/README.md	0	0
+./build/research/0002/godocmd/projB/internal/control/README.md	0	5
+./build/research/0002/godocmd/projB/internal/tui/README.md	0	10
+./build/research/0002/godocmd/projB/internal/outbox/README.md	0	2
+./build/research/0002/godocmd/projB/internal/projBid/README.md	0	2
+./build/research/0002/godocmd/projB/internal/cmd/README.md	0	0
+./build/research/0002/godocmd/projB/internal/cmd/app/README.md	0	1
+./build/research/0002/godocmd/projB/internal/configs/README.md	0	5
+./build/research/0002/godocmd/projB/internal/peer/README.md	0	3
+./build/research/0002/godocmd/projB/internal/cdrop/README.md	0	0
+./build/research/0002/godocmd/projB/internal/artinfo/README.md	0	0
+./build/research/0002/godocmd/projB/internal/host/README.md	0	30
+./build/research/0002/godocmd/projB/internal/relay/README.md	0	7
+./build/research/0002/godocmd/projB/cdrop/server/README.md	0	1
+./build/research/0002/godocmd/projB/cdrop/binstore/README.md	0	5
+./build/research/0002/godocmd/projB/cdrop/cmd/cdrop/README.md	0	0
+./build/research/0002/godocmd/projB/cdrop/artifact/README.md	0	2
+./build/research/0002/godocmd/projB/cdrop/store/README.md	0	2
+./build/research/0002/godocmd/projB/cdrop/internal/config/README.md	0	10
+./build/research/0002/godocmd/projB/cdrop/web/README.md	0	0
+./build/research/0002/godocmd/projB/cdrop/publish/README.md	0	1
+./build/research/0002/godocmd/projB/cdrop/secret/README.md	0	2
+./build/research/0002/godocmd/projB/connector/README.md	0	5
+./build/research/0002/godocmd/projB/qos/README.md	0	0
+./build/research/0002/godocmd/projB/iptun/README.md	0	0
+./build/research/0002/godocmd/projB/leafmap/README.md	0	13
+./build/research/0002/godocmd/projB/receive/README.md	0	5
+./build/research/0002/godocmd/projB/uid/README.md	0	0
+./build/research/0002/godocmd/projB/transport/README.md	0	0
+./build/research/0002/godocmd/projB/transport/api/README.md	0	0
+./build/research/0002/godocmd/projB/transport/local/README.md	0	5
+./build/research/0002/godocmd/projB/transport/remote/README.md	0	12
+./build/research/0002/godocmd/projB/send/README.md	0	0
+./build/research/0002/godocmd/projB/version/README.md	0	0
+./build/research/0002/godocmd/projB/doc/rnd/bufsize/README.md	0	2
+./build/research/0002/godocmd/projB/tools/confdocs/README.md	0	0
+./build/research/0002/godocmd/projB/tools/mkenvassets/README.md	0	0
+./build/research/0002/godocmd/projB/tools/ktdoc/README.md	0	0
+./build/research/0002/godocmd/projB/tools/projBidx/README.md	0	0
+./build/research/0002/godocmd/projB/tools/lucimock/README.md	0	0
+./build/research/0002/godocmd/projB/streamer/README.md	0	12
+./build/research/0002/godocmd/projB/streamer/secure/README.md	0	10
+./build/research/0002/godocmd/projB/packet/README.md	0	9
+./build/research/0002/godocmd/projB/e2e/README.md	0	35
+./build/research/0002/godocmd/projB/console/README.md	0	12
+./build/research/0002/godocmd/projB/pkg/tun/README.md	0	19
+./build/research/0002/godocmd/projB/pkg/tun/tunapi/README.md	0	2
+./build/research/0002/godocmd/projB/pkg/tun/android/README.md	0	0
+./build/research/0002/godocmd/projB/pkg/env/README.md	0	1
+./build/research/0002/godocmd/projB/pkg/hostname/README.md	0	1
+./build/research/0002/godocmd/projB/pkg/consolepath/README.md	0	5
+./build/research/0002/godocmd/projB/pkg/throttler/README.md	0	3
+./build/research/0002/godocmd/projB/pkg/bandwidth/README.md	0	7
+./build/research/0002/godocmd/projB/pkg/bloom/README.md	0	0
+./build/research/0002/godocmd/projB/pkg/logscale/README.md	0	2
+./build/research/0002/godocmd/projB/pkg/deadline/README.md	0	10
+./build/research/0002/godocmd/projB/pkg/controlclient/README.md	0	9
+./build/research/0002/godocmd/projB/pkg/cchat/deeplink/README.md	0	9
+./build/research/0002/godocmd/projB/pkg/cchat/api/README.md	0	1
+./build/research/0002/godocmd/projB/pkg/cchat/botapi/README.md	0	8
+./build/research/0002/godocmd/projB/pkg/cchat/control/README.md	0	7
+./build/research/0002/godocmd/projB/pkg/cchat/tui/README.md	0	31
+./build/research/0002/godocmd/projB/pkg/cchat/botlib/README.md	0	11
+./build/research/0002/godocmd/projB/pkg/cchat/call/README.md	0	9
+./build/research/0002/godocmd/projB/pkg/cchat/sound/README.md	0	3
+./build/research/0002/godocmd/projB/pkg/cchat/sound/synth/README.md	0	6
+./build/research/0002/godocmd/projB/pkg/cchat/spell/README.md	0	9
+./build/research/0002/godocmd/projB/pkg/cchat/core/README.md	0	161
+./build/research/0002/godocmd/projB/pkg/cchat/markdown/README.md	0	1
+./build/research/0002/godocmd/projB/pkg/cchat/dao/README.md	0	156
+./build/research/0002/godocmd/projB/pkg/cchat/crypto/README.md	0	22
+./build/research/0002/godocmd/projB/pkg/cchat/card/README.md	0	0
+./build/research/0002/godocmd/projB/pkg/cchat/stickers/README.md	0	0
+./build/research/0002/godocmd/projB/pkg/cchat/media/README.md	0	8
+./build/research/0002/godocmd/projB/pkg/cchat/i18n/README.md	0	1
+./build/research/0002/godocmd/projB/pkg/cchat/transport/README.md	0	26
+./build/research/0002/godocmd/projB/pkg/cchat/dsp/README.md	0	0
+./build/research/0002/godocmd/projB/pkg/cchat/codec/README.md	0	0
+./build/research/0002/godocmd/projB/pkg/cchat/audio/README.md	0	7
+./build/research/0002/godocmd/projB/pkg/cchat/proto/README.md	0	59
+./build/research/0002/godocmd/projB/pkg/csv/README.md	0	0
+./build/research/0002/godocmd/projB/pkg/proxy/README.md	0	33
+./build/research/0002/godocmd/projB/pkg/proxy/socks5/README.md	0	102
+./build/research/0002/godocmd/projB/pkg/notifier/README.md	0	8
+./build/research/0002/godocmd/projB/pkg/ddd/README.md	0	0
+./build/research/0002/godocmd/projB/pkg/ddd/demo/README.md	0	0
+./build/research/0002/godocmd/projB/pkg/stringtobool/README.md	0	1
+./build/research/0002/godocmd/projB/pkg/queue/README.md	0	18
+./build/research/0002/godocmd/projB/pkg/binarydata/README.md	0	14
+./build/research/0002/godocmd/projB/pkg/num/vector/README.md	0	10
+./build/research/0002/godocmd/projB/pkg/graph/README.md	0	2
+./build/research/0002/godocmd/projB/pkg/crc/crc8/README.md	0	1
+./build/research/0002/godocmd/projB/pkg/flow/README.md	0	27
+./build/research/0002/godocmd/projB/pkg/flow/simchan/README.md	0	50
+./build/research/0002/godocmd/projB/pkg/flow/ring/README.md	0	8
+./build/research/0002/godocmd/projB/pkg/timer/README.md	0	1
+./build/research/0002/godocmd/projB/pkg/system/README.md	0	1
+./build/research/0002/godocmd/projB/pkg/flaglist/README.md	0	6
+./build/research/0002/godocmd/projB/pkg/list/README.md	0	1
+./build/research/0002/godocmd/projB/pkg/flowconn/README.md	0	2
+./build/research/0002/godocmd/projB/pkg/bufpool/README.md	0	3
+./build/research/0002/godocmd/projB/pkg/consoleclient/README.md	0	10
+./build/research/0002/godocmd/projB/pkg/waker/README.md	0	0
+./build/research/0002/godocmd/projB/pkg/pmux/README.md	0	5
+./build/research/0002/godocmd/projB/pkg/xterm/README.md	0	26
+./build/research/0002/godocmd/projB/pkg/xterm/demo/README.md	0	0
+./build/research/0002/godocmd/projB/pkg/xterm/ansi/README.md	0	0
+./build/research/0002/godocmd/projB/auth/genkey/README.md	0	0
+./build/research/0002/godocmd/projB/auth/aeskey/README.md	0	0
+./build/research/0002/godocmd/projB/auth/verify/README.md	0	1
+./build/research/0002/godocmd/projB/auth/eds/README.md	0	0
+./build/research/0002/godocmd/projB/auth/pki/README.md	0	9
+./build/research/0002/godocmd/projB/auth/pki/store/README.md	0	9
+./build/research/0002/godocmd/projB/auth/pki/maskpass/README.md	0	3
+./build/research/0002/godocmd/projB/auth/jsigned/README.md	0	3
+./build/research/0002/godocmd/projB/auth/cred/README.md	0	0
+./build/research/0002/godocmd/projB/auth/mpa/README.md	0	16
+./build/research/0002/godocmd/projB/auth/trust/README.md	0	68
+./build/research/0002/godocmd/projB/auth/hpke/README.md	0	5
+./build/research/0002/godocmd/projB/auth/host/README.md	0	0
+./build/research/0002/godocmd/projB/auth/bsigned/README.md	0	19
+./build/research/0002/godocmd/projB/auth/mjwt/README.md	0	1
+./build/research/0002/godocmd/projB/auth/ident/README.md	0	9
+./build/research/0002/godocmd/projB/auth/mining/README.md	0	0
+./build/research/0002/godocmd/projB/conn/README.md	0	3
+./build/research/0002/godocmd/projB/conn/link/README.md	0	6
+./build/research/0002/godocmd/projB/conn/link/scheme/tty/README.md	0	6
+./build/research/0002/godocmd/projB/conn/link/scheme/unix/README.md	0	10
+./build/research/0002/godocmd/projB/conn/link/scheme/hijack/README.md	0	21
+./build/research/0002/godocmd/projB/conn/link/scheme/ws/README.md	0	21
+./build/research/0002/godocmd/projB/conn/link/scheme/udp/README.md	0	37
+./build/research/0002/godocmd/projB/conn/link/scheme/udp/udptest/README.md	0	0
+./build/research/0002/godocmd/projB/conn/link/scheme/tcp/README.md	0	36
+./build/research/0002/godocmd/projB/conn/link/scheme/tcp/ipdial/README.md	0	4
+./build/research/0002/godocmd/projB/conn/link/scheme/inproc/README.md	0	19
+./build/research/0002/godocmd/projB/conn/link/scheme/quic/README.md	0	12
+./build/research/0002/godocmd/projB/conn/link/tlsconfig/README.md	0	8
+./build/research/0002/godocmd/projB/conn/link/portrange/README.md	0	4
+./build/research/0002/godocmd/projB/conn/link/httpreq/README.md	0	6
+./build/research/0002/godocmd/projB/conn/link/options/README.md	0	0
+./build/research/0002/godocmd/projB/conn/connect/README.md	0	23
+./build/research/0002/godocmd/projB/conn/rate/README.md	0	0
+./build/research/0002/godocmd/projB/conn/frame/README.md	0	5
+./build/research/0002/godocmd/projB/tests/README.md	0	0
+./build/research/0002/godocmd/projB/tests/load/cmd/projBload/README.md	0	0
+./build/research/0002/godocmd/projB/tests/load/internal/config/README.md	0	25
+./build/research/0002/godocmd/projB/tests/load/internal/metrics/README.md	0	7
+./build/research/0002/godocmd/projB/tests/load/internal/report/README.md	0	6
+./build/research/0002/godocmd/projB/tests/load/internal/role/README.md	0	23
+./build/research/0002/godocmd/projB/tests/load/internal/shape/README.md	0	8
+./build/research/0002/godocmd/projB/tests/load/internal/keys/README.md	0	7
+./build/research/0002/godocmd/projB/tests/load/internal/plan/README.md	0	2
+./build/research/0002/godocmd/projB/tests/cmd/echostream/README.md	0	0
+./build/research/0002/godocmd/projB/tests/cmd/echoserver/README.md	0	0
+./build/research/0002/godocmd/projB/tests/cmd/echoclient/README.md	0	0
+./build/research/0002/godocmd/projB/tests/testkeys/README.md	0	3
+./build/research/0002/godocmd/projB/tunnel/README.md	0	17
+./build/research/0002/godocmd/пилот C/gui/README.md	0	1
+./build/research/0002/godocmd/пилот C/gui/harness/sftpsrv/README.md	0	0
+./build/research/0002/godocmd/пилот C/config/README.md	0	5
+./build/research/0002/godocmd/пилот C/pilot-cd/README.md	0	197
+./build/research/0002/godocmd/пилот C/rnd/tpm/README.md	0	26
+./build/research/0002/godocmd/пилот C/cmd/gui/README.md	0	0
+./build/research/0002/godocmd/пилот C/cmd/pilot-cd/README.md	0	0
+./build/research/0002/godocmd/пилот C/cmd/pilot-c/README.md	0	1
+./build/research/0002/godocmd/пилот C/forked/github.com/pkg/sftp/README.md	0	138
+./build/research/0002/godocmd/пилот C/forked/github.com/pkg/sftp/internal/encoding/ssh/filexfer/README.md	0	239
+./build/research/0002/godocmd/пилот C/forked/github.com/pkg/sftp/internal/encoding/ssh/filexfer/openssh/README.md	0	87
+./build/research/0002/godocmd/пилот C/forked/github.com/gliderlabs/ssh/README.md	0	72
+./build/research/0002/godocmd/пилот C/forked/crypto/tls/README.md	0	118
+./build/research/0002/godocmd/пилот C/forked/crypto/tls/internal/boring/README.md	0	4
+./build/research/0002/godocmd/пилот C/forked/crypto/tls/internal/rand/README.md	0	1
+./build/research/0002/godocmd/пилот C/forked/crypto/tls/internal/cpu/README.md	0	3
+./build/research/0002/godocmd/пилот C/forked/crypto/tls/internal/godebug/README.md	0	6
+./build/research/0002/godocmd/пилот C/forked/crypto/tls/internal/cryptotest/README.md	0	4
+./build/research/0002/godocmd/пилот C/forked/crypto/tls/internal/testenv/README.md	0	11
+./build/research/0002/godocmd/пилот C/forked/crypto/tls/internal/byteorder/README.md	0	3
+./build/research/0002/godocmd/пилот C/forked/crypto/tls/internal/fips140/tls13/README.md	0	24
+./build/research/0002/godocmd/пилот C/forked/crypto/tls/internal/fips140/tls12/README.md	0	2
+./build/research/0002/godocmd/пилот C/forked/crypto/tls/internal/fips140/aes/gcm/README.md	0	2
+./build/research/0002/godocmd/пилот C/forked/crypto/tls/internal/tlsprovider/README.md	0	12
+./build/research/0002/godocmd/пилот C/forked/crypto/tls/internal/fips140tls/README.md	0	3
+./build/research/0002/godocmd/пилот C/forked/golang.org/x/crypto/ssh/README.md	0	189
+./build/research/0002/godocmd/пилот C/forked/golang.org/x/crypto/ssh/agent/README.md	0	16
+./build/research/0002/godocmd/пилот C/forked/golang.org/x/crypto/ssh/terminal/README.md	0	10
+./build/research/0002/godocmd/пилот C/forked/golang.org/x/crypto/ssh/internal/bcrypt_pbkdf/README.md	0	3
+./build/research/0002/godocmd/пилот C/forked/golang.org/x/crypto/ssh/knownhosts/README.md	0	11
+./build/research/0002/godocmd/пилот C/forked/golang.org/x/crypto/ssh/test/README.md	0	0
+./build/research/0002/godocmd/пилот C/android/mobile/log/README.md	0	14
+./build/research/0002/godocmd/пилот C/android/bridge/share/README.md	0	13
+./build/research/0002/godocmd/пилот C/android/bridge/defaults/README.md	0	2
+./build/research/0002/godocmd/пилот C/android/bridge/password/README.md	0	1
+./build/research/0002/godocmd/пилот C/android/bridge/keys/README.md	0	3
+./build/research/0002/godocmd/пилот C/android/bridge/copyid/README.md	0	4
+./build/research/0002/godocmd/пилот C/internal/configschema/README.md	0	7
+./build/research/0002/godocmd/пилот C/internal/agentsock/README.md	0	4
+./build/research/0002/godocmd/пилот C/internal/gui/model/README.md	0	15
+./build/research/0002/godocmd/пилот C/internal/gui/config/README.md	0	18
+./build/research/0002/godocmd/пилот C/internal/gui/state/README.md	0	13
+./build/research/0002/godocmd/пилот C/internal/gui/log/README.md	0	31
+./build/research/0002/godocmd/пилот C/internal/gui/forwards/README.md	0	10
+./build/research/0002/godocmd/пилот C/internal/gui/diag/README.md	0	14
+./build/research/0002/godocmd/пилот C/internal/gui/flood/README.md	0	5
+./build/research/0002/godocmd/пилот C/internal/gui/itest/README.md	0	0
+./build/research/0002/godocmd/пилот C/internal/gui/arch/README.md	0	0
+./build/research/0002/godocmd/пилот C/internal/gui/perf/README.md	0	0
+./build/research/0002/godocmd/пилот C/internal/gui/reconnect/README.md	0	6
+./build/research/0002/godocmd/пилот C/internal/gui/keys/README.md	0	25
+./build/research/0002/godocmd/пилот C/internal/gui/redact/README.md	0	10
+./build/research/0002/godocmd/пилот C/internal/gui/sftp/README.md	0	54
+./build/research/0002/godocmd/пилот C/internal/gui/vault/README.md	0	12
+./build/research/0002/godocmd/пилот C/internal/gui/conn/README.md	0	21
+./build/research/0002/godocmd/пилот C/internal/gui/actions/README.md	0	13
+./build/research/0002/godocmd/пилот C/internal/gui/matrix/README.md	0	0
+./build/research/0002/godocmd/пилот C/internal/sshtest/README.md	0	17
+./build/research/0002/godocmd/пилот C/internal/portforward/README.md	0	13
+./build/research/0002/godocmd/пилот C/internal/transfer/README.md	0	17
+./build/research/0002/godocmd/пилот C/internal/cmd/README.md	0	19
+./build/research/0002/godocmd/пилот C/internal/cmd/app/README.md	0	37
+./build/research/0002/godocmd/пилот C/internal/sshsession/README.md	0	11
+./build/research/0002/godocmd/пилот C/internal/krl/README.md	0	7
+./build/research/0002/godocmd/пилот C/internal/mux/README.md	0	25
+./build/research/0002/godocmd/пилот C/internal/client/README.md	0	113
+./build/research/0002/godocmd/пилот C/internal/providerlist/README.md	0	1
+./build/research/0002/godocmd/пилот C/internal/cryptopolicy/README.md	0	15
+./build/research/0002/godocmd/пилот C/internal/sftp/README.md	0	27
+./build/research/0002/godocmd/пилот C/internal/buildinfo/README.md	0	12
+./build/research/0002/godocmd/пилот C/internal/remote/README.md	0	3
+./build/research/0002/godocmd/пилот C/gostx509/README.md	0	12
+./build/research/0002/godocmd/пилот C/provider/README.md	0	35
+./build/research/0002/godocmd/пилот C/provider/tpm/README.md	0	0
+./build/research/0002/godocmd/пилот C/provider/libcrypto1_cgo/README.md	0	2
+./build/research/0002/godocmd/пилот C/provider/pkcs11/README.md	0	27
+./build/research/0002/godocmd/пилот C/provider/vipnet/README.md	0	51
+./build/research/0002/godocmd/пилот C/provider/libcrypto1/README.md	0	57
+./build/research/0002/godocmd/пилот C/provider/registry/README.md	0	15
+./build/research/0002/godocmd/пилот C/provider/internal/gostacpkm/README.md	0	6
+./build/research/0002/godocmd/пилот C/provider/internal/pkcs8enc/README.md	0	2
+./build/research/0002/godocmd/пилот C/provider/internal/gosttest/README.md	0	21
+./build/research/0002/godocmd/пилот C/provider/builtin/README.md	0	0
+./build/research/0002/godocmd/пилот C/provider/libcrypto/README.md	0	59
+./build/research/0002/godocmd/пилот C/provider/gocrypto/README.md	0	49
+./build/research/0002/godocmd/пилот C/provider/libcrypto_cgo/README.md	0	59
+./build/research/0002/godocmd/пилот C/tools/confdocs/README.md	0	0
+./build/research/0002/godocmd/пилот C/tools/yamldocs/README.md	0	0
+./build/research/0002/godocmd/пилот C/pilot-c/keyscan/README.md	0	7
+./build/research/0002/godocmd/пилот C/pilot-c/tpm/README.md	0	0
+./build/research/0002/godocmd/пилот C/pilot-c/keygen/README.md	0	11
+./build/research/0002/godocmd/пилот C/pilot-c/pkcs11/README.md	0	8
+./build/research/0002/godocmd/пилот C/pilot-c/agent/README.md	0	17
+./build/research/0002/godocmd/пилот C/pilot-c/argv0/README.md	0	7
+./build/research/0002/godocmd/пилот C/pilot-c/add/README.md	0	7
+./build/research/0002/godocmd/пилот C/pilot-c/passwd/README.md	0	7
+./build/research/0002/godocmd/пилот C/pilot-c/hello/README.md	0	7
+./build/research/0002/godocmd/пилот C/pilot-c/ssh/README.md	0	8
+./build/research/0002/godocmd/пилот C/pilot-c/sshfs/README.md	0	7
+./build/research/0002/godocmd/пилот C/pilot-c/autossh/README.md	0	8
+./build/research/0002/godocmd/пилот C/pilot-c/sftp/README.md	0	7
+./build/research/0002/godocmd/пилот C/pilot-c/key/README.md	0	7
+./build/research/0002/godocmd/пилот C/pilot-c/copyid/README.md	0	7
+./build/research/0002/godocmd/пилот C/pilot-c/scp/README.md	0	7
+./build/research/0002/godocmd/пилот C/pilot-c/token/README.md	0	7
+./build/research/0002/godocmd/пилот C/pkg/tpm/README.md	0	0
+./build/research/0002/godocmd/пилот C/pkg/hostname/README.md	0	2
+./build/research/0002/godocmd/пилот C/pkg/passwordfile/README.md	0	5
+./build/research/0002/godocmd/пилот C/pkg/pki/README.md	0	63
+./build/research/0002/godocmd/пилот C/pkg/sftpfs/README.md	0	33
+./build/research/0002/godocmd/пилот C/pkg/vfs/README.md	0	2
+./build/research/0002/godocmd/пилот C/pkg/fuse/README.md	0	6
+./build/research/0002/godocmd/пилот C/pkg/p11/README.md	0	35
+./build/research/0002/godocmd/пилот C/pkg/p11/pkcs11/README.md	0	0
+./build/research/0002/godocmd/пилот C/pkg/pam/README.md	0	11
+./build/research/0002/godocmd/пилот C/pkg/crc/crc8/README.md	0	8
+./build/research/0002/godocmd/пилот C/pkg/version/README.md	0	4
+./build/research/0002/godocmd/пилот C/pkg/confdoc/README.md	0	0
+./build/research/0002/godocmd/пилот C/pkg/genconf/README.md	0	17
+./build/research/0002/godocmd/пилот C/pkg/touchscroll/README.md	0	6
+./build/research/0002/godocmd/пилот C/pkg/xterm/README.md	0	100
+./build/research/0002/godocmd/пилот C/pkg/xterm/demo/README.md	0	0
+./build/research/0002/godocmd/пилот C/pkg/xterm/ansi/README.md	0	0
+./build/research/0002/godocmd/пилот C/tests/buildtags/README.md	0	0
+./build/research/0002/godocmd/пилот C/tests/interop/README.md	0	0
+./build/research/0002/godocmd/пилот C/tests/tools/x11fake/README.md	0	0
+./build/research/0002/godocmd/пилот C/tests/tools/echosrv/README.md	0	0
+./build/research/0002/godocmd/пилот A/cmd/blockctl/README.md	0	18
+./build/research/0002/godocmd/пилот A/cmd/gopkcs11/README.md	0	5
+./build/research/0002/godocmd/пилот A/cmd/bluectl/README.md	0	0
+./build/research/0002/godocmd/пилот A/cmd/devlist/README.md	0	2
+./build/research/0002/godocmd/пилот A/cmd/pcictl/README.md	0	0
+./build/research/0002/godocmd/пилот A/cmd/devmon/README.md	0	2
+./build/research/0002/godocmd/пилот A/cmd/пилот Ac/README.md	0	19
+./build/research/0002/godocmd/пилот A/cmd/ttyctl/README.md	0	0
+./build/research/0002/godocmd/пилот A/cmd/videoctl/README.md	0	0
+./build/research/0002/godocmd/пилот A/cmd/inpctl/README.md	0	0
+./build/research/0002/godocmd/пилот A/cmd/sndctl/README.md	0	0
+./build/research/0002/godocmd/пилот A/cmd/lstok/README.md	0	0
+./build/research/0002/godocmd/пилот A/cmd/gousers/README.md	0	6
+./build/research/0002/godocmd/пилот A/cmd/usbctl/README.md	0	10
+./build/research/0002/godocmd/пилот A/cmd/пилот Ad/README.md	0	8
+./build/research/0002/godocmd/пилот A/cmd/netctl/README.md	0	0
+./build/research/0002/godocmd/пилот A/forked/miekg/pkcs11-2025-forked/README.md	0	107
+./build/research/0002/godocmd/пилот A/forked/miekg/pkcs11-2026.07.14/README.md	0	111
+./build/research/0002/godocmd/пилот A/internal/acl_notify/README.md	0	8
+./build/research/0002/godocmd/пилот A/internal/config/README.md	0	26
+./build/research/0002/godocmd/пилот A/internal/bluedev/README.md	0	3
+./build/research/0002/godocmd/пилот A/internal/misc/README.md	0	18
+./build/research/0002/godocmd/пилот A/internal/legacytrust/README.md	0	18
+./build/research/0002/godocmd/пилот A/internal/certsupport/README.md	0	4
+./build/research/0002/godocmd/пилот A/internal/devmon/README.md	0	76
+./build/research/0002/godocmd/пилот A/internal/blockdev/README.md	0	15
+./build/research/0002/godocmd/пилот A/internal/acl/README.md	0	65
+./build/research/0002/godocmd/пилот A/internal/maintenancemode/README.md	0	3
+./build/research/0002/godocmd/пилот A/internal/devman/README.md	0	4
+./build/research/0002/godocmd/пилот A/internal/devices/README.md	0	97
+./build/research/0002/godocmd/пилот A/internal/mnt/README.md	0	18
+./build/research/0002/godocmd/пилот A/internal/com/README.md	0	13
+./build/research/0002/godocmd/пилот A/internal/trayicon/README.md	0	12
+./build/research/0002/godocmd/пилот A/internal/uplink/README.md	0	11
+./build/research/0002/godocmd/пилот A/internal/disp/README.md	0	70
+./build/research/0002/godocmd/пилот A/internal/migrate/README.md	0	1
+./build/research/0002/godocmd/пилот A/internal/integrity/README.md	0	1
+./build/research/0002/godocmd/пилот A/dto/README.md	0	48
+./build/research/0002/godocmd/пилот A/dto/icon/README.md	0	22
+./build/research/0002/godocmd/пилот A/dto/devman/README.md	0	11
+./build/research/0002/godocmd/пилот A/tools/quality/README.md	0	0
+./build/research/0002/godocmd/пилот A/tools/пилот Aidx/README.md	0	0
+./build/research/0002/godocmd/пилот A/pkg/throttler/README.md	0	7
+./build/research/0002/godocmd/пилот A/pkg/pcsc/README.md	0	8
+./build/research/0002/godocmd/пилот A/pkg/p11/README.md	0	47
+./build/research/0002/godocmd/пилот A/pkg/dsign/README.md	0	65
+./build/research/0002/godocmd/пилот A/pkg/queue/README.md	0	42
+./build/research/0002/godocmd/пилот A/pkg/recv/README.md	0	6
+./build/research/0002/godocmd/пилот A/pkg/utmp/README.md	0	63
+./build/research/0002/godocmd/пилот A/pkg/list/README.md	0	21
+./build/research/0002/godocmd/пилот A/pkg/cprocsp/README.md	0	24
+./build/research/0002/godocmd/пилот A/pkg/certinfo/README.md	0	10
+./build/research/0002/godocmd/пилот A/pkg/waker/README.md	0	10
+./build/research/0002/godocmd/пилот A/pkg/token/README.md	0	8
+./build/research/0002/godocmd/пилот A/pkg/uds/README.md	0	28
 ./checklists/architecture-change.md	0	0
 ./checklists/bugfix.md	0	0
 ./checklists/documentation.md	0	0
@@ -109,3 +921,4 @@
 ./doc/SPEC/SPEC-S-certification.md	0	0
 ./doc/SPEC/SPEC.md	0	0
 ./tools/research/0001-rfc-vs-md/README.md	9	1
+./tools/godocmd/testdata/sample.md	0	0
