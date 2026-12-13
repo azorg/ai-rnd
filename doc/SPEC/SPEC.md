@@ -77,6 +77,16 @@
   содержит `origin: <файл>@<commit>`, собирается
   `python3 tools/md2txt.py --style=jira`, в git не попадает.
   Verification: PROC (`templates/tracker-export.md`), `--verify`.
+- REQ-SELF-012 (MUST) `templates/SPEC.md` — полный шаблон ТЗ:
+  структура ГОСТ 19.201-78/34.602-89 (включая основания, виды
+  обеспечения, стадии, контроль/приёмку, ТЭП) плюс разделы
+  ИИ-разработки (роли человека и агента, изменения, дефекты, аудиты,
+  риски, DoD). Карта соответствия ГОСТ — в конце шаблона.
+  Verification: PROC (`checklists/spec-review.md`), ревью владельца.
+- REQ-SELF-013 (MUST) Для каждого обязательного приложения SPEC (A–U)
+  есть шаблон `templates/SPEC-<буква>-<тема>.md`; нет шаблона —
+  отклонение `D-*` с причиной и сроком.
+  Verification: `make check` (файлы), `tools/ai-rnd-check.sh`.
 
 ## 4. Приёмка
 

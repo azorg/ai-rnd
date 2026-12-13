@@ -13,8 +13,8 @@
 
 | Шаг | Результат |
 |---|---|
-| `tools/quality/sast-gate.sh` | секреты по отслеживаемым файлам + SAST с базой |
-| `tools/quality/quality-metrics.sh` | история метрик: баги 146, долг 12, документы 341, тесты 284 |
+| `tools/quality/sast-gate.sh` | секреты по индексу + SAST |
+| `tools/quality/quality-metrics.sh` | метрики: баги 146, тесты 284 |
 | `make sast-gate` | rc=0 (3 известных секрета, WARN) |
 | `make gates-full` | включён `sast-gate` |
 
@@ -29,9 +29,12 @@
 
 | Шаг | Результат |
 |---|---|
-| `grep '^EOF$'` по docs | 5 файлов: `doc/openwrt/…`, `doc/ai/analyses/0010`, `0027`, `plans/0095`, `bugs/0110` |
-| правка | удалены завершающие строки, содержимое не менялось |
+| `grep '^EOF$'` по docs | 5 файлов (список ниже) |
+| правка | удалены строки EOF |
 | `make trace-check` | ok |
+
+Файлы: `doc/openwrt/…`, `doc/ai/analyses/0010`, `0027`,
+`plans/0095`, `bugs/0110`. Метрики: документы 341, долг 12.
 
 ## 4. пилот C
 

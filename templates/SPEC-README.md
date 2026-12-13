@@ -29,7 +29,7 @@
 | `E.nfr.*` | производительность, память, надёжность |
 | `F.security.*` | активы, угрозы, меры, секреты, fail-closed |
 | `G.test-basis.*` | как из REQ получаются тесты, уровни, стенды |
-| `H.traceability.*` | правила трассировки (матрица генерируется) |
+| `H.traceability.*` | правила трассировки; матрица генерируется |
 | `I.open-issues.*` | OPEN, конфликты, остатки, ссылки |
 | `J.external-norms.*` | ГОСТ/ISO/RFC, принятые положения |
 | `K.roles.*` | роли, RACI, право утверждения |
@@ -44,7 +44,33 @@
 | `T.*` | резерв (доменное приложение) |
 | `U.normative-refs.*` | каталог внешних источников (редакции, ссылки) |
 | `contracts.snapshot` | снимок контрактов (генерируется) |
-| `H.traceability.*` | матрица REQ → тест → статус (генерируется) |
+| `TRACE.tsv` | матрица REQ → тест → статус |
+
+Шаблоны приложений (копировать в `doc/SPEC/` и заполнять):
+
+| Прил. | Шаблон |
+|---|---|
+| A | `templates/SPEC-A-architecture.md` |
+| B | `templates/SPEC-B-data-model.md` |
+| C | `templates/SPEC-C-domain-rules.md` |
+| D | `templates/SPEC-D-interfaces.md` |
+| E | `templates/SPEC-E-nfr.md` |
+| F | `templates/SPEC-F-security.md` |
+| G | `templates/SPEC-G-test-basis.md` |
+| H | `templates/SPEC-H-traceability.md` |
+| I | `templates/SPEC-I-open-issues.md` |
+| J | `templates/SPEC-J-external-norms.md` |
+| K | `templates/SPEC-K-roles.md` |
+| L | `templates/SPEC-L-feature-process.md` |
+| M | `templates/SPEC-M-release-process.md` |
+| N | `templates/SPEC-N-doc-tree.md` |
+| O | `templates/SPEC-O-contracts.md` |
+| P | `templates/SPEC-P-glossary.md` |
+| Q | `templates/SPEC-Q-acceptance.md` |
+| R | `templates/SPEC-R-tools.md` |
+| S | `templates/SPEC-S-certification.md` |
+| T | резерв: доменное приложение |
+| U | `templates/SPEC-U-normative-refs.md` |
 
 ## 3. Статусы
 
@@ -60,6 +86,10 @@
 ## 4. Правила
 
 4.1. Один файл — одна тема; ссылки на REQ/INV.
+4.1a. Набор приложений обязателен: нет приложения — отклонение с `D-*`,
+причиной и сроком, а не молчаливое отсутствие (REGULATION §2.4).
+4.1b. Ядро строится по структуре ТЗ (ГОСТ 19.201/34.602) в адаптации
+под ИИ-разработку; карта соответствия — в конце `SPEC.md`.
 4.2. Не дублировать ядро: в ядре — требование, в приложении — механизм,
 таблица, сценарий, ссылка на код/тест.
 4.3. Не выдавать текущее поведение за норму, если вопрос OPEN.

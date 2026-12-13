@@ -198,7 +198,10 @@ check_proc() { # label pattern
         proc_missing="$proc_missing $1"
     fi
 }
-if [ -n "$proc_scope" ]; then
+is_kit=0
+[ -f REGULATION.md ] && [ -f templates/SPEC.md ] && is_kit=1
+if [ -n "$proc_scope" ] && [ "$is_kit" -eq 0 ]; then
+    # Для самого комплекта doc/SPEC — мета-спека: PROC-01 не применим.
     check_proc "роли" 'REQ-ROLE|RACI|ответственност'
     check_proc "изменения" 'REQ-CHG|CR-|изменени'
     check_proc "дефекты" 'REQ-DEF|BUG-|дефект'

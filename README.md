@@ -90,10 +90,8 @@ cp <ai-rnd>/templates/CODING-STANDARD.md CODING-STANDARD.md
 cp <ai-rnd>/templates/IDEA.md           doc/SPEC/IDEA.md
 cp <ai-rnd>/templates/SPEC.md           doc/SPEC/SPEC.md
 cp <ai-rnd>/templates/SPEC-README.md    doc/SPEC/README.md
-cp <ai-rnd>/templates/SPEC-R-tools.md   doc/SPEC/R.tools.md
-cp <ai-rnd>/templates/SPEC-S-certification.md doc/SPEC/S.certification.md
-cp <ai-rnd>/templates/SPEC-J-external-norms.md doc/SPEC/J.external-norms.md
-cp <ai-rnd>/templates/SPEC-U-normative-refs.md doc/SPEC/U.normative-refs.md
+cp <ai-rnd>/templates/SPEC-*.md         doc/SPEC/   # приложения A–U
+# переименовать по SPEC-README §2: SPEC-R-tools.md → R.tools.md
 cp <ai-rnd>/templates/doc-ai-README.md  doc/ai/README.md
 cp <ai-rnd>/templates/scripts/build-docs.sh scripts/
 cp <ai-rnd>/templates/doc/release/release.conf doc/release/
