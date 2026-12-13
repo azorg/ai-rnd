@@ -12,6 +12,8 @@ import md2txt  # noqa: E402
 
 
 class TestConvert(unittest.TestCase):
+    # spec: REQ-SELF-011
+    # origin: bugs/0002
     def test_heading_advances(self):
         """Заголовок не должен зацикливать convert (дефект 2026-12-13)."""
         self.assertEqual(md2txt.convert("# T\n\nbody\n", "plain"),

@@ -18,6 +18,8 @@ SRC = """2026.12.12 [Сб] (модель AI) <AI>
 
 
 class TestJournal(unittest.TestCase):
+    # spec: REQ-SELF-008
+    # origin: bugs/0003
     def test_header_names_legacy(self):
         md = journal2md.convert(SRC, "AGENT-LOG (x)", "ChangeLog.ai")
         self.assertIn("назывался `ChangeLog.ai`", md)

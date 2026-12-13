@@ -18,6 +18,8 @@ import txt2md  # noqa: E402
 class TestProtection(unittest.TestCase):
     """RFC-стиль и заметки к RFC не мигрируют (дефект 0002)."""
 
+    # spec: REQ-SELF-008
+    # origin: bugs/0002
     def test_rfc_notes_protected(self):
         self.assertTrue(txt2md.migration_protected(
             "doc/ai/rfc-notes/rfc-notes-4250.txt"))
