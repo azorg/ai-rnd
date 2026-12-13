@@ -8,7 +8,7 @@
 ./REGULATION.md	149	109
 ./TODO.md	0	2
 ./VERSION.txt	0	0
-./templates/AGENTS.md	5	0
+./templates/AGENTS.md	5	1
 ./templates/CLI-HELP.md	0	0
 ./templates/CODING-STANDARD.md	3	0
 ./templates/DOCS-INVENTORY.txt	0	1
@@ -50,7 +50,7 @@
 ./playbooks/A-legacy-to-ai.md	5	4
 ./playbooks/B-improve-existing.md	8	9
 ./playbooks/C-greenfield.md	6	2
-./playbooks/D-txt-to-md.md	9	4
+./playbooks/D-txt-to-md.md	11	5
 ./playbooks/E-changelog-migration.md	0	0
 ./checklists/architecture-change.md	0	0
 ./checklists/bugfix.md	0	0

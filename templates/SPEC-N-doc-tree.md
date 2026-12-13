@@ -35,6 +35,7 @@
 | `doc/SPEC/<A..U>.*.md` | NORM | приложения |
 | `doc/SPEC/README.md` | DERIVED | индекс/правила |
 | `README.md` | DERIVED | обзор/использование |
+| `README.txt` + `README.md` пакета | DERIVED | go doc, две формы (D-14) |
 | `AGENTS.md` | NORM | правила агента |
 | `CODING-STANDARD.md` | NORM | стандарт кода |
 | `TODO.md` | WORK | текущие задачи |

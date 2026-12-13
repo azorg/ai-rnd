@@ -84,3 +84,14 @@
   `REQ-DOC-005…008`; миграция — `playbooks/D-txt-to-md.md`,
   план `doc/ai/plans/0002.plan-txt-to-md.md`.
 
+- D-14 ПРИНЯТО (2026-12-13): в Go-проектах **README пакета сохраняется в
+  двух видах** — `README.txt` и `README.md`, оба генерируются из go doc
+  (`go doc -all` / `gomarkdoc`), руками не правятся. Это осознанный
+  DERIVED-артефакт в двух форматах: `.md` — для git-просмотра и агента,
+  `.txt` — для поставки/просмотра вне Markdown-инструментов. Правило
+  «Markdown — источники, TXT — артефакт» (§4.10) README не отменяет:
+  оба файла — артефакты одного источника (go doc). Требования:
+  REGULATION §2.8, §4.10, §6.8; `templates/CODING-STANDARD.md`,
+  `templates/AGENTS.md`, `templates/SPEC-N-doc-tree.md`;
+  Verification: `make doc` перегенерирует оба, дрейф — находка.
+
