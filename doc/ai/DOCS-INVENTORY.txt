@@ -19,6 +19,8 @@ WORK | doc/ai/research/artifacts/0001/ | действует | владелец |
 DERIVED | tools/doc-metrics.py | действует | владелец | make doc-metrics
 DERIVED | tools/txt2md.py | действует | владелец | по требованию
 DERIVED | tools/md2txt.py | действует | владелец | make doc-export
+DERIVED | tools/journal2md.py | действует | владелец | tools-check
+DERIVED | tools/test_journal2md.py | действует | владелец | tools-check
 DERIVED | tools/test_md2txt.py | действует | владелец | python3 tools/test_md2txt.py
 DERIVED | tools/test_txt2md.py | действует | владелец | python3 tools/test_txt2md.py
 NORM | templates/tracker-export.md | действует | владелец | ревью

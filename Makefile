@@ -12,6 +12,7 @@ check: links skills docs doc-metrics tools-check ## синтаксис скри�
 	          templates/AGENTS.md templates/CODING-STANDARD.md templates/SPEC.md \
 	          templates/IDEA.md templates/scripts/build-docs.sh \
 	          tools/doc-metrics.py tools/txt2md.py tools/md2txt.py \
+	          tools/journal2md.py \
 	          templates/tracker-export.md templates/loop-prompt.md templates/qa-report.md \
 	          patterns/agent-loop.md checklists/agent-loop.md \
 	          doc/ai/quality/DOC-WIDTH.tsv; do \
@@ -35,6 +36,7 @@ doc-metrics: ## метрики документов: токены на 100 сл�
 tools-check: ## регрессионные тесты инструментов
 	@python3 tools/test_md2txt.py
 	@python3 tools/test_txt2md.py
+	@python3 tools/test_journal2md.py
 	@bash templates/scripts/check-external.sh --self-test
 	@if command -v go >/dev/null 2>&1; then \
 		( cd tools/godocmd && go vet ./... && go test ./... ); \
