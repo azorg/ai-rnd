@@ -76,3 +76,4 @@ NORM | patterns/ | действует | владелец | CR
 NORM | templates/ | действует | владелец | CR
 NORM | checklists/ | действует | владелец | CR
 NORM | skills/ | действует | владелец | CR
+NORM | FAQ.md | действует | владелец | ревью

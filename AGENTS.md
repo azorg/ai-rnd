@@ -104,7 +104,7 @@ ai-rnd ведётся по своим правилам: `doc/SPEC/SPEC.md` (ме
 | нормативные ссылки | `templates/SPEC-J-*`, `templates/SPEC-U-*` |
 | заготовка документа | `templates/*` |
 | проверка/аудит | `tools/ai-rnd-check.sh`, `Makefile` |
-| терминология и сокращения | `REGULATION.md` §13.F (глоссарий) и §13.F.1 (сокращения), `README.md` §1 |
+| терминология и сокращения | `REGULATION.md` §13.F/§13.F.1, `FAQ.md` |
 
 ## 4. Порядок работы
 
