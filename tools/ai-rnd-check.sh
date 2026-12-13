@@ -339,6 +339,22 @@ if any_file PLAN.md PLAN.txt; then plan_pts=1; else p2 "PLAN-01|нет PLAN — 
 add "$todo_pts" 1 "TODO" "$([ "$todo_pts" -eq 1 ] && echo "есть" || echo "нет")"
 add "$plan_pts" 1 "PLAN" "$([ "$plan_pts" -eq 1 ] && echo "есть" || echo "нет")"
 
+# 19a. Внешние модули (Go) -------------------------------------------------
+# Реестр обязателен при наличии зависимостей (REGULATION §2.10).
+ext_pts=0
+if [ -f go.mod ]; then
+    if any_file pkg/EXTERNAL.md; then ext_pts=$((ext_pts + 1));
+    else
+        p1 "EXT-01|нет pkg/EXTERNAL.md — реестр внешних модулей обязателен (REGULATION §2.10)"
+    fi
+    if has_target check-external || any_file scripts/check-external.sh; then
+        ext_pts=$((ext_pts + 1))
+    else
+        p2 "EXT-02|нет гейта check-external (make check-external) для реестра"
+    fi
+    add "$ext_pts" 2 "Внешние модули (Go)" "$ext_pts/2"
+fi
+
 # 20. Свежесть TODO/PLAN (git, >90 дней) -----------------------------------
 if [ "$USE_GIT" -eq 1 ]; then
     now=$(date +%s)

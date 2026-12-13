@@ -32,6 +32,22 @@
 
 ## 2026-12-13 [Вс] (модель AI-ассистент, pi) <AI/pi>
 
+ * ПРИНЯТО (требование, не «подарок» пилота): реестр внешних модулей
+  `pkg/EXTERNAL.md` — обязательный артефакт Go-проекта. Внесено в
+  REGULATION §2.10, `templates/CODING-STANDARD.md` §11.8, SPEC-шаблон
+  (REQ-DOC-009), `doc/SPEC/SPEC-A-artifacts.md`, чек-листы выпуска и
+  возможности, README.
+ * ДОБАВЛЕНО: шаблон `templates/EXTERNAL.md` (область «полный»/
+  «значимые», форки, локальные пакеты, обновление) и гейт
+  `templates/scripts/check-external.sh` (go.mod ↔ реестр, replace/пины,
+  `--self-test`, 6 кейсов); аудит `EXT-01/EXT-02` в
+  `tools/ai-rnd-check.sh`; `templates/Makefile: check-external` в `test`.
+ * ПРОВЕРЕНО: `make check` PASS; self-test гейта 6/6; пилот B — реестр и
+  гейт на месте (находок нет), пилот A — EXT-01/EXT-02 (P1/P2), что и
+  должно быть; AR-0014 — расширить реестр в пилотах.
+
+## 2026-12-13 [Вс] (модель AI-ассистент, pi) <AI/pi>
+
  * ДОБАВЛЕНО (параллельный режим, RSCH-0002): `godocmd -all -outdir`
   — README всех пакетов проекта в отдельный каталог, `-check` как гейт;
   цель `readme`/`readme-check` в `templates/Makefile`.

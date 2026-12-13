@@ -29,7 +29,7 @@
 | [`playbooks/C-greenfield.md`](playbooks/C-greenfield.md) | сценарий **В**: новый проект с нуля (дерево, IDEA, SPEC, гейты, первый срез) |
 | [`playbooks/D-txt-to-md.md`](playbooks/D-txt-to-md.md) | сценарий **D**: перевод документов с TXT на Markdown (инвентарь, порог, пофайлово, гейты, откат) |
 | [`playbooks/E-changelog-migration.md`](playbooks/E-changelog-migration.md) | сценарий **E**: миграция журналов (`ChangeLog.ai` и др.) к нормативу §2.7 (инвентарь, карта, переименование, гейты) |
-| [`templates/`](templates/) | заготовки: `AGENTS.md`, `CODING-STANDARD.md`, `IDEA.md`, `SPEC.md`, приложения J/R/S/U/G/N, отчёты, решения, CR/ADR, риски/CAPA/baselines, `CLI-HELP.md`, `DOCS-INVENTORY.txt`, `SPEC-N-doc-tree.md`, `IDEA.md`, `plan.md`, `bug.md`, `adr.md`, `tracker-export.md` (экспорт в JIRA), `loop-prompt.md` (промпт цикла) |
+| [`templates/`](templates/) | заготовки: `AGENTS.md`, `CODING-STANDARD.md`, `IDEA.md`, `SPEC.md`, приложения J/R/S/U/G/N, отчёты, решения, CR/ADR, риски/CAPA/baselines, `CLI-HELP.md`, `DOCS-INVENTORY.txt`, `SPEC-N-doc-tree.md`, `IDEA.md`, `plan.md`, `bug.md`, `adr.md`, `EXTERNAL.md` (реестр внешних модулей Go), `tracker-export.md` (экспорт в JIRA), `loop-prompt.md` (промпт цикла) |
 | [`patterns/`](patterns/) | процессные паттерны: архитектура, CR/CCB, ISO/ГОСТ, риски/CAPA, тестирование, TODO/PLAN, справка CLI, **цикл агента (loop)** |
 | [`templates/scripts/build-docs.sh`](templates/scripts/build-docs.sh) | сборка релизных **TXT/ODT/PDF** из Markdown с подстановкой версии |
 | [`templates/scripts/index.sh`](templates/scripts/index.sh), [`templates/tools/idx/`](templates/tools/idx/) | поисковый/векторный индекс: SQLite FTS5 + опционально локальные эмбеддинги |

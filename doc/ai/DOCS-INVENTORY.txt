@@ -19,6 +19,8 @@ DERIVED | tools/md2txt.py | действует | владелец | make doc-exp
 DERIVED | tools/test_md2txt.py | действует | владелец | python3 tools/test_md2txt.py
 DERIVED | tools/test_txt2md.py | действует | владелец | python3 tools/test_txt2md.py
 NORM | templates/tracker-export.md | действует | владелец | ревью
+NORM | templates/EXTERNAL.md | действует | владелец | ревью
+DERIVED | templates/scripts/check-external.sh | действует | владелец | make tools-check
 WORK | doc/ai/quality/DOC-WIDTH.tsv | действует | владелец | make doc-metrics
 WORK | doc/ai/plans/0002.plan-txt-to-md.md | ЧЕРНОВИК | владелец | сессия
 NORM | doc/SPEC/SPEC-S-certification.md | действует | владелец | docs-check

@@ -15,7 +15,7 @@ DIRTY     := $(shell git diff --quiet 2>/dev/null || echo .dirty)
 LDFLAGS   := -X $(MODULE)/version.Version=$(VERSION) \
              -X $(MODULE)/version.GitHash=$(GIT_HASH)$(DIRTY)
 
-.PHONY: help check gates test build fmt-check fmt simplify vet lint test-race index index-check docs hooks clean readme readme-check
+.PHONY: help check gates test build fmt-check fmt simplify vet lint test-race index index-check docs hooks clean readme readme-check check-external
 
 help: ## эта справка
 	@grep -E '^[a-z0-9_-]+:.*##' $(MAKEFILE_LIST) | sed 's/:.*##/\t/' | column -t -s "$$(printf '\t')"
@@ -26,8 +26,16 @@ check: fmt-check vet lint test index-check ## L0+L1, без записи
 gates: check ## полный локальный гейт (добавить L2/e2e)
 	@echo "gates: ok"
 
-test: ## unit-тесты
+test: ## unit-тесты + гейт реестра внешних модулей
 	@$(GO) test ./...
+	@$(MAKE) --no-print-directory check-external
+
+# Реестр внешних модулей (REGULATION §2.10): pkg/EXTERNAL.md.
+check-external: ## сверить go.mod с pkg/EXTERNAL.md
+	@if [ -x scripts/check-external.sh ]; then scripts/check-external.sh; \
+	elif [ -f go.mod ]; then echo "check-external: FAIL: no scripts/check-external.sh"; \
+	  echo "  взять: <ai-rnd>/templates/scripts/check-external.sh"; exit 1; \
+	else echo "check-external: SKIP (no go.mod)"; fi
 
 build: ## сборка с версией и git hash (+<sha>)
 	@mkdir -p bin
