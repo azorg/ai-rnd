@@ -38,6 +38,20 @@
 | Реестры/данные (`VERSION.txt`, `LAST-AUTO-COMMIT.txt`, `INDEX/CTX/HOSTS/TOPOLOGY.txt`) | 1/12/5/4/9 | **оставить TXT/TSV** (§4.10: машинный реестр) |
 | Фикстуры, примеры конфигов, выгрузки | ~199/529/526/226/39 | **не трогать** |
 
+## 2a. Выполнено (2026-12-13)
+
+| Проект | Результат | Гейты |
+|---|---|---|
+| cterm | 15 SPEC + 65 `doc/ai` + TODO + agents/tasks + пакетные SPEC + harness/tools; журналы → `AGENT-LOG.md`/`CHANGELOG.md` | `make check`, `make test` — PASS |
+| xlog | 14 SPEC + `doc/ai` + TODO/OVERVIEW/CODING-STANDARD; журналы (в т.ч. `logx/`, `signal/`) | `make check`, `make doc` — PASS |
+| cdialog | 17 SPEC + `doc/ai` + TODO/CODING-STANDARD/HANDOFF.template; журнал → `AGENT-LOG.md`; гейты `tests/docs.sh` переведены на `.md` | `make check` (docs-check: 34 документа) — PASS |
+
+Не мигрированы (по правилу D-15/D-16): рукописные черновики (напр.
+`doc/history/tiles-layouts/tiles.txt`), история (`doc/legacy/`), лицензии,
+реестры/снимки, README пакетов (две формы, D-14).
+
+Остаток очереди: пилот C, пилот B, пилот A (по указанию Автора).
+
 ## 3. Порядок миграции (по цене и риску)
 
 1. **cterm** — пилот. Дерево уже канонично (`doc/SPEC/*.txt`, 18 документов),
