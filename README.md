@@ -27,7 +27,9 @@
 | [`playbooks/A-legacy-to-ai.md`](playbooks/A-legacy-to-ai.md) | сценарий **А**: старый проект → ИИ-рельсы (as-built SPEC, каркас, baseline, пилот) |
 | [`playbooks/B-improve-existing.md`](playbooks/B-improve-existing.md) | сценарий **Б**: улучшение существующей схемы (оценка зрелости, roadmap 30/90/180, анти-дрейф) |
 | [`playbooks/C-greenfield.md`](playbooks/C-greenfield.md) | сценарий **В**: новый проект с нуля (дерево, IDEA, SPEC, гейты, первый срез) |
-| [`templates/`](templates/) | заготовки: `AGENTS.md`, `CODING-STANDARD.md`, `IDEA.txt`, `SPEC.txt`, приложения J/R/S/U, отчёты, решения, CR/ADR, риски/CAPA/baselines, `CLI-HELP.txt`, `DOCS-INVENTORY.txt`, `SPEC-N-doc-tree.txt` |
+| [`playbooks/D-txt-to-md.md`](playbooks/D-txt-to-md.md) | сценарий **D**: перевод документов с TXT на Markdown (инвентарь, порог, пофайлово, гейты, откат) |
+| [`playbooks/E-changelog-migration.md`](playbooks/E-changelog-migration.md) | сценарий **E**: миграция журналов (`ChangeLog.ai` и др.) к нормативу §2.7 (инвентарь, карта, переименование, гейты) |
+| [`templates/`](templates/) | заготовки: `AGENTS.md`, `CODING-STANDARD.md`, `IDEA.md`, `SPEC.md`, приложения J/R/S/U/G/N, отчёты, решения, CR/ADR, риски/CAPA/baselines, `CLI-HELP.md`, `DOCS-INVENTORY.txt`, `SPEC-N-doc-tree.md`, `IDEA.md`, `plan.md`, `bug.md`, `adr.md` |
 | [`patterns/`](patterns/) | процессные паттерны: архитектура, CR/CCB, ISO/ГОСТ, риски/CAPA, тестирование, TODO/PLAN, справка CLI |
 | [`templates/scripts/build-docs.sh`](templates/scripts/build-docs.sh) | сборка релизных **TXT/ODT/PDF** из Markdown с подстановкой версии |
 | [`templates/scripts/index.sh`](templates/scripts/index.sh), [`templates/tools/idx/`](templates/tools/idx/) | поисковый/векторный индекс: SQLite FTS5 + опционально локальные эмбеддинги |
@@ -70,6 +72,8 @@ P0/P1/P2 и следующий шаг. По находкам — соответ�
 | код есть, SPEC/IDEA нет или устарели, агенты работают «по памяти» | **A** — [`playbooks/A-legacy-to-ai.md`](playbooks/A-legacy-to-ai.md) |
 | SPEC/AGENTS есть, но дрейф, долг, слабые гейты, несколько агентов | **Б** — [`playbooks/B-improve-existing.md`](playbooks/B-improve-existing.md) |
 | идея есть, кода нет (или пустой репозиторий) | **В** — [`playbooks/C-greenfield.md`](playbooks/C-greenfield.md) |
+| дерево документов живёт в TXT, а документы правятся часто | **D** — [`playbooks/D-txt-to-md.md`](playbooks/D-txt-to-md.md) |
+| журналы ведутся стихийно (несколько `ChangeLog*`, `ChangeLog.ai`, смешаны роли) | **E** — [`playbooks/E-changelog-migration.md`](playbooks/E-changelog-migration.md) |
 
 ### 2.3. Развернуть каркас в новом проекте
 
@@ -80,14 +84,14 @@ mkdir -p doc/{SPEC,ai,release,man,manual} scripts tests agents bin dist
 
 cp <ai-rnd>/templates/AGENTS.md          AGENTS.md
 cp <ai-rnd>/templates/CODING-STANDARD.md CODING-STANDARD.md
-cp <ai-rnd>/templates/IDEA.txt           doc/SPEC/IDEA.txt
-cp <ai-rnd>/templates/SPEC.txt           doc/SPEC/SPEC.txt
-cp <ai-rnd>/templates/SPEC-README.txt    doc/SPEC/README.txt
-cp <ai-rnd>/templates/SPEC-R-tools.txt   doc/SPEC/R.tools.txt
-cp <ai-rnd>/templates/SPEC-S-certification.txt doc/SPEC/S.certification.txt
-cp <ai-rnd>/templates/SPEC-J-external-norms.txt doc/SPEC/J.external-norms.txt
-cp <ai-rnd>/templates/SPEC-U-normative-refs.txt doc/SPEC/U.normative-refs.txt
-cp <ai-rnd>/templates/doc-ai-README.txt  doc/ai/README.txt
+cp <ai-rnd>/templates/IDEA.md           doc/SPEC/IDEA.md
+cp <ai-rnd>/templates/SPEC.md           doc/SPEC/SPEC.md
+cp <ai-rnd>/templates/SPEC-README.md    doc/SPEC/README.md
+cp <ai-rnd>/templates/SPEC-R-tools.md   doc/SPEC/R.tools.txt
+cp <ai-rnd>/templates/SPEC-S-certification.md doc/SPEC/S.certification.txt
+cp <ai-rnd>/templates/SPEC-J-external-norms.md doc/SPEC/J.external-norms.txt
+cp <ai-rnd>/templates/SPEC-U-normative-refs.md doc/SPEC/U.normative-refs.txt
+cp <ai-rnd>/templates/doc-ai-README.md  doc/ai/README.md
 cp <ai-rnd>/templates/scripts/build-docs.sh scripts/
 cp <ai-rnd>/templates/doc/release/release.conf doc/release/
 cp <ai-rnd>/templates/doc/release/release-docs.tsv doc/release/

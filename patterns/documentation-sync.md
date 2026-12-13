@@ -90,6 +90,6 @@ DERIVED, WORK, TEMP, GEN, HIST), владелец, статус, место. Н�
 
 ## 8. Шаблоны
 
-`templates/plan.txt` (разделы «Документация», «Тесты»),
-`templates/SPEC-N-doc-tree.txt`, `templates/DOCS-INVENTORY.txt`,
+`templates/plan.md` (разделы «Документация», «Тесты»),
+`templates/SPEC-N-doc-tree.md`, `templates/DOCS-INVENTORY.txt`,
 `checklists/documentation.md`, `checklists/spec-review.md`.

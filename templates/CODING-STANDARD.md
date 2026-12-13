@@ -27,7 +27,7 @@ Kotlin, ...) вводятся по мере необходимости — эт�
 
 ## 2. Язык
 
-2.1. Комментарии, go-doc/docstring, `README`, `doc/`, `ChangeLog.ai` —
+2.1. Комментарии, go-doc/docstring, `README`, `doc/`, `AGENT-LOG.md` —
 русский.
 2.2. Тексты ошибок, логи, usage/флаги, имена тестовых данных и сообщения
 тестов — English.

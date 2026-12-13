@@ -17,4 +17,4 @@
 
 ## Ссылки
 
-- TODO.txt, doc/ai/STATE.txt, PLANS-STATUS.
+- TODO.md, doc/ai/STATE.md, PLANS-STATUS.

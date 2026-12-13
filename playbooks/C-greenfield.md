@@ -19,7 +19,7 @@
 
 ## C0. Решения до создания репозитория (0,5 дня)
 
-Записать в `doc/ai/STATE.txt` (или `README.md`):
+Записать в `doc/ai/STATE.md` (или `README.md`):
 
 | Вопрос | Пример |
 |---|---|
@@ -56,11 +56,11 @@ mkdir -p doc/SPEC doc/ai/{plans,bugs,audit,debt,research,quality,qa,index} \
 printf '0.0.1\n' > VERSION.txt
 cp /path/to/ai-rnd/templates/AGENTS.md            AGENTS.md
 cp /path/to/ai-rnd/templates/CODING-STANDARD.md   CODING-STANDARD.md
-cp /path/to/ai-rnd/templates/IDEA.txt             doc/SPEC/IDEA.txt
-cp /path/to/ai-rnd/templates/SPEC.txt             doc/SPEC/SPEC.txt
-cp /path/to/ai-rnd/templates/SPEC-README.txt      doc/SPEC/README.txt
-cp /path/to/ai-rnd/templates/SPEC-R-tools.txt     doc/SPEC/R.tools.txt
-cp /path/to/ai-rnd/templates/doc-ai-README.txt    doc/ai/README.txt
+cp /path/to/ai-rnd/templates/IDEA.md             doc/SPEC/IDEA.md
+cp /path/to/ai-rnd/templates/SPEC.md             doc/SPEC/SPEC.md
+cp /path/to/ai-rnd/templates/SPEC-README.md      doc/SPEC/README.md
+cp /path/to/ai-rnd/templates/SPEC-R-tools.md     doc/SPEC/R.tools.txt
+cp /path/to/ai-rnd/templates/doc-ai-README.md    doc/ai/README.md
 cp /path/to/ai-rnd/templates/scripts/build-docs.sh scripts/
 cp /path/to/ai-rnd/templates/doc/release/release.conf doc/release/
 cp /path/to/ai-rnd/templates/doc/release/release-docs.tsv doc/release/
@@ -111,7 +111,7 @@ clean:
 ## C2. IDEA: замысел (1–2 дня)
 
 Пишет человек, агент интервьюирует и оформляет. Шаблон:
-[`../templates/IDEA.txt`](../templates/IDEA.txt).
+[`../templates/IDEA.md`](../templates/IDEA.md).
 
 Минимум:
 
@@ -135,7 +135,7 @@ clean:
 ## C3. SPEC-ядро: первый черновик (2–4 дня)
 
 Агент пишет черновик **из IDEA**, человек уточняет. Шаблон:
-[`../templates/SPEC.txt`](../templates/SPEC.txt).
+[`../templates/SPEC.md`](../templates/SPEC.md).
 
 Порядок:
 
@@ -166,8 +166,8 @@ clean:
 U (каталог ссылок).
 
 Каждое приложение — 1–3 страницы, без воды. Ссылки на код/тесты — по мере
-появления. Шаблоны приложений: `SPEC-R-tools.txt`, `SPEC-S-certification.txt`
-и разделы в `doc/SPEC/SPEC.txt`.
+появления. Шаблоны приложений: `SPEC-R-tools.md`, `SPEC-S-certification.md`
+и разделы в `doc/SPEC/SPEC.md`.
 
 **DoD C4:** приложения не противоречат ядру; A/B/D/E/F прочитаны
 владельцем/архитектором.
@@ -215,7 +215,7 @@ U (каталог ссылок).
 3. Минимальная реализация.
 4. Гейты L0–L2, артефакты.
 5. Документация (go-doc/README/man — по применимости).
-6. `ChangeLog.ai` (корень + пакет), `STATE`, `TODO`.
+6. `AGENT-LOG.md` (корень — сводка, пакет — детали), `STATE`, `TODO`.
 7. Ретро: что в каркасе мешает → правка шаблона/гейта.
 
 **DoD C7:** срез работает, REQ→тест→код→гейт→документ связаны; рамка
@@ -232,12 +232,12 @@ U (каталог ссылок).
 
 ```bash
 mkdir -p <sub>/doc/ai/<...>
-cp templates/IDEA.txt        <sub>/IDEA.txt
-cp templates/subproject-SPEC.txt <sub>/doc/SPEC/SPEC.txt
+cp templates/IDEA.md        <sub>/IDEA.md
+cp templates/subproject-SPEC.md <sub>/doc/SPEC/SPEC.md
 cp templates/AGENTS.md       <sub>/AGENTS.md   # локальный оверлей, кратко
 ```
 
-В `<sub>/doc/SPEC/SPEC.txt` обязательно:
+В `<sub>/doc/SPEC/SPEC.md` обязательно:
 
 * родительский SPEC и версия;
 * «общие требования применяются по умолчанию»;
@@ -277,7 +277,7 @@ cp templates/AGENTS.md       <sub>/AGENTS.md   # локальный оверле
 - [ ] AGENTS/стандарт проверены новым агентом.
 - [ ] `make check`/`gates` работают; baseline есть.
 - [ ] Первый срез закрыт по DoD; трассировка работает.
-- [ ] `doc/ai` ведётся; `ChangeLog` не тронут.
+- [ ] `doc/ai` ведётся; `CHANGELOG.md`/`ChangeLog` не тронуты без указания.
 - [ ] Релиз и документы собираются одной командой.
 - [ ] Подпроекты (если есть) с наследованием и матрицей.
 - [ ] Секреты/лицензии/регуляторика проверены.

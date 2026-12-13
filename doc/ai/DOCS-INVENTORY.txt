@@ -2,12 +2,16 @@ NORM | doc/ai/bugs/0001.readme-spec-link.md | действует | владел�
 WORK | doc/ai/research/0001.rfc-vs-md.md | ВЫПОЛНЕНО | владелец | сессия
 WORK | doc/ai/research/README.md | действует | владелец | сессия
 DERIVED | tools/research/0001-rfc-vs-md/ | действует | владелец | по требованию
+DERIVED | tools/doc-metrics.py | действует | владелец | make doc-metrics
+DERIVED | tools/txt2md.py | действует | владелец | по требованию
+WORK | doc/ai/quality/DOC-WIDTH.tsv | действует | владелец | make doc-metrics
+WORK | doc/ai/plans/0002.plan-txt-to-md.md | ЧЕРНОВИК | владелец | сессия
 NORM | doc/SPEC/SPEC-S-certification.md | действует | владелец | docs-check
 NORM | doc/SPEC/SPEC-R-tools.md | действует | владелец | docs-check
 NORM | doc/SPEC/SPEC-C-quality.md | действует | владелец | docs-check
 NORM | doc/SPEC/SPEC-B-process.md | действует | владелец | docs-check
 NORM | doc/SPEC/SPEC-A-artifacts.md | действует | владелец | docs-check
-WORK | ChangeLog.ai | действует | владелец | сессия
+WORK | AGENT-LOG.md | действует | владелец | сессия
 HIST | ChangeLog | действует | владелец | человек/указание
 WORK | doc/ai/quality/AUDIT-WAIVERS.txt | действует | владелец | docs-check
 NORM | VERSION.txt | действует | владелец | docs-check
@@ -22,7 +26,7 @@ NORM | COMPARISON.md | действует | владелец | квартал
 NORM | NORMS.md | действует | владелец | год (сверка редакций)
 NORM | AGENTS.md | действует | владелец | CR
 DERIVED | README.md | действует | владелец | docs-check
-WORK | TODO.txt | действует | владелец | сессия
+WORK | TODO.md | действует | владелец | сессия
 WORK | PLAN.md | действует | владелец | сессия
 WORK | doc/ai/STATE.md | действует | владелец | сессия
 WORK | doc/ai/plans/0001.plan-dogfooding.md | в работе | владелец | сессия
@@ -33,6 +37,7 @@ WORK | doc/ai/README.md | действует | владелец | сессия
 WORK | doc/ai/DOCS-INVENTORY.txt | действует | владелец | docs-check
 HIST | doc/history/ | пусто | владелец | README
 NORM | playbooks/ | действует | владелец | CR
+NORM | playbooks/E-changelog-migration.md | действует | владелец | по требованию
 NORM | patterns/ | действует | владелец | CR
 NORM | templates/ | действует | владелец | CR
 NORM | checklists/ | действует | владелец | CR

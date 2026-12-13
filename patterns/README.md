@@ -22,6 +22,6 @@
 5. Новый паттерн добавляется, когда ситуация повторилась ≥2 раз, а не
    «на будущее».
 
-Шаблоны: `templates/change-request.txt`, `templates/adr.txt`,
-`templates/risk.txt`, `templates/capa.txt`, `templates/baseline.txt`.
+Шаблоны: `templates/change-request.md`, `templates/adr.md`,
+`templates/risk.md`, `templates/capa.md`, `templates/baseline.md`.
 Чек-листы: `checklists/architecture-change.md`, `checklists/spec-review.md`.

@@ -27,7 +27,7 @@
 | playbooks/, patterns/ | NORM (процедуры) | ссылаются на REGULATION |
 | templates/, checklists/, skills/ | NORM (заготовки) | REGULATION/SPEC |
 | README.md | DERIVED | обзор |
-| TODO.txt, PLAN.md | WORK | порядок работ |
+| TODO.md, PLAN.md | WORK | порядок работ |
 | doc/ai/ | WORK | планы/баги/долг/решения |
 | doc/history/ | HIST | архив |
 | VERSION.txt | NORM | версия проекта |
@@ -47,10 +47,22 @@
 - REQ-SELF-006 (MUST) Версия проекта — `VERSION.txt`; тег — по решению
   владельца, на чистое дерево.
 - REQ-SELF-007 (SHOULD) Сравнение с аналогами обновляется раз в квартал.
+- REQ-SELF-008 (MUST) Документы комплекта и его шаблонов ведутся в
+  Markdown; TXT допустим только как артефакт сборки (`build-docs.sh`)
+  или машинный реестр (TXT/TSV/JSON). Формат — по правилу §4.10
+  REGULATION; отклонение — запись `D-*` с причиной и планом перехода
+  (плейбук D). Verification: `make check`, линк-чекер, ревью
+  `checklists/documentation.md`; основание — RSCH-0001.
+- REQ-SELF-009 (MUST) Обзор документов фиксирует метрику «токены на 100
+  содержательных слов» и ширину таблиц (ячейка ≤ 40, строка ≤ 100):
+  `python3 tools/doc-metrics.py --check-width <файлы>`; рост > 10 % за
+  редакцию — повод разобрать структуру, а не менять формат.
+  Verification: GATE (`make doc-metrics`) + PROC (обзор).
 
 ## 4. Приёмка
 
 - `make check` PASS; `tools/ai-rnd-check.sh .` — без P0.
+- `make doc-metrics` PASS (ширина строк/ячеек в пределах, метрики сняты).
 - Все обязательные документы в `DOCS-INVENTORY`; ссылки живые.
 - Пилот хотя бы на одном проекте; уроки внесены.
 - Владелец принял версию (1.0 — после пилотов).
@@ -58,4 +70,5 @@
 ## 5. Источники
 
 `REGULATION.md`, `COMPARISON.md`, `playbooks/`, `patterns/`, `skills/`,
-пилоты в `pilot/`.
+пилоты в `pilot/`, исследование `doc/ai/research/0001.rfc-vs-md.md`
+(выбор формата документов: RSCH-0001 → REQ-SELF-008/009).

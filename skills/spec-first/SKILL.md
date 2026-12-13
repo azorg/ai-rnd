@@ -42,6 +42,6 @@ description: Ведение IDEA/SPEC/приложений и критериев
 
 ## Ссылки
 
-`../../REGULATION.md` §2–§4; `../../templates/SPEC.txt`,
-`../../templates/SPEC-J-external-norms.txt`,
+`../../REGULATION.md` §2–§4; `../../templates/SPEC.md`,
+`../../templates/SPEC-J-external-norms.md`,
 `../../checklists/spec-review.md`.

@@ -12,7 +12,8 @@ description: Подготовка и выпуск версии: версия, г
 ## Порядок
 
 1. `VERSION.txt` — новый номер; в коде версия не дублируется.
-2. Содержание: `ChangeLog.ai`, `ChangeLog` (человек), `RELEASE-NOTES`,
+2. Содержание: `AGENT-LOG.md`, `CHANGELOG.md` (если ведётся),
+   `ChangeLog` (человек), `RELEASE-NOTES`,
    SPEC/руководства/FEATURES.
 3. Гейты: `make check`/`gates` (L0–L2+), стенд/матрица, храповики,
    SAST/SCA/секреты.

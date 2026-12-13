@@ -39,7 +39,7 @@ description: Написание, правка и парсинг документ
 4. Обновить трассировку (`// spec:` в тестах), глоссарий, приложения
    J/U при новых нормах.
 5. Ревью: `checklists/spec-review.md`; автор не утверждает свою спеку.
-6. Запись в `ChangeLog.ai`.
+6. Запись в `AGENT-LOG.md`.
 
 ## Порядок (парсинг/извлечение)
 
@@ -75,12 +75,12 @@ description: Написание, правка и парсинг документ
 - [ ] Чек-лист качества §4.5 пройден; декларативов нет.
 - [ ] Трассировка/глоссарий/прил. J/U обновлены.
 - [ ] Ревью (`checklists/spec-review.md`) и CR — записаны.
-- [ ] `ChangeLog.ai` — запись сделана.
+- [ ] `AGENT-LOG.md` — запись сделана.
 
 ## Ссылки
 
 - `../../REGULATION.md` §4.3 (формулировки), §4.5 (качество),
   §4.6 (трассировка), §12 (CR).
-- `../../templates/SPEC.txt`, `../../templates/SPEC-U-normative-refs.txt`,
-  `../../templates/SPEC-J-external-norms.txt`.
+- `../../templates/SPEC.md`, `../../templates/SPEC-U-normative-refs.md`,
+  `../../templates/SPEC-J-external-norms.md`.
 - `../../checklists/spec-review.md`; скил `spec-first`.

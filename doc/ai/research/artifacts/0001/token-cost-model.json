@@ -1,0 +1,74 @@
+[
+ {
+  "doc": "regulation",
+  "md": 26703,
+  "txt": 25059,
+  "delta_pct": -6.16
+ },
+ {
+  "doc": "norms",
+  "md": 6102,
+  "txt": 5683,
+  "delta_pct": -6.87
+ },
+ {
+  "doc": "comparison",
+  "md": 8318,
+  "txt": 7964,
+  "delta_pct": -4.26
+ },
+ {
+  "doc": "tmpl-agents",
+  "md": 3041,
+  "txt": 2840,
+  "delta_pct": -6.61
+ },
+ {
+  "doc": "tmpl-coding",
+  "md": 3279,
+  "txt": 3251,
+  "delta_pct": -0.85
+ },
+ {
+  "doc": "skills-readme",
+  "md": 957,
+  "txt": 921,
+  "delta_pct": -3.76
+ },
+ {
+  "doc": "tmpl-spec",
+  "txt": 2061,
+  "md": 1795,
+  "delta_pct": 14.82
+ },
+ {
+  "doc": "tmpl-u-refs",
+  "txt": 1359,
+  "md": 1273,
+  "delta_pct": 6.76
+ },
+ {
+  "doc": "tmpl-r-tools",
+  "txt": 1360,
+  "md": 1218,
+  "delta_pct": 11.66
+ },
+ {
+  "doc": "tmpl-j-norms",
+  "txt": 1459,
+  "md": 1362,
+  "delta_pct": 7.12
+ },
+ {
+  "doc": "tmpl-n-tree",
+  "txt": 905,
+  "md": 808,
+  "delta_pct": 12.0
+ },
+ {
+  "doc": "tmpl-g-tests",
+  "txt": 867,
+  "md": 800,
+  "delta_pct": 8.38
+ }
+]

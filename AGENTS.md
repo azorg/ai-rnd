@@ -32,7 +32,7 @@
 ## 0a. Самоприменение
 
 ai-rnd ведётся по своим правилам: `doc/SPEC/SPEC.md` (мета-спека),
-`TODO.txt`/`PLAN.md`, `doc/ai/` (планы/баги/долг/решения/STATE),
+`TODO.md`/`PLAN.md`, `doc/ai/` (планы/баги/долг/решения/STATE),
 `doc/ai/DOCS-INVENTORY.txt`, история в `doc/history/`. Документы
 обновляются в том же изменении, что и правило; `make check` включает
 `docs-check`. Устаревшее — `doc/history/YYYY.MM/` или `<тема>/` с README.
@@ -44,14 +44,15 @@ ai-rnd ведётся по своим правилам: `doc/SPEC/SPEC.md` (ме
 
 | Режим | Когда | Вход | Выход |
 |---|---|---|---|
-| **1. Playbook A/B/C** | задача про внедрение регламента в проект-потребитель | репозиторий проекта; `playbooks/A\|B\|C-*.md` | отчёт в `doc/ai/`, правки проекта, уроки → регламент |
+| **1. Playbook A/B/C/D/E** | задача про внедрение регламента в проект-потребитель | репозиторий проекта; `playbooks/A\|B\|C\|D\|E-*.md` | отчёт в `doc/ai/`, правки проекта, уроки → регламент |
 | **2. Совершенствование ai-rnd** | задача про сам комплект (правило, шаблон, скил, аудит) | этот репозиторий; `REGULATION.md`/`COMPARISON.md` | CR-подобное изменение, `make check`, D-*
 
 Как выбрать:
 
 * Меняется **чужой проект** (его код/SPEC/гейты) → режим 1;
   сценарий — по [`README.md` §2.2](README.md) (A — есть код, B — дрейф,
-  C — с нуля).
+  C — с нуля, D — документы в TXT, а правятся часто, E — миграция
+  журналов к §2.7).
 * Меняется **сам ai-rnd** (текст правил, шаблоны, скилы, `tools/`) →
   режим 2, порядок — §4 этого файла.
 * Режим 1 не правит регламент «по месту»: урок фиксируется в отчёте,
@@ -82,13 +83,14 @@ ai-rnd ведётся по своим правилам: `doc/SPEC/SPEC.md` (ме
 |---|---|
 | принцип/правило | `REGULATION.md` (+ шаблоны/чек-листы) |
 | сопоставление с аналогом | `COMPARISON.md` §1/§3–§6 + источники |
-| сценарий внедрения | `playbooks/A|B|C-*.md` |
+| сценарий внедрения | `playbooks/A|B|C|D|E-*.md` |
+| формат документов (MD/TXT) | `REGULATION.md` §4.10, `tools/doc-metrics.py`, `tools/txt2md.py` |
 | процессный паттерн | `patterns/*.md` + шаблоны/чек-листы |
-| тесты/автоматизация | `patterns/testing.md`, `templates/SPEC-G-test-basis.txt`, `checklists/testing.md` |
+| тесты/автоматизация | `patterns/testing.md`, `templates/SPEC-G-test-basis.md`, `checklists/testing.md` |
 | размер коммита/push | `templates/githooks/`, `templates/scripts/install-hooks.sh` |
-| линтеры/статика | `REGULATION.md` §6.13, `templates/SPEC-R-tools.txt`, `templates/Makefile` (цель `lint`), `skills/go-lint/` |
+| линтеры/статика | `REGULATION.md` §6.13, `templates/SPEC-R-tools.md`, `templates/Makefile` (цель `lint`), `skills/go-lint/` |
 | скилы | `skills/<name>/SKILL.md`, `skills/README.md` |
-| TODO/PLAN | `patterns/planning.md`, `templates/TODO.txt`, `templates/PLAN.md` |
+| TODO/PLAN | `patterns/planning.md`, `templates/TODO.md`, `templates/PLAN.md` |
 | нормативные ссылки | `templates/SPEC-J-*`, `templates/SPEC-U-*` |
 | заготовка документа | `templates/*` |
 | проверка/аудит | `tools/ai-rnd-check.sh`, `Makefile` |
@@ -124,8 +126,9 @@ ai-rnd ведётся по своим правилам: `doc/SPEC/SPEC.md` (ме
 ## 6. Проверки
 
 ```bash
-make check                 # bash -n, обязательные файлы, ссылки
+make check                 # bash -n, файлы, ссылки, скилы, метрики документов
 ./tools/ai-rnd-check.sh .  # самооценка комплекта (эвристика)
+python3 tools/doc-metrics.py --check-width <изменённые-документы>
 ```
 
 `ai-rnd-check.sh` — эвристика: он не заменяет ревью, а указывает, где

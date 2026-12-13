@@ -4,8 +4,8 @@ import os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
 need = [
- 'README.md','AGENTS.md','REGULATION.md','COMPARISON.md','TODO.txt','PLAN.md',
- 'VERSION.txt','doc/SPEC/SPEC.md','doc/SPEC/IDEA.md','doc/SPEC/README.md',
+ 'README.md','AGENTS.md','REGULATION.md','COMPARISON.md','TODO.md','PLAN.md',
+ 'VERSION.txt','AGENT-LOG.md','doc/SPEC/SPEC.md','doc/SPEC/IDEA.md','doc/SPEC/README.md',
  'doc/ai/README.md','doc/ai/STATE.md','doc/ai/DOCS-INVENTORY.txt',
  'doc/ai/plans/README.md','doc/ai/plans/0001.plan-dogfooding.md',
  'doc/ai/bugs/README.md','doc/ai/debt/TECH-DEBT.md',

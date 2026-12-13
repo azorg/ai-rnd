@@ -31,7 +31,7 @@
 5. Собрать «боль»: список повторяющихся проблем (регрессы, долг, простой,
    потеря контекста) — это критерии успеха, а не абстракция.
 
-**Артефакт:** `doc/ai/STATE.txt` (версия, ветка, границы, владелец, дата).
+**Артефакт:** `doc/ai/STATE.md` (версия, ветка, границы, владелец, дата).
 
 ---
 
@@ -62,7 +62,8 @@ make test 2>/dev/null || go test ./... 2>/dev/null || true
 
 ### A1.2. Документы и знания
 
-* README, AGENTS/CLAUDE, `doc/`, `manual/`, `ChangeLog*`, `TODO`, `BUGS`,
+* README, AGENTS/CLAUDE, `doc/`, `manual/`, `ChangeLog*`, `CHANGELOG.md`,
+  `AGENT-LOG.md`, `TODO`, `BUGS`,
   `PLAN`, вики/внешние ссылки.
 * Где живёт «истина» сегодня: в коде? в тестах? в голове? в чате?
 * Какие документы противоречат друг другу (список — сразу в отчёт).
@@ -95,7 +96,7 @@ make test 2>/dev/null || go test ./... 2>/dev/null || true
 ## A2. Восстановление замысла: IDEA (1–2 дня)
 
 IDEA пишет **человек**, агент задаёт вопросы и оформляет черновик.
-Шаблон: [`../templates/IDEA.txt`](../templates/IDEA.txt).
+Шаблон: [`../templates/IDEA.md`](../templates/IDEA.md).
 
 Вопросы для интервью (задать все, ответы записать):
 
@@ -132,7 +133,7 @@ IDEA пишет **человек**, агент задаёт вопросы и о
 * CLI `--help`, man, примеры конфигов;
 * публичные API/схемы/DTO, формат файлов, протоколы;
 * `git log --diff-filter=A` — когда появились ключевые пакеты;
-* `ChangeLog*` — почему менялось;
+* `ChangeLog*`/`CHANGELOG.md` — почему менялось;
 * жалобы/баги — где поведение расходится с ожиданием.
 
 ### A3.2. Порядок
@@ -191,10 +192,10 @@ IDEA пишет **человек**, агент задаёт вопросы и о
 1. Создать дерево:
    ```bash
    mkdir -p doc/ai/{plans,bugs,audit,debt,research,quality,qa,index}
-   cp ../ai-rnd/templates/doc-ai-README.txt doc/ai/README.txt
-   cp ../ai-rnd/templates/bug.txt doc/ai/bugs/0000.template.txt
-   cp ../ai-rnd/templates/plan.txt doc/ai/plans/0000.template.txt
-   cp ../ai-rnd/templates/debt.txt doc/ai/debt/0000.template.txt
+   cp ../ai-rnd/templates/doc-ai-README.md doc/ai/README.md
+   cp ../ai-rnd/templates/bug.md doc/ai/bugs/0000.template.txt
+   cp ../ai-rnd/templates/plan.md doc/ai/plans/0000.template.txt
+   cp ../ai-rnd/templates/debt.md doc/ai/debt/0000.template.txt
    ```
 2. `AGENTS.md` — из шаблона, **тонкий** (≤500 строк), с точными командами
    сборки/тестов и ссылками на SPEC. Шаблон:
@@ -202,13 +203,17 @@ IDEA пишет **человек**, агент задаёт вопросы и о
 3. `CODING-STANDARD.md` — из шаблона, только реальные правила проекта
    (не копия чужого). Шаблон:
    [`../templates/CODING-STANDARD.md`](../templates/CODING-STANDARD.md).
-4. `doc/ai/STATE.txt` — снимок состояния.
+4. `doc/ai/STATE.md` — снимок состояния.
 5. `agents/` — если ожидается >1 агента (STATUS/chat/locks/HANDOFF).
 6. Процессы: `patterns/change-control.md`, `architecture-change.md`,
    `iso-gost.md`, `risk-capa.md`; завести `doc/ai/quality/{CHANGE-CONTROL,
    DECISIONS,RISKS,CAPA,BASELINES}.txt` по шаблонам.
-6. Индекс для поиска: существующий инструмент или простой `grep`-скрипт;
+7. Индекс для поиска: существующий инструмент или простой `grep`-скрипт;
    `doc/ai/index/{PACKAGES,DOCS}.txt` — генерируемые.
+8. Журналы (§2.7): завести `AGENT-LOG.md` в корне (сводка) и в каждом
+   автономном пакете/подпроекте (детали); legacy-журналы (`ChangeLog.ai`
+   и др.) мигрировать по
+   [`E-changelog-migration.md`](E-changelog-migration.md).
 
 **DoD A5:** новый агент может начать работу, прочитав только
 `AGENTS.md` + `STATE` + SPEC; все команды в AGENTS проверены.
@@ -244,7 +249,7 @@ IDEA пишет **человек**, агент задаёт вопросы и о
 3. Минимальный фикс; без рефакторинга и смены контрактов.
 4. Blast radius: найти потребителей, усилить смежные тесты.
 5. Прогнать гейты; сохранить артефакты.
-6. `ChangeLog.ai` (корень + пакет), обновить `STATE`/`TODO`.
+6. `AGENT-LOG.md` (корень + пакет), обновить `STATE`/`TODO`.
 7. Ретро: что было тяжело, что добавить в AGENTS/гейт/шаблон.
 8. Если менялось архитектурное решение — CR + ADR по
    `patterns/architecture-change.md` (даже если код уже написан).
@@ -278,7 +283,7 @@ IDEA пишет **человек**, агент задаёт вопросы и о
 - [ ] `doc/ai` дерево, шаблоны, `STATE` есть.
 - [ ] Гейт L0+L1 работает; baseline и храповики зафиксированы.
 - [ ] Пилотный дефект закрыт с регрессом и отчётом.
-- [ ] `ChangeLog.ai` ведётся; `ChangeLog` не тронут.
+- [ ] `AGENT-LOG.md` ведётся; `CHANGELOG.md`/`ChangeLog` не тронуты без указания.
 - [ ] Матрица платформ заполнена (если >1 платформы).
 - [ ] Секреты не в git/логах/отчётах.
 - [ ] Метрики baseline сняты; план следующей волны есть.

@@ -125,7 +125,7 @@ add "$quality" 1 "AGENTS: команды и запреты" "$quality/1"
 
 # 2. IDEA -------------------------------------------------------------------
 idea_pts=0
-if any_file SPEC/IDEA.txt SPEC/IDEA.md doc/SPEC/IDEA.txt doc/SPEC/IDEA.md IDEA.md IDEA.txt; then
+if any_file SPEC/IDEA.txt SPEC/IDEA.md doc/SPEC/IDEA.md doc/SPEC/IDEA.md IDEA.md IDEA.txt; then
     idea_pts=1
 else
     # идея подпроекта не заменяет идею проекта, но отмечаем
@@ -140,7 +140,7 @@ add "$idea_pts" 1 "IDEA" "$([ "$idea_pts" -eq 1 ] && echo "есть" || echo "н
 # 3. SPEC core --------------------------------------------------------------
 spec_pts=0
 SPEC=""
-for c in SPEC/SPEC.md SPEC/SPEC.txt doc/SPEC/SPEC.md doc/SPEC/SPEC.txt SPEC.md SPEC.txt; do
+for c in SPEC/SPEC.md SPEC/SPEC.txt doc/SPEC/SPEC.md doc/SPEC/SPEC.md SPEC.md SPEC.txt; do
     [ -f "$c" ] && { SPEC=$c; break; }
 done
 if [ -n "$SPEC" ]; then
@@ -244,8 +244,8 @@ elif [ "$ai_dirs" -lt 4 ]; then p2 "AI-02|doc/ai неполон ($ai_dirs кат
 add "$ai_pts" 1 "doc/ai" "$ai_dirs каталог(ов)"
 
 ai2=0
-if any_file doc/ai/README.txt doc/ai/README.md; then ai2=$((ai2 + 1)); else p2 "AI-03|нет doc/ai/README (соглашения серии)"; fi
-if any_file doc/ai/STATE.txt doc/ai/STATE.md; then ai2=$((ai2 + 1)); else p2 "AI-04|нет doc/ai/STATE.txt (снимок состояния)"; fi
+if any_file doc/ai/README.md doc/ai/README.md; then ai2=$((ai2 + 1)); else p2 "AI-03|нет doc/ai/README (соглашения серии)"; fi
+if any_file doc/ai/STATE.md doc/ai/STATE.md; then ai2=$((ai2 + 1)); else p2 "AI-04|нет doc/ai/STATE.md (снимок состояния)"; fi
 add "$ai2" 2 "doc/ai: README/STATE" "$ai2/2"
 
 # 10. Дефекты ---------------------------------------------------------------
@@ -264,7 +264,7 @@ add "$bug_pts" 2 "Дефекты" "$bugs отчёт(ов)"
 # 11. Долг/решения ---------------------------------------------------------
 dd_pts=0
 if [ -d doc/ai/debt ] || [ -d doc/ai/dept ] || any_file doc/ai/TECH-DEBT.txt doc/ai/debt/TECH-DEBT.txt; then dd_pts=$((dd_pts + 1)); else p1 "DD-01|нет реестра техдолга"; fi
-if any_file doc/ai/quality/DECISIONS.txt doc/ai/quality/DECISIONS.md doc/ai/DECISIONS.txt doc/ai/DECISIONS.md; then dd_pts=$((dd_pts + 1)); else p1 "DD-02|нет реестра решений (D-*)"; fi
+if any_file doc/ai/quality/DECISIONS.md doc/ai/quality/DECISIONS.md doc/ai/DECISIONS.md doc/ai/DECISIONS.md; then dd_pts=$((dd_pts + 1)); else p1 "DD-02|нет реестра решений (D-*)"; fi
 add "$dd_pts" 2 "Долг/решения" "$dd_pts/2"
 
 # 12. Гейты ----------------------------------------------------------------
@@ -295,8 +295,22 @@ add "$doc_pts" 1 "Сборка документов" "$([ "$doc_pts" -eq 1 ] && 
 
 # 15. Журналы --------------------------------------------------------------
 j_pts=0
-if any_file ChangeLog.ai; then j_pts=1; else p1 "J-01|нет ChangeLog.ai — история действий агента теряется"; fi
+if any_file AGENT-LOG.md; then j_pts=1
+elif any_file ChangeLog.ai; then
+    j_pts=1; p2 "J-01|ChangeLog.ai — legacy: переименовать в AGENT-LOG.md (D-09, playbook E)"
+else p1 "J-01|нет AGENT-LOG.md — история действий агента теряется"; fi
 add "$j_pts" 1 "Журнал агента" "$([ "$j_pts" -eq 1 ] && echo "есть" || echo "нет")"
+
+# 15a. Журналы подпроектов: у подпроекта со своим AGENTS.md должен быть AGENT-LOG.md
+jp_missing=""
+while IFS= read -r a; do
+    d=${a%/AGENTS.md}
+    case "$d" in ./templates*|./examples*|./vendor*|./doc*|./node_modules*) continue ;; esac
+    [ -f "$d/AGENT-LOG.md" ] || jp_missing="$jp_missing $d"
+done < <(find . -mindepth 2 -maxdepth 3 -name AGENTS.md -not -path './.git/*' 2>/dev/null)
+if [ -n "$jp_missing" ]; then
+    p2 "J-02|подпроекты без AGENT-LOG.md:$jp_missing — детали теряются (§2.7, D-10)"
+fi
 
 # 16. Несколько агентов ----------------------------------------------------
 ag_pts=0
@@ -319,7 +333,7 @@ add "$v_pts" 1 "Версия" "$([ "$v_pts" -eq 1 ] && echo "есть" || echo "
 
 # 19. TODO/PLAN -------------------------------------------------------------
 todo_pts=0
-if any_file TODO.txt TODO.md; then todo_pts=1; else p1 "TODO-01|нет TODO — порядок задач не зафиксирован"; fi
+if any_file TODO.md TODO.md; then todo_pts=1; else p1 "TODO-01|нет TODO — порядок задач не зафиксирован"; fi
 plan_pts=0
 if any_file PLAN.md PLAN.txt; then plan_pts=1; else p2 "PLAN-01|нет PLAN — направления/этапы не зафиксированы"; fi
 add "$todo_pts" 1 "TODO" "$([ "$todo_pts" -eq 1 ] && echo "есть" || echo "нет")"
@@ -328,7 +342,7 @@ add "$plan_pts" 1 "PLAN" "$([ "$plan_pts" -eq 1 ] && echo "есть" || echo "н
 # 20. Свежесть TODO/PLAN (git, >90 дней) -----------------------------------
 if [ "$USE_GIT" -eq 1 ]; then
     now=$(date +%s)
-    for f in TODO.txt TODO.md PLAN.md PLAN.txt; do
+    for f in TODO.md TODO.md PLAN.md PLAN.txt; do
         [ -f "$f" ] || continue
         ct=$(git log -1 --format=%ct -- "$f" 2>/dev/null || true)
         [ -n "$ct" ] || continue
@@ -337,6 +351,21 @@ if [ "$USE_GIT" -eq 1 ]; then
             p2 "STALE-01|$f не менялся $age дней (>90): обновить/DEPRECATED/архив"
         fi
     done
+fi
+
+# 21. Формат документов (REGULATION §4.10, RSCH-0001) ----------------------
+# Документы — Markdown; TXT — только артефакт сборки/машинный реестр.
+# Здесь ищем «документы в TXT»: SPEC/приложения/рабочие документы агента.
+fmt_txt=$(find doc/SPEC doc/ai -maxdepth 2 -type f -name '*.txt' 2>/dev/null \
+    | grep -vE 'DOCS-INVENTORY|AUDIT-WAIVERS|TECH-DEBT|PLANS-STATUS|PACKAGES|DOCS\.txt|RELEASE-NOTES' \
+    | head -n 5)
+if [ -n "$fmt_txt" ]; then
+    p2 "FMT-01|документы в TXT: $(echo "$fmt_txt" | tr '\n' ' ')— Markdown по §4.10; миграция: playbooks/D-txt-to-md.md"
+fi
+if command -v python3 >/dev/null 2>&1 && [ -f tools/doc-metrics.py ]; then
+    if ! python3 tools/doc-metrics.py --baseline=doc/ai/quality/DOC-WIDTH.tsv . >/dev/null 2>&1; then
+        p2 "FMT-02|ширины таблиц выросли относительно doc/ai/quality/DOC-WIDTH.tsv"
+    fi
 fi
 
 # --- вывод -----------------------------------------------------------------

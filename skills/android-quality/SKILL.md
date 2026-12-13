@@ -42,5 +42,5 @@ VpnService, установки/обновления; перед заявлени
 
 ## Ссылки
 
-`../../patterns/testing.md` §6; `../../templates/SPEC-G-test-basis.txt`;
+`../../patterns/testing.md` §6; `../../templates/SPEC-G-test-basis.md`;
 `../../checklists/testing.md`.

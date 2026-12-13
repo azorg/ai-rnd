@@ -41,5 +41,5 @@ description: Ревью безопасности изменений на дов�
 
 ## Ссылки
 
-`../../REGULATION.md` §6.9/§6.12; `../../templates/SPEC-F-security.txt`,
-`../../templates/SPEC-S-certification.txt`.
+`../../REGULATION.md` §6.9/§6.12; `../../templates/SPEC-J-external-norms.md`,
+`../../templates/SPEC-S-certification.md`.

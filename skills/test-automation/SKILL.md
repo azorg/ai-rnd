@@ -51,5 +51,5 @@ description: Автоматизация проверок прежде ручно
 
 ## Ссылки
 
-`../../patterns/testing.md`; `../../templates/SPEC-G-test-basis.txt`;
+`../../patterns/testing.md`; `../../templates/SPEC-G-test-basis.md`;
 `../../checklists/testing.md`.

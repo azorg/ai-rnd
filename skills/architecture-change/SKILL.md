@@ -23,7 +23,7 @@ description: Проведение изменения архитектуры/гр
 6. План отдельно: этапы, «Пакеты», проверки, откат.
 7. SPEC-дельта (REQ/AC/приложение) до кода.
 8. Реализация минимальными шагами; тесты регресс/контракт/миграция.
-9. Записи: CR, ADR, SPEC, тесты, отчёт, `ChangeLog.ai`.
+9. Записи: CR, ADR, SPEC, тесты, отчёт, `AGENT-LOG.md`.
 
 ## Запреты
 
@@ -43,5 +43,5 @@ description: Проведение изменения архитектуры/гр
 ## Ссылки
 
 `../../patterns/architecture-change.md`,
-`../../patterns/change-control.md`; `../../templates/adr.txt`,
+`../../patterns/change-control.md`; `../../templates/adr.md`,
 `../../checklists/architecture-change.md`.

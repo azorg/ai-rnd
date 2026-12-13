@@ -24,12 +24,12 @@ SOURCES_MD = [
     ("skills-readme", "skills/README.md"),
 ]
 SOURCES_TXT = [
-    ("tmpl-spec", "templates/SPEC.txt"),
-    ("tmpl-u-refs", "templates/SPEC-U-normative-refs.txt"),
-    ("tmpl-r-tools", "templates/SPEC-R-tools.txt"),
-    ("tmpl-j-norms", "templates/SPEC-J-external-norms.txt"),
-    ("tmpl-n-tree", "templates/SPEC-N-doc-tree.txt"),
-    ("tmpl-g-tests", "templates/SPEC-G-test-basis.txt"),
+    ("tmpl-spec", "templates/SPEC.md"),
+    ("tmpl-u-refs", "templates/SPEC-U-normative-refs.md"),
+    ("tmpl-r-tools", "templates/SPEC-R-tools.md"),
+    ("tmpl-j-norms", "templates/SPEC-J-external-norms.md"),
+    ("tmpl-n-tree", "templates/SPEC-N-doc-tree.md"),
+    ("tmpl-g-tests", "templates/SPEC-G-test-basis.md"),
 ]
 PROJECT_TXT = [
     ("пилот A-q", os.path.expanduser("~/work/пилот A-develop/doc/SPEC/Q.external-norms.txt")),

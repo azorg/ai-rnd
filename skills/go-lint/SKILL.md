@@ -58,6 +58,6 @@ description: Линтеры и статический анализ Go (gofmt, go
 ## Ссылки
 
 - `../../REGULATION.md` §6.13 (линтеры), §6.2 (L0), §6.4 (храповик).
-- `../../templates/SPEC-R-tools.txt`, `../../templates/Makefile`,
+- `../../templates/SPEC-R-tools.md`, `../../templates/Makefile`,
   `../../templates/CODING-STANDARD.md` §11.
 - `../../checklists/testing.md`.

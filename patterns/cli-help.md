@@ -103,5 +103,5 @@ func main() {
 
 ## 7. Шаблон
 
-[`templates/CLI-HELP.txt`](../templates/CLI-HELP.txt) — структура полной
+[`templates/CLI-HELP.md`](../templates/CLI-HELP.md) — структура полной
 справки; [`skills/cli-help`](../skills/cli-help/SKILL.md) — процедура.

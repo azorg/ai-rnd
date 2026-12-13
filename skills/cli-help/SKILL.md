@@ -38,4 +38,4 @@ description: Встроенная справка Go CLI/TUI: -h/--h, -help/--hel
 
 ## Ссылки
 
-`../../patterns/cli-help.md`; `../../templates/CLI-HELP.txt`.
+`../../patterns/cli-help.md`; `../../templates/CLI-HELP.md`.
