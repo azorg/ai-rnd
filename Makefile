@@ -32,6 +32,7 @@ doc-metrics: ## метрики документов: токены на 100 сл�
 
 tools-check: ## регрессионные тесты инструментов
 	@python3 tools/test_md2txt.py
+	@python3 tools/test_txt2md.py
 
 links: ## проверить относительные ссылки в Markdown
 	@python3 tools/check-links.py .

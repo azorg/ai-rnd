@@ -34,18 +34,25 @@ def words(text):
 
 
 def split_table(lines, i):
-    """Таблица из строк с 2+ пробелами между колонками."""
-    rows, width = [], None
+    """Блок с колонками (2+ пробела): таблица или «дерево» с неровными
+    колонками. Ширина колонок не фиксируется — решение принимает
+    вызывающий (таблица только при одинаковом числе колонок)."""
+    rows = []
     while i < len(lines):
         raw = lines[i].rstrip()
-        if not raw.strip() or RULE_ROW.match(raw):
+        if not raw.strip():
             break
-        cells = re.split(r"\s{2,}", raw.strip())
+        if RULE_ROW.match(raw):
+            # разделитель колонок (----|----) — пропускаем, не разрывая блок
+            if rows:
+                i += 1
+                continue
+            break
+        if "|" in raw.strip():
+            cells = [c for c in re.split(r"\s*\|\s*", raw.strip()) if c]
+        else:
+            cells = re.split(r"\s{2,}", raw.strip())
         if len(cells) < 2:
-            break
-        if width is None:
-            width = len(cells)
-        if len(cells) != width:
             break
         rows.append([c.strip() for c in cells])
         i += 1
@@ -104,17 +111,29 @@ def convert(text):
             i += 1
             continue
 
-        # строка таблицы
-        if re.search(r"\s{2,}", stripped) and not stripped.startswith(("*", "- ")):
+        # строка таблицы или «дерево» (блок с колонками разной ширины)
+        if (re.search(r"\s{2,}", stripped) or " | " in stripped) and not \
+                stripped.startswith(("*", "- ")):
             rows, j = split_table(lines, i)
             if len(rows) >= 2:
-                cols = len(rows[0])
-                out.append("")
-                out.append("| " + " | ".join(rows[0]) + " |")
-                out.append("|" + "|".join(["---"] * cols) + "|")
-                for r in rows[1:]:
-                    out.append("| " + " | ".join(r) + " |")
-                out.append("")
+                widths = {len(r) for r in rows}
+                if len(widths) == 1:
+                    cols = widths.pop()
+                    out.append("")
+                    out.append("| " + " | ".join(rows[0]) + " |")
+                    out.append("|" + "|".join(["---"] * cols) + "|")
+                    for r in rows[1:]:
+                        out.append("| " + " | ".join(r) + " |")
+                    out.append("")
+                else:
+                    # «дерево»/реестр с неровными колонками: блок кода,
+                    # иначе таблица развалится на куски (см. playbook D).
+                    out.append("")
+                    out.append("```")
+                    for raw_line in lines[i:j]:
+                        out.append(raw_line.rstrip())
+                    out.append("```")
+                    out.append("")
                 i = j
                 continue
 
@@ -141,12 +160,14 @@ def convert(text):
 
 
 def verify(src_text, md_text):
+    """Конвертация не должна терять слова: норма — missing == 0.
+    `extra` — слова, добавленные разметкой (разделители, заголовки
+    таблиц), это не потеря, поэтому только информативно."""
     a, b = words(src_text), words(md_text)
-    if a == b:
-        return True, 0, 0
-    missing = [w for w in a if w not in b]
-    extra = [w for w in b if w not in a]
-    return False, len(missing), len(extra)
+    got = set(b)
+    missing = [w for w in a if w not in got]
+    extra = [w for w in b if w not in set(a)]
+    return (not missing), len(missing), len(extra)
 
 
 def main():
