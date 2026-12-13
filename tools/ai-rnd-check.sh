@@ -386,6 +386,13 @@ fmt_txt=$(find doc/SPEC doc/ai -maxdepth 2 -type f -name '*.txt' 2>/dev/null \
 if [ -n "$fmt_txt" ]; then
     p2 "FMT-01|документы в TXT: $(echo "$fmt_txt" | tr '\n' ' ')— Markdown по §4.10; миграция: playbooks/D-txt-to-md.md"
 fi
+# FMT-03: документы RFC-стиля обязаны оставаться TXT (REGULATION §4.10).
+rfc_md=$(find . -not -path './.git/*' -not -path './doc/history/*' \
+    \( -path '*/doc/ai/rfc-notes/*.md' -o -name 'rfc-*.md' -o -name 'rfc_*.md' \) \
+    2>/dev/null | head -n 5)
+if [ -n "$rfc_md" ]; then
+    p2 "FMT-03|RFC-стиль переведён в Markdown: $(echo "$rfc_md" | tr '\n' ' ')— вернуть TXT (§4.10)"
+fi
 if command -v python3 >/dev/null 2>&1 && [ -f tools/doc-metrics.py ]; then
     if ! python3 tools/doc-metrics.py --baseline=doc/ai/quality/DOC-WIDTH.tsv . >/dev/null 2>&1; then
         p2 "FMT-02|ширины таблиц выросли относительно doc/ai/quality/DOC-WIDTH.tsv"

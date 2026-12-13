@@ -335,6 +335,43 @@ def verify(src_text, md_text):
     return (not missing), len(missing), len(extra)
 
 
+# RFC-стиль и внешние нормативные документы не конвертируются: это
+# артефакт для реализаторов протокола, вёрстка и нумерация значимы
+# (REGULATION §4.10, дефект 0002). Имена/каталоги — по соглашению проектов.
+RFC_NOTES_DIR = re.compile(r"(^|/)doc/ai/rfc-notes/")
+RFC_FILE = re.compile(r"(^|/)rfc[-_][^/]*$")
+# Признаки документа, оформленного как дополнение/заметка к RFC:
+# заголовок вида «... RFC 1928 ...», «дополнение к RFC», «НЕ RFC».
+RFC_HEAD = re.compile(r"(?im)^.{0,70}\bRFC\s*\d{3,5}\b")
+RFC_ADDON = re.compile(r"(?i)дополнени\w*\s+к\s+RFC")
+RFC_NOT = re.compile(r"(?i)\bНЕ\s+RFC\b")
+
+
+def looks_like_rfc(text):
+    """Похож ли текст на документ RFC-стиля (дополнение/заметки к RFC)."""
+    head = "\n".join(text.splitlines()[:6])
+    return bool(RFC_HEAD.search(head) or RFC_ADDON.search(text)
+                or RFC_NOT.search(text))
+
+
+def migration_protected(path, text=None):
+    """Причина, по которой файл нельзя конвертировать (или пустая строка).
+
+    RFC-подобные документы (дополнения и заметки к RFC) защищены
+    безусловно: это формат для реализаторов протокола, вёрстка и
+    нумерация значимы, независимо от роли документа (норматив или
+    артефакт). --force их не открывает (REGULATION §4.10, дефект 0002).
+    """
+    norm = path.replace(os.sep, "/")
+    if RFC_NOTES_DIR.search(norm):
+        return "doc/ai/rfc-notes — заметки/дополнения к RFC остаются TXT"
+    if RFC_FILE.search(norm):
+        return "файл RFC-стиля (rfc-*) остаётся TXT"
+    if text is not None and looks_like_rfc(text):
+        return "документ оформлен как дополнение/заметка к RFC — TXT"
+    return ""
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("files", nargs="+")
@@ -350,6 +387,14 @@ def main():
             print(f"skip: {path} — исторический документ не конвертируется "
                   f"(REGULATION §4.10; --force для осознанного обхода)",
                   file=sys.stderr)
+            rc = 1
+            continue
+        src_text = open(path, encoding="utf-8", errors="replace").read()
+        # RFC-подобные документы защищены безусловно: --force не действует.
+        reason = migration_protected(path, src_text)
+        if reason:
+            print(f"skip: {path} — {reason} (REGULATION §4.10, "
+                  f"безусловно; дефект 0002)", file=sys.stderr)
             rc = 1
             continue
         src = open(path, encoding="utf-8").read()

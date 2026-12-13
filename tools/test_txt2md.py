@@ -15,6 +15,30 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import txt2md  # noqa: E402
 
 
+class TestProtection(unittest.TestCase):
+    """RFC-стиль и заметки к RFC не мигрируют (дефект 0002)."""
+
+    def test_rfc_notes_protected(self):
+        self.assertTrue(txt2md.migration_protected(
+            "doc/ai/rfc-notes/rfc-notes-4250.txt"))
+        self.assertTrue(txt2md.migration_protected(
+            "pkg/x/doc/rfc-1928-addons.txt"))
+        self.assertTrue(txt2md.migration_protected("rfc_notes.txt"))
+
+    def test_rfc_content_detected(self):
+        rfc = ("ClearNET                      RFC 1928 ADDONS\n"
+               "doc/rfc-1928-addons.txt          2026.12.05\n"
+               "Категория: дополнение (НЕ RFC)\n")
+        self.assertTrue(txt2md.looks_like_rfc(rfc))
+        self.assertTrue(txt2md.migration_protected("x/notes.txt", rfc))
+        plain = "1.  Раздел\n\n    Текст без ссылок на нормативы.\n"
+        self.assertFalse(txt2md.looks_like_rfc(plain))
+
+    def test_regular_docs_not_protected(self):
+        self.assertFalse(txt2md.migration_protected("doc/SPEC/SPEC.txt"))
+        self.assertFalse(txt2md.migration_protected("doc/ai/plans/0001.plan.txt"))
+
+
 class TestConvert(unittest.TestCase):
     def test_heading_levels(self):
         src = "1.  Раздел\n\n    1.1. Подраздел\n\n    Текст.\n"
