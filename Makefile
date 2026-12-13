@@ -30,6 +30,7 @@ check: links skills docs doc-metrics trace-check tools-check readme-check ## —Å–
 	          templates/scripts/gates.sh templates/scripts/arch-check.sh \
 	          templates/scripts/itest.sh templates/scripts/sast-gate.sh \
 	          templates/scripts/api-snapshot.sh templates/scripts/api-packages.txt \
+	          templates/scripts/coverage-gate.sh templates/scripts/flake-probe.sh \
 	          templates/scripts/quality-metrics.sh templates/scripts/checksums.sh \
 	          templates/gitlab-ci.yml templates/acceptance.md \
 	          templates/load-report.md \

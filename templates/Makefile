@@ -61,6 +61,19 @@ contracts:
 contracts-check:
 	@bash scripts/api-snapshot.sh
 
+# Покрытие и флейки (REGULATION §6.4, §6.5).
+coverage:
+	@bash scripts/coverage-gate.sh
+
+coverage-update:
+	@bash scripts/coverage-gate.sh --update
+
+flakes:
+	@bash scripts/flake-probe.sh 3
+
+# SDD-гейт одной целью (REGULATION §4.6): границы + контракты + трассировка.
+sdd-check: arch-check contracts-check trace-check
+
 # Метрики и артефакты (REGULATION §10, §5.9).
 metrics: ## дописать строку метрик в историю
 	@bash scripts/quality-metrics.sh
