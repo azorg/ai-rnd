@@ -571,6 +571,14 @@ for f in $(find doc/ai/research pilot doc/ai/audit -maxdepth 2 -type f -name '*.
 done
 [ -n "$unscoped" ] && p2 "DOC-03|отчёт с предложениями без статуса исполнения:$unscoped — статус в том же документе (§5.13)"
 
+# 21f. Наблюдаемость в SPEC (REGULATION §6.10a, REQ-OBS-*) — P2.
+# Продукт с runtime (cmd/ или служба) обязан описать наблюдаемость.
+if [ -n "$SPEC" ] && [ -d cmd ]; then
+    if ! grep -qiE 'наблюдаем|observab|health|readiness|REQ-OBS' "$SPEC"; then
+        p2 "OBS-01|в SPEC нет требований наблюдаемости (health/метрики/логи/SLO) — §6.10a, REQ-OBS-*"
+    fi
+fi
+
 # 21b. Обезличивание (REQ-SELF-015, Open Source) — балл не меняется.
 # Внутренние адреса, абсолютные домашние пути и не-GitHub GitLab-хосты
 # в документах и артефактах: пример должен быть заглушкой.
