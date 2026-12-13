@@ -50,7 +50,7 @@
 ./playbooks/A-legacy-to-ai.md	5	4
 ./playbooks/B-improve-existing.md	8	9
 ./playbooks/C-greenfield.md	6	2
-./playbooks/D-txt-to-md.md	21	9
+./playbooks/D-txt-to-md.md	27	12
 ./playbooks/E-changelog-migration.md	0	0
 ./checklists/architecture-change.md	0	0
 ./checklists/bugfix.md	0	0
