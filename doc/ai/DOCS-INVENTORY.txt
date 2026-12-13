@@ -73,6 +73,7 @@ WORK | doc/ai/research/0005.borrowings-gap.md | ВЫПОЛНЕНО | владе�
 NORM | agents/ | действует | владелец | ai-rnd-check.sh
 NORM | patterns/adoption.md | действует | владелец | CR
 NORM | templates/scripts/ | действует | владелец | make check
+NORM | templates/doc/ai/quality/SAST-EXCEPTIONS.tsv | действует | владелец | ревью
 NORM | templates/doc/ai/quality/ (базы) | действует | владелец | make check
 NORM | templates/gitlab-ci.yml | действует | владелец | ревью
 NORM | templates/acceptance.md | действует | владелец | ревью

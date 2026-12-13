@@ -20,9 +20,36 @@ files=$(git ls-files 2>/dev/null | grep -vE '^(vendor|node_modules|build|dist|bi
     || files=$(find . -type f -not -path './.git/*' -not -path './vendor/*')
 [ -n "$files" ] || { echo "sast: skip (нет файлов)"; exit 0; }
 
+# Исключения (§6.9): именованные отклонения с решением и сроком.
+EXC=${SAST_EXCEPTIONS:-doc/ai/quality/SAST-EXCEPTIONS.tsv}
+apply_exceptions() { # stdin: пути находок -> stdout: вне исключений; побочно WARN/FAIL
+    [ -f "$EXC" ] || { cat; return; }
+    local f line rx why dec until today
+    today=$(date -u +%F)
+    while IFS= read -r f; do
+        [ -n "$f" ] || continue
+        line=$(awk -F'\t' -v p="$f" '$1 !~ /^#/ && $1 != "" && p ~ $1 {print; exit}' "$EXC")
+        if [ -z "$line" ]; then printf '%s\n' "$f"; continue; fi
+        rx=$(printf '%s' "$line" | cut -f1)
+        why=$(printf '%s' "$line" | cut -f2)
+        dec=$(printf '%s' "$line" | cut -f3)
+        until=$(printf '%s' "$line" | cut -f4)
+        if [ -n "$until" ] && [ "$until" \< "$today" ]; then
+            echo "FAIL: исключение истекло ($dec, до $until): $f" >&2
+            EXC_EXPIRED=1
+            continue
+        fi
+        echo "EXC: $f — $why ($dec, до ${until:-без срока})" >&2
+    done
+}
+
 secret_hits=$(printf '%s\n' "$files" \
     | xargs -r grep -IlE 'BEGIN [A-Z ]*PRIVATE KEY|glpat-[A-Za-z0-9_-]{15,}|ghp_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|sk-[A-Za-z0-9]{32,}' 2>/dev/null \
     | grep -vE '(testdata|/test/|_test\.go$|/examples?/|\.example$)' | head -n 20)
+EXC_EXPIRED=0
+if [ -n "$secret_hits" ]; then
+    secret_hits=$(printf '%s\n' "$secret_hits" | apply_exceptions)
+fi
 secret_count=$(printf '%s' "$secret_hits" | grep -c . || true)
 if command -v gitleaks >/dev/null 2>&1; then
     gl=$(gitleaks detect --no-git --redact -q -f json -r /dev/stdout 2>/dev/null \
@@ -50,6 +77,7 @@ if [ "${1:-}" = "--update" ]; then
 fi
 
 fail=0
+[ "${EXC_EXPIRED:-0}" -eq 1 ] && fail=1
 echo "sast: секретов $secret_count (база $b_secrets), находок SAST $sast_count (база $b_sast)"
 if [ "$secret_count" -gt "$b_secrets" ]; then
     echo "FAIL: новый секрет в отслеживаемых файлах: $(echo "$secret_hits" | tr '\n' ' ')" >&2

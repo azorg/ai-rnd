@@ -21,6 +21,7 @@ check: links skills docs doc-metrics tools-check readme-check ## синтакс�
 	          templates/scripts/quality-metrics.sh templates/scripts/checksums.sh \
 	          templates/gitlab-ci.yml templates/acceptance.md \
 	          templates/load-report.md \
+	          templates/doc/ai/quality/SAST-EXCEPTIONS.tsv \
 	          templates/TOOLS.md checklists/agent-loop.md \
 	          doc/ai/quality/DOC-WIDTH.tsv; do \
 		[ -s "$$f" ] || { echo "missing: $$f" >&2; exit 1; }; done; echo "ok: files"
