@@ -12,7 +12,7 @@ check: links skills docs doc-metrics tools-check ## синтаксис скри�
 	          templates/AGENTS.md templates/CODING-STANDARD.md templates/SPEC.md \
 	          templates/IDEA.md templates/scripts/build-docs.sh \
 	          tools/doc-metrics.py tools/txt2md.py tools/md2txt.py \
-	          templates/tracker-export.md templates/loop-prompt.md \
+	          templates/tracker-export.md templates/loop-prompt.md templates/qa-report.md \
 	          patterns/agent-loop.md checklists/agent-loop.md \
 	          doc/ai/quality/DOC-WIDTH.tsv; do \
 		[ -s "$$f" ] || { echo "missing: $$f" >&2; exit 1; }; done; echo "ok: files"

@@ -126,7 +126,7 @@ def fixed_width_table(lines, i):
     return (rows, j) if len(rows) > 1 else (None, i)
 
 
-def convert(text, conservative=True):
+def convert(text, conservative=True, preserve_lines=False):
     lines = text.splitlines()
     out, i = [], 0
 
@@ -186,6 +186,29 @@ def convert(text, conservative=True):
                 out.append("")
             out.append("---")
             out.append("")
+            i += 1
+            continue
+
+        if preserve_lines:
+            hm = HEADING.match(stripped)
+            if hm and not re.match(r"^\d+\.\d", stripped):
+                out.append("")
+                out.append(f"## {hm.group(1)}. {hm.group(2).strip()}")
+                out.append("")
+                i += 1
+                continue
+            rows, j = fixed_width_table(lines, i)
+            if rows:
+                cols = len(rows[0])
+                out.append("")
+                out.append("| " + " | ".join(c.replace("|", "\\|") for c in rows[0]) + " |")
+                out.append("|" + "|".join(["---"] * cols) + "|")
+                for row in rows[1:]:
+                    out.append("| " + " | ".join(c.replace("|", "\\|") for c in row) + " |")
+                out.append("")
+                i = j
+                continue
+            out.append(stripped)
             i += 1
             continue
 
@@ -378,6 +401,9 @@ def main():
     ap.add_argument("--in-place", action="store_true",
                     help="переименовать .txt → .md и записать (git mv делает playbook D)")
     ap.add_argument("--verify", action="store_true")
+    ap.add_argument("--preserve-lines", action="store_true",
+                    help="не склеивать абзацы: каждая строка остаётся строкой "
+                         "(документы, где строка = смысловая единица)")
     ap.add_argument("--force", action="store_true",
                     help="разрешить обработку исторических/архивных файлов")
     a = ap.parse_args()
@@ -398,7 +424,7 @@ def main():
             rc = 1
             continue
         src = open(path, encoding="utf-8").read()
-        md = convert(src)
+        md = convert(src, preserve_lines=a.preserve_lines)
         if a.verify:
             ok, miss, extra = verify(src, md)
             print(f"{'OK  ' if ok else 'WARN'} {path}: words_eq={ok} "
