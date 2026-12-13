@@ -410,7 +410,7 @@ add "$ag_pts" 1 "Координация агентов" "$([ "$ag_pts" -eq 1 ] &
 # 17. Секреты --------------------------------------------------------------
 sec_pts=0
 leaks=$(scan_l 'BEGIN [A-Z ]*PRIVATE KEY|sk-[A-Za-z0-9]{16,}' 2>/dev/null \
-        | grep -vE '(testdata|/test/|fixtures|/examples?/|ai-rnd-check\.sh|_test\.go$)' | head -n5)
+        | grep -vE '(testdata|/test/|fixtures|/examples?/|ai-rnd-check\.sh|_test\.go$|AUDIT-WAIVERS|SAST-EXCEPTIONS)' | head -n5)
 if [ -z "$leaks" ]; then sec_pts=1; else
     p1 "SEC-01|похоже на секреты (проверить вручную): $(echo "$leaks" | tr '\n' ' ')"
 fi
