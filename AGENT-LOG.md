@@ -1,5 +1,18 @@
 ## 2026-12-13 [Вс] (модель AI-ассистент, pi) <AI/pi>
 
+ * ДОБАВЛЕНО (D-20, AR-0015): README Go-пакетов — двухформатный гейт.
+  `tools/readme-txt.sh` (README.txt из `go doc -all`, общий с godocmd
+  список исключений), `godocmd -tags` / `-tags=...` в `godocmd.conf`,
+  шаблон `каталог/**` для `skip`, `templates/godocmd.conf`,
+  `templates/Makefile` (`readme`, `readme-check` в `check`), цели
+  `make readme-gen|readme-check|readme-all` в ai-rnd.
+ * ОБХОД ПРОЕКТОВ: gomarkdoc-файлы найдены в xlog (4), cterm (23),
+  пилот C (76), пилот A (57), пилот B (24 — архив/форки); README.txt
+  отставал от кода (пилот B: 165 файлов). Проекты переведены на godocmd +
+  `readme-txt.sh`, гейт `readme-check` добавлен во все шесть.
+
+## 2026-12-13 [Вс] (модель AI-ассистент, pi) <AI/pi>
+
  * ИСПРАВЛЕНО (найдено владельцем в xlog): шапки `AGENT-LOG.md`/
   `CHANGELOG.md` называли новое имя вместо старого («ранее файл
   назывался CHANGELOG.md»). Исправлено в xlog, пилот B, cdialog, cterm,

@@ -185,7 +185,7 @@ func TestRunAll(t *testing.T) {
 func TestLoadConfig(t *testing.T) {
 	dir := t.TempDir()
 	path := filepath.Join(dir, "godocmd.conf")
-	text := "# пакетные флаги\n\n@links file\n@remote upstream\n@rev dev\n\ncmd/x: -u\n. : -u\nskip/pkg: skip\n"
+	text := "# пакетные флаги\n\n@links file\n@remote upstream\n@rev dev\n\ncmd/x: -u\n. : -u\nskip/pkg: skip\ntagged: -tags=a,b\nall/pkg/** : skip\n"
 	if err := os.WriteFile(path, []byte(text), 0o644); err != nil {
 		t.Fatal(err)
 	}
@@ -204,6 +204,15 @@ func TestLoadConfig(t *testing.T) {
 	}
 	if !opts["."].Unexported {
 		t.Errorf("root package flags not parsed")
+	}
+	if o := pkgOption(opts, "all/pkg/sub/deep"); !o.Skip {
+		t.Errorf("glob skip: all/pkg/** does not cover subdirectories")
+	}
+	if o := pkgOption(opts, "other/pkg"); o.Skip {
+		t.Errorf("glob skip: other/pkg must not be skipped")
+	}
+	if got := opts["tagged"].Tags; len(got) != 2 || got[0] != "a" || got[1] != "b" {
+		t.Errorf("tagged: -tags=%v, want [a b]", got)
 	}
 
 	bad := filepath.Join(dir, "bad.conf")
@@ -256,6 +265,40 @@ func mustConfig(t *testing.T, dir string) map[string]pkgOptions {
 		t.Fatal(err)
 	}
 	return opts
+}
+
+// TestRunAllTags проверяет пакеты, видимые только под build-тегом:
+// без `-tags=...` в godocmd.conf README для них не создаётся.
+func TestRunAllTags(t *testing.T) {
+	dir := t.TempDir()
+	write := func(name, text string) {
+		path := filepath.Join(dir, name)
+		if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(path, []byte(text), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	write("go.mod", "module example.com/proj\n\ngo 1.21\n")
+	write("t/t.go", "//go:build special\n\n// Package t — только под тегом.\npackage t\n\n// T — тип.\ntype T struct{}\n")
+	write("godocmd.conf", "t: -tags=special\n")
+
+	out := filepath.Join(dir, "build", "readme")
+	if err := runAll(dir, out, config{Index: true}, false, mustConfig(t, dir)); err != nil {
+		t.Fatalf("runAll: %v", err)
+	}
+	data, err := os.ReadFile(filepath.Join(out, "t", "README.md"))
+	if err != nil {
+		t.Fatalf("no README for tagged package: %v", err)
+	}
+	if !strings.Contains(string(data), "type T") {
+		t.Fatalf("declaration from tagged file missing:\n%s", data)
+	}
+	// Гейт должен быть зелёным сразу после записи.
+	if err := runAll(dir, out, config{Index: true}, true, mustConfig(t, dir)); err != nil {
+		t.Fatalf("check after write: %v", err)
+	}
 }
 
 // TestNormalizeRemote проверяет приведение git-remote к https-адресу.

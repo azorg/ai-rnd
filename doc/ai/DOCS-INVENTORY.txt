@@ -12,6 +12,9 @@ NORM | checklists/agent-loop.md | действует | владелец | рев
 WORK | doc/ai/research/0002.godoc-to-md.md | ВЫПОЛНЕНО | владелец | сессия
 WORK | doc/ai/plans/0003.plan-godocmd.md | ВЫПОЛНЕНО | владелец | сессия
 DERIVED | tools/godocmd/ | действует | владелец | make tools-check
+DERIVED | tools/godocmd/README.md | действует | владелец | make readme-check
+DERIVED | tools/readme-txt.sh | действует | владелец | make readme-check
+NORM | templates/godocmd.conf | действует | владелец | make readme-check
 DERIVED | tools/research/0002-godoc-md/ | действует | владелец | по требованию
 WORK | doc/ai/research/artifacts/0002/ | действует | владелец | по требованию
 DERIVED | tools/research/0001-rfc-vs-md/ | действует | владелец | по требованию

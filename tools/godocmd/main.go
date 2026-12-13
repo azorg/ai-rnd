@@ -17,7 +17,9 @@
 //     репозитория без remote), file (file:// абсолютный путь), remote
 //     (https выбранного git-remote, -remote NAME), none (без ссылок);
 //   - состав объявлений учитывает build-теги: файлы выбирает `go list`,
-//     поэтому README не зависит от платформы, на которой его собрали.
+//     поэтому README не зависит от платформы, на которой его собрали;
+//     пакет, видимый только под тегом (`-tags`), поддерживается флагом
+//     -tags глобально или строкой `-tags=...` в godocmd.conf.
 //
 // Запуск (в каталоге пакета, как и gomarkdoc):
 //
@@ -25,6 +27,7 @@
 //	godocmd -o README.md -links file         # file:// (локальная копия)
 //	godocmd -o README.md -links remote -remote origin
 //	godocmd -o README.md -no-source          # без ссылок
+//	godocmd -o README.md -tags p11_cgo       # пакет под build-тегом
 //
 // Параллельный режим (рядом с gomarkdoc, ничего не перезаписывая):
 //
@@ -51,6 +54,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"runtime"
+	"sort"
 	"strings"
 	"sync"
 	"time"
@@ -58,7 +62,7 @@ import (
 
 func main() {
 	cfg := config{Index: true}
-	var dir, out, outdir, configPath string
+	var dir, out, outdir, configPath, tags string
 	var noSource, check, all, unexported, onlyExisting bool
 
 	flag.StringVar(&dir, "dir", ".", "package directory")
@@ -76,7 +80,13 @@ func main() {
 	flag.BoolVar(&onlyExisting, "only-existing", false, "with -all: skip packages without README")
 	flag.StringVar(&outdir, "outdir", "build/readme", "output directory for -all")
 	flag.StringVar(&configPath, "config", "", "per-package flags for -all (default: godocmd.conf)")
+	flag.StringVar(&tags, "tags", "", "build tags for package selection (comma-separated)")
 	flag.Parse()
+	buildTags = splitTags(tags)
+	if len(buildTags) > 0 {
+		// go/build: состав файлов пакета с тегами (см. packageMeta).
+		build.Default.BuildTags = buildTags
+	}
 	if noSource {
 		cfg.Links = "none"
 	}
@@ -129,7 +139,7 @@ func runAll(root, outdir string, cfg config, check bool, opts map[string]pkgOpti
 	if err != nil {
 		return err
 	}
-	pkgs, err := listAllPackages(abs)
+	pkgs, err := listAllPackages(abs, opts)
 	if err != nil {
 		return err
 	}
@@ -166,7 +176,7 @@ func runAll(root, outdir string, cfg config, check bool, opts map[string]pkgOpti
 			c.ImportPath = p.ImportPath
 			c.Name = p.Name
 			c.BaseDir = p.Dir
-			if o := opts[filepath.ToSlash(p.Rel)]; o.Skip {
+			if o := pkgOption(opts, filepath.ToSlash(p.Rel)); o.Skip {
 				results[i].status = "skipped"
 				return
 			} else if o.Unexported {
@@ -268,13 +278,44 @@ type allPackage struct {
 
 // pkgOptions — пакетные настройки генератора для режима -all.
 type pkgOptions struct {
-	Unexported bool // документировать неэкспортируемые объявления
-	Skip       bool // не генерировать README для пакета
+	Unexported bool     // документировать неэкспортируемые объявления
+	Skip       bool     // не генерировать README для пакета
+	Tags       []string // build-теги, под которыми виден пакет
+}
+
+// buildTags — теги сборки из флага -tags (общие для всех пакетов).
+var buildTags []string
+
+// splitTags разбирает список тегов вида "a,b".
+func splitTags(s string) []string {
+	var out []string
+	for _, t := range strings.Split(s, ",") {
+		if t = strings.TrimSpace(t); t != "" {
+			out = append(out, t)
+		}
+	}
+	return out
+}
+
+// pkgOption возвращает флаги пакета по его пути от корня. Кроме точного
+// совпадения поддерживается шаблон `<каталог>/**` — он охватывает
+// подкаталоги (форки, архив, примеры): «forked/** : skip».
+func pkgOption(opts map[string]pkgOptions, rel string) pkgOptions {
+	if o, ok := opts[rel]; ok {
+		return o
+	}
+	for k, o := range opts {
+		if prefix, ok := strings.CutSuffix(k, "**"); ok && strings.HasPrefix(rel, prefix) {
+			return o
+		}
+	}
+	return pkgOptions{}
 }
 
 // loadConfig читает файл пакетных флагов (по умолчанию godocmd.conf в
-// корне проекта). Формат: «путь/пакета: -u» (путь «.» — корневой пакет);
-// флаг skip исключает пакет. Комментарии — «#».
+// корне проекта). Формат: «путь/пакета: -u» (путь «.» — корневой пакет,
+// «каталог/**» — каталог с подкаталогами); флаг skip исключает пакет.
+// Комментарии — «#».
 func loadConfig(root, path string) (map[string]pkgOptions, config, error) {
 	opts := make(map[string]pkgOptions)
 	var globals config
@@ -321,11 +362,16 @@ func loadConfig(root, path string) (map[string]pkgOptions, config, error) {
 		}
 		var po pkgOptions
 		for _, f := range strings.Fields(flags) {
-			switch f {
-			case "-u":
+			switch {
+			case f == "-u":
 				po.Unexported = true
-			case "skip":
+			case f == "skip":
 				po.Skip = true
+			case strings.HasPrefix(f, "-tags="):
+				po.Tags = splitTags(strings.TrimPrefix(f, "-tags="))
+				if len(po.Tags) == 0 {
+					return nil, globals, fmt.Errorf("godocmd.conf:%d: empty -tags", no+1)
+				}
 			default:
 				return nil, globals, fmt.Errorf("godocmd.conf:%d: unknown flag %q", no+1, f)
 			}
@@ -337,14 +383,58 @@ func loadConfig(root, path string) (map[string]pkgOptions, config, error) {
 
 // listAllPackages перечисляет пакеты проекта через `go list ./...` и
 // доописывает состав файлов через go/build (там же build-теги).
-func listAllPackages(root string) ([]allPackage, error) {
-	cmd := exec.Command("go", "list", "-e", "-f", "{{.Dir}}\t{{.ImportPath}}\t{{.Name}}", "./...")
+// Пакеты, видимые только под build-тегами (все файлы под тегом), в
+// `go list ./...` без тегов не попадают: для них godocmd.conf задаёт
+// `-tags=...`, и они добираются отдельным `go list -tags`.
+func listAllPackages(root string, opts map[string]pkgOptions) ([]allPackage, error) {
+	pkgs, err := listPackagesIn(root, "./...", buildTags)
+	if err != nil {
+		return nil, err
+	}
+	seen := make(map[string]bool, len(pkgs))
+	for _, p := range pkgs {
+		seen[p.Rel] = true
+	}
+	var rels []string
+	for rel, o := range opts {
+		if len(o.Tags) > 0 && !o.Skip && !seen[filepath.ToSlash(rel)] {
+			rels = append(rels, rel)
+		}
+	}
+	sort.Strings(rels)
+	for _, rel := range rels {
+		more, err := listPackagesIn(root, "./"+filepath.ToSlash(rel), pkgOption(opts, filepath.ToSlash(rel)).Tags)
+		if err != nil {
+			return nil, err
+		}
+		for _, p := range more {
+			if !seen[p.Rel] {
+				seen[p.Rel] = true
+				pkgs = append(pkgs, p)
+			}
+		}
+	}
+	return pkgs, nil
+}
+
+// listPackagesIn — `go list` по шаблону pattern в каталоге root; файлы
+// пакета берёт go/build с заданными build-тегами.
+func listPackagesIn(root, pattern string, tags []string) ([]allPackage, error) {
+	args := []string{"list", "-e", "-f", "{{.Dir}}\t{{.ImportPath}}\t{{.Name}}"}
+	if len(tags) > 0 {
+		args = append(args, "-tags", strings.Join(tags, ","))
+	}
+	cmd := exec.Command("go", append(args, pattern)...)
 	cmd.Dir = root
 	var stderr bytes.Buffer
 	cmd.Stderr = &stderr
 	raw, err := cmd.Output()
 	if err != nil {
 		return nil, fmt.Errorf("go list: %v: %s", err, strings.TrimSpace(stderr.String()))
+	}
+	ctx := build.Default
+	if len(tags) > 0 {
+		ctx.BuildTags = tags
 	}
 	var pkgs []allPackage
 	for _, line := range strings.Split(string(raw), "\n") {
@@ -361,12 +451,12 @@ func listAllPackages(root string) ([]allPackage, error) {
 		if err != nil {
 			continue
 		}
-		bp, err := build.Default.ImportDir(dir, 0)
+		bp, err := ctx.ImportDir(dir, 0)
 		if err != nil {
 			continue
 		}
 		pkgs = append(pkgs, allPackage{
-			Dir: dir, ImportPath: parts[1], Name: parts[2], Rel: rel,
+			Dir: dir, ImportPath: parts[1], Name: parts[2], Rel: filepath.ToSlash(rel),
 			GoFiles: bp.GoFiles, CgoFiles: bp.CgoFiles,
 			TestGoFiles: bp.TestGoFiles, XTestGoFiles: bp.XTestGoFiles,
 		})
@@ -505,7 +595,11 @@ func moduleImportPath(dir string) string {
 
 // listPackage описывает пакет через `go list` (запасной путь).
 func listPackage(dir string) (*pkgMeta, error) {
-	cmd := exec.Command("go", "list", "-e", "-json", ".")
+	args := []string{"list", "-e"}
+	if len(buildTags) > 0 {
+		args = append(args, "-tags", strings.Join(buildTags, ","))
+	}
+	cmd := exec.Command("go", append(args, "-json", ".")...)
 	cmd.Dir = dir
 	var stderr bytes.Buffer
 	cmd.Stderr = &stderr

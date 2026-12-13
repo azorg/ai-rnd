@@ -15,12 +15,15 @@ DIRTY     := $(shell git diff --quiet 2>/dev/null || echo .dirty)
 LDFLAGS   := -X $(MODULE)/version.Version=$(VERSION) \
              -X $(MODULE)/version.GitHash=$(GIT_HASH)$(DIRTY)
 
+# Комплект ai-rnd: генераторы README пакетов (REGULATION §2.8).
+AI_RND    ?= $(HOME)/work/ai-rnd
+
 .PHONY: help check gates test build fmt-check fmt simplify vet lint test-race index index-check docs hooks clean readme readme-check check-external
 
 help: ## эта справка
 	@grep -E '^[a-z0-9_-]+:.*##' $(MAKEFILE_LIST) | sed 's/:.*##/\t/' | column -t -s "$$(printf '\t')"
 
-check: fmt-check vet lint test index-check ## L0+L1, без записи
+check: fmt-check vet lint test index-check readme-check ## L0+L1, без записи
 	@echo "check: ok ($(PROJECT) $(VERSION))"
 
 gates: check ## полный локальный гейт (добавить L2/e2e)
@@ -70,19 +73,24 @@ index-check: ## предупредить, если индекс устарел (
 hooks: ## git-хуки: лимит размера commit/push (AI_RND_MAX_MB=16)
 	@bash scripts/install-hooks.sh
 
-# README пакетов из doc-комментариев (только stdlib, ai-rnd/tools/godocmd).
-# Ссылки на исходники по умолчанию относительные (без хостинга).
-# Пакетные флаги (-u, skip) — в godocmd.conf в корне проекта.
-GODOCMD ?= godocmd
+# README пакетов из doc-комментариев (REGULATION §2.8, CODING-STANDARD 10.6).
+# README.md — ai-rnd/tools/godocmd (только stdlib, без хостинга в ссылках),
+# README.txt — `go doc -all` (tools/readme-txt.sh). Оба файла генерируемые:
+# руками не правятся, свежесть проверяет `make readme-check`.
+# Исключения (рукописные README, форки, архив) — godocmd.conf в корне.
+GODOCMD ?= $(AI_RND)/bin/godocmd
 GODOCMD_LINKS ?= relative
+READMES ?= $(AI_RND)/tools/readme-txt.sh
 
-readme: ## перегенерировать README.md всех пакетов
-	@command -v $(GODOCMD) >/dev/null 2>&1 || { echo "no $(GODOCMD)"; exit 1; }
-	@$(GODOCMD) -all -outdir . -only-existing -links $(GODOCMD_LINKS)
+readme: ## перегенерировать README.md и README.txt всех пакетов
+	@test -x "$(GODOCMD)" || { echo "no $(GODOCMD): make -C $(AI_RND) godocmd"; exit 1; }
+	@$(GODOCMD) -all -outdir . -links $(GODOCMD_LINKS)
+	@bash "$(READMES)" .
 
-readme-check: ## гейт: README.md соответствует коду
-	@command -v $(GODOCMD) >/dev/null 2>&1 || { echo "no $(GODOCMD)"; exit 1; }
-	@$(GODOCMD) -all -outdir . -only-existing -links $(GODOCMD_LINKS) -check
+readme-check: ## гейт: README.md/README.txt соответствуют коду
+	@test -x "$(GODOCMD)" || { echo "no $(GODOCMD): make -C $(AI_RND) godocmd"; exit 1; }
+	@$(GODOCMD) -all -outdir . -links $(GODOCMD_LINKS) -check
+	@bash "$(READMES)" --check .
 
 docs: ## релизные документы TXT/ODT/PDF
 	@[ -x "$(DOCS)" ] && $(DOCS) --formats txt,odt,pdf --book || \

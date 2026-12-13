@@ -1,10 +1,10 @@
 # ai-rnd — проверки комплекта (Linux: bash, python3, make).
-.PHONY: check links docs skills doc-metrics tools-check godocmd audit-projects list
+.PHONY: check links docs skills doc-metrics tools-check godocmd readme-gen readme-check readme-all audit-projects list
 
 gates: check
 	@echo "gates: ok (ai-rnd)"
 
-check: links skills docs doc-metrics tools-check ## синтаксис скриптов + файлы + ссылки + скилы + документы + метрики
+check: links skills docs doc-metrics tools-check readme-check ## синтаксис скриптов + файлы + ссылки + скилы + документы + README пакетов
 	@for f in tools/*.sh templates/scripts/*.sh; do bash -n "$$f" && echo "ok: $$f"; done
 	@for f in README.md AGENTS.md REGULATION.md COMPARISON.md \
 	          playbooks/A-legacy-to-ai.md playbooks/B-improve-existing.md playbooks/C-greenfield.md \
@@ -47,15 +47,36 @@ godocmd: ## собрать генератор README (Go-пакеты) в bin/go
 	@( cd tools/godocmd && go build -o ../../bin/godocmd . )
 	@echo "built: bin/godocmd"
 
+# README Go-пакетов: README.md — tools/godocmd, README.txt — go doc -all
+# (REGULATION §2.8, CODING-STANDARD 10.6). В ai-rnd один Go-пакет —
+# tools/godocmd (testdata — фикстуры, README не требуют).
+readme-gen: ## перегенерировать README.md/README.txt Go-пакетов ai-rnd
+	@$(MAKE) --no-print-directory godocmd
+	@( cd tools/godocmd && ../../bin/godocmd -o README.md && go doc -all . >README.txt )
+	@echo "readme: tools/godocmd (README.md, README.txt)"
+
+readme-check: ## гейт: README.md/README.txt Go-пакетов соответствуют коду
+	@test -x ./bin/godocmd || $(MAKE) --no-print-directory godocmd
+	@( cd tools/godocmd && ../../bin/godocmd -o README.md -check )
+	@( cd tools/godocmd && go doc -all . | cmp -s - README.txt ) || \
+		{ echo "readme-check: tools/godocmd/README.txt устарел (make readme-gen)" >&2; exit 1; }
+	@echo "readme-check: ok (tools/godocmd)"
+
 links: ## проверить относительные ссылки в Markdown
 	@python3 tools/check-links.py .
 
-PROJECTS ?= $(HOME)/work/cterm $(HOME)/work/пилот A $(HOME)/work/пилот B \
-            $(HOME)/work/пилот C $(HOME)/work/space
+PROJECTS ?= $(HOME)/work/xlog $(HOME)/work/cterm $(HOME)/work/cdialog \
+            $(HOME)/work/пилот C $(HOME)/work/пилот B $(HOME)/work/пилот A \
+            $(HOME)/work/space
 
 audit-projects: ## аудит проектов-пилотов (PROJECTS=... переопределяет список)
 	@for p in $(PROJECTS); do \
 		echo "=== $$p"; ./tools/ai-rnd-check.sh "$$p" || true; done
+
+readme-all: ## гейт README.md/README.txt во всех проектах (PROJECTS=...)
+	@for p in $(PROJECTS); do \
+		[ -f "$$p/Makefile" ] || continue; \
+		echo "=== $$p"; $(MAKE) --no-print-directory -C "$$p" readme-check || exit 1; done
 
 list: ## состав комплекта
 	@find . -type f -not -path './.git/*' | sort

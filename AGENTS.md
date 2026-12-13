@@ -92,6 +92,12 @@ ai-rnd ведётся по своим правилам: `doc/SPEC/SPEC.md` (ме
 | тесты/автоматизация | `patterns/testing.md`, `templates/SPEC-G-test-basis.md`, `checklists/testing.md` |
 | размер коммита/push | `templates/githooks/`, `templates/scripts/install-hooks.sh` |
 | линтеры/статика | `REGULATION.md` §6.13, `templates/SPEC-R-tools.md`, `templates/Makefile` (цель `lint`), `skills/go-lint/` |
+
+Документация пакетов (Go): README.md — `tools/godocmd/`, README.txt —
+`tools/readme-txt.sh`; исключения — `templates/godocmd.conf`; гейт —
+`templates/Makefile` (`readme`, `readme-check`); правила —
+`REGULATION.md` §2.8 и `templates/CODING-STANDARD.md` §10.6.
+
 | скилы | `skills/<name>/SKILL.md`, `skills/README.md` |
 | TODO/PLAN | `patterns/planning.md`, `templates/TODO.md`, `templates/PLAN.md` |
 | нормативные ссылки | `templates/SPEC-J-*`, `templates/SPEC-U-*` |
