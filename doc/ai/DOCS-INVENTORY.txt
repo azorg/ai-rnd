@@ -1,13 +1,14 @@
 NORM | doc/ai/bugs/0001.readme-spec-link.md | действует | владелец | docs-check
 WORK | doc/ai/research/0001.rfc-vs-md.md | ВЫПОЛНЕНО | владелец | сессия
 WORK | pilot/2026-12-13-txt-migration.md | действует | владелец | сессия
-WORK | pilot/2026-12-13-godocmd-пилот B.md | действует | владелец | сессия
+WORK | pilot/2026-12-13-godocmd.md | ВЫПОЛНЕНО | владелец | сессия
 WORK | doc/ai/research/README.md | действует | владелец | сессия
 WORK | doc/ai/research/0003.agent-loop-failures.md | ВЫПОЛНЕНО | владелец | сессия
 NORM | patterns/agent-loop.md | действует | владелец | ревью
 NORM | templates/loop-prompt.md | действует | владелец | ревью
 NORM | checklists/agent-loop.md | действует | владелец | ревью
 WORK | doc/ai/research/0002.godoc-to-md.md | ВЫПОЛНЕНО | владелец | сессия
+WORK | doc/ai/plans/0003.plan-godocmd.md | ВЫПОЛНЕНО | владелец | сессия
 DERIVED | tools/godocmd/ | действует | владелец | make tools-check
 DERIVED | tools/research/0002-godoc-md/ | действует | владелец | по требованию
 WORK | doc/ai/research/artifacts/0002/ | действует | владелец | по требованию

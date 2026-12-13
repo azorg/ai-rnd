@@ -71,17 +71,18 @@ hooks: ## git-хуки: лимит размера commit/push (AI_RND_MAX_MB=16)
 	@bash scripts/install-hooks.sh
 
 # README пакетов из doc-комментариев (только stdlib, ai-rnd/tools/godocmd).
-# Параллельно стороннему генератору: свой вывод — в build/readme, пока
-# не принят как основной. Убрать блок, если проект не на Go.
+# Ссылки на исходники по умолчанию относительные (без хостинга).
+# Пакетные флаги (-u, skip) — в godocmd.conf в корне проекта.
 GODOCMD ?= godocmd
+GODOCMD_LINKS ?= relative
 
-readme: ## README всех пакетов -> build/readme (параллельно gomarkdoc)
+readme: ## перегенерировать README.md всех пакетов
 	@command -v $(GODOCMD) >/dev/null 2>&1 || { echo "no $(GODOCMD)"; exit 1; }
-	@$(GODOCMD) -all -outdir build/readme
+	@$(GODOCMD) -all -outdir . -only-existing -links $(GODOCMD_LINKS)
 
-readme-check: ## гейт свежести build/readme
+readme-check: ## гейт: README.md соответствует коду
 	@command -v $(GODOCMD) >/dev/null 2>&1 || { echo "no $(GODOCMD)"; exit 1; }
-	@$(GODOCMD) -all -outdir build/readme -check
+	@$(GODOCMD) -all -outdir . -only-existing -links $(GODOCMD_LINKS) -check
 
 docs: ## релизные документы TXT/ODT/PDF
 	@[ -x "$(DOCS)" ] && $(DOCS) --formats txt,odt,pdf --book || \

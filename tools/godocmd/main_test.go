@@ -156,7 +156,7 @@ func TestRunAll(t *testing.T) {
 	write("cmd/x/main.go", "// Пакет x — команда.\npackage main\n\nfunc main() {}\n")
 
 	out := filepath.Join(dir, "build", "readme")
-	if err := runAll(dir, out, config{Index: true}, false); err != nil {
+	if err := runAll(dir, out, config{Index: true}, false, nil); err != nil {
 		t.Fatalf("runAll: %v", err)
 	}
 	for _, rel := range []string{"a", "cmd/x"} {
@@ -169,16 +169,93 @@ func TestRunAll(t *testing.T) {
 		}
 	}
 	// Повторный прогон в режиме -check: расхождений быть не должно.
-	if err := runAll(dir, out, config{Index: true}, true); err != nil {
+	if err := runAll(dir, out, config{Index: true}, true, nil); err != nil {
 		t.Fatalf("check after write: %v", err)
 	}
 	// Порча файла должна ловиться гейтом.
 	if err := os.WriteFile(filepath.Join(out, "a", "README.md"), []byte("broken"), 0o644); err != nil {
 		t.Fatal(err)
 	}
-	if err := runAll(dir, out, config{Index: true}, true); err == nil {
+	if err := runAll(dir, out, config{Index: true}, true, nil); err == nil {
 		t.Fatal("check must fail on stale README")
 	}
+}
+
+// TestLoadConfig проверяет разбор файла пакетных флагов -all.
+func TestLoadConfig(t *testing.T) {
+	dir := t.TempDir()
+	path := filepath.Join(dir, "godocmd.conf")
+	text := "# пакетные флаги\n\n@links file\n@remote upstream\n@rev dev\n\ncmd/x: -u\n. : -u\nskip/pkg: skip\n"
+	if err := os.WriteFile(path, []byte(text), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	opts, globals, err := loadConfig(dir, path)
+	if err != nil {
+		t.Fatalf("loadConfig: %v", err)
+	}
+	if globals.Links != "file" || globals.Remote != "upstream" || globals.Rev != "dev" {
+		t.Errorf("globals: %+v", globals)
+	}
+	if !opts["cmd/x"].Unexported {
+		t.Errorf("cmd/x: -u not parsed")
+	}
+	if !opts["skip/pkg"].Skip {
+		t.Errorf("skip: not parsed")
+	}
+	if !opts["."].Unexported {
+		t.Errorf("root package flags not parsed")
+	}
+
+	bad := filepath.Join(dir, "bad.conf")
+	if err := os.WriteFile(bad, []byte("cmd/x: -z\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if _, _, err := loadConfig(dir, bad); err == nil {
+		t.Errorf("unknown flag must be an error")
+	}
+	if _, _, err := loadConfig(dir, filepath.Join(dir, "absent.conf")); err == nil {
+		t.Errorf("explicit absent config must be an error")
+	}
+}
+
+// TestRunAllConfig проверяет, что пакетные флаги -all доходят до вывода:
+// пакету с «-u» документируются неэкспортируемые объявления.
+func TestRunAllConfig(t *testing.T) {
+	dir := t.TempDir()
+	write := func(name, text string) {
+		path := filepath.Join(dir, name)
+		if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(path, []byte(text), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	write("go.mod", "module example.com/proj\n\ngo 1.21\n")
+	write("a/a.go", "package a\n\n// hidden — неэкспортируемое.\ntype hidden struct{}\n")
+	write("godocmd.conf", "a: -u\n")
+
+	out := filepath.Join(dir, "build", "readme")
+	if err := runAll(dir, out, config{Index: true}, false, mustConfig(t, dir)); err != nil {
+		t.Fatalf("runAll: %v", err)
+	}
+	data, err := os.ReadFile(filepath.Join(out, "a", "README.md"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(data), "hidden") {
+		t.Fatalf("unexported type not documented with -u:\n%s", data)
+	}
+}
+
+// mustConfig — пакетные флаги из godocmd.conf для теста.
+func mustConfig(t *testing.T, dir string) map[string]pkgOptions {
+	t.Helper()
+	opts, _, err := loadConfig(dir, "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	return opts
 }
 
 // TestNormalizeRemote проверяет приведение git-remote к https-адресу.
@@ -198,29 +275,17 @@ func TestNormalizeRemote(t *testing.T) {
 	}
 }
 
-// TestSourceURL проверяет сборку ссылки на исходник (без git).
+// TestSourceURL проверяет режимы ссылок на исходник без обращения к git.
 func TestSourceURL(t *testing.T) {
 	fset := token.NewFileSet()
-	var files []*ast.File
 	path := filepath.Join("testdata", "sample", "sample.go")
 	file, err := parser.ParseFile(fset, path, nil, parser.ParseComments)
 	if err != nil {
 		t.Fatalf("parse: %v", err)
 	}
-	files = append(files, file)
-	pkg, err := doc.NewFromFiles(fset, files, "example.com/sample", doc.PreserveAST)
+	pkg, err := doc.NewFromFiles(fset, []*ast.File{file}, "example.com/sample", doc.PreserveAST)
 	if err != nil {
 		t.Fatalf("doc: %v", err)
-	}
-	r := &renderer{
-		pkg:  pkg,
-		fset: fset,
-		cfg: config{
-			SourceLinks: true,
-			RepoURL:     "https://github.com/example/projB",
-			Rev:         "main",
-			RepoRoot:    filepath.Join("testdata", "sample"),
-		},
 	}
 	var thing *doc.Type
 	for _, tp := range pkg.Types {
@@ -231,12 +296,62 @@ func TestSourceURL(t *testing.T) {
 	if thing == nil {
 		t.Fatal("type Thing not found")
 	}
-	url := r.sourceURL(thing.Decl)
-	if !strings.HasPrefix(url, "https://github.com/example/projB/blob/main/sample.go#L") {
-		t.Fatalf("unexpected url: %q", url)
+
+	cases := []struct {
+		mode  string
+		want  string // префикс адреса
+		cfg   config
+		check func(t *testing.T, url string)
+	}{
+		{
+			mode: "remote",
+			cfg:  config{Links: "remote", RepoURL: "https://github.com/example/projB", Rev: "main", RepoRoot: filepath.Join("testdata", "sample")},
+			check: func(t *testing.T, url string) {
+				if !strings.HasPrefix(url, "https://github.com/example/projB/blob/main/sample.go#L") {
+					t.Fatalf("remote url: %q", url)
+				}
+			},
+		},
+		{
+			mode: "file",
+			cfg:  config{Links: "file"},
+			check: func(t *testing.T, url string) {
+				if !strings.HasPrefix(url, "file:///") || !strings.Contains(url, "sample.go#L") {
+					t.Fatalf("file url: %q", url)
+				}
+			},
+		},
+		{
+			mode: "relative",
+			cfg:  config{Links: "relative"},
+			check: func(t *testing.T, url string) {
+				if !strings.HasPrefix(url, "sample.go#L") {
+					t.Fatalf("relative url: %q", url)
+				}
+			},
+		},
+		{
+			mode: "none",
+			cfg:  config{Links: "none"},
+			check: func(t *testing.T, url string) {
+				if url != "" {
+					t.Fatalf("none url: %q", url)
+				}
+			},
+		},
 	}
-	if !strings.Contains(url, "-L") {
-		t.Fatalf("range end missing: %q", url)
+	for _, c := range cases {
+		r := &renderer{pkg: pkg, fset: fset, cfg: c.cfg}
+		url := r.sourceURL(thing.Decl)
+		if !strings.Contains(url, "-L") && c.mode != "none" {
+			t.Fatalf("%s: range end missing: %q", c.mode, url)
+		}
+		c.check(t, url)
+	}
+
+	// Без git-remote режим remote обязан сообщать об этом, а не молчать.
+	if err := resolveLinks(&config{Links: "bogus"}); err == nil {
+		t.Errorf("unknown -links must be an error")
 	}
 }
 

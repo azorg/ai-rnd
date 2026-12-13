@@ -355,6 +355,14 @@ if [ -f go.mod ]; then
     add "$ext_pts" 2 "Внешние модули (Go)" "$ext_pts/2"
 fi
 
+# 19b. Legacy-журналы (ChangeLog.ai) --------------------------------------
+# После миграции (playbook E) имя агентского журнала — AGENT-LOG.md.
+legacy_cl=$(find . -name 'ChangeLog.ai' -not -path './.git/*' \
+    -not -path './doc/history/*' -not -path './vendor/*' 2>/dev/null | head -n 5)
+if [ -n "$legacy_cl" ]; then
+    p2 "J-03|ChangeLog.ai вместо AGENT-LOG.md: $(echo "$legacy_cl" | tr '\n' ' ')— миграция playbook E"
+fi
+
 # 20. Свежесть TODO/PLAN (git, >90 дней) -----------------------------------
 if [ "$USE_GIT" -eq 1 ]; then
     now=$(date +%s)

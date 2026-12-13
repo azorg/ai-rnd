@@ -1,406 +1,406 @@
 project	package	time_gm	time_ours	lines_gm	lines_ours	words_gm	words_ours	only_gm	only_ours	decls_gm	decls_ours	funcs_gm	funcs_ours	types_gm	types_ours	esc_gm	esc_ours	esc_head_gm	esc_head_ours	anchors_gm	anchors_ours	index_gm	index_ours	broken_gm	broken_ours	api_gm	api_ours	api_missing_ours	api_missing_gm	hidden_gm	hidden_ours	links_gm	links_ours	only_gm_sample	only_ours_sample	api_missing_ours_sample	api_missing_gm_sample
-пилот B	projB/addr	0.038	0.012	458	503	273	273	0	0	35	35	31	31	4	4	206	0	0	0	40	46	0	7	0	0	35	35	0	0	0	0	35	35				
-пилот B	projB/android/controls	0.026	0.012	201	227	300	300	0	0	15	15	11	11	4	4	129	0	0	0	15	15	0	10	0	0	15	15	0	0	0	0	15	15				
-пилот B	projB/app/apprun	0.019	0.01	79	90	148	148	0	0	3	3	1	1	2	2	46	0	0	0	4	7	0	4	0	0	3	3	0	0	0	0	3	3				
-пилот B	projB/app/argv0	0.019	0.01	151	166	117	139	0	22	10	10	9	9	1	1	78	0	0	0	12	15	0	5	0	0	10	10	0	0	1	0	10	10		bool,d,dry,dryrun,f,force,l,list		
-пилот B	projB/app/certcache	0.016	0.01	162	170	124	128	0	4	10	10	9	9	1	1	75	0	0	0	11	13	0	6	0	0	10	10	0	0	1	0	10	10		bool,ls,rm,команды		
-пилот B	projB/app/cli	0.022	0.011	155	179	193	215	0	22	9	9	8	8	1	1	89	0	0	0	11	15	0	4	0	0	9	9	0	0	1	0	9	9		bool,duration,file,no,nopassword,passwordfile,profile,quiet		
-пилот B	projB/app/config	0.013	0.008	97	105	44	55	0	11	7	7	6	6	1	1	50	0	0	0	8	10	0	3	0	0	7	7	0	0	1	0	7	7		asjson,autostart,bool,configsdir,desc,file,force,int		
-пилот B	projB/app/console	0.018	0.01	112	121	95	109	0	14	8	8	7	7	1	1	67	0	0	0	9	11	0	3	0	0	8	8	0	0	1	0	8	8		0x1d,duration,escape,file,no,none,noraw,password		
-пилот B	projB/app/hello	0.014	0.009	120	120	99	99	0	0	7	7	6	6	1	1	59	0	0	0	9	11	0	3	0	0	7	7	0	0	0	0	7	7				
-пилот B	projB/app/id	0.014	0.009	103	112	81	103	0	22	7	7	6	6	1	1	65	0	0	0	8	10	0	3	0	0	7	7	0	0	1	0	7	7		04,11,13,2026,bool,node,qrflag,qroutflag		
-пилот B	projB/app/leaf	0.012	0.01	57	62	78	78	0	0	1	1	1	1	0	0	8	0	0	0	3	8	0	2	0	0	1	1	0	0	0	0	1	1				
-пилот B	projB/app/maskpass	0.021	0.01	160	182	241	241	0	0	9	9	8	8	1	1	104	1	0	0	10	12	0	3	0	0	9	9	0	0	0	0	9	9				
-пилот B	projB/app/mineid	0.016	0.009	134	140	114	119	0	5	8	8	7	7	1	1	67	0	0	0	10	13	0	4	0	0	8	8	0	0	1	0	8	8		bool,leaf,node,листового,майнить		
-пилот B	projB/app/node	0.011	0.009	55	57	49	49	0	0	1	1	1	1	0	0	5	0	0	0	3	8	0	2	0	0	1	1	0	0	0	0	1	1				
-пилот B	projB/app/pki	0.064	0.026	607	637	419	421	0	2	51	51	44	44	7	7	434	0	0	0	54	60	0	10	0	0	51	51	0	0	2	0	51	51		file,os		
-пилот B	projB/app/point	0.013	0.009	55	57	50	50	0	0	1	1	1	1	0	0	5	0	0	0	3	8	0	2	0	0	1	1	0	0	0	0	1	1				
-пилот B	projB/app/run	0.016	0.01	140	152	93	108	0	15	11	11	10	10	1	1	77	0	0	0	12	14	0	7	0	0	11	11	0	0	1	0	11	11		alias,applet,bool,console,desc,fixed,hasfix,ident		
-пилот B	projB/app/service	0.014	0.01	99	114	73	95	0	22	7	7	6	6	1	1	53	0	0	0	8	10	0	3	0	0	7	7	0	0	1	0	7	7		admingroup,allowuids,asjson,bool,duration,group,io,listen		
-пилот B	projB/auth/aeskey	0.013	0.008	79	79	83	84	0	1	4	4	3	3	1	1	43	0	0	0	5	6	0	2	0	0	4	4	0	0	1	0	4	4		aead		
-пилот B	projB/auth/bsigned	0.039	0.013	538	623	544	544	0	0	29	29	24	24	5	5	305	0	0	0	31	43	0	8	0	0	29	29	0	0	0	0	29	29				
-пилот B	projB/auth/cred	0.024	0.011	193	216	248	248	0	0	11	11	11	11	0	0	75	0	0	0	13	21	0	13	0	0	11	11	0	0	0	0	11	11				
-пилот B	projB/auth/eds	0.026	0.011	268	306	242	242	0	0	15	15	14	14	1	1	168	0	0	0	21	31	0	14	0	0	15	15	0	0	0	0	15	15				
-пилот B	projB/auth/genkey	0.016	0.011	96	102	121	121	0	0	5	5	5	5	0	0	60	0	0	0	5	5	0	5	0	0	5	5	0	0	0	0	5	5				
-пилот B	projB/auth/host	0.019	0.01	223	250	413	413	0	0	4	4	2	2	2	2	22	0	0	0	6	13	0	4	0	0	4	4	0	0	0	0	4	4				
-пилот B	projB/auth/hpke	0.017	0.009	173	189	155	155	0	0	10	10	9	9	1	1	92	0	0	0	12	17	0	3	0	0	10	10	0	0	0	0	10	10				
-пилот B	projB/auth/ident	0.033	0.011	395	454	586	586	0	0	20	20	18	18	2	2	207	0	0	0	22	29	0	4	0	0	20	20	0	0	0	0	20	20				
-пилот B	projB/auth/jsigned	0.027	0.011	382	440	554	554	0	0	13	13	8	8	5	5	121	0	0	0	15	26	0	8	0	0	13	13	0	0	0	0	13	13				
-пилот B	projB/auth/mining	0.025	0.01	227	270	255	255	0	0	6	6	5	5	1	1	84	0	0	0	9	11	0	8	0	0	6	6	0	0	0	0	6	6				
-пилот B	projB/auth/mjwt	0.023	0.01	266	303	307	307	0	0	12	12	8	8	4	4	66	0	0	0	17	25	0	11	0	0	12	12	0	0	0	0	12	12				
-пилот B	projB/auth/mpa	0.069	0.017	1210	1485	1045	1105	0	60	56	56	41	41	15	15	544	8	0	0	66	100	0	18	0	0	56	56	0	0	2	0	56	56		16,20,atomic,autherr,canceldeadline,cancelfunc,idvalid,lastinrepid		
-пилот B	projB/auth/pki	0.084	0.019	1435	1627	1003	1020	0	17	95	95	85	85	10	10	698	0	0	0	104	158	0	68	0	0	95	95	0	0	1	0	95	95		24,certificatepolices,certificatepolicies,directory,during,errbadstoragepath,field,go1		
-пилот B	projB/auth/pki/maskpass	0.017	0.009	144	165	198	198	0	0	7	7	6	6	1	1	63	0	0	0	8	9	0	4	0	0	7	7	0	0	0	0	7	7				
-пилот B	projB/auth/pki/store	0.047	0.015	796	898	893	909	0	16	25	25	21	21	4	4	326	1	0	0	34	58	0	10	0	0	25	25	0	0	1	0	25	25		certpool,mu,ocspcheck,rwmutex,sync,безопасности,дополнительных,мьютекс		
-пилот B	projB/auth/trust	0.125	0.028	2509	2835	1447	1447	0	0	144	144	115	115	29	29	1392	0	0	0	155	223	0	52	0	0	144	144	0	0	0	0	144	144				
-пилот B	projB/auth/verify	0.022	0.012	202	223	261	263	0	2	4	4	5	5	1	1	56	0	0	0	4	4	0	2	0	0	4	4	0	0	1	0	4	4		st,sterr		
-пилот B	projB/cchat	0.13	0.048	1337	1398	1153	1168	0	15	66	66	26	26	40	40	488	4	0	0	73	88	0	44	0	0	66	66	0	0	2	0	66	66		get,set,sources,действующего,загрузки,заданные,источник,над		
-пилот B	projB/cchat/bots/fortune	0.012	0.011	40	42	76	76	0	0	1	1	0	0	1	1	16	0	0	0	1	1	0	1	0	0	1	1	0	0	0	0	1	1				
-пилот B	projB/cchat/ccgate	0.011	0.009	47	53	36	36	0	0	0	0	0	0	0	0	10	0	0	0	4	8	0	2	0	0	0	0	0	0	0	0	0	0				
-пилот B	projB/cchat/ccgate/gw	0.034	0.013	494	561	430	460	0	30	26	26	17	17	9	9	213	0	0	0	30	45	0	14	0	0	26	26	0	0	2	0	26	26		cancel,cancelfunc,certpool,chan,closed,conn,map,mu		
-пилот B	projB/cchat/cgate	0.012	0.009	47	53	34	34	0	0	0	0	0	0	0	0	9	0	0	0	4	8	0	2	0	0	0	0	0	0	0	0	0	0				
-пилот B	projB/cchat/cgate/gw	0.046	0.021	798	891	576	609	0	33	39	39	25	25	14	14	248	0	0	0	43	71	0	20	0	0	39	39	0	0	2	0	39	39		atomic,cancel,cancelfunc,certpool,chan,closed,conn,conncounter		
-пилот B	projB/cchat/tools/gensounds	0.013	0.011	24	26	77	76	0	0	0	0	0	0	0	0	17	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
-пилот B	projB/cchat/tools/medianetem	0.011	0.008	24	23	76	75	0	0	0	0	0	0	0	0	10	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
-пилот B	projB/cchat/tools/mediaquality	0.009	0.01	24	23	59	58	0	0	0	0	0	0	0	0	11	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
-пилот B	projB/cchat/tools/soundanalyze	0.011	0.008	24	22	56	55	0	0	0	0	0	0	0	0	5	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
-пилот B	projB/cchat/tools/tuiscreens	0.012	0.008	24	23	62	61	0	0	0	0	0	0	0	0	18	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
-пилот B	projB/cdrop/artifact	0.014	0.009	91	108	118	118	0	0	4	4	3	3	1	1	40	0	0	0	7	15	0	2	0	0	4	4	0	0	0	0	4	4				
-пилот B	projB/cdrop/binstore	0.021	0.01	395	415	343	346	0	3	18	18	12	12	6	6	66	0	0	0	22	30	0	15	0	0	18	18	0	0	0	0	18	18		0123456789abcdefghjkmnpqrstvwxyz,idalphabet,u		
-пилот B	projB/cdrop/cmd/cdrop	0.019	0.012	22	22	16	16	0	0	0	0	0	0	0	0	2	0	0	0	1	2	0	1	0	0	0	0	0	0	0	0	0	0				
-пилот B	projB/cdrop/internal/config	0.019	0.01	387	412	387	387	0	0	12	12	6	6	6	6	54	0	0	0	13	36	0	7	0	0	12	12	0	0	0	0	12	12				
-пилот B	projB/cdrop/publish	0.012	0.008	127	141	198	198	0	0	6	6	1	1	5	5	20	0	0	0	7	9	0	6	0	0	6	6	0	0	0	0	6	6				
-пилот B	projB/cdrop/secret	0.01	0.008	88	90	78	79	0	1	6	6	5	5	1	1	61	0	0	0	7	8	0	3	0	0	6	6	0	0	1	0	6	6		aead		
-пилот B	projB/cdrop/server	0.039	0.022	178	223	179	210	0	31	5	5	2	2	3	3	21	0	0	0	5	5	0	3	0	0	5	5	0	0	1	0	5	5		adminobjecttpl,admintpl,captcha,captchastore,counter,errortpl,getgate,limits		
-пилот B	projB/cdrop/store	0.026	0.011	427	443	397	400	0	3	17	17	8	8	9	9	51	0	0	0	22	27	0	13	0	0	17	17	0	0	0	0	17	17		0123456789abcdefghjkmnpqrstvwxyz,idalphabet,u		
-пилот B	projB/cdrop/web	0.01	0.009	24	24	17	17	0	0	0	0	0	0	0	0	2	0	0	0	1	2	0	1	0	0	0	0	0	0	0	0	0	0				
-пилот B	projB/cmd/пилот B	0.015	0.008	91	93	130	130	0	0	1	1	1	1	0	0	51	0	0	0	2	4	0	2	0	0	1	1	0	0	0	0	1	1				
-пилот B	projB/cmd/пилот B-tui	0.01	0.008	17	14	33	32	0	0	0	0	0	0	0	0	14	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
-пилот B	projB/config	0.09	0.028	2011	2266	1623	1652	0	29	86	86	72	72	14	14	694	10	0	0	97	195	0	20	0	0	86	86	0	0	2	0	86	86		8080,8443,8843,9999,consolelisten,control,flagoptional,genconfjson		
-пилот B	projB/conn	0.06	0.022	886	1090	1129	1270	0	141	40	40	32	32	8	8	357	0	0	0	44	58	0	12	0	0	40	40	0	0	2	0	40	40		0001,0002,atomic,cancel,cancelfunc,closeerr,ctlsince,ctlwin		
-пилот B	projB/conn/connect	0.048	0.015	731	897	665	751	0	86	44	44	34	34	10	10	372	6	1	1	48	58	0	11	0	0	44	44	0	0	3	0	44	44		38,atomic,cancel,cancelfunc,closech,closed,conncancel,connmu		
-пилот B	projB/conn/frame	0.052	0.015	702	842	781	788	0	7	27	27	23	23	4	4	406	0	0	0	31	60	0	15	0	0	27	27	0	0	2	0	27	27		bufsize,mu,rwmutex,доступа,метрикам,мьютекс,полученных		
-пилот B	projB/conn/link	0.038	0.014	506	578	528	532	0	4	25	25	17	17	8	8	230	0	0	0	27	29	0	15	0	0	25	25	0	0	1	0	25	25		map,mu,rwmutex,sync		
-пилот B	projB/conn/link/httpreq	0.013	0.009	109	115	99	99	0	0	7	7	6	6	1	1	38	0	0	0	8	11	0	5	0	0	7	7	0	0	0	0	7	7				
-пилот B	projB/conn/link/options	0.01	0.008	52	51	41	41	0	0	3	3	0	0	3	3	4	0	0	0	3	3	0	3	0	0	3	3	0	0	0	0	3	3				
-пилот B	projB/conn/link/portrange	0.014	0.009	102	116	140	140	0	0	6	6	5	5	1	1	68	0	0	0	7	8	0	3	0	0	6	6	0	0	0	0	6	6				
-пилот B	projB/conn/link/scheme/hijack	0.034	0.011	452	516	406	424	0	18	23	23	17	17	6	6	262	1	0	0	30	50	0	10	0	0	23	23	0	0	2	0	23	23		atomic,cancel,cancelfunc,ch,chan,isclosed,range,rangeports		
-пилот B	projB/conn/link/scheme/inproc	0.029	0.011	338	397	257	310	0	53	22	22	17	17	5	5	167	1	0	0	27	32	0	7	0	0	22	22	0	0	3	0	22	22		atomic,bool,cancel,cancelfunc,ch,chan,chmu,int32		
-пилот B	projB/conn/link/scheme/quic	0.025	0.01	301	331	251	274	0	23	16	16	12	12	4	4	162	1	0	0	20	25	0	6	0	0	16	16	0	0	2	0	16	16		any,cancel,cancelfunc,ch,chan,ctxclose,errnotlsconfig,no		
-пилот B	projB/conn/link/scheme/tcp	0.049	0.013	848	901	530	530	0	0	50	50	39	39	11	11	451	3	0	0	57	79	0	21	0	0	50	50	0	0	2	0	50	50				
-пилот B	projB/conn/link/scheme/tcp/ipdial	0.017	0.009	119	142	229	229	0	0	4	4	4	4	0	0	51	0	0	0	5	6	0	5	0	0	4	4	0	0	0	0	4	4				
-пилот B	projB/conn/link/scheme/tty	0.049	0.013	428	630	970	970	0	0	8	8	6	6	2	2	339	3	0	0	16	88	0	4	0	0	8	8	0	0	1	0	8	8				
-пилот B	projB/conn/link/scheme/udp	0.046	0.013	763	844	477	526	0	49	50	50	37	37	13	13	462	1	0	0	59	76	0	19	0	0	50	50	0	0	3	0	50	50		addrkey,atomic,bufpool,cancel,cancelfunc,chan,closeerr,connch		
-пилот B	projB/conn/link/scheme/udp/udptest	0.018	0.01	51	58	168	167	0	0	0	0	0	0	0	0	44	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
-пилот B	projB/conn/link/scheme/unix	0.022	0.01	320	336	215	215	0	0	15	15	10	10	5	5	131	1	0	0	21	35	0	7	0	0	15	15	0	0	1	0	15	15				
-пилот B	projB/conn/link/scheme/ws	0.031	0.012	484	531	369	388	0	19	31	31	23	23	8	8	269	1	0	0	36	47	0	13	0	0	31	31	0	0	2	0	31	31		aopts,cancel,cancelfunc,ch,chan,once,range,rangeports		
-пилот B	projB/conn/link/tlsconfig	0.025	0.011	248	286	346	346	0	0	10	10	8	8	2	2	86	0	0	0	14	22	0	8	0	0	10	10	0	0	0	0	10	10				
-пилот B	projB/conn/rate	0.012	0.009	94	112	123	155	0	32	5	5	3	3	2	2	41	0	0	0	5	5	0	2	0	0	3	3	0	0	1	0	5	5		cnt,float32,float64,int,int16,int32,int64,int8		
-пилот B	projB/connector	0.013	0.008	179	181	212	212	0	0	10	10	6	6	4	4	41	0	0	0	10	10	0	6	0	0	10	10	0	0	0	0	10	10				
-пилот B	projB/console	0.071	0.028	885	995	863	910	0	47	48	48	43	43	5	5	469	1	0	0	66	69	0	10	0	0	48	48	0	0	1	0	48	48		250,callback,gid,histlimit,histlines,histmu,historylimit,local		
-пилот B	projB/desktop/autostart	0.013	0.009	78	84	101	101	0	0	5	5	5	5	0	0	41	0	0	0	6	7	0	6	0	0	5	5	0	0	0	0	5	5				
-пилот B	projB/desktop/client	0.016	0.009	151	163	122	122	0	0	11	11	6	6	5	5	56	0	0	0	14	16	0	10	0	0	11	11	0	0	0	0	11	11				
-пилот B	projB/desktop/controls	0.017	0.009	137	148	198	198	0	0	10	10	7	7	3	3	70	0	0	0	10	10	0	7	0	0	10	10	0	0	0	0	10	10				
-пилот B	projB/desktop/i18n	0.012	0.008	83	88	107	107	0	0	5	5	4	4	1	1	41	0	0	0	6	7	0	3	0	0	5	5	0	0	0	0	5	5				
-пилот B	projB/desktop/pki	0.053	0.014	883	953	617	617	0	0	68	68	52	52	16	16	462	0	0	0	73	75	0	27	0	0	68	68	0	0	0	0	68	68				
-пилот B	projB/desktop/settings	0.026	0.01	319	358	419	432	0	13	18	18	12	12	6	6	116	1	0	0	19	20	0	16	0	0	18	18	0	0	0	0	18	18		32,filename,keyfilename,keysize,subscriberfilename,tokenprefix,бы,каталоги		
-пилот B	projB/desktop/single	0.012	0.008	70	76	80	85	0	5	4	4	3	3	1	1	32	0	0	0	5	6	0	3	0	0	4	4	0	0	1	0	4	4		file,listener,ln,net,sock		
-пилот B	projB/desktop/tui	0.034	0.013	89	95	78	81	0	3	5	5	2	2	3	3	19	0	0	0	6	7	0	4	0	0	5	5	0	0	1	0	5	5		opts,password,store		
-пилот B	projB/desktop/uiaudit	0.013	0.008	105	114	133	133	0	0	8	8	6	6	2	2	50	0	0	0	8	8	0	6	0	0	8	8	0	0	0	0	8	8				
-пилот B	projB/desktop/uiaudit/cmd/uitabs	0.009	0.008	24	20	41	40	0	0	0	0	0	0	0	0	10	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
-пилот B	projB/doc/rnd/bufsize	0.012	0.008	88	106	144	166	0	22	2	2	2	2	0	0	23	0	0	0	4	10	0	4	0	0	2	2	0	0	0	0	2	2		100,101,102,1e,99,minoddblocks,newtonepsilon,а		
-пилот B	projB/e2e	0.119	0.031	2771	3094	1566	1607	0	41	179	179	138	138	41	41	1588	0	0	0	198	265	0	52	0	0	179	179	0	0	10	0	179	179		bundlekey,bykey,chainstate,forward,groupchainref,groupkeyref,latest,mu		
-пилот B	projB/fid	0.04	0.012	562	623	503	503	0	0	43	43	40	40	3	3	320	1	0	0	48	56	0	9	0	0	43	43	0	0	0	0	43	43				
-пилот B	projB/identifier	0.039	0.014	635	750	550	581	0	31	33	33	23	23	10	10	285	0	0	0	40	50	0	13	0	0	33	33	0	0	1	0	33	33		async,extmu,handlers,map,messageformat,msgid,mu,mutex		
-пилот B	projB/internal/artinfo	0.014	0.008	129	131	149	149	0	0	7	7	4	4	3	3	25	0	0	0	7	7	0	4	0	0	7	7	0	0	0	0	7	7				
-пилот B	projB/internal/cdrop	0.014	0.01	128	133	142	142	0	0	7	7	4	4	3	3	24	0	0	0	8	10	0	7	0	0	7	7	0	0	0	0	7	7				
-пилот B	projB/internal/cmd	0.026	0.01	269	306	305	305	0	0	11	11	9	9	2	2	133	0	0	0	14	18	0	13	0	0	11	11	0	0	0	0	11	11				
-пилот B	projB/internal/cmd/app	0.021	0.009	209	245	369	369	0	0	8	8	2	2	6	6	77	0	0	0	11	12	0	7	0	0	8	8	0	0	0	0	8	8				
-пилот B	projB/internal/projBid	0.012	0.008	89	90	70	70	0	0	5	5	4	4	1	1	27	0	0	0	6	7	0	2	0	0	5	5	0	0	0	0	5	5				
-пилот B	projB/internal/configs	0.021	0.01	229	238	161	161	0	0	17	17	13	13	4	4	108	0	0	0	19	22	0	5	0	0	17	17	0	0	0	0	17	17				
-пилот B	projB/internal/control	0.018	0.01	177	190	141	156	0	15	11	11	6	6	5	5	54	0	0	0	12	13	0	6	0	0	11	11	0	0	1	0	11	11		cancel,cancelfunc,listener,ln,log,logger,map,mu		
-пилот B	projB/internal/host	0.055	0.013	754	935	776	796	0	20	45	45	42	42	3	3	573	0	0	0	46	47	0	4	0	0	45	45	0	0	1	0	45	45		atomic,chan,dupids,localch,localdelivery,ratehints,uint64,агрегатор		
-пилот B	projB/internal/outbox	0.026	0.011	248	298	308	354	0	46	13	13	9	9	4	4	115	0	0	0	16	17	0	6	0	0	13	13	0	0	1	0	13	13		0004,alert,atomic,audit,chan,chans,droppedbulk,droppedctrl		
-пилот B	projB/internal/peer	0.027	0.01	367	454	351	386	0	35	21	21	16	16	5	5	170	5	0	0	23	25	0	7	0	0	21	21	0	0	1	0	21	21		atomic,cancel,cancelfunc,closeerr,connection,endauth,isclosed,isdisconnected		
-пилот B	projB/internal/qr	0.015	0.008	141	150	157	157	0	0	9	9	8	8	1	1	68	0	0	0	11	12	0	7	0	0	9	9	0	0	0	0	9	9				
-пилот B	projB/internal/relay	0.032	0.013	410	529	428	495	0	67	25	25	18	18	7	7	185	0	0	0	32	36	0	11	0	0	25	25	0	0	3	0	25	25		0051,admission,alert,atomic,bytesfree,cancel,cancelfunc,chans		
-пилот B	projB/internal/tui	0.033	0.013	496	534	325	326	0	1	38	38	27	27	11	11	260	0	0	0	41	51	0	15	0	0	38	38	0	0	1	0	38	38		bufio		
-пилот B	projB/internal/update	0.012	0.009	143	161	176	176	0	0	5	5	0	0	5	5	10	0	0	0	8	21	0	7	0	0	5	5	0	0	0	0	5	5				
-пилот B	projB/iptun	0.026	0.01	401	473	416	489	0	73	21	21	16	16	5	5	146	0	0	0	23	31	0	6	0	0	21	21	0	0	1	0	21	21		16,18,198,2,atomic,cancel,cancelfunc,chan		
-пилот B	projB/leaf	0.049	0.015	548	751	722	841	0	119	39	39	38	38	1	1	463	0	0	0	42	51	0	3	0	0	39	39	0	0	1	0	39	39		atomic,auth,bulk,cancelfunc,connch,connectfunc,connnotifier,cross		
-пилот B	projB/leafmap	0.05	0.018	959	1079	685	798	0	113	56	56	40	40	16	16	501	0	0	0	65	93	0	19	0	0	56	56	0	0	1	0	56	56		10,10k,1m,2026,23,adddownlocked,atomic,cancelfunc		
-пилот B	projB/messenger	0.058	0.015	1208	1391	690	769	0	79	77	77	65	65	12	12	490	0	0	0	82	102	0	16	0	0	77	77	0	0	2	0	77	77		add,atomic,bufpool,cancelfunc,chan,closing,connid,deadline		
-пилот B	projB/messenger/secure	0.05	0.013	811	938	830	870	0	40	49	49	40	40	9	9	459	1	0	0	53	67	0	11	0	0	49	49	0	0	2	0	49	49		atomic,bufpool,bundleprovider,errs,failedsend,grouphandler,grouprefresher,grouprefreshmu		
-пилот B	projB/metrics	0.021	0.009	694	702	649	649	0	0	18	18	1	1	17	17	51	0	0	0	19	21	0	17	0	0	18	18	0	0	0	0	18	18				
-пилот B	projB/mobile/client	0.1	0.035	1253	1362	1027	1033	0	6	83	83	53	53	30	30	276	1	0	0	91	119	0	85	0	0	83	83	0	0	0	0	83	83		fileoutboundsettings,outbound,relayexitport,выходного,узле,указывает		
-пилот B	projB/mobile/internal/inspect	0.018	0.01	65	73	134	134	0	0	3	3	2	2	1	1	21	0	0	0	3	3	0	3	0	0	3	3	0	0	0	0	3	3				
-пилот B	projB/mobile/internal/reply	0.011	0.008	53	52	56	56	0	0	3	3	3	3	0	0	12	0	0	0	3	3	0	3	0	0	3	3	0	0	0	0	3	3				
-пилот B	projB/mobile/internal/report	0.015	0.007	209	217	177	177	0	0	13	13	9	9	4	4	89	0	0	0	14	18	0	5	0	0	13	13	0	0	0	0	13	13				
-пилот B	projB/mobile/issuer	0.047	0.016	755	791	544	544	0	0	50	50	35	35	15	15	162	0	0	0	53	59	0	52	0	0	50	50	0	0	0	0	50	50				
-пилот B	projB/mobile/provision	0.013	0.008	114	116	155	155	0	0	4	4	1	1	3	3	21	1	0	0	4	4	0	4	0	0	4	4	0	0	0	0	4	4				
-пилот B	projB/node	0.074	0.02	849	1158	914	1098	0	184	61	61	60	60	1	1	801	28	1	1	65	74	0	3	0	0	61	61	0	0	1	0	61	61		0107,0109,5,atomic,auth,bugs,bulk,cancelfunc		
-пилот B	projB/packet	0.103	0.021	1453	1695	1093	1095	0	2	72	72	64	64	8	8	1013	10	0	0	81	120	0	18	0	0	72	72	0	0	2	0	72	72		24,padding		
-пилот B	projB/pass	0.042	0.013	638	734	742	745	0	3	34	34	24	24	10	10	278	0	0	0	50	74	0	19	0	0	34	34	0	0	1	0	34	34		mu,mutex,sync		
-пилот B	projB/ping	0.021	0.01	240	290	211	233	0	22	10	10	7	7	3	3	76	0	0	0	14	16	0	5	0	0	10	10	0	0	1	0	10	10		ack,async,bool,handlers,map,msgid,mu,mutex		
-пилот B	projB/pkg/bandwidth	0.023	0.009	207	228	195	195	0	0	14	14	13	13	1	1	149	3	0	0	15	17	0	4	0	0	14	14	0	0	0	0	14	14				
-пилот B	projB/pkg/binarydata	0.03	0.012	388	442	351	351	0	0	31	31	28	28	3	3	325	0	0	0	36	38	0	16	0	0	31	31	0	0	2	0	31	31				
-пилот B	projB/pkg/bloom	0.012	0.008	73	73	76	76	0	0	4	4	4	4	0	0	18	0	0	0	4	4	0	4	0	0	4	4	0	0	0	0	4	4				
-пилот B	projB/pkg/bufpool	0.019	0.009	204	230	204	204	0	0	15	15	14	14	1	1	117	0	0	0	17	18	0	8	0	0	15	15	0	0	1	0	15	15				
-пилот B	projB/pkg/cchat/api	0.039	0.012	1700	1751	1464	1464	0	0	46	46	5	5	41	41	192	0	0	0	52	71	0	46	0	0	46	46	0	0	0	0	46	46				
-пилот B	projB/pkg/cchat/audio	0.044	0.016	581	622	516	516	0	0	30	30	20	20	10	10	172	0	0	0	36	55	0	22	0	0	30	30	0	0	0	0	30	30				
-пилот B	projB/pkg/cchat/botapi	0.029	0.011	375	416	418	422	0	4	22	22	9	9	13	13	253	1	0	0	23	26	0	17	0	0	22	22	0	0	1	0	22	22		mu,mutex,sent,sync		
-пилот B	projB/pkg/cchat/botlib	0.023	0.01	280	315	293	304	0	11	18	18	11	11	7	7	192	1	0	0	19	23	0	8	0	0	18	18	0	0	1	0	18	18		bufio,conn,dec,enc,encoder,mu,mutex,net		
-пилот B	projB/pkg/cchat/call	0.026	0.011	388	432	418	428	0	10	23	23	13	13	10	10	192	0	0	0	27	41	0	12	0	0	23	23	0	0	1	0	23	23		closed,cur,last,lastn,mu,mutex,sync,исходящей		
-пилот B	projB/pkg/cchat/card	0.013	0.01	49	57	114	114	0	0	3	3	3	3	0	0	40	0	0	0	3	3	0	3	0	0	3	3	0	0	0	0	3	3				
-пилот B	projB/pkg/cchat/codec	0.017	0.009	133	143	217	217	0	0	4	4	2	2	2	2	38	0	0	0	6	9	0	4	0	0	4	4	0	0	0	0	4	4				
-пилот B	projB/pkg/cchat/control	0.025	0.01	375	429	403	416	0	13	21	21	11	11	10	10	164	0	0	0	27	45	0	14	0	0	21	21	0	0	2	0	21	21		bufio,conn,conns,map,mu,mutex,net,rd		
-пилот B	projB/pkg/cchat/core	0.173	0.076	2215	2667	1582	1740	0	158	181	181	178	178	3	3	2198	0	0	0	190	204	0	17	0	0	181	181	0	0	1	0	181	181		0x33,300,actions,atomic,audiocfg,botlast,botmu,botraten		
-пилот B	projB/pkg/cchat/crypto	0.05	0.014	756	826	540	552	0	12	53	53	47	47	6	6	532	0	0	0	63	72	0	32	0	0	53	53	0	0	1	0	53	53		1000,500,csk1,maxsenderskipped,senderkeystatemagic,за,метка,можно		
-пилот B	projB/pkg/cchat/dao	0.135	0.033	2859	3085	1331	1334	0	3	194	194	166	166	28	28	2116	1	0	0	204	223	0	31	0	0	194	194	0	0	1	0	194	194		mu,rwmutex,sync		
-пилот B	projB/pkg/cchat/deeplink	0.025	0.01	256	300	377	377	0	0	13	13	7	7	6	6	142	0	0	0	17	26	0	10	0	0	13	13	0	0	0	0	13	13				
-пилот B	projB/pkg/cchat/dsp	0.017	0.009	128	141	189	189	0	0	6	6	3	3	3	3	63	0	0	0	7	8	0	5	0	0	6	6	0	0	0	0	6	6				
-пилот B	projB/pkg/cchat/i18n	0.014	0.009	97	119	150	158	0	8	5	5	4	4	1	1	87	0	0	0	7	9	0	3	0	0	5	5	0	0	1	0	5	5		base,bool,map,messages,missing,mu,mutex,sync		
-пилот B	projB/pkg/cchat/markdown	0.015	0.008	97	110	131	131	0	0	6	6	3	3	3	3	39	0	0	0	7	14	0	5	0	0	6	6	0	0	0	0	6	6				
-пилот B	projB/pkg/cchat/media	0.024	0.009	338	382	342	367	0	25	20	20	12	12	8	8	160	0	0	0	26	35	0	13	0	0	20	20	0	0	1	0	20	20		3550,delay,float64,hasplayed,have,lastarrival,lastts,map		
-пилот B	projB/pkg/cchat/proto	0.083	0.021	2186	2416	1622	1624	0	2	110	110	90	90	20	20	818	1	0	0	145	279	0	78	0	0	110	110	0	0	0	0	110	110		баллы,штрафные		
-пилот B	projB/pkg/cchat/sound	0.02	0.01	245	291	285	299	0	14	10	10	6	6	4	4	98	0	0	0	15	31	0	8	0	0	10	10	0	0	1	0	10	10		asset,cached,last,line,maxvolume,minvolume,mu,mutex		
-пилот B	projB/pkg/cchat/sound/synth	0.022	0.01	207	225	280	280	0	0	10	10	8	8	2	2	91	0	0	0	14	18	0	6	0	0	10	10	0	0	0	0	10	10				
-пилот B	projB/pkg/cchat/spell	0.019	0.009	214	232	175	190	0	15	15	15	10	10	5	5	114	0	0	0	17	22	0	6	0	0	15	15	0	0	1	0	15	15		argv,bool,cache,closed,cmdname,dicargs,mu,mutex		
-пилот B	projB/pkg/cchat/stickers	0.011	0.008	47	47	49	49	0	0	3	3	3	3	0	0	30	0	0	0	3	3	0	3	0	0	3	3	0	0	0	0	3	3				
-пилот B	projB/pkg/cchat/transport	0.029	0.011	439	511	460	472	0	12	28	28	22	22	6	6	302	0	0	0	30	33	0	8	0	0	28	28	0	0	1	0	28	28		closed,gwinfo,gwinfoerr,gwinfook,lasterr,mu,now,rwmutex		
-пилот B	projB/pkg/cchat/tui	0.086	0.032	1383	1549	1208	1216	0	8	79	79	51	51	28	28	592	1	0	0	92	186	0	41	0	0	79	79	0	0	1	0	79	79		away,busy,filter,histidx,stash,зафиксированный,первом,текущая		
-пилот B	projB/pkg/consoleclient	0.024	0.009	187	227	263	286	0	23	14	14	13	13	1	1	148	0	0	0	16	18	0	5	0	0	14	14	0	0	1	0	14	14		0037,bool,bufio,cmdmu,conn,mu,mutex,r		
-пилот B	projB/pkg/consolepath	0.013	0.008	105	117	124	124	0	0	7	7	6	6	1	1	36	0	0	0	8	10	0	6	0	0	7	7	0	0	0	0	7	7				
-пилот B	projB/pkg/controlclient	0.014	0.008	148	150	91	91	0	0	10	10	6	6	4	4	53	0	0	0	11	12	0	6	0	0	10	10	0	0	0	0	10	10				
-пилот B	projB/pkg/crc/crc8	0.012	0.008	119	132	141	141	0	0	7	7	5	5	2	2	29	0	0	0	8	18	0	7	0	0	7	7	0	0	1	0	7	7				
-пилот B	projB/pkg/csv	0.01	0.008	39	38	41	41	0	0	2	2	2	2	0	0	13	0	0	0	2	2	0	2	0	0	2	2	0	0	0	0	2	2				
-пилот B	projB/pkg/ddd	0.011	0.008	118	125	86	110	0	24	8	8	8	7	1	1	47	0	0	0	9	10	0	3	0	0	8	8	0	0	1	0	8	8		atomic,context,ctx,int32,key,mu,mutex,sync		
-пилот B	projB/pkg/ddd/demo	0.01	0.007	13	8	7	6	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
-пилот B	projB/pkg/deadline	0.022	0.01	239	293	303	343	0	40	13	13	11	11	2	2	139	0	0	0	13	13	0	2	0	0	13	13	0	0	1	0	13	13		1,2,3,afterfunc,eof,io,locker,mu		
-пилот B	projB/pkg/env	0.048	0.014	995	1066	597	605	0	8	59	59	55	55	6	6	624	2	0	0	61	62	0	15	0	0	59	59	0	0	1	0	59	59		mu,rwmutex,sync,аварийное,всех,завершение,защиты,мьютекс		
-пилот B	projB/pkg/flaglist	0.017	0.008	209	230	180	191	0	11	12	12	10	10	2	2	91	0	0	0	13	16	0	3	0	0	12	12	0	0	1	0	12	12		list,значений,интегральный,командной,наличия,обычно,опций,признак		
-пилот B	projB/pkg/flow	0.225	0.059	3749	4438	3136	3330	0	194	151	151	131	131	20	20	1418	0	0	0	167	283	0	30	0	0	151	151	0	0	2	0	151	151		150,18,1шт,300,atomic,cancelfunc,cancelrun,closeonce		
-пилот B	projB/pkg/flow/ring	0.075	0.019	1202	1402	780	813	0	33	108	108	104	104	4	4	1081	0	0	0	110	116	0	7	0	0	108	108	0	0	3	0	108	108		atomic,grows,lazystart,аллокация,возвращаемого,входящего,выключена,договорной		
-пилот B	projB/pkg/flow/simchan	0.065	0.016	1145	1288	848	905	0	57	80	80	71	71	10	10	531	0	0	0	81	83	0	14	0	0	80	80	0	0	5	0	80	80		cancelfunc,cfgmu,closecancel,closectx,input,metricsmu,mu,mutex		
-пилот B	projB/pkg/flowconn	0.036	0.013	286	386	512	554	0	42	6	6	4	4	2	2	102	3	0	0	18	30	0	5	0	0	6	6	0	0	1	0	6	6		atomic,goctrl,gorx,gosender,isclosed,mutex,rxreadsize,sync		
-пилот B	projB/pkg/graph	0.032	0.011	704	701	190	196	0	6	64	64	57	57	7	7	707	0	0	0	64	64	0	7	0	0	14	14	0	0	3	0	64	64		back,none,источнику,обратные,последовательность,приёмнику		
-пилот B	projB/pkg/hostname	0.012	0.009	35	35	39	39	0	0	2	2	2	2	0	0	16	0	0	0	2	2	0	2	0	0	2	2	0	0	0	0	2	2				
-пилот B	projB/pkg/list	0.023	0.011	297	313	167	169	0	2	21	21	17	17	4	4	259	0	0	0	21	21	0	4	0	0	6	6	0	0	2	0	21	21		size,текущее		
-пилот B	projB/pkg/logscale	0.019	0.011	96	135	261	261	0	0	2	2	2	2	0	0	77	5	0	0	3	10	0	3	0	0	2	2	0	0	0	0	2	2				
-пилот B	projB/pkg/notifier	0.018	0.01	205	230	200	205	0	5	12	12	9	9	3	3	92	0	0	0	13	14	0	4	0	0	12	12	0	0	1	0	12	12		ch,inited,mu,mutex,sync		
-пилот B	projB/pkg/num/vector	0.017	0.011	167	177	95	108	0	13	15	15	13	13	2	2	140	0	0	0	15	15	0	3	0	0	5	5	0	0	0	0	15	15		complex128,complex64,float32,float64,int16,int32,int64,int8		
-пилот B	projB/pkg/pmux	0.037	0.012	402	478	499	523	0	24	18	18	15	15	3	3	267	0	0	0	22	28	0	5	0	0	5	5	0	0	1	0	18	18		control,data,errnilpointer,logger,logx,mu,outchan,plane		
-пилот B	projB/pkg/proxy	0.065	0.03	1198	1321	746	789	0	43	86	86	73	73	13	13	552	4	0	0	96	116	0	22	0	0	86	86	0	0	5	0	86	86		11,19,accepted,atomic,forwardcounter,fwd,httponauth,int32		
-пилот B	projB/pkg/proxy/socks5	0.115	0.031	1952	2208	1242	1266	0	24	134	134	92	92	42	42	827	4	0	0	150	220	0	61	0	0	134	134	0	0	7	0	134	134		accepted,atomic,clientmax,dialopt,fwd,listencfg,listenmanager,listenmgr		
-пилот B	projB/pkg/queue	0.041	0.016	681	752	421	451	0	30	42	42	31	31	11	11	339	0	0	0	47	55	0	13	0	0	25	25	0	0	1	0	42	42		atomic,cancelfunc,entry,list,listpool,logger,logx,mu		
-пилот B	projB/pkg/stringtobool	0.01	0.009	32	32	47	47	0	0	1	1	1	1	0	0	5	0	0	0	1	1	0	1	0	0	1	1	0	0	0	0	1	1				
-пилот B	projB/pkg/system	0.026	0.012	258	277	330	330	0	0	17	17	13	13	4	4	81	3	0	0	18	20	0	12	0	0	17	17	0	0	0	0	17	17				
-пилот B	projB/pkg/throttler	0.02	0.011	142	179	179	207	0	28	7	7	5	5	2	2	50	0	0	0	7	7	0	2	0	0	7	7	0	0	1	0	7	7		cancelfunc,mu,rwmutex,skipcount,sync,timer,timeractive,waitgroup		
-пилот B	projB/pkg/timer	0.017	0.009	149	171	166	174	0	8	9	9	7	7	2	2	80	0	0	0	9	9	0	2	0	0	9	9	0	0	1	0	9	9		deadline,mu,mutex,startat,sync,t,запуска,ожидаемого		
-пилот B	projB/pkg/tun	0.068	0.018	903	1030	970	1021	0	51	58	58	48	48	10	10	567	2	0	0	66	83	0	19	0	0	58	58	0	0	1	0	58	58		atomic,cancelfunc,ch,chan,fixchecksum,header,iface,int64		
-пилот B	projB/pkg/tun/android	0.012	0.008	23	23	62	61	0	0	0	0	0	0	0	0	19	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
-пилот B	projB/pkg/tun/tunapi	0.023	0.01	316	342	376	376	0	0	14	14	3	3	11	11	89	0	0	0	16	25	0	12	0	0	14	14	0	0	0	0	14	14				
-пилот B	projB/pkg/waker	0.023	0.009	232	268	235	235	0	0	10	10	8	8	2	2	63	0	0	0	11	14	0	3	0	0	10	10	0	0	0	0	10	10				
-пилот B	projB/pkg/xterm	0.09	0.026	1547	1819	1005	1074	0	69	97	99	83	85	14	14	784	5	0	0	103	191	0	27	0	0	97	99	0	2	4	0	97	99		atomic,buffer,bytes,cancelrun,ch,cond,done,fd		NewDeadlineReader,OnlyReader
-пилот B	projB/pkg/xterm/ansi	0.011	0.01	48	70	81	81	0	0	0	0	0	0	0	0	0	0	0	0	1	24	0	1	0	0	0	0	0	0	0	0	0	0				
-пилот B	projB/pkg/xterm/demo	0.012	0.009	17	14	29	28	0	0	0	0	0	0	0	0	2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
-пилот B	projB/point	0.039	0.014	418	557	478	559	0	81	30	30	29	29	1	1	305	0	0	0	32	38	0	3	0	0	30	30	0	0	1	0	30	30		atomic,auth,cancelfunc,connch,connectfunc,connnotifier,inboxtimeout,isdisconnected		
-пилот B	projB/proxy	0.089	0.026	1369	1523	1250	1297	0	47	78	78	61	61	17	17	468	0	0	0	88	104	0	29	0	0	78	78	0	0	3	0	78	78		0063,atomic,cancel,cancelfunc,chainpool,dns,exithealth,items		
-пилот B	projB/qos	0.017	0.009	218	228	197	197	0	0	15	15	14	14	1	1	126	0	0	0	17	23	0	1	0	0	15	15	0	0	0	0	15	15				
-пилот B	projB/receive	0.02	0.01	234	268	255	266	0	11	15	15	11	11	4	4	98	0	0	0	16	19	0	5	0	0	15	15	0	0	1	0	15	15		errnonsense,map,mu,nonsense,rwmutex,sync,доступа,индекс		
-пилот B	projB/registry	0.11	0.03	1745	2117	1426	1512	0	86	93	93	73	73	20	20	1017	0	0	0	105	150	0	24	0	0	93	93	0	0	1	0	93	93		50,7x,atomic,cachemu,cancelfunc,chan,deletepoint,deleting		
-пилот B	projB/route	0.042	0.011	587	694	984	984	0	0	20	20	9	9	11	11	156	0	0	0	22	33	0	12	0	0	20	20	0	0	0	0	20	20				
-пилот B	projB/route/orp	0.14	0.029	1972	2346	1872	1928	0	56	108	108	88	88	20	20	1079	5	0	0	120	163	0	29	0	0	108	108	0	0	3	0	108	108		ackentry,acks,cancelfunc,cleaner,helloticker,ihumaxskip,msgbatcher,mu		
-пилот B	projB/route/orp/avg	0.015	0.011	143	159	116	152	0	36	9	9	6	6	3	3	77	0	0	0	10	11	0	4	0	0	4	4	0	0	1	0	9	9		count,data,duration,float32,float64,fullsum,id,int16		
-пилот B	projB/route/orp/batcher	0.017	0.01	141	169	123	164	0	41	8	8	6	6	2	2	78	0	0	0	10	11	0	3	0	0	3	3	0	0	1	0	8	8		atomic,bool,buf,cancelfunc,chan,context,isclosed,mu		
-пилот B	projB/route/orp/cleaner	0.013	0.009	111	130	113	128	0	15	7	7	4	4	3	3	37	0	0	0	7	7	0	3	0	0	7	7	0	0	1	0	7	7		cancel,cancelfunc,mu,mutex,sync,timer,timeractive,timergen		
-пилот B	projB/route/orp2	0.128	0.031	1871	2208	1819	1877	0	58	100	100	81	81	19	19	1080	5	0	0	112	153	0	28	0	0	100	100	0	0	3	0	100	100		ackentry,acks,cancelfunc,cleaner,helloticker,ihumaxskip,msgbatcher,rwmutex		
-пилот B	projB/send	0.031	0.011	391	431	303	303	0	0	24	24	18	18	6	6	129	0	0	0	25	26	0	7	0	0	24	24	0	0	0	0	24	24				
-пилот B	projB/streamer	0.064	0.022	1018	1250	1062	1152	0	90	67	67	57	57	10	10	464	0	0	0	75	90	0	13	0	0	67	67	0	0	3	0	67	67		3,atomic,bufpool,cancelfunc,chan,connch,connid,conns		
-пилот B	projB/streamer/secure	0.027	0.011	311	364	392	401	0	9	14	14	12	12	2	2	155	0	0	0	17	35	0	7	0	0	14	14	0	0	1	0	14	14		5,clockskew,minute,допуск,при,проверке,расхождение,срока		
-пилот B	projB/tests	0.048	0.013	65	90	296	295	0	0	0	0	0	0	0	0	118	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
-пилот B	projB/tests/cmd/echoclient	0.011	0.008	31	29	97	96	0	0	0	0	0	0	0	0	14	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
-пилот B	projB/tests/cmd/echoserver	0.011	0.008	29	28	91	90	0	0	0	0	0	0	0	0	14	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
-пилот B	projB/tests/cmd/echostream	0.012	0.008	30	30	101	100	0	0	0	0	0	0	0	0	15	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
-пилот B	projB/tests/load/cmd/projBload	0.011	0.008	25	20	43	42	0	0	0	0	0	0	0	0	3	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
-пилот B	projB/tests/load/internal/config	0.027	0.01	721	751	748	748	0	0	26	26	13	13	13	13	117	0	0	0	28	45	0	17	0	0	26	26	0	0	0	0	26	26				
-пилот B	projB/tests/load/internal/keys	0.012	0.009	101	101	91	91	0	0	7	7	5	5	2	2	40	0	0	0	7	7	0	2	0	0	7	7	0	0	0	0	7	7				
-пилот B	projB/tests/load/internal/metrics	0.013	0.008	133	137	193	193	0	0	7	7	4	4	3	3	43	1	0	0	7	7	0	5	0	0	7	7	0	0	0	0	7	7				
-пилот B	projB/tests/load/internal/plan	0.012	0.008	105	103	136	136	0	0	5	5	4	4	1	1	19	0	0	0	5	5	0	2	0	0	5	5	0	0	0	0	5	5				
-пилот B	projB/tests/load/internal/report	0.016	0.01	131	132	177	177	0	0	6	6	1	1	5	5	18	0	0	0	6	6	0	6	0	0	6	6	0	0	0	0	6	6				
-пилот B	projB/tests/load/internal/role	0.026	0.011	260	275	209	209	0	0	23	23	23	23	0	0	78	0	0	0	25	26	0	24	0	0	23	23	0	0	0	0	23	23				
-пилот B	projB/tests/load/internal/shape	0.012	0.008	108	111	104	107	0	3	8	8	6	6	2	2	47	0	0	0	8	8	0	4	0	0	8	8	0	0	1	0	8	8		listener,ln,net		
-пилот B	projB/tests/testkeys	0.012	0.008	99	109	146	149	0	3	6	6	5	5	1	1	50	0	0	0	7	9	0	2	0	0	6	6	0	0	1	0	6	6		mu,mutex,sync		
-пилот B	projB/tools/projBidx	0.025	0.012	25	26	99	99	0	0	0	0	0	0	0	0	12	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
-пилот B	projB/tools/confdocs	0.015	0.009	32	38	105	104	0	0	0	0	0	0	0	0	29	1	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
-пилот B	projB/tools/ktdoc	0.014	0.009	87	89	109	109	0	0	4	4	0	0	4	4	17	0	0	0	4	4	0	4	0	0	4	4	0	0	0	0	4	4				
-пилот B	projB/tools/lucimock	0.029	0.012	196	225	323	323	0	0	7	7	1	1	6	6	126	0	0	0	9	12	0	7	0	0	7	7	0	0	0	0	7	7				
-пилот B	projB/tools/mkenvassets	0.012	0.008	27	27	73	72	0	0	0	0	0	0	0	0	16	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
-пилот B	projB/trace	0.025	0.01	366	421	333	351	0	18	18	18	12	12	6	6	121	0	0	0	23	25	0	8	0	0	18	18	0	0	1	0	18	18		async,bool,map,msgid,mu,mutex,postload,sync		
-пилот B	projB/transport	0.031	0.01	967	1026	1056	1066	0	10	22	22	0	0	22	22	70	0	0	0	22	22	0	22	0	0	22	22	0	0	0	0	22	22		config,currentusage,usageinfo,использовании,лимитов,ограничения,производительности,процент		
-пилот B	projB/transport/api	0.011	0.007	78	81	112	112	0	0	3	3	0	0	3	3	16	0	0	0	3	3	0	3	0	0	3	3	0	0	0	0	3	3				
-пилот B	projB/transport/local	0.014	0.008	138	148	96	96	0	0	10	10	7	7	3	3	73	0	0	0	10	10	0	3	0	0	10	10	0	0	1	0	10	10				
-пилот B	projB/transport/remote	0.032	0.013	253	311	429	430	0	1	15	15	12	12	3	3	196	0	0	0	17	21	0	5	0	0	15	15	0	0	1	0	15	15		client		
-пилот B	projB/tunnel	0.049	0.015	903	969	576	593	0	17	60	60	40	40	20	20	352	0	0	0	66	82	0	27	0	0	60	60	0	0	1	0	60	60		cancel,cancelfunc,closed,file,iface,ifacecfg,ifaceup,lastenv		
-пилот B	projB/uid	0.041	0.012	677	744	509	509	0	0	53	53	51	51	2	2	397	1	0	0	57	63	0	6	0	0	53	53	0	0	0	0	53	53				
-пилот B	projB/version	0.013	0.009	130	148	135	135	0	0	4	4	4	4	0	0	37	0	0	0	8	16	0	6	0	0	4	4	0	0	0	0	4	4				
-пилот C	pilot-c/android/bridge/copyid	0.017	0.012	55	62	102	102	0	0	4	4	4	4	0	0	46	0	0	0	4	4	0	4	0	0	4	4	0	0	0	0	4	4				
-пилот C	pilot-c/android/bridge/defaults	0.013	0.011	37	41	72	72	0	0	2	2	2	2	0	0	17	0	0	0	2	2	0	2	0	0	2	2	0	0	0	0	2	2				
-пилот C	pilot-c/android/bridge/keys	0.016	0.01	68	75	104	104	0	0	3	3	2	2	1	1	27	0	0	0	4	6	0	2	0	0	3	3	0	0	0	0	3	3				
-пилот C	pilot-c/android/bridge/password	0.013	0.009	27	31	57	57	0	0	1	1	1	1	0	0	20	0	0	0	1	1	0	1	0	0	1	1	0	0	0	0	1	1				
-пилот C	pilot-c/android/bridge/share	0.022	0.01	190	206	180	185	0	5	13	13	11	11	2	2	78	0	0	0	16	21	0	6	0	0	13	13	0	0	1	0	13	13		mu,mutex,sync,tokenentry,values		
-пилот C	pilot-c/android/mobile/log	0.019	0.011	178	185	138	143	0	5	14	14	10	10	4	4	80	0	0	0	14	14	0	5	0	0	14	14	0	0	1	0	14	14		mu,mutex,next,sync,tinthandler		
-пилот C	pilot-c/cmd/pilot-c	0.018	0.009	89	92	144	144	0	0	1	1	1	1	0	0	55	0	0	0	2	4	0	2	0	0	1	1	0	0	0	0	1	1				
-пилот C	pilot-c/cmd/pilot-cd	0.019	0.011	32	40	77	77	0	0	0	0	0	0	0	0	36	1	0	0	1	4	0	1	0	0	0	0	0	0	0	0	0	0				
-пилот C	pilot-c/cmd/gui	0.048	0.012	13	8	6	5	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
-пилот C	pilot-c/config	0.016	0.009	126	144	135	135	0	0	5	5	5	5	0	0	57	2	0	0	8	14	0	7	0	0	5	5	0	0	0	0	5	5				
-пилот C	pilot-c/pilot-c/add	0.024	0.013	163	188	255	272	0	17	7	7	6	6	1	1	118	0	0	0	12	15	0	4	0	0	7	7	0	0	1	0	7	7		err,in,io,nil,os,prov,provider,reader		
-пилот C	pilot-c/pilot-c/agent	0.03	0.012	281	317	301	310	0	9	17	17	11	11	6	6	168	0	0	0	24	30	0	10	0	0	17	17	0	0	2	0	17	17		mu,mutex,pkcs11prov,prov,providers,sync,активный,криптопровайдер		
-пилот C	pilot-c/pilot-c/argv0	0.019	0.01	120	136	174	174	0	0	7	7	6	6	1	1	100	0	0	0	9	12	0	4	0	0	7	7	0	0	0	0	7	7				
-пилот C	pilot-c/pilot-c/autossh	0.025	0.012	216	250	272	281	0	9	8	8	7	7	1	1	124	2	0	0	13	27	0	4	0	0	8	8	0	0	1	0	8	8		n,nocmd,аргументах,внутреннее,демон,есть,как,работаем		
-пилот C	pilot-c/pilot-c/copyid	0.02	0.011	129	143	194	194	0	0	7	7	6	6	1	1	92	0	0	0	9	12	0	4	0	0	7	7	0	0	0	0	7	7				
-пилот C	pilot-c/pilot-c/hello	0.014	0.008	123	127	120	120	0	0	7	7	6	6	1	1	66	0	0	0	9	11	0	3	0	0	7	7	0	0	0	0	7	7				
-пилот C	pilot-c/pilot-c/key	0.026	0.011	126	128	131	131	0	0	7	7	6	6	1	1	79	0	0	0	8	10	0	3	0	0	7	7	0	0	0	0	7	7				
-пилот C	pilot-c/pilot-c/keygen	0.055	0.026	402	477	586	596	0	10	11	11	9	9	2	2	152	0	0	0	17	46	0	5	0	0	11	11	0	0	1	0	11	11		configerr,tty,выводится,есть,загрузки,запуске,мастера,ошибку		
-пилот C	pilot-c/pilot-c/keyscan	0.02	0.01	147	164	191	195	0	4	7	7	6	6	1	1	87	0	0	0	11	15	0	4	0	0	7	7	0	0	0	0	7	7		mvp,гост,поддержке,провайдером		
-пилот C	pilot-c/pilot-c/passwd	0.016	0.011	138	150	182	182	0	0	7	7	6	6	1	1	74	0	0	0	9	16	0	4	0	0	7	7	0	0	0	0	7	7				
-пилот C	pilot-c/pilot-c/pkcs11	0.026	0.012	152	166	233	233	0	0	8	8	7	7	1	1	108	0	0	0	10	12	0	3	0	0	8	8	0	0	0	0	8	8				
-пилот C	pilot-c/pilot-c/scp	0.029	0.014	175	195	332	337	0	5	7	7	6	6	1	1	93	0	0	0	10	13	0	4	0	0	7	7	0	0	1	0	7	7		buffersize,requests,значения,пакета,разобранные		
-пилот C	pilot-c/pilot-c/sftp	0.028	0.016	168	182	274	274	0	0	7	7	6	6	1	1	88	0	0	0	10	14	0	4	0	0	7	7	0	0	0	0	7	7				
-пилот C	pilot-c/pilot-c/ssh	0.033	0.016	241	274	455	455	0	0	8	8	7	7	1	1	125	0	0	0	15	23	0	4	0	0	8	8	0	0	0	0	8	8				
-пилот C	pilot-c/pilot-c/sshfs	0.024	0.012	148	159	193	193	0	0	7	7	6	6	1	1	70	0	0	0	8	12	0	3	0	0	7	7	0	0	0	0	7	7				
-пилот C	pilot-c/pilot-c/token	0.015	0.01	110	112	91	91	0	0	7	7	6	6	1	1	68	0	0	0	8	10	0	3	0	0	7	7	0	0	0	0	7	7				
-пилот C	pilot-c/pilot-c/tpm	0.014	0.009	42	50	154	153	0	0	0	0	0	0	0	0	59	2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
-пилот C	pilot-c/pilot-cd	0.198	0.07	1663	1972	1497	1616	0	119	96	96	72	72	24	24	1026	1	0	0	120	152	0	38	0	0	96	96	0	0	7	0	96	96		atomic,authattempts,authorities,authz,cancelfunc,certca,cfgmu,channeltimeoutrule		
-пилот C	pilot-c/gui	0.014	0.01	81	88	120	120	0	0	1	1	0	0	1	1	19	0	0	0	5	7	0	3	0	0	1	1	0	0	0	0	1	1				
-пилот C	pilot-c/gui/harness/sftpsrv	0.012	0.008	28	28	85	84	0	0	0	0	0	0	0	0	33	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
-пилот C	pilot-c/forked/crypto/tls	0.17	0.062	2073	2543	1586	1701	0	115	97	97	71	71	26	26	780	1	0	0	109	197	0	39	0	0	97	97	0	0	8	0	97	97		12,16,active,activecall,add,adding,advance,advancing		
-пилот C	pilot-c/forked/crypto/tls/internal/boring	0.013	0.008	68	69	54	54	0	0	4	4	4	4	0	0	28	0	0	0	6	7	0	5	0	0	4	4	0	0	0	0	4	4				
-пилот C	pilot-c/forked/crypto/tls/internal/byteorder	0.011	0.008	43	41	24	24	0	0	3	3	3	3	0	0	15	0	0	0	3	3	0	3	0	0	3	3	0	0	0	0	3	3				
-пилот C	pilot-c/forked/crypto/tls/internal/cpu	0.011	0.008	62	62	28	28	0	0	3	3	0	0	3	3	3	0	0	0	4	7	0	4	0	0	3	3	0	0	0	0	3	3				
-пилот C	pilot-c/forked/crypto/tls/internal/cryptotest	0.012	0.008	53	51	36	36	0	0	4	4	4	4	0	0	25	0	0	0	4	4	0	4	0	0	4	4	0	0	0	0	4	4				
-пилот C	pilot-c/forked/crypto/tls/internal/fips140/aes/gcm	0.011	0.007	33	31	27	27	0	0	2	2	2	2	0	0	10	0	0	0	2	2	0	2	0	0	2	2	0	0	0	0	2	2				
-пилот C	pilot-c/forked/crypto/tls/internal/fips140/tls12	0.011	0.01	33	32	37	37	0	0	2	2	2	2	0	0	26	0	0	0	2	2	0	2	0	0	2	2	0	0	0	0	2	2				
-пилот C	pilot-c/forked/crypto/tls/internal/fips140/tls13	0.019	0.01	211	213	77	77	0	0	19	19	15	15	4	4	189	0	0	0	19	19	0	6	0	0	19	19	0	0	4	0	19	19				
-пилот C	pilot-c/forked/crypto/tls/internal/fips140tls	0.011	0.008	47	45	54	54	0	0	3	3	3	3	0	0	13	0	0	0	3	3	0	3	0	0	3	3	0	0	0	0	3	3				
-пилот C	pilot-c/forked/crypto/tls/internal/godebug	0.012	0.008	75	71	41	41	0	0	6	6	5	5	1	1	45	0	0	0	6	6	0	1	0	0	6	6	0	0	1	0	6	6				
-пилот C	pilot-c/forked/crypto/tls/internal/rand	0.01	0.008	23	21	19	19	0	0	1	1	1	1	0	0	6	0	0	0	1	1	0	1	0	0	1	1	0	0	0	0	1	1				
-пилот C	pilot-c/forked/crypto/tls/internal/testenv	0.012	0.008	123	121	80	80	0	0	11	11	11	11	0	0	48	0	0	0	11	11	0	11	0	0	11	11	0	0	0	0	11	11				
-пилот C	pilot-c/forked/crypto/tls/internal/tlsprovider	0.016	0.008	133	141	121	121	0	0	12	12	12	12	0	0	105	0	0	0	12	12	0	12	0	0	12	12	0	0	0	0	12	12				
-пилот C	pilot-c/forked/github.com/gliderlabs/ssh	0.051	0.014	993	1035	676	688	0	12	57	57	33	33	29	29	175	0	0	0	64	86	0	40	0	0	57	57	0	0	2	0	57	57		conns,connwg,donechan,forwards,help,listenerwg,modes,mu		
-пилот C	pilot-c/forked/github.com/pkg/sftp	0.111	0.036	1715	1985	1085	1113	0	28	117	119	90	92	31	31	745	1	0	0	125	146	0	37	0	0	117	119	0	2	6	0	117	119		cancelctx,cancelfunc,clientconn,debugstream,disableconcurrentreads,down,duration,ext		Client.Close,Client.Wait
-пилот C	pilot-c/forked/github.com/pkg/sftp/internal/encoding/ssh/filexfer	0.144	0.021	2479	2680	763	764	0	1	204	204	163	163	41	41	1986	0	0	0	213	304	0	45	0	0	204	204	0	0	1	0	205	206		off		
-пилот C	pilot-c/forked/github.com/pkg/sftp/internal/encoding/ssh/filexfer/openssh	0.044	0.011	593	595	171	171	0	0	53	53	47	47	6	6	501	0	0	0	54	56	0	17	0	0	53	53	0	0	0	0	55	57				
-пилот C	pilot-c/forked/golang.org/x/crypto/ssh	0.249	0.095	3514	4353	2055	2167	12	124	163	163	118	138	55	61	958	4	0	0	183	336	0	78	0	0	163	163	0	0	6	0	163	163	bufio,filepath,getenv,join,minded,newscanner,ost,scan	2048,666,acceptable,active,added,advertised,ala,algoname		
-пилот C	pilot-c/forked/golang.org/x/crypto/ssh/agent	0.035	0.014	353	377	394	394	0	0	16	16	11	11	6	6	84	0	0	0	19	23	0	12	0	0	16	16	0	0	0	0	16	16				
-пилот C	pilot-c/forked/golang.org/x/crypto/ssh/internal/bcrypt_pbkdf	0.011	0.008	27	27	54	54	0	0	1	1	1	1	0	0	15	0	0	0	1	1	0	1	0	0	1	1	0	0	0	0	1	1				
-пилот C	pilot-c/forked/golang.org/x/crypto/ssh/knownhosts	0.021	0.011	140	150	201	201	0	0	11	11	8	8	3	3	63	0	0	0	11	11	0	8	0	0	11	11	0	0	0	0	11	11				
-пилот C	pilot-c/forked/golang.org/x/crypto/ssh/terminal	0.016	0.008	126	141	151	151	0	0	10	10	7	7	3	3	32	0	0	0	11	12	0	8	0	0	10	10	0	0	0	0	10	10				
-пилот C	pilot-c/forked/golang.org/x/crypto/ssh/test	0.019	0.014	17	13	23	22	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
-пилот C	pilot-c/gostx509	0.03	0.011	205	255	305	305	0	0	12	12	11	11	1	1	243	1	0	0	13	15	0	7	0	0	12	12	0	0	0	0	12	12				
-пилот C	pilot-c/internal/agentsock	0.013	0.01	66	70	96	96	0	0	4	4	3	3	1	1	34	0	0	0	4	4	0	2	0	0	4	4	0	0	0	0	4	4				
-пилот C	pilot-c/internal/buildinfo	0.024	0.01	229	257	328	328	0	0	12	12	5	5	7	7	102	0	0	0	17	18	0	10	0	0	12	12	0	0	0	0	12	12				
-пилот C	pilot-c/internal/client	0.11	0.03	1544	1731	1360	1381	0	21	83	83	67	67	16	16	810	0	0	0	102	131	0	51	0	0	83	83	0	0	1	0	83	83		4,64,atomic,ghpr679,proto,refuseafter,reqsent,target		
-пилот C	pilot-c/internal/cmd	0.035	0.011	396	469	456	456	0	0	19	19	17	17	2	2	242	1	0	0	23	29	0	21	0	0	19	19	0	0	0	0	19	19				
-пилот C	pilot-c/internal/cmd/app	0.035	0.01	565	611	540	542	0	2	37	37	29	29	12	12	331	0	0	0	39	40	0	15	0	0	37	37	0	0	3	0	37	37		val,vals		
-пилот C	pilot-c/internal/configschema	0.019	0.009	121	131	146	146	0	0	7	7	4	4	3	3	59	0	0	0	8	9	0	5	0	0	7	7	0	0	0	0	7	7				
-пилот C	pilot-c/internal/cryptopolicy	0.028	0.011	212	270	383	383	0	0	15	15	14	14	1	1	232	1	0	0	17	23	0	9	0	0	15	15	0	0	0	0	15	15				
-пилот C	pilot-c/internal/gui/actions	0.021	0.011	228	250	306	306	0	0	13	13	8	8	5	5	120	0	0	0	18	22	0	12	0	0	13	13	0	0	0	0	13	13				
-пилот C	pilot-c/internal/gui/arch	0.012	0.009	26	31	99	98	0	0	0	0	0	0	0	0	43	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
-пилот C	pilot-c/internal/gui/config	0.021	0.011	315	324	379	379	0	0	18	18	11	11	7	7	99	0	0	0	21	25	0	11	0	0	18	18	0	0	0	0	18	18				
-пилот C	pilot-c/internal/gui/conn	0.025	0.009	271	301	317	317	0	0	21	21	18	18	3	3	150	0	0	0	22	32	0	8	0	0	21	21	0	0	0	0	21	21				
-пилот C	pilot-c/internal/gui/diag	0.022	0.01	252	271	321	321	0	0	14	14	9	9	5	5	99	0	0	0	17	21	0	8	0	0	14	14	0	0	0	0	14	14				
-пилот C	pilot-c/internal/gui/flood	0.014	0.008	87	104	127	138	0	11	5	5	4	4	1	1	69	0	0	0	7	8	0	2	0	0	5	5	0	0	1	0	5	5		lastmark,mu,mutex,sync,total,used,всего,маркера		
-пилот C	pilot-c/internal/gui/forwards	0.013	0.008	135	145	115	123	0	8	10	10	8	8	2	2	85	0	0	0	11	12	0	3	0	0	10	10	0	0	1	0	10	10		closemu,entry,errch,map,mu,mutex,once,sync		
-пилот C	pilot-c/internal/gui/itest	0.011	0.008	33	36	127	126	0	0	0	0	0	0	0	0	38	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
-пилот C	pilot-c/internal/gui/keys	0.032	0.012	391	441	472	472	0	0	25	25	18	18	7	7	272	1	0	0	29	35	0	16	0	0	25	25	0	0	0	0	25	25				
-пилот C	pilot-c/internal/gui/log	0.025	0.01	407	443	275	294	0	19	31	31	27	27	4	4	257	0	0	0	36	45	0	8	0	0	31	31	0	0	1	0	31	31		06,mu,mutex,redact,sec,session,sync,выдаче		
-пилот C	pilot-c/internal/gui/matrix	0.013	0.009	27	30	114	113	0	0	0	0	0	0	0	0	29	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
-пилот C	pilot-c/internal/gui/model	0.02	0.01	256	265	221	221	0	0	15	15	9	9	6	6	80	0	0	0	17	24	0	9	0	0	15	15	0	0	0	0	15	15				
-пилот C	pilot-c/internal/gui/perf	0.013	0.009	32	36	126	125	0	0	0	0	0	0	0	0	37	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
-пилот C	pilot-c/internal/gui/reconnect	0.014	0.009	120	132	161	161	0	0	6	6	4	4	2	2	60	0	0	0	8	11	0	3	0	0	6	6	0	0	0	0	6	6				
-пилот C	pilot-c/internal/gui/redact	0.016	0.009	146	161	174	181	0	7	10	10	9	9	1	1	71	0	0	0	12	14	0	8	0	0	10	10	0	0	1	0	10	10		mu,rwmutex,secrets,sync,длины,отсортированы,убыванию		
-пилот C	pilot-c/internal/gui/sftp	0.039	0.011	707	755	516	522	0	6	54	54	40	40	14	14	390	0	0	0	61	71	0	20	0	0	54	54	0	0	3	0	54	54		gossh,mu,mutex,pkgsftp,sc,sync		
-пилот C	pilot-c/internal/gui/state	0.015	0.009	196	204	183	183	0	0	13	13	10	10	3	3	72	0	0	0	16	17	0	9	0	0	13	13	0	0	0	0	13	13				
-пилот C	pilot-c/internal/gui/vault	0.019	0.009	182	205	187	204	0	17	12	12	10	10	2	2	100	0	0	0	14	23	0	4	0	0	12	12	0	0	1	0	12	12		1,byte,data,ff,fileformat,int,legacy,map		
-пилот C	pilot-c/internal/krl	0.016	0.008	89	96	99	107	0	8	7	7	6	6	1	1	69	0	0	0	7	7	0	2	0	0	7	7	0	0	1	0	7	7		certs,certsection,map,marshal,sha1,sha256,ключей,открытых		
-пилот C	pilot-c/internal/mux	0.024	0.01	337	372	272	299	0	27	25	25	16	16	9	9	169	0	0	0	26	27	0	11	0	0	25	25	0	0	3	0	25	25		chan,conn,connmu,conns,done,exit,framewriter,fw		
-пилот C	pilot-c/internal/portforward	0.018	0.009	157	175	165	165	0	0	13	13	11	11	2	2	114	1	0	0	13	13	0	10	0	0	13	13	0	0	0	0	13	13				
-пилот C	pilot-c/internal/providerlist	0.011	0.008	37	44	91	91	0	0	1	1	1	1	0	0	31	0	0	0	1	1	0	1	0	0	1	1	0	0	0	0	1	1				
-пилот C	pilot-c/internal/remote	0.013	0.009	56	64	131	131	0	0	3	3	2	2	1	1	39	1	0	0	3	3	0	2	0	0	3	3	0	0	0	0	3	3				
-пилот C	pilot-c/internal/sftp	0.024	0.01	319	342	311	317	0	6	27	27	24	24	3	3	246	1	0	0	28	29	0	7	0	0	27	27	0	0	1	0	27	27		cmd,exec,sess,session,закрытия,сессия		
-пилот C	pilot-c/internal/sshsession	0.014	0.009	163	169	214	215	0	1	11	11	9	9	2	2	87	1	0	0	11	11	0	5	0	0	11	11	0	0	1	0	11	11		atomic		
-пилот C	pilot-c/internal/sshtest	0.022	0.009	193	219	230	250	0	20	17	17	14	14	3	3	108	0	0	0	17	17	0	5	0	0	17	17	0	0	1	0	17	17		chan,handler,listener,ln,net,once,srv,stall		
-пилот C	pilot-c/internal/transfer	0.023	0.011	264	279	273	280	0	7	17	17	14	14	3	3	123	0	0	0	20	22	0	6	0	0	17	17	0	0	1	0	17	17		lim,limiter,весь,вызов,на,ограничитель,скорости		
-пилот C	pilot-c/pkg/confdoc	0.03	0.01	2424	2434	2345	2345	0	0	0	0	0	0	0	0	30	4	0	0	1	2	0	1	0	0	0	0	0	0	0	0	1	1				
-пилот C	pilot-c/pkg/crc/crc8	0.014	0.008	119	132	141	141	0	0	7	7	5	5	2	2	29	0	0	0	8	18	0	7	0	0	7	7	0	0	1	0	7	7				
-пилот C	pilot-c/pkg/fuse	0.021	0.01	131	146	213	214	0	1	6	6	4	4	2	2	75	0	0	0	7	8	0	3	0	0	6	6	0	0	1	0	6	6		gofuse		
-пилот C	pilot-c/pkg/genconf	0.026	0.011	281	325	329	329	0	0	17	17	14	14	3	3	208	2	0	0	21	27	0	11	0	0	17	17	0	0	0	0	17	17				
-пилот C	pilot-c/pkg/hostname	0.012	0.008	35	35	39	39	0	0	2	2	2	2	0	0	16	0	0	0	2	2	0	2	0	0	2	2	0	0	0	0	2	2				
-пилот C	pilot-c/pkg/p11	0.03	0.009	695	779	649	649	0	0	31	31	10	10	21	21	220	0	0	0	37	74	0	29	0	0	31	31	0	0	0	0	31	31				
-пилот C	pilot-c/pkg/p11/pkcs11	0.03	0.012	64	89	293	292	0	0	0	0	0	0	0	0	109	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
-пилот C	pilot-c/pkg/pam	0.021	0.01	169	191	186	194	0	8	11	11	7	7	4	4	92	0	0	0	13	22	0	6	0	0	11	11	0	0	1	0	11	11		convmem,id,laststatus,mu,mutex,pamh,sync,uintptr		
-пилот C	pilot-c/pkg/passwordfile	0.013	0.008	107	115	137	137	0	0	5	5	5	5	0	0	32	0	0	0	7	13	0	7	0	0	5	5	0	0	0	0	5	5				
-пилот C	pilot-c/pkg/pki	0.058	0.017	1063	1175	732	735	0	3	62	62	48	48	14	14	544	0	0	0	69	115	0	29	0	0	62	62	0	0	1	0	62	62		lists,map,serials		
-пилот C	pilot-c/pkg/sftpfs	0.029	0.012	433	453	254	254	0	0	33	33	29	29	4	4	300	1	0	0	34	35	0	5	0	0	33	33	0	0	1	0	33	33				
-пилот C	pilot-c/pkg/touchscroll	0.018	0.01	100	127	219	240	0	21	6	6	4	4	2	2	76	0	0	0	6	6	0	4	0	0	6	6	0	0	1	0	6	6		4,8,acc,cur,float64,lasty,map,slot		
-пилот C	pilot-c/pkg/tpm	0.015	0.01	23	18	28	27	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
-пилот C	pilot-c/pkg/version	0.014	0.008	133	152	152	152	0	0	4	4	4	4	0	0	40	0	0	0	8	16	0	6	0	0	4	4	0	0	0	0	4	4				
-пилот C	pilot-c/pkg/vfs	0.01	0.008	86	89	127	127	0	0	2	2	0	0	2	2	11	0	0	0	2	2	0	2	0	0	2	2	0	0	0	0	2	2				
-пилот C	pilot-c/pkg/xterm	0.082	0.023	1547	1819	1007	1075	0	68	97	99	83	85	14	14	782	5	0	0	103	191	0	27	0	0	97	99	0	2	4	0	97	99		atomic,buffer,bytes,cancelrun,ch,cond,done,fd		NewDeadlineReader,OnlyReader
-пилот C	pilot-c/pkg/xterm/ansi	0.01	0.008	48	70	81	81	0	0	0	0	0	0	0	0	0	0	0	0	1	24	0	1	0	0	0	0	0	0	0	0	0	0				
-пилот C	pilot-c/pkg/xterm/demo	0.01	0.008	17	14	33	32	0	0	0	0	0	0	0	0	4	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
-пилот C	pilot-c/provider	0.04	0.014	2055	1706	831	795	36	0	35	35	42	42	33	33	203	0	0	0	42	101	0	36	0	0	35	35	0	0	0	0	35	35	1b54d01a4af5b9d5cc3d86d68d285462b19abc2475222f35c085122be4ba1ffa00ad30f8767b3a82384c6574f024c311e2a481332b08ef7f41797891c1646f48,6986,9d151eefd8590b89daa6ba6cb74af9275dd051026bb149a452fd84e5e57b5500,ac,agree,cm,continue,for			
-пилот C	pilot-c/provider/builtin	0.015	0.011	50	65	154	153	0	0	0	0	0	0	0	0	71	2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
-пилот C	pilot-c/provider/gocrypto	0.06	0.017	571	607	482	482	0	0	43	43	42	42	1	1	615	0	0	0	43	43	0	2	0	0	43	43	0	0	1	0	43	43				
-пилот C	pilot-c/provider/internal/gostacpkm	0.015	0.009	92	104	121	121	0	0	6	6	2	2	4	4	41	0	0	0	7	8	0	5	0	0	6	6	0	0	0	0	6	6				
-пилот C	pilot-c/provider/internal/gosttest	0.03	0.013	229	262	283	283	0	0	21	21	21	21	0	0	186	0	0	0	21	21	0	21	0	0	21	21	0	0	0	0	21	21				
-пилот C	pilot-c/provider/internal/pkcs8enc	0.014	0.008	63	76	103	107	0	4	2	2	2	2	0	0	50	0	0	0	4	8	0	4	0	0	2	2	0	0	0	0	2	2		16,32,aeskeylen256,saltlen		
-пилот C	pilot-c/provider/libcrypto	0.07	0.023	643	702	588	598	0	10	53	53	50	50	3	3	705	0	0	0	54	55	0	7	0	0	53	53	0	0	2	0	53	53		18,ecdhe,mlkem,off,s0,s1,s2,s3		
-пилот C	pilot-c/provider/libcrypto1	0.065	0.02	631	683	572	579	0	7	53	53	50	50	3	3	704	0	0	0	54	55	0	7	0	0	53	53	0	0	2	0	53	53		18,s0,s1,s2,s3,uint32,vkomode		
-пилот C	pilot-c/provider/libcrypto1_cgo	0.012	0.009	39	44	77	77	0	0	2	2	2	2	0	0	19	0	0	0	2	2	0	2	0	0	2	2	0	0	0	0	2	2				
-пилот C	pilot-c/provider/libcrypto_cgo	0.068	0.024	666	723	584	592	0	8	53	53	50	50	3	3	667	0	0	0	54	55	0	7	0	0	53	53	0	0	2	0	53	53		18,mlkem,s0,s1,s2,s3,uint32,vkomode		
-пилот C	pilot-c/provider/pkcs11	0.03	0.01	326	378	356	360	0	4	27	27	26	26	1	1	322	0	0	0	27	27	0	2	0	0	27	27	0	0	1	0	27	27		map,sigs,tokensigner,vkooff		
-пилот C	pilot-c/provider/registry	0.025	0.009	219	262	304	304	0	0	15	15	14	14	2	2	141	0	0	0	16	18	0	15	0	0	15	15	0	0	0	0	15	15				
-пилот C	pilot-c/provider/tpm	0.009	0.007	21	16	20	19	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
-пилот C	pilot-c/provider/vipnet	0.078	0.026	637	770	810	831	0	21	45	45	44	44	1	1	966	17	0	0	45	45	0	3	0	0	45	45	0	0	1	0	45	45		build,engineerr,keypersist,mlkem,nil,vkomode,включает,генерацию		
-пилот C	pilot-c/rnd/tpm	0.027	0.01	368	414	420	429	0	9	26	26	20	20	6	6	285	0	0	0	28	31	0	8	0	0	26	26	0	0	4	0	26	26		closer,name,primaryname,pub,readwriter,rw,tpmutil,tr		
-пилот C	pilot-c/tests/interop	0.011	0.007	21	18	41	40	0	0	0	0	0	0	0	0	9	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
-пилот C	pilot-c/tests/tools/echosrv	0.011	0.008	23	23	58	57	0	0	0	0	0	0	0	0	16	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
-пилот C	pilot-c/tests/tools/x11fake	0.012	0.009	26	24	49	48	0	0	0	0	0	0	0	0	9	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
-пилот C	pilot-c/tools/confdocs	0.01	0.008	25	24	62	61	0	0	0	0	0	0	0	0	6	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
-пилот C	pilot-c/tools/yamldocs	0.015	0.01	27	31	87	86	0	0	0	0	0	0	0	0	22	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
-пилот A	пилот A/cmd/blockctl	0.022	0.01	213	209	84	84	0	0	18	18	18	18	0	0	52	0	0	0	19	24	0	19	0	0	18	18	0	0	0	0	18	18				
-пилот A	пилот A/cmd/bluectl	0.012	0.009	17	12	18	17	0	0	0	0	0	0	0	0	2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
-пилот A	пилот A/cmd/devlist	0.012	0.009	52	45	29	29	0	0	2	2	2	2	0	0	7	0	0	0	4	5	0	3	0	0	2	2	0	0	0	0	2	2				
-пилот A	пилот A/cmd/пилот Ac	0.026	0.012	302	334	297	309	0	12	19	19	17	17	2	2	127	0	0	0	24	45	0	10	0	0	19	19	0	0	1	0	19	19		cокет,mu,mutex,rcv,recv,req,sync,компеонент		
-пилот A	пилот A/cmd/пилот Ad	0.025	0.011	210	221	272	272	0	0	8	8	8	8	0	0	121	3	2	2	14	22	0	10	0	0	8	8	0	0	0	0	8	8				
-пилот A	пилот A/cmd/devmon	0.012	0.009	61	54	36	36	0	0	2	2	2	2	0	0	7	0	0	0	5	7	0	4	0	0	2	2	0	0	0	0	2	2				
-пилот A	пилот A/cmd/gopkcs11	0.014	0.009	80	85	82	82	0	0	5	5	5	5	0	0	12	0	0	0	6	11	0	6	0	0	5	5	0	0	0	0	5	5				
-пилот A	пилот A/cmd/gousers	0.014	0.008	115	121	88	88	0	0	6	6	6	6	0	0	16	0	0	0	10	16	0	8	0	0	6	6	0	0	0	0	6	6				
-пилот A	пилот A/cmd/inpctl	0.011	0.008	17	12	18	17	0	0	0	0	0	0	0	0	2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
-пилот A	пилот A/cmd/lstok	0.017	0.01	31	33	39	39	0	0	0	0	0	0	0	0	8	0	0	0	1	4	0	1	0	0	0	0	0	0	0	0	0	0				
-пилот A	пилот A/cmd/netctl	0.011	0.008	17	12	18	17	0	0	0	0	0	0	0	0	2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
-пилот A	пилот A/cmd/pcictl	0.01	0.008	17	12	18	17	0	0	0	0	0	0	0	0	2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
-пилот A	пилот A/cmd/sndctl	0.011	0.01	17	12	18	17	0	0	0	0	0	0	0	0	2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
-пилот A	пилот A/cmd/ttyctl	0.011	0.008	17	12	18	17	0	0	0	0	0	0	0	0	2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
-пилот A	пилот A/cmd/usbctl	0.015	0.009	132	130	78	78	0	0	10	10	10	10	0	0	38	0	0	0	11	15	0	11	0	0	10	10	0	0	0	0	10	10				
-пилот A	пилот A/cmd/videoctl	0.012	0.009	17	12	18	17	0	0	0	0	0	0	0	0	2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
-пилот A	пилот A/dto	0.086	0.02	1506	1743	1868	1869	0	1	56	56	19	19	37	37	414	0	0	0	67	102	0	50	0	0	56	56	0	0	0	0	56	56		отсутсвует		
-пилот A	пилот A/dto/devman	0.028	0.01	426	463	661	661	0	0	11	11	0	0	11	11	51	0	0	0	13	18	0	12	0	0	11	11	0	0	0	0	11	11				
-пилот A	пилот A/dto/icon	0.037	0.011	729	809	881	884	0	3	19	19	0	0	19	19	107	5	1	1	21	37	0	20	0	0	19	19	0	0	0	0	19	19		fixme,todo,ли		
-пилот A	пилот A/forked/miekg/pkcs11-2025-forked	0.078	0.019	1924	2836	1384	1390	0	6	92	93	76	77	16	16	897	0	0	0	97	960	0	18	0	0	92	93	0	1	3	0	92	93		allocate,arena,obj,ptr,ulong,void		GCMParams.Allocate
-пилот A	пилот A/forked/miekg/pkcs11-2026.07.14	0.081	0.018	2108	3026	1503	1508	0	5	96	97	78	79	18	18	923	1	0	0	101	966	0	20	0	0	96	97	0	1	3	0	96	97		allocate,arena,obj,ptr,void		GCMParams.Allocate
-пилот A	пилот A/internal/acl	0.078	0.024	1348	1569	786	866	0	80	65	65	58	58	7	7	615	0	0	0	100	118	0	48	0	0	65	65	0	0	1	0	65	65		06,09,10,12,14,15,17,2023		
-пилот A	пилот A/internal/acl_notify	0.025	0.012	135	156	223	261	0	38	8	8	6	6	2	2	70	9	0	0	9	11	0	3	0	0	8	8	0	0	1	0	8	8		cancel,cancelfunc,ch,chan,closeonce,once,sync,usermsg		
-пилот A	пилот A/internal/blockdev	0.023	0.01	206	227	211	211	0	0	15	15	15	15	0	0	120	0	0	0	18	25	0	17	0	0	15	15	0	0	0	0	15	15				
-пилот A	пилот A/internal/bluedev	0.014	0.009	69	74	70	70	0	0	3	3	3	3	0	0	30	0	0	0	6	8	0	5	0	0	3	3	0	0	0	0	3	3				
-пилот A	пилот A/internal/certsupport	0.017	0.009	76	85	107	107	0	0	4	4	4	4	0	0	19	0	0	0	4	4	0	4	0	0	4	4	0	0	0	0	4	4				
-пилот A	пилот A/internal/com	0.016	0.009	154	153	97	97	0	0	13	13	13	13	0	0	67	0	0	0	14	15	0	14	0	0	13	13	0	0	0	0	13	13				
-пилот A	пилот A/internal/config	0.031	0.012	528	601	762	765	0	3	20	20	10	10	10	10	109	0	0	0	21	81	0	11	0	0	20	20	0	0	0	0	20	20		aktiv,ecp,s		
-пилот A	пилот A/internal/devices	0.072	0.022	1323	1386	832	832	0	0	88	88	70	70	18	18	526	1	0	0	92	103	0	70	0	0	88	88	0	0	0	0	88	88				
-пилот A	пилот A/internal/devman	0.013	0.011	55	54	48	48	0	0	4	4	4	4	0	0	19	0	0	0	4	4	0	4	0	0	4	4	0	0	0	0	4	4				
-пилот A	пилот A/internal/devmon	0.082	0.038	611	769	651	866	0	215	47	47	39	39	8	8	468	2	0	0	53	57	0	15	0	0	47	47	0	0	2	0	47	47		0055,0111,0640,0750,13,2,6952,addat		
-пилот A	пилот A/internal/disp	0.094	0.048	485	646	741	929	0	188	30	30	26	26	4	4	341	14	0	0	34	47	0	17	0	0	30	30	0	0	2	0	30	30		0,0053,0107,022,11942,12342,aclerrmsg,aclerrmu		
-пилот A	пилот A/internal/integrity	0.013	0.01	35	34	46	46	0	0	1	1	1	1	0	0	5	0	0	0	1	1	0	1	0	0	1	1	0	0	0	0	1	1				
-пилот A	пилот A/internal/legacytrust	0.022	0.009	202	218	234	237	0	3	14	14	10	10	4	4	102	0	0	0	17	21	0	8	0	0	14	14	0	0	1	0	14	14		mu,rwmutex,sync		
-пилот A	пилот A/internal/maintenancemode	0.012	0.008	54	56	53	53	0	0	3	3	3	3	0	0	7	0	0	0	4	5	0	4	0	0	3	3	0	0	0	0	3	3				
-пилот A	пилот A/internal/migrate	0.012	0.009	54	60	53	53	0	0	1	1	1	1	0	0	7	0	0	0	4	6	0	3	0	0	1	1	0	0	0	0	1	1				
-пилот A	пилот A/internal/misc	0.021	0.009	218	226	185	185	0	0	18	18	18	18	0	0	111	0	0	0	19	22	0	19	0	0	18	18	0	0	0	0	18	18				
-пилот A	пилот A/internal/mnt	0.027	0.014	373	426	428	430	0	2	18	18	18	18	0	0	89	0	0	0	22	53	0	20	0	0	18	18	0	0	0	0	18	18		detach,mntdetach		
-пилот A	пилот A/internal/trayicon	0.021	0.01	135	136	72	72	0	0	12	12	12	12	0	0	54	0	0	0	12	12	0	12	0	0	12	12	0	0	0	0	12	12				
-пилот A	пилот A/internal/uplink	0.022	0.01	131	151	153	175	0	22	11	11	9	9	2	2	84	0	0	0	11	11	0	6	0	0	11	11	0	0	1	0	11	11		cachedendpoints,cfgttl,diallocalipfunc,dialtimeout,duration,error,fallbackifacesfunc,hostport		
-пилот A	пилот A/pkg/certinfo	0.022	0.011	185	199	210	210	0	0	10	10	7	7	3	3	60	0	0	0	11	12	0	8	0	0	10	10	0	0	0	0	10	10				
-пилот A	пилот A/pkg/cprocsp	0.024	0.01	290	311	209	210	0	1	24	24	18	18	6	6	178	0	0	0	26	28	0	9	0	0	24	24	0	0	2	0	24	24		uintptr		
-пилот A	пилот A/pkg/dsign	0.079	0.02	1332	1566	1157	1169	0	12	61	61	53	53	9	9	441	21	0	0	66	90	0	27	0	0	61	61	0	0	1	0	61	61		certpool,intermediatecas,intermediates,sumdir,truststore,дополнительных,каталоги,контейнеров		
-пилот A	пилот A/pkg/list	0.024	0.01	297	313	167	169	0	2	21	21	17	17	4	4	259	0	0	0	21	21	0	4	0	0	6	6	0	0	2	0	21	21		size,текущее		
-пилот A	пилот A/pkg/p11	0.047	0.016	676	747	594	641	0	47	44	44	36	36	8	8	301	2	0	0	52	67	0	28	0	0	44	44	0	0	1	0	44	44		0x01,0x02,0x03,0x04,0x06,0x0a,0x14,0x2b		
-пилот A	пилот A/pkg/pcsc	0.02	0.01	105	116	135	135	0	0	8	8	6	6	2	2	46	1	0	0	8	8	0	6	0	0	8	8	0	0	0	0	8	8				
-пилот A	пилот A/pkg/queue	0.04	0.013	681	752	421	451	0	30	42	42	31	31	11	11	339	0	0	0	47	55	0	13	0	0	25	25	0	0	1	0	42	42		atomic,cancelfunc,entry,list,listpool,logger,logx,mu		
-пилот A	пилот A/pkg/recv	0.015	0.009	83	88	83	97	0	14	6	6	4	4	2	2	55	0	0	0	6	6	0	2	0	0	3	3	0	0	1	0	6	6		buf,done,ich,och,sync,waitgroup,wg,входных		
-пилот A	пилот A/pkg/throttler	0.021	0.011	142	179	179	207	0	28	7	7	5	5	2	2	50	0	0	0	7	7	0	2	0	0	7	7	0	0	1	0	7	7		cancelfunc,mu,rwmutex,skipcount,sync,timer,timeractive,waitgroup		
-пилот A	пилот A/pkg/token	0.016	0.012	108	107	126	126	0	0	4	4	1	1	3	3	17	0	0	0	4	4	0	3	0	0	4	4	0	0	0	0	4	4				
-пилот A	пилот A/pkg/uds	0.034	0.013	361	447	257	292	0	35	28	28	24	24	4	4	247	0	0	0	30	32	0	9	0	0	28	28	0	0	2	0	28	28		8,acceptloop,atomic,buf,cancel,cancelfunc,cap,closeonce		
-пилот A	пилот A/pkg/utmp	0.073	0.022	908	1023	809	872	0	63	61	61	39	39	22	22	369	0	0	0	74	95	0	40	0	0	61	61	0	0	2	0	61	61		037,12341,7083,cancel,cancelfunc,dbus,evtchan,filtered		
-пилот A	пилот A/pkg/waker	0.025	0.01	232	268	235	235	0	0	10	10	8	8	2	2	63	0	0	0	11	14	0	3	0	0	10	10	0	0	0	0	10	10				
-пилот A	пилот A/tools/пилот Aidx	0.03	0.016	27	29	59	59	0	0	0	0	0	0	0	0	62	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
+go-pilot	addr	0.038	0.006	458	503	273	273	0	0	35	35	31	31	4	4	206	0	0	0	40	46	0	7	0	0	35	35	0	0	0	0	35	0				
+go-pilot	android/controls	0.025	0.005	201	227	302	302	0	0	15	15	11	11	4	4	130	0	0	0	15	15	0	10	0	0	15	15	0	0	0	0	15	0				
+go-pilot	app/apprun	0.021	0.005	79	90	148	148	0	0	3	3	1	1	2	2	46	0	0	0	4	7	0	4	0	0	3	3	0	0	0	0	3	0				
+go-pilot	app/argv0	0.02	0.005	151	166	117	139	0	22	10	10	9	9	1	1	78	0	0	0	12	15	0	5	0	0	10	10	0	0	1	0	10	0		bool,d,dry,dryrun,f,force,l,list		
+go-pilot	app/certcache	0.016	0.005	162	170	124	128	0	4	10	10	9	9	1	1	75	0	0	0	11	13	0	6	0	0	10	10	0	0	1	0	10	0		bool,ls,rm,команды		
+go-pilot	app/cli	0.021	0.006	155	179	193	215	0	22	9	9	8	8	1	1	89	0	0	0	11	15	0	4	0	0	9	9	0	0	1	0	9	0		bool,duration,file,no,nopassword,passwordfile,profile,quiet		
+go-pilot	app/config	0.013	0.004	97	105	44	55	0	11	7	7	6	6	1	1	50	0	0	0	8	10	0	3	0	0	7	7	0	0	1	0	7	0		asjson,autostart,bool,configsdir,desc,file,force,int		
+go-pilot	app/console	0.019	0.006	112	121	95	109	0	14	8	8	7	7	1	1	67	0	0	0	9	11	0	3	0	0	8	8	0	0	1	0	8	0		0x1d,duration,escape,file,no,none,noraw,password		
+go-pilot	app/hello	0.014	0.004	120	120	99	99	0	0	7	7	6	6	1	1	59	0	0	0	9	11	0	3	0	0	7	7	0	0	0	0	7	0				
+go-pilot	app/id	0.015	0.004	103	112	81	103	0	22	7	7	6	6	1	1	65	0	0	0	8	10	0	3	0	0	7	7	0	0	1	0	7	0		04,11,13,2026,bool,node,qrflag,qroutflag		
+go-pilot	app/leaf	0.013	0.004	57	62	78	78	0	0	1	1	1	1	0	0	8	0	0	0	3	8	0	2	0	0	1	1	0	0	0	0	1	0				
+go-pilot	app/maskpass	0.021	0.006	160	182	241	241	0	0	9	9	8	8	1	1	104	1	0	0	10	12	0	3	0	0	9	9	0	0	0	0	9	0				
+go-pilot	app/mineid	0.016	0.004	134	140	114	119	0	5	8	8	7	7	1	1	67	0	0	0	10	13	0	4	0	0	8	8	0	0	1	0	8	0		bool,leaf,node,листового,майнить		
+go-pilot	app/node	0.012	0.005	55	57	49	49	0	0	1	1	1	1	0	0	5	0	0	0	3	8	0	2	0	0	1	1	0	0	0	0	1	0				
+go-pilot	app/pki	0.063	0.018	607	637	419	421	0	2	51	51	44	44	7	7	434	0	0	0	54	60	0	10	0	0	51	51	0	0	2	0	51	0		file,os		
+go-pilot	app/point	0.013	0.004	55	57	50	50	0	0	1	1	1	1	0	0	5	0	0	0	3	8	0	2	0	0	1	1	0	0	0	0	1	0				
+go-pilot	app/run	0.016	0.004	140	152	93	108	0	15	11	11	10	10	1	1	77	0	0	0	12	14	0	7	0	0	11	11	0	0	1	0	11	0		alias,applet,bool,console,desc,fixed,hasfix,ident		
+go-pilot	app/service	0.014	0.004	99	114	73	95	0	22	7	7	6	6	1	1	53	0	0	0	8	10	0	3	0	0	7	7	0	0	1	0	7	0		admingroup,allowuids,asjson,bool,duration,group,io,listen		
+go-pilot	auth/aeskey	0.013	0.004	79	79	83	84	0	1	4	4	3	3	1	1	43	0	0	0	5	6	0	2	0	0	4	4	0	0	1	0	4	0		aead		
+go-pilot	auth/bsigned	0.039	0.007	538	623	544	544	0	0	29	29	24	24	5	5	305	0	0	0	31	43	0	8	0	0	29	29	0	0	0	0	29	0				
+go-pilot	auth/cred	0.025	0.005	193	216	248	248	0	0	11	11	11	11	0	0	75	0	0	0	13	21	0	13	0	0	11	11	0	0	0	0	11	0				
+go-pilot	auth/eds	0.027	0.006	268	306	242	242	0	0	15	15	14	14	1	1	168	0	0	0	21	31	0	14	0	0	15	15	0	0	0	0	15	0				
+go-pilot	auth/genkey	0.016	0.004	96	102	121	121	0	0	5	5	5	5	0	0	60	0	0	0	5	5	0	5	0	0	5	5	0	0	0	0	5	0				
+go-pilot	auth/host	0.019	0.005	223	250	413	413	0	0	4	4	2	2	2	2	22	0	0	0	6	13	0	4	0	0	4	4	0	0	0	0	4	0				
+go-pilot	auth/hpke	0.017	0.005	173	189	155	155	0	0	10	10	9	9	1	1	92	0	0	0	12	17	0	3	0	0	10	10	0	0	0	0	10	0				
+go-pilot	auth/ident	0.033	0.006	395	454	586	586	0	0	20	20	18	18	2	2	207	0	0	0	22	29	0	4	0	0	20	20	0	0	0	0	20	0				
+go-pilot	auth/jsigned	0.029	0.006	382	440	554	554	0	0	13	13	8	8	5	5	121	0	0	0	15	26	0	8	0	0	13	13	0	0	0	0	13	0				
+go-pilot	auth/mining	0.026	0.005	227	270	255	255	0	0	6	6	5	5	1	1	84	0	0	0	9	11	0	8	0	0	6	6	0	0	0	0	6	0				
+go-pilot	auth/mjwt	0.024	0.005	266	303	307	307	0	0	12	12	8	8	4	4	66	0	0	0	17	25	0	11	0	0	12	12	0	0	0	0	12	0				
+go-pilot	auth/mpa	0.078	0.012	1210	1485	1045	1105	0	60	56	56	41	41	15	15	544	8	0	0	66	100	0	18	0	0	56	56	0	0	2	0	56	0		16,20,atomic,autherr,canceldeadline,cancelfunc,idvalid,lastinrepid		
+go-pilot	auth/pki	0.074	0.012	1435	1627	1003	1020	0	17	95	95	85	85	10	10	698	0	0	0	104	158	0	68	0	0	95	95	0	0	1	0	95	0		24,certificatepolices,certificatepolicies,directory,during,errbadstoragepath,field,go1		
+go-pilot	auth/pki/maskpass	0.019	0.005	144	165	198	198	0	0	7	7	6	6	1	1	63	0	0	0	8	9	0	4	0	0	7	7	0	0	0	0	7	0				
+go-pilot	auth/pki/store	0.046	0.009	796	898	893	909	0	16	25	25	21	21	4	4	326	1	0	0	34	58	0	10	0	0	25	25	0	0	1	0	25	0		certpool,mu,ocspcheck,rwmutex,sync,безопасности,дополнительных,мьютекс		
+go-pilot	auth/trust	0.159	0.022	2509	2835	1447	1447	0	0	144	144	115	115	29	29	1392	0	0	0	155	223	0	52	0	0	144	144	0	0	0	0	144	0				
+go-pilot	auth/verify	0.023	0.006	202	223	261	263	0	2	4	4	5	5	1	1	56	0	0	0	4	4	0	2	0	0	4	4	0	0	1	0	4	0		st,sterr		
+go-pilot	cchat	0.122	0.04	1337	1398	1153	1168	0	15	66	66	26	26	40	40	488	4	0	0	73	88	0	44	0	0	66	66	0	0	2	0	66	0		get,set,sources,действующего,загрузки,заданные,источник,над		
+go-pilot	cchat/bots/fortune	0.013	0.004	40	42	76	76	0	0	1	1	0	0	1	1	16	0	0	0	1	1	0	1	0	0	1	1	0	0	0	0	1	0				
+go-pilot	cchat/ccgate	0.012	0.004	47	53	36	36	0	0	0	0	0	0	0	0	10	0	0	0	4	8	0	2	0	0	0	0	0	0	0	0	0	0				
+go-pilot	cchat/ccgate/gw	0.035	0.009	494	561	430	460	0	30	26	26	17	17	9	9	213	0	0	0	30	45	0	14	0	0	26	26	0	0	2	0	26	0		cancel,cancelfunc,certpool,chan,closed,conn,map,mu		
+go-pilot	cchat/cgate	0.012	0.003	47	53	34	34	0	0	0	0	0	0	0	0	9	0	0	0	4	8	0	2	0	0	0	0	0	0	0	0	0	0				
+go-pilot	cchat/cgate/gw	0.052	0.012	798	891	576	609	0	33	39	39	25	25	14	14	248	0	0	0	43	71	0	20	0	0	39	39	0	0	2	0	39	0		atomic,cancel,cancelfunc,certpool,chan,closed,conn,conncounter		
+go-pilot	cchat/tools/gensounds	0.014	0.004	24	26	77	76	0	0	0	0	0	0	0	0	17	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
+go-pilot	cchat/tools/medianetem	0.011	0.003	24	23	76	75	0	0	0	0	0	0	0	0	10	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
+go-pilot	cchat/tools/mediaquality	0.013	0.004	24	23	59	58	0	0	0	0	0	0	0	0	11	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
+go-pilot	cchat/tools/soundanalyze	0.012	0.004	24	22	56	55	0	0	0	0	0	0	0	0	5	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
+go-pilot	cchat/tools/tuiscreens	0.012	0.004	24	23	62	61	0	0	0	0	0	0	0	0	18	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
+go-pilot	cdrop/artifact	0.015	0.004	91	108	118	118	0	0	4	4	3	3	1	1	40	0	0	0	7	15	0	2	0	0	4	4	0	0	0	0	4	0				
+go-pilot	cdrop/binstore	0.025	0.007	395	415	343	346	0	3	18	18	12	12	6	6	66	0	0	0	22	30	0	15	0	0	18	18	0	0	0	0	18	0		0123456789abcdefghjkmnpqrstvwxyz,idalphabet,u		
+go-pilot	cdrop/cmd/cdrop	0.019	0.007	22	22	16	16	0	0	0	0	0	0	0	0	2	0	0	0	1	2	0	1	0	0	0	0	0	0	0	0	0	0				
+go-pilot	cdrop/internal/config	0.02	0.005	387	412	387	387	0	0	12	12	6	6	6	6	54	0	0	0	13	36	0	7	0	0	12	12	0	0	0	0	12	0				
+go-pilot	cdrop/publish	0.015	0.003	127	141	198	198	0	0	6	6	1	1	5	5	20	0	0	0	7	9	0	6	0	0	6	6	0	0	0	0	6	0				
+go-pilot	cdrop/secret	0.013	0.004	88	90	78	79	0	1	6	6	5	5	1	1	61	0	0	0	7	8	0	3	0	0	6	6	0	0	1	0	6	0		aead		
+go-pilot	cdrop/server	0.042	0.019	178	223	179	210	0	31	5	5	2	2	3	3	21	0	0	0	5	5	0	3	0	0	5	5	0	0	1	0	5	0		adminobjecttpl,admintpl,captcha,captchastore,counter,errortpl,getgate,limits		
+go-pilot	cdrop/store	0.029	0.007	427	443	397	400	0	3	17	17	8	8	9	9	51	0	0	0	22	27	0	13	0	0	17	17	0	0	0	0	17	0		0123456789abcdefghjkmnpqrstvwxyz,idalphabet,u		
+go-pilot	cdrop/web	0.011	0.003	24	24	17	17	0	0	0	0	0	0	0	0	2	0	0	0	1	2	0	1	0	0	0	0	0	0	0	0	0	0				
+go-pilot	cmd/proj	0.014	0.004	91	93	130	130	0	0	1	1	1	1	0	0	51	0	0	0	2	4	0	2	0	0	1	1	0	0	0	0	1	0				
+go-pilot	cmd/proj-tui	0.012	0.003	17	14	33	32	0	0	0	0	0	0	0	0	14	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
+go-pilot	config	0.092	0.023	2011	2266	1623	1652	0	29	86	86	72	72	14	14	694	10	0	0	97	195	0	20	0	0	86	86	0	0	2	0	86	0		8080,8443,8843,9999,consolelisten,control,flagoptional,genconfjson		
+go-pilot	conn	0.062	0.017	886	1090	1129	1270	0	141	40	40	32	32	8	8	357	0	0	0	44	58	0	12	0	0	40	40	0	0	2	0	40	0		0001,0002,atomic,cancel,cancelfunc,closeerr,ctlsince,ctlwin		
+go-pilot	conn/connect	0.046	0.008	731	897	665	751	0	86	44	44	34	34	10	10	372	6	1	1	48	58	0	11	0	0	44	44	0	0	3	0	44	0		38,atomic,cancel,cancelfunc,closech,closed,conncancel,connmu		
+go-pilot	conn/frame	0.052	0.009	702	842	781	788	0	7	27	27	23	23	4	4	406	0	0	0	31	60	0	15	0	0	27	27	0	0	2	0	27	0		bufsize,mu,rwmutex,доступа,метрикам,мьютекс,полученных		
+go-pilot	conn/link	0.043	0.008	506	578	528	532	0	4	25	25	17	17	8	8	230	0	0	0	27	29	0	15	0	0	25	25	0	0	1	0	25	0		map,mu,rwmutex,sync		
+go-pilot	conn/link/httpreq	0.014	0.004	109	115	99	99	0	0	7	7	6	6	1	1	38	0	0	0	8	11	0	5	0	0	7	7	0	0	0	0	7	0				
+go-pilot	conn/link/options	0.011	0.003	52	51	41	41	0	0	3	3	0	0	3	3	4	0	0	0	3	3	0	3	0	0	3	3	0	0	0	0	3	0				
+go-pilot	conn/link/portrange	0.015	0.003	102	116	140	140	0	0	6	6	5	5	1	1	68	0	0	0	7	8	0	3	0	0	6	6	0	0	0	0	6	0				
+go-pilot	conn/link/scheme/hijack	0.034	0.007	452	516	406	424	0	18	23	23	17	17	6	6	262	1	0	0	30	50	0	10	0	0	23	23	0	0	2	0	23	0		atomic,cancel,cancelfunc,ch,chan,isclosed,range,rangeports		
+go-pilot	conn/link/scheme/inproc	0.027	0.005	338	397	257	310	0	53	22	22	17	17	5	5	167	1	0	0	27	32	0	7	0	0	22	22	0	0	3	0	22	0		atomic,bool,cancel,cancelfunc,ch,chan,chmu,int32		
+go-pilot	conn/link/scheme/quic	0.025	0.005	301	331	251	274	0	23	16	16	12	12	4	4	162	1	0	0	20	25	0	6	0	0	16	16	0	0	2	0	16	0		any,cancel,cancelfunc,ch,chan,ctxclose,errnotlsconfig,no		
+go-pilot	conn/link/scheme/tcp	0.05	0.007	848	901	530	530	0	0	50	50	39	39	11	11	451	3	0	0	57	79	0	21	0	0	50	50	0	0	2	0	50	0				
+go-pilot	conn/link/scheme/tcp/ipdial	0.017	0.004	119	142	229	229	0	0	4	4	4	4	0	0	51	0	0	0	5	6	0	5	0	0	4	4	0	0	0	0	4	0				
+go-pilot	conn/link/scheme/tty	0.049	0.008	428	630	970	970	0	0	8	8	6	6	2	2	339	3	0	0	16	88	0	4	0	0	8	8	0	0	1	0	8	0				
+go-pilot	conn/link/scheme/udp	0.047	0.007	763	844	477	526	0	49	50	50	37	37	13	13	462	1	0	0	59	76	0	19	0	0	50	50	0	0	3	0	50	0		addrkey,atomic,bufpool,cancel,cancelfunc,chan,closeerr,connch		
+go-pilot	conn/link/scheme/udp/udptest	0.017	0.006	51	58	168	167	0	0	0	0	0	0	0	0	44	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
+go-pilot	conn/link/scheme/unix	0.023	0.005	320	336	215	215	0	0	15	15	10	10	5	5	131	1	0	0	21	35	0	7	0	0	15	15	0	0	1	0	15	0				
+go-pilot	conn/link/scheme/ws	0.036	0.005	484	531	369	388	0	19	31	31	23	23	8	8	269	1	0	0	36	47	0	13	0	0	31	31	0	0	2	0	31	0		aopts,cancel,cancelfunc,ch,chan,once,range,rangeports		
+go-pilot	conn/link/tlsconfig	0.024	0.005	248	286	346	346	0	0	10	10	8	8	2	2	86	0	0	0	14	22	0	8	0	0	10	10	0	0	0	0	10	0				
+go-pilot	conn/rate	0.013	0.004	94	112	123	155	0	32	5	5	3	3	2	2	41	0	0	0	5	5	0	2	0	0	3	3	0	0	1	0	5	0		cnt,float32,float64,int,int16,int32,int64,int8		
+go-pilot	connector	0.014	0.004	179	181	212	212	0	0	10	10	6	6	4	4	41	0	0	0	10	10	0	6	0	0	10	10	0	0	0	0	10	0				
+go-pilot	console	0.076	0.021	885	995	863	910	0	47	48	48	43	43	5	5	469	1	0	0	66	69	0	10	0	0	48	48	0	0	1	0	48	0		250,callback,gid,histlimit,histlines,histmu,historylimit,local		
+go-pilot	desktop/autostart	0.013	0.004	78	84	101	101	0	0	5	5	5	5	0	0	41	0	0	0	6	7	0	6	0	0	5	5	0	0	0	0	5	0				
+go-pilot	desktop/client	0.015	0.004	151	163	122	122	0	0	11	11	6	6	5	5	56	0	0	0	14	16	0	10	0	0	11	11	0	0	0	0	11	0				
+go-pilot	desktop/controls	0.018	0.005	137	148	198	198	0	0	10	10	7	7	3	3	70	0	0	0	10	10	0	7	0	0	10	10	0	0	0	0	10	0				
+go-pilot	desktop/i18n	0.013	0.003	83	88	107	107	0	0	5	5	4	4	1	1	41	0	0	0	6	7	0	3	0	0	5	5	0	0	0	0	5	0				
+go-pilot	desktop/pki	0.052	0.009	883	953	617	617	0	0	68	68	52	52	16	16	462	0	0	0	73	75	0	27	0	0	68	68	0	0	0	0	68	0				
+go-pilot	desktop/settings	0.026	0.005	319	358	419	432	0	13	18	18	12	12	6	6	116	1	0	0	19	20	0	16	0	0	18	18	0	0	0	0	18	0		32,filename,keyfilename,keysize,subscriberfilename,tokenprefix,бы,каталоги		
+go-pilot	desktop/single	0.013	0.004	70	76	80	85	0	5	4	4	3	3	1	1	32	0	0	0	5	6	0	3	0	0	4	4	0	0	1	0	4	0		file,listener,ln,net,sock		
+go-pilot	desktop/tui	0.03	0.011	89	95	78	81	0	3	5	5	2	2	3	3	19	0	0	0	6	7	0	4	0	0	5	5	0	0	1	0	5	0		opts,password,store		
+go-pilot	desktop/uiaudit	0.014	0.004	105	114	133	133	0	0	8	8	6	6	2	2	50	0	0	0	8	8	0	6	0	0	8	8	0	0	0	0	8	0				
+go-pilot	desktop/uiaudit/cmd/uitabs	0.011	0.004	24	20	41	40	0	0	0	0	0	0	0	0	10	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
+go-pilot	doc/rnd/bufsize	0.011	0.003	88	106	144	166	0	22	2	2	2	2	0	0	23	0	0	0	4	10	0	4	0	0	2	2	0	0	0	0	2	0		100,101,102,1e,99,minoddblocks,newtonepsilon,а		
+go-pilot	e2e	0.149	0.031	2771	3094	1566	1607	0	41	179	179	138	138	41	41	1588	0	0	0	198	265	0	52	0	0	179	179	0	0	10	0	179	0		bundlekey,bykey,chainstate,forward,groupchainref,groupkeyref,latest,mu		
+go-pilot	fid	0.04	0.008	562	623	503	503	0	0	43	43	40	40	3	3	320	1	0	0	48	56	0	9	0	0	43	43	0	0	0	0	43	0				
+go-pilot	identifier	0.037	0.008	635	750	550	581	0	31	33	33	23	23	10	10	285	0	0	0	40	50	0	13	0	0	33	33	0	0	1	0	33	0		async,extmu,handlers,map,messageformat,msgid,mu,mutex		
+go-pilot	internal/artinfo	0.015	0.004	129	131	149	149	0	0	7	7	4	4	3	3	25	0	0	0	7	7	0	4	0	0	7	7	0	0	0	0	7	0				
+go-pilot	internal/cdrop	0.016	0.004	128	133	142	142	0	0	7	7	4	4	3	3	24	0	0	0	8	10	0	7	0	0	7	7	0	0	0	0	7	0				
+go-pilot	internal/cmd	0.026	0.005	269	306	305	305	0	0	11	11	9	9	2	2	133	0	0	0	14	18	0	13	0	0	11	11	0	0	0	0	11	0				
+go-pilot	internal/cmd/app	0.017	0.003	209	245	369	369	0	0	8	8	2	2	6	6	77	0	0	0	11	12	0	7	0	0	8	8	0	0	0	0	8	0				
+go-pilot	internal/projid	0.011	0.003	89	90	70	70	0	0	5	5	4	4	1	1	27	0	0	0	6	7	0	2	0	0	5	5	0	0	0	0	5	0				
+go-pilot	internal/configs	0.021	0.005	229	238	161	161	0	0	17	17	13	13	4	4	108	0	0	0	19	22	0	5	0	0	17	17	0	0	0	0	17	0				
+go-pilot	internal/control	0.017	0.005	177	190	141	156	0	15	11	11	6	6	5	5	54	0	0	0	12	13	0	6	0	0	11	11	0	0	1	0	11	0		cancel,cancelfunc,listener,ln,log,logger,map,mu		
+go-pilot	internal/host	0.056	0.007	754	935	776	796	0	20	45	45	42	42	3	3	573	0	0	0	46	47	0	4	0	0	45	45	0	0	1	0	45	0		atomic,chan,dupids,localch,localdelivery,ratehints,uint64,агрегатор		
+go-pilot	internal/outbox	0.024	0.008	248	298	308	354	0	46	13	13	9	9	4	4	115	0	0	0	16	17	0	6	0	0	13	13	0	0	1	0	13	0		0004,alert,atomic,audit,chan,chans,droppedbulk,droppedctrl		
+go-pilot	internal/peer	0.028	0.006	367	454	351	386	0	35	21	21	16	16	5	5	170	5	0	0	23	25	0	7	0	0	21	21	0	0	1	0	21	0		atomic,cancel,cancelfunc,closeerr,connection,endauth,isclosed,isdisconnected		
+go-pilot	internal/qr	0.015	0.004	141	150	157	157	0	0	9	9	8	8	1	1	68	0	0	0	11	12	0	7	0	0	9	9	0	0	0	0	9	0				
+go-pilot	internal/relay	0.033	0.007	410	529	428	495	0	67	25	25	18	18	7	7	185	0	0	0	32	36	0	11	0	0	25	25	0	0	3	0	25	0		0051,admission,alert,atomic,bytesfree,cancel,cancelfunc,chans		
+go-pilot	internal/tui	0.033	0.007	496	534	325	326	0	1	38	38	27	27	11	11	260	0	0	0	41	51	0	15	0	0	38	38	0	0	1	0	38	0		bufio		
+go-pilot	internal/update	0.012	0.003	143	161	176	176	0	0	5	5	0	0	5	5	10	0	0	0	8	21	0	7	0	0	5	5	0	0	0	0	5	0				
+go-pilot	iptun	0.025	0.006	401	473	416	489	0	73	21	21	16	16	5	5	146	0	0	0	23	31	0	6	0	0	21	21	0	0	1	0	21	0		16,18,198,2,atomic,cancel,cancelfunc,chan		
+go-pilot	leaf	0.048	0.008	548	751	722	841	0	119	39	39	38	38	1	1	463	0	0	0	42	51	0	3	0	0	39	39	0	0	1	0	39	0		atomic,auth,bulk,cancelfunc,connch,connectfunc,connnotifier,cross		
+go-pilot	leafmap	0.051	0.011	959	1079	685	798	0	113	56	56	40	40	16	16	501	0	0	0	65	93	0	19	0	0	56	56	0	0	1	0	56	0		10,10k,1m,2026,23,adddownlocked,atomic,cancelfunc		
+go-pilot	messenger	0.058	0.008	1208	1391	690	769	0	79	77	77	65	65	12	12	490	0	0	0	82	102	0	16	0	0	77	77	0	0	2	0	77	0		add,atomic,bufpool,cancelfunc,chan,closing,connid,deadline		
+go-pilot	messenger/secure	0.056	0.01	811	938	830	870	0	40	49	49	40	40	9	9	459	1	0	0	53	67	0	11	0	0	49	49	0	0	2	0	49	0		atomic,bufpool,bundleprovider,errs,failedsend,grouphandler,grouprefresher,grouprefreshmu		
+go-pilot	metrics	0.022	0.004	694	702	649	649	0	0	18	18	1	1	17	17	51	0	0	0	19	21	0	17	0	0	18	18	0	0	0	0	18	0				
+go-pilot	mobile/client	0.095	0.029	1253	1362	1027	1033	0	6	83	83	53	53	30	30	276	1	0	0	91	119	0	85	0	0	83	83	0	0	0	0	83	0		fileoutboundsettings,outbound,relayexitport,выходного,узле,указывает		
+go-pilot	mobile/internal/inspect	0.018	0.004	65	73	134	134	0	0	3	3	2	2	1	1	21	0	0	0	3	3	0	3	0	0	3	3	0	0	0	0	3	0				
+go-pilot	mobile/internal/reply	0.011	0.003	53	52	56	56	0	0	3	3	3	3	0	0	12	0	0	0	3	3	0	3	0	0	3	3	0	0	0	0	3	0				
+go-pilot	mobile/internal/report	0.015	0.003	209	217	177	177	0	0	13	13	9	9	4	4	89	0	0	0	14	18	0	5	0	0	13	13	0	0	0	0	13	0				
+go-pilot	mobile/issuer	0.046	0.011	755	791	544	544	0	0	50	50	35	35	15	15	162	0	0	0	53	59	0	52	0	0	50	50	0	0	0	0	50	0				
+go-pilot	mobile/provision	0.012	0.005	114	116	155	155	0	0	4	4	1	1	3	3	21	1	0	0	4	4	0	4	0	0	4	4	0	0	0	0	4	0				
+go-pilot	node	0.071	0.016	849	1158	914	1098	0	184	61	61	60	60	1	1	801	28	1	1	65	74	0	3	0	0	61	61	0	0	1	0	61	0		0107,0109,5,atomic,auth,bugs,bulk,cancelfunc		
+go-pilot	packet	0.112	0.015	1453	1695	1093	1095	0	2	72	72	64	64	8	8	1013	10	0	0	81	120	0	18	0	0	72	72	0	0	2	0	72	0		24,padding		
+go-pilot	pass	0.039	0.008	638	734	742	745	0	3	34	34	24	24	10	10	278	0	0	0	50	74	0	19	0	0	34	34	0	0	1	0	34	0		mu,mutex,sync		
+go-pilot	ping	0.022	0.005	240	290	211	233	0	22	10	10	7	7	3	3	76	0	0	0	14	16	0	5	0	0	10	10	0	0	1	0	10	0		ack,async,bool,handlers,map,msgid,mu,mutex		
+go-pilot	pkg/bandwidth	0.022	0.004	207	228	195	195	0	0	14	14	13	13	1	1	149	3	0	0	15	17	0	4	0	0	14	14	0	0	0	0	14	0				
+go-pilot	pkg/binarydata	0.032	0.005	388	442	351	351	0	0	31	31	28	28	3	3	325	0	0	0	36	38	0	16	0	0	31	31	0	0	2	0	31	0				
+go-pilot	pkg/bloom	0.011	0.004	73	73	76	76	0	0	4	4	4	4	0	0	18	0	0	0	4	4	0	4	0	0	4	4	0	0	0	0	4	0				
+go-pilot	pkg/bufpool	0.016	0.004	204	230	204	204	0	0	15	15	14	14	1	1	117	0	0	0	17	18	0	8	0	0	15	15	0	0	1	0	15	0				
+go-pilot	pkg/cchat/api	0.037	0.005	1700	1751	1464	1464	0	0	46	46	5	5	41	41	192	0	0	0	52	71	0	46	0	0	46	46	0	0	0	0	46	0				
+go-pilot	pkg/cchat/audio	0.04	0.01	581	622	516	516	0	0	30	30	20	20	10	10	172	0	0	0	36	55	0	22	0	0	30	30	0	0	0	0	30	0				
+go-pilot	pkg/cchat/botapi	0.027	0.005	375	416	418	422	0	4	22	22	9	9	13	13	253	1	0	0	23	26	0	17	0	0	22	22	0	0	1	0	22	0		mu,mutex,sent,sync		
+go-pilot	pkg/cchat/botlib	0.022	0.005	280	315	293	304	0	11	18	18	11	11	7	7	192	1	0	0	19	23	0	8	0	0	18	18	0	0	1	0	18	0		bufio,conn,dec,enc,encoder,mu,mutex,net		
+go-pilot	pkg/cchat/call	0.024	0.005	388	432	418	428	0	10	23	23	13	13	10	10	192	0	0	0	27	41	0	12	0	0	23	23	0	0	1	0	23	0		closed,cur,last,lastn,mu,mutex,sync,исходящей		
+go-pilot	pkg/cchat/card	0.012	0.003	49	57	114	114	0	0	3	3	3	3	0	0	40	0	0	0	3	3	0	3	0	0	3	3	0	0	0	0	3	0				
+go-pilot	pkg/cchat/codec	0.018	0.004	133	143	217	217	0	0	4	4	2	2	2	2	38	0	0	0	6	9	0	4	0	0	4	4	0	0	0	0	4	0				
+go-pilot	pkg/cchat/control	0.025	0.006	375	429	403	416	0	13	21	21	11	11	10	10	164	0	0	0	27	45	0	14	0	0	21	21	0	0	2	0	21	0		bufio,conn,conns,map,mu,mutex,net,rd		
+go-pilot	pkg/cchat/core	0.255	0.063	2215	2667	1582	1740	0	158	181	181	178	178	3	3	2198	0	0	0	190	204	0	17	0	0	181	181	0	0	1	0	181	0		0x33,300,actions,atomic,audiocfg,botlast,botmu,botraten		
+go-pilot	pkg/cchat/crypto	0.052	0.009	756	826	540	552	0	12	53	53	47	47	6	6	532	0	0	0	63	72	0	32	0	0	53	53	0	0	1	0	53	0		1000,500,csk1,maxsenderskipped,senderkeystatemagic,за,метка,можно		
+go-pilot	pkg/cchat/dao	0.12	0.025	2859	3085	1331	1334	0	3	194	194	166	166	28	28	2116	1	0	0	204	223	0	31	0	0	194	194	0	0	1	0	194	0		mu,rwmutex,sync		
+go-pilot	pkg/cchat/deeplink	0.024	0.005	256	300	377	377	0	0	13	13	7	7	6	6	142	0	0	0	17	26	0	10	0	0	13	13	0	0	0	0	13	0				
+go-pilot	pkg/cchat/dsp	0.016	0.004	128	141	189	189	0	0	6	6	3	3	3	3	63	0	0	0	7	8	0	5	0	0	6	6	0	0	0	0	6	0				
+go-pilot	pkg/cchat/i18n	0.014	0.004	97	119	150	158	0	8	5	5	4	4	1	1	87	0	0	0	7	9	0	3	0	0	5	5	0	0	1	0	5	0		base,bool,map,messages,missing,mu,mutex,sync		
+go-pilot	pkg/cchat/markdown	0.017	0.004	97	110	131	131	0	0	6	6	3	3	3	3	39	0	0	0	7	14	0	5	0	0	6	6	0	0	0	0	6	0				
+go-pilot	pkg/cchat/media	0.024	0.005	338	382	342	367	0	25	20	20	12	12	8	8	160	0	0	0	26	35	0	13	0	0	20	20	0	0	1	0	20	0		3550,delay,float64,hasplayed,have,lastarrival,lastts,map		
+go-pilot	pkg/cchat/proto	0.093	0.016	2186	2416	1622	1624	0	2	110	110	90	90	20	20	818	1	0	0	145	279	0	78	0	0	110	110	0	0	0	0	110	0		баллы,штрафные		
+go-pilot	pkg/cchat/sound	0.02	0.006	245	291	285	299	0	14	10	10	6	6	4	4	98	0	0	0	15	31	0	8	0	0	10	10	0	0	1	0	10	0		asset,cached,last,line,maxvolume,minvolume,mu,mutex		
+go-pilot	pkg/cchat/sound/synth	0.023	0.005	207	225	280	280	0	0	10	10	8	8	2	2	91	0	0	0	14	18	0	6	0	0	10	10	0	0	0	0	10	0				
+go-pilot	pkg/cchat/spell	0.02	0.004	214	232	175	190	0	15	15	15	10	10	5	5	114	0	0	0	17	22	0	6	0	0	15	15	0	0	1	0	15	0		argv,bool,cache,closed,cmdname,dicargs,mu,mutex		
+go-pilot	pkg/cchat/stickers	0.012	0.003	47	47	49	49	0	0	3	3	3	3	0	0	30	0	0	0	3	3	0	3	0	0	3	3	0	0	0	0	3	0				
+go-pilot	pkg/cchat/transport	0.032	0.006	439	511	460	472	0	12	28	28	22	22	6	6	302	0	0	0	30	33	0	8	0	0	28	28	0	0	1	0	28	0		closed,gwinfo,gwinfoerr,gwinfook,lasterr,mu,now,rwmutex		
+go-pilot	pkg/cchat/tui	0.09	0.028	1383	1549	1208	1216	0	8	79	79	51	51	28	28	592	1	0	0	92	186	0	41	0	0	79	79	0	0	1	0	79	0		away,busy,filter,histidx,stash,зафиксированный,первом,текущая		
+go-pilot	pkg/consoleclient	0.024	0.005	187	227	263	286	0	23	14	14	13	13	1	1	148	0	0	0	16	18	0	5	0	0	14	14	0	0	1	0	14	0		0037,bool,bufio,cmdmu,conn,mu,mutex,r		
+go-pilot	pkg/consolepath	0.014	0.005	105	117	124	124	0	0	7	7	6	6	1	1	36	0	0	0	8	10	0	6	0	0	7	7	0	0	0	0	7	0				
+go-pilot	pkg/controlclient	0.017	0.005	148	150	91	91	0	0	10	10	6	6	4	4	53	0	0	0	11	12	0	6	0	0	10	10	0	0	0	0	10	0				
+go-pilot	pkg/crc/crc8	0.013	0.003	119	132	141	141	0	0	7	7	5	5	2	2	29	0	0	0	8	18	0	7	0	0	7	7	0	0	1	0	7	0				
+go-pilot	pkg/csv	0.009	0.003	39	38	41	41	0	0	2	2	2	2	0	0	13	0	0	0	2	2	0	2	0	0	2	2	0	0	0	0	2	0				
+go-pilot	pkg/ddd	0.011	0.003	118	125	86	110	0	24	8	8	8	7	1	1	47	0	0	0	9	10	0	3	0	0	8	8	0	0	1	0	8	0		atomic,context,ctx,int32,key,mu,mutex,sync		
+go-pilot	pkg/ddd/demo	0.009	0.003	13	8	7	6	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
+go-pilot	pkg/deadline	0.024	0.005	239	293	303	343	0	40	13	13	11	11	2	2	139	0	0	0	13	13	0	2	0	0	13	13	0	0	1	0	13	0		1,2,3,afterfunc,eof,io,locker,mu		
+go-pilot	pkg/env	0.054	0.009	995	1066	597	605	0	8	59	59	55	55	6	6	624	2	0	0	61	62	0	15	0	0	59	59	0	0	1	0	59	0		mu,rwmutex,sync,аварийное,всех,завершение,защиты,мьютекс		
+go-pilot	pkg/flaglist	0.015	0.004	209	230	180	191	0	11	12	12	10	10	2	2	91	0	0	0	13	16	0	3	0	0	12	12	0	0	1	0	12	0		list,значений,интегральный,командной,наличия,обычно,опций,признак		
+go-pilot	pkg/flow	0.246	0.058	3749	4438	3137	3331	0	194	151	151	131	131	20	20	1419	0	0	0	167	283	0	30	0	0	151	151	0	0	2	0	151	0		150,18,1шт,300,atomic,cancelfunc,cancelrun,closeonce		
+go-pilot	pkg/flow/ring	0.078	0.011	1202	1402	780	813	0	33	108	108	104	104	4	4	1081	0	0	0	110	116	0	7	0	0	108	108	0	0	3	0	108	0		atomic,grows,lazystart,аллокация,возвращаемого,входящего,выключена,договорной		
+go-pilot	pkg/flow/simchan	0.065	0.009	1145	1288	848	905	0	57	80	80	71	71	10	10	531	0	0	0	81	83	0	14	0	0	80	80	0	0	5	0	80	0		cancelfunc,cfgmu,closecancel,closectx,input,metricsmu,mu,mutex		
+go-pilot	pkg/flowconn	0.033	0.009	286	386	512	554	0	42	6	6	4	4	2	2	102	3	0	0	18	30	0	5	0	0	6	6	0	0	1	0	6	0		atomic,goctrl,gorx,gosender,isclosed,mutex,rxreadsize,sync		
+go-pilot	pkg/graph	0.033	0.006	704	701	190	196	0	6	64	64	57	57	7	7	707	0	0	0	64	64	0	7	0	0	14	14	0	0	3	0	64	0		back,none,источнику,обратные,последовательность,приёмнику		
+go-pilot	pkg/hostname	0.012	0.003	35	35	39	39	0	0	2	2	2	2	0	0	16	0	0	0	2	2	0	2	0	0	2	2	0	0	0	0	2	0				
+go-pilot	pkg/list	0.023	0.004	297	313	167	169	0	2	21	21	17	17	4	4	259	0	0	0	21	21	0	4	0	0	6	6	0	0	2	0	21	0		size,текущее		
+go-pilot	pkg/logscale	0.025	0.004	96	135	261	261	0	0	2	2	2	2	0	0	77	5	0	0	3	10	0	3	0	0	2	2	0	0	0	0	2	0				
+go-pilot	pkg/notifier	0.019	0.004	205	230	200	205	0	5	12	12	9	9	3	3	92	0	0	0	13	14	0	4	0	0	12	12	0	0	1	0	12	0		ch,inited,mu,mutex,sync		
+go-pilot	pkg/num/vector	0.016	0.004	167	177	95	108	0	13	15	15	13	13	2	2	140	0	0	0	15	15	0	3	0	0	5	5	0	0	0	0	15	0		complex128,complex64,float32,float64,int16,int32,int64,int8		
+go-pilot	pkg/pmux	0.039	0.007	402	478	499	523	0	24	18	18	15	15	3	3	267	0	0	0	22	28	0	5	0	0	5	5	0	0	1	0	18	0		control,data,errnilpointer,logger,logx,mu,outchan,plane		
+go-pilot	pkg/proxy	0.072	0.017	1198	1321	746	789	0	43	86	86	73	73	13	13	552	4	0	0	96	116	0	22	0	0	86	86	0	0	5	0	86	0		11,19,accepted,atomic,forwardcounter,fwd,httponauth,int32		
+go-pilot	pkg/proxy/socks5	0.127	0.027	1952	2208	1242	1266	0	24	134	134	92	92	42	42	827	4	0	0	150	220	0	61	0	0	134	134	0	0	7	0	134	0		accepted,atomic,clientmax,dialopt,fwd,listencfg,listenmanager,listenmgr		
+go-pilot	pkg/queue	0.043	0.009	681	752	421	451	0	30	42	42	31	31	11	11	339	0	0	0	47	55	0	13	0	0	25	25	0	0	1	0	42	0		atomic,cancelfunc,entry,list,listpool,logger,logx,mu		
+go-pilot	pkg/stringtobool	0.012	0.003	32	32	47	47	0	0	1	1	1	1	0	0	5	0	0	0	1	1	0	1	0	0	1	1	0	0	0	0	1	0				
+go-pilot	pkg/system	0.028	0.006	258	277	330	330	0	0	17	17	13	13	4	4	81	3	0	0	18	20	0	12	0	0	17	17	0	0	0	0	17	0				
+go-pilot	pkg/throttler	0.019	0.005	142	179	179	207	0	28	7	7	5	5	2	2	50	0	0	0	7	7	0	2	0	0	7	7	0	0	1	0	7	0		cancelfunc,mu,rwmutex,skipcount,sync,timer,timeractive,waitgroup		
+go-pilot	pkg/timer	0.015	0.004	149	171	166	174	0	8	9	9	7	7	2	2	80	0	0	0	9	9	0	2	0	0	9	9	0	0	1	0	9	0		deadline,mu,mutex,startat,sync,t,запуска,ожидаемого		
+go-pilot	pkg/tun	0.066	0.011	903	1030	970	1021	0	51	58	58	48	48	10	10	567	2	0	0	66	83	0	19	0	0	58	58	0	0	1	0	58	0		atomic,cancelfunc,ch,chan,fixchecksum,header,iface,int64		
+go-pilot	pkg/tun/android	0.012	0.003	23	23	62	61	0	0	0	0	0	0	0	0	19	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
+go-pilot	pkg/tun/tunapi	0.022	0.005	316	342	376	376	0	0	14	14	3	3	11	11	89	0	0	0	16	25	0	12	0	0	14	14	0	0	0	0	14	0				
+go-pilot	pkg/waker	0.023	0.004	232	268	235	235	0	0	10	10	8	8	2	2	63	0	0	0	11	14	0	3	0	0	10	10	0	0	0	0	10	0				
+go-pilot	pkg/xterm	0.08	0.017	1547	1819	1005	1074	0	69	97	99	83	85	14	14	784	5	0	0	103	191	0	27	0	0	97	99	0	2	4	0	97	0		atomic,buffer,bytes,cancelrun,ch,cond,done,fd		NewDeadlineReader,OnlyReader
+go-pilot	pkg/xterm/ansi	0.01	0.003	48	70	81	81	0	0	0	0	0	0	0	0	0	0	0	0	1	24	0	1	0	0	0	0	0	0	0	0	0	0				
+go-pilot	pkg/xterm/demo	0.011	0.003	17	14	29	28	0	0	0	0	0	0	0	0	2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
+go-pilot	point	0.041	0.008	418	557	478	559	0	81	30	30	29	29	1	1	305	0	0	0	32	38	0	3	0	0	30	30	0	0	1	0	30	0		atomic,auth,cancelfunc,connch,connectfunc,connnotifier,inboxtimeout,isdisconnected		
+go-pilot	proxy	0.074	0.021	1369	1523	1250	1297	0	47	78	78	61	61	17	17	468	0	0	0	88	104	0	29	0	0	78	78	0	0	3	0	78	0		0063,atomic,cancel,cancelfunc,chainpool,dns,exithealth,items		
+go-pilot	qos	0.016	0.004	218	228	197	197	0	0	15	15	14	14	1	1	126	0	0	0	17	23	0	1	0	0	15	15	0	0	0	0	15	0				
+go-pilot	receive	0.017	0.004	234	268	255	266	0	11	15	15	11	11	4	4	98	0	0	0	16	19	0	5	0	0	15	15	0	0	1	0	15	0		errnonsense,map,mu,nonsense,rwmutex,sync,доступа,индекс		
+go-pilot	registry	0.133	0.024	1745	2117	1426	1512	0	86	93	93	73	73	20	20	1017	0	0	0	105	150	0	24	0	0	93	93	0	0	1	0	93	0		50,7x,atomic,cachemu,cancelfunc,chan,deletepoint,deleting		
+go-pilot	route	0.044	0.006	587	694	984	984	0	0	20	20	9	9	11	11	156	0	0	0	22	33	0	12	0	0	20	20	0	0	0	0	20	0				
+go-pilot	route/orp	0.137	0.023	1972	2346	1872	1928	0	56	108	108	88	88	20	20	1079	5	0	0	120	163	0	29	0	0	108	108	0	0	3	0	108	0		ackentry,acks,cancelfunc,cleaner,helloticker,ihumaxskip,msgbatcher,mu		
+go-pilot	route/orp/avg	0.016	0.004	143	159	116	152	0	36	9	9	6	6	3	3	77	0	0	0	10	11	0	4	0	0	4	4	0	0	1	0	9	0		count,data,duration,float32,float64,fullsum,id,int16		
+go-pilot	route/orp/batcher	0.016	0.005	141	169	123	164	0	41	8	8	6	6	2	2	78	0	0	0	10	11	0	3	0	0	3	3	0	0	1	0	8	0		atomic,bool,buf,cancelfunc,chan,context,isclosed,mu		
+go-pilot	route/orp/cleaner	0.013	0.004	111	130	113	128	0	15	7	7	4	4	3	3	37	0	0	0	7	7	0	3	0	0	7	7	0	0	1	0	7	0		cancel,cancelfunc,mu,mutex,sync,timer,timeractive,timergen		
+go-pilot	route/orp2	0.113	0.024	1871	2208	1819	1877	0	58	100	100	81	81	19	19	1080	5	0	0	112	153	0	28	0	0	100	100	0	0	3	0	100	0		ackentry,acks,cancelfunc,cleaner,helloticker,ihumaxskip,msgbatcher,rwmutex		
+go-pilot	send	0.03	0.005	391	431	303	303	0	0	24	24	18	18	6	6	129	0	0	0	25	26	0	7	0	0	24	24	0	0	0	0	24	0				
+go-pilot	streamer	0.067	0.012	1018	1250	1062	1152	0	90	67	67	57	57	10	10	464	0	0	0	75	90	0	13	0	0	67	67	0	0	3	0	67	0		3,atomic,bufpool,cancelfunc,chan,connch,connid,conns		
+go-pilot	streamer/secure	0.028	0.007	311	364	392	401	0	9	14	14	12	12	2	2	155	0	0	0	17	35	0	7	0	0	14	14	0	0	1	0	14	0		5,clockskew,minute,допуск,при,проверке,расхождение,срока		
+go-pilot	tests	0.052	0.006	65	90	296	295	0	0	0	0	0	0	0	0	118	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
+go-pilot	tests/cmd/echoclient	0.011	0.003	31	29	97	96	0	0	0	0	0	0	0	0	14	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
+go-pilot	tests/cmd/echoserver	0.011	0.003	29	28	91	90	0	0	0	0	0	0	0	0	14	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
+go-pilot	tests/cmd/echostream	0.011	0.004	30	30	101	100	0	0	0	0	0	0	0	0	15	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
+go-pilot	tests/load/cmd/projload	0.01	0.003	25	20	43	42	0	0	0	0	0	0	0	0	3	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
+go-pilot	tests/load/internal/config	0.031	0.006	721	751	748	748	0	0	26	26	13	13	13	13	117	0	0	0	28	45	0	17	0	0	26	26	0	0	0	0	26	0				
+go-pilot	tests/load/internal/keys	0.013	0.003	101	101	91	91	0	0	7	7	5	5	2	2	40	0	0	0	7	7	0	2	0	0	7	7	0	0	0	0	7	0				
+go-pilot	tests/load/internal/metrics	0.015	0.003	133	137	193	193	0	0	7	7	4	4	3	3	43	1	0	0	7	7	0	5	0	0	7	7	0	0	0	0	7	0				
+go-pilot	tests/load/internal/plan	0.013	0.004	105	103	136	136	0	0	5	5	4	4	1	1	19	0	0	0	5	5	0	2	0	0	5	5	0	0	0	0	5	0				
+go-pilot	tests/load/internal/report	0.017	0.004	131	132	177	177	0	0	6	6	1	1	5	5	18	0	0	0	6	6	0	6	0	0	6	6	0	0	0	0	6	0				
+go-pilot	tests/load/internal/role	0.027	0.005	260	275	209	209	0	0	23	23	23	23	0	0	78	0	0	0	25	26	0	24	0	0	23	23	0	0	0	0	23	0				
+go-pilot	tests/load/internal/shape	0.012	0.004	108	111	104	107	0	3	8	8	6	6	2	2	47	0	0	0	8	8	0	4	0	0	8	8	0	0	1	0	8	0		listener,ln,net		
+go-pilot	tests/testkeys	0.012	0.004	99	109	146	149	0	3	6	6	5	5	1	1	50	0	0	0	7	9	0	2	0	0	6	6	0	0	1	0	6	0		mu,mutex,sync		
+go-pilot	tools/projidx	0.024	0.008	25	26	99	99	0	0	0	0	0	0	0	0	12	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
+go-pilot	tools/confdocs	0.016	0.004	32	38	105	104	0	0	0	0	0	0	0	0	29	1	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
+go-pilot	tools/ktdoc	0.016	0.004	87	89	109	109	0	0	4	4	0	0	4	4	17	0	0	0	4	4	0	4	0	0	4	4	0	0	0	0	4	0				
+go-pilot	tools/lucimock	0.027	0.008	196	225	323	323	0	0	7	7	1	1	6	6	126	0	0	0	9	12	0	7	0	0	7	7	0	0	0	0	7	0				
+go-pilot	tools/mkenvassets	0.011	0.004	27	27	73	72	0	0	0	0	0	0	0	0	16	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
+go-pilot	trace	0.023	0.005	366	421	333	351	0	18	18	18	12	12	6	6	121	0	0	0	23	25	0	8	0	0	18	18	0	0	1	0	18	0		async,bool,map,msgid,mu,mutex,postload,sync		
+go-pilot	transport	0.03	0.006	967	1026	1056	1066	0	10	22	22	0	0	22	22	70	0	0	0	22	22	0	22	0	0	22	22	0	0	0	0	22	0		config,currentusage,usageinfo,использовании,лимитов,ограничения,производительности,процент		
+go-pilot	transport/api	0.012	0.004	78	81	112	112	0	0	3	3	0	0	3	3	16	0	0	0	3	3	0	3	0	0	3	3	0	0	0	0	3	0				
+go-pilot	transport/local	0.014	0.005	138	148	96	96	0	0	10	10	7	7	3	3	73	0	0	0	10	10	0	3	0	0	10	10	0	0	1	0	10	0				
+go-pilot	transport/remote	0.034	0.008	253	311	429	430	0	1	15	15	12	12	3	3	196	0	0	0	17	21	0	5	0	0	15	15	0	0	1	0	15	0		client		
+go-pilot	tunnel	0.052	0.01	903	969	576	593	0	17	60	60	40	40	20	20	352	0	0	0	66	82	0	27	0	0	60	60	0	0	1	0	60	0		cancel,cancelfunc,closed,file,iface,ifacecfg,ifaceup,lastenv		
+go-pilot	uid	0.043	0.007	677	744	509	509	0	0	53	53	51	51	2	2	397	1	0	0	57	63	0	6	0	0	53	53	0	0	0	0	53	0				
+go-pilot	version	0.014	0.004	130	148	135	135	0	0	4	4	4	4	0	0	37	0	0	0	8	16	0	6	0	0	4	4	0	0	0	0	4	0				
+go-b	android/bridge/copyid	0.017	0.007	55	62	102	102	0	0	4	4	4	4	0	0	46	0	0	0	4	4	0	4	0	0	4	4	0	0	0	0	4	0				
+go-b	android/bridge/defaults	0.014	0.004	37	41	72	72	0	0	2	2	2	2	0	0	17	0	0	0	2	2	0	2	0	0	2	2	0	0	0	0	2	0				
+go-b	android/bridge/keys	0.016	0.004	68	75	104	104	0	0	3	3	2	2	1	1	27	0	0	0	4	6	0	2	0	0	3	3	0	0	0	0	3	0				
+go-b	android/bridge/password	0.013	0.004	27	31	57	57	0	0	1	1	1	1	0	0	20	0	0	0	1	1	0	1	0	0	1	1	0	0	0	0	1	0				
+go-b	android/bridge/share	0.019	0.004	190	206	180	185	0	5	13	13	11	11	2	2	78	0	0	0	16	21	0	6	0	0	13	13	0	0	1	0	13	0		mu,mutex,sync,tokenentry,values		
+go-b	android/mobile/log	0.018	0.004	178	185	138	143	0	5	14	14	10	10	4	4	80	0	0	0	14	14	0	5	0	0	14	14	0	0	1	0	14	0		mu,mutex,next,sync,tinthandler		
+go-b	cmd/pilot-c	0.016	0.004	89	92	144	144	0	0	1	1	1	1	0	0	55	0	0	0	2	4	0	2	0	0	1	1	0	0	0	0	1	0				
+go-b	cmd/pilot-cd	0.019	0.007	32	40	77	77	0	0	0	0	0	0	0	0	36	1	0	0	1	4	0	1	0	0	0	0	0	0	0	0	0	0				
+go-b	cmd/gui	0.044	0.006	13	8	6	5	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
+go-b	config	0.016	0.003	126	144	135	135	0	0	5	5	5	5	0	0	57	2	0	0	8	14	0	7	0	0	5	5	0	0	0	0	5	0				
+go-b	pilot-c/add	0.03	0.007	163	188	255	272	0	17	7	7	6	6	1	1	118	0	0	0	12	15	0	4	0	0	7	7	0	0	1	0	7	0		err,in,io,nil,os,prov,provider,reader		
+go-b	pilot-c/agent	0.026	0.006	281	317	301	310	0	9	17	17	11	11	6	6	168	0	0	0	24	30	0	10	0	0	17	17	0	0	2	0	17	0		mu,mutex,pkcs11prov,prov,providers,sync,активный,криптопровайдер		
+go-b	pilot-c/argv0	0.019	0.005	120	136	174	174	0	0	7	7	6	6	1	1	100	0	0	0	9	12	0	4	0	0	7	7	0	0	0	0	7	0				
+go-b	pilot-c/autossh	0.027	0.007	216	250	272	281	0	9	8	8	7	7	1	1	124	2	0	0	13	27	0	4	0	0	8	8	0	0	1	0	8	0		n,nocmd,аргументах,внутреннее,демон,есть,как,работаем		
+go-b	pilot-c/copyid	0.02	0.005	129	143	194	194	0	0	7	7	6	6	1	1	92	0	0	0	9	12	0	4	0	0	7	7	0	0	0	0	7	0				
+go-b	pilot-c/hello	0.014	0.004	123	127	120	120	0	0	7	7	6	6	1	1	66	0	0	0	9	11	0	3	0	0	7	7	0	0	0	0	7	0				
+go-b	pilot-c/key	0.022	0.005	126	128	131	131	0	0	7	7	6	6	1	1	79	0	0	0	8	10	0	3	0	0	7	7	0	0	0	0	7	0				
+go-b	pilot-c/keygen	0.057	0.022	402	477	586	596	0	10	11	11	9	9	2	2	152	0	0	0	17	46	0	5	0	0	11	11	0	0	1	0	11	0		configerr,tty,выводится,есть,загрузки,запуске,мастера,ошибку		
+go-b	pilot-c/keyscan	0.021	0.005	147	164	191	195	0	4	7	7	6	6	1	1	87	0	0	0	11	15	0	4	0	0	7	7	0	0	0	0	7	0		mvp,гост,поддержке,провайдером		
+go-b	pilot-c/passwd	0.019	0.006	138	150	182	182	0	0	7	7	6	6	1	1	74	0	0	0	9	16	0	4	0	0	7	7	0	0	0	0	7	0				
+go-b	pilot-c/pkcs11	0.027	0.007	152	166	233	233	0	0	8	8	7	7	1	1	108	0	0	0	10	12	0	3	0	0	8	8	0	0	0	0	8	0				
+go-b	pilot-c/scp	0.029	0.008	175	195	332	337	0	5	7	7	6	6	1	1	93	0	0	0	10	13	0	4	0	0	7	7	0	0	1	0	7	0		buffersize,requests,значения,пакета,разобранные		
+go-b	pilot-c/sftp	0.029	0.009	168	182	274	274	0	0	7	7	6	6	1	1	88	0	0	0	10	14	0	4	0	0	7	7	0	0	0	0	7	0				
+go-b	pilot-c/ssh	0.033	0.01	241	274	455	455	0	0	8	8	7	7	1	1	125	0	0	0	15	23	0	4	0	0	8	8	0	0	0	0	8	0				
+go-b	pilot-c/sshfs	0.02	0.005	148	159	193	193	0	0	7	7	6	6	1	1	70	0	0	0	8	12	0	3	0	0	7	7	0	0	0	0	7	0				
+go-b	pilot-c/token	0.015	0.004	110	112	91	91	0	0	7	7	6	6	1	1	68	0	0	0	8	10	0	3	0	0	7	7	0	0	0	0	7	0				
+go-b	pilot-c/tpm	0.014	0.003	42	50	154	153	0	0	0	0	0	0	0	0	59	2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
+go-b	pilot-cd	0.184	0.059	1663	1972	1497	1616	0	119	96	96	72	72	24	24	1026	1	0	0	120	152	0	38	0	0	96	96	0	0	7	0	96	0		atomic,authattempts,authorities,authz,cancelfunc,certca,cfgmu,channeltimeoutrule		
+go-b	gui	0.013	0.004	81	88	120	120	0	0	1	1	0	0	1	1	19	0	0	0	5	7	0	3	0	0	1	1	0	0	0	0	1	0				
+go-b	gui/harness/sftpsrv	0.012	0.003	28	28	85	84	0	0	0	0	0	0	0	0	33	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
+go-b	forked/crypto/tls	0.199	0.054	2073	2543	1586	1701	0	115	97	97	71	71	26	26	780	1	0	0	109	197	0	39	0	0	97	97	0	0	8	0	97	0		12,16,active,activecall,add,adding,advance,advancing		
+go-b	forked/crypto/tls/internal/boring	0.015	0.004	68	69	54	54	0	0	4	4	4	4	0	0	28	0	0	0	6	7	0	5	0	0	4	4	0	0	0	0	4	0				
+go-b	forked/crypto/tls/internal/byteorder	0.011	0.004	43	41	24	24	0	0	3	3	3	3	0	0	15	0	0	0	3	3	0	3	0	0	3	3	0	0	0	0	3	0				
+go-b	forked/crypto/tls/internal/cpu	0.011	0.003	62	62	28	28	0	0	3	3	0	0	3	3	3	0	0	0	4	7	0	4	0	0	3	3	0	0	0	0	3	0				
+go-b	forked/crypto/tls/internal/cryptotest	0.012	0.003	53	51	36	36	0	0	4	4	4	4	0	0	25	0	0	0	4	4	0	4	0	0	4	4	0	0	0	0	4	0				
+go-b	forked/crypto/tls/internal/fips140/aes/gcm	0.011	0.003	33	31	27	27	0	0	2	2	2	2	0	0	10	0	0	0	2	2	0	2	0	0	2	2	0	0	0	0	2	0				
+go-b	forked/crypto/tls/internal/fips140/tls12	0.011	0.004	33	32	37	37	0	0	2	2	2	2	0	0	26	0	0	0	2	2	0	2	0	0	2	2	0	0	0	0	2	0				
+go-b	forked/crypto/tls/internal/fips140/tls13	0.019	0.004	211	213	77	77	0	0	19	19	15	15	4	4	189	0	0	0	19	19	0	6	0	0	19	19	0	0	4	0	19	0				
+go-b	forked/crypto/tls/internal/fips140tls	0.012	0.003	47	45	54	54	0	0	3	3	3	3	0	0	13	0	0	0	3	3	0	3	0	0	3	3	0	0	0	0	3	0				
+go-b	forked/crypto/tls/internal/godebug	0.012	0.003	75	71	41	41	0	0	6	6	5	5	1	1	45	0	0	0	6	6	0	1	0	0	6	6	0	0	1	0	6	0				
+go-b	forked/crypto/tls/internal/rand	0.01	0.003	23	21	19	19	0	0	1	1	1	1	0	0	6	0	0	0	1	1	0	1	0	0	1	1	0	0	0	0	1	0				
+go-b	forked/crypto/tls/internal/testenv	0.014	0.003	123	121	80	80	0	0	11	11	11	11	0	0	48	0	0	0	11	11	0	11	0	0	11	11	0	0	0	0	11	0				
+go-b	forked/crypto/tls/internal/tlsprovider	0.016	0.004	133	141	121	121	0	0	12	12	12	12	0	0	105	0	0	0	12	12	0	12	0	0	12	12	0	0	0	0	12	0				
+go-b	forked/github.com/gliderlabs/ssh	0.053	0.013	993	1035	676	688	0	12	57	57	33	33	29	29	175	0	0	0	64	86	0	40	0	0	57	57	0	0	2	0	57	0		conns,connwg,donechan,forwards,help,listenerwg,modes,mu		
+go-b	forked/github.com/pkg/sftp	0.149	0.029	1715	1985	1085	1113	0	28	117	119	90	92	31	31	745	1	0	0	125	146	0	37	0	0	117	119	0	2	6	0	117	0		cancelctx,cancelfunc,clientconn,debugstream,disableconcurrentreads,down,duration,ext		Client.Close,Client.Wait
+go-b	forked/github.com/pkg/sftp/internal/encoding/ssh/filexfer	0.157	0.013	2479	2680	763	764	0	1	204	204	163	163	41	41	1986	0	0	0	213	304	0	45	0	0	204	204	0	0	1	0	205	2		off		
+go-b	forked/github.com/pkg/sftp/internal/encoding/ssh/filexfer/openssh	0.045	0.006	593	595	171	171	0	0	53	53	47	47	6	6	501	0	0	0	54	56	0	17	0	0	53	53	0	0	0	0	55	4				
+go-b	forked/golang.org/x/crypto/ssh	0.231	0.066	3514	4353	2055	2167	12	124	163	163	118	138	55	61	958	4	0	0	183	336	0	78	0	0	163	163	0	0	6	0	163	0	bufio,filepath,getenv,join,minded,newscanner,ost,scan	2048,666,acceptable,active,added,advertised,ala,algoname		
+go-b	forked/golang.org/x/crypto/ssh/agent	0.037	0.01	353	377	394	394	0	0	16	16	11	11	6	6	84	0	0	0	19	23	0	12	0	0	16	16	0	0	0	0	16	0				
+go-b	forked/golang.org/x/crypto/ssh/internal/bcrypt_pbkdf	0.012	0.004	27	27	54	54	0	0	1	1	1	1	0	0	15	0	0	0	1	1	0	1	0	0	1	1	0	0	0	0	1	0				
+go-b	forked/golang.org/x/crypto/ssh/knownhosts	0.023	0.006	140	150	201	201	0	0	11	11	8	8	3	3	63	0	0	0	11	11	0	8	0	0	11	11	0	0	0	0	11	0				
+go-b	forked/golang.org/x/crypto/ssh/terminal	0.017	0.003	126	141	151	151	0	0	10	10	7	7	3	3	32	0	0	0	11	12	0	8	0	0	10	10	0	0	0	0	10	0				
+go-b	forked/golang.org/x/crypto/ssh/test	0.018	0.008	17	13	23	22	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
+go-b	gostx509	0.029	0.006	205	255	305	305	0	0	12	12	11	11	1	1	243	1	0	0	13	15	0	7	0	0	12	12	0	0	0	0	12	0				
+go-b	internal/agentsock	0.013	0.004	66	70	96	96	0	0	4	4	3	3	1	1	34	0	0	0	4	4	0	2	0	0	4	4	0	0	0	0	4	0				
+go-b	internal/buildinfo	0.023	0.006	229	257	328	328	0	0	12	12	5	5	7	7	102	0	0	0	17	18	0	10	0	0	12	12	0	0	0	0	12	0				
+go-b	internal/client	0.113	0.026	1544	1731	1360	1381	0	21	83	83	67	67	16	16	810	0	0	0	102	131	0	51	0	0	83	83	0	0	1	0	83	0		4,64,atomic,ghpr679,proto,refuseafter,reqsent,target		
+go-b	internal/cmd	0.038	0.007	396	469	456	456	0	0	19	19	17	17	2	2	242	1	0	0	23	29	0	21	0	0	19	19	0	0	0	0	19	0				
+go-b	internal/cmd/app	0.035	0.006	565	611	540	542	0	2	37	37	29	29	12	12	331	0	0	0	39	40	0	15	0	0	37	37	0	0	3	0	37	0		val,vals		
+go-b	internal/configschema	0.019	0.005	121	131	146	146	0	0	7	7	4	4	3	3	59	0	0	0	8	9	0	5	0	0	7	7	0	0	0	0	7	0				
+go-b	internal/cryptopolicy	0.027	0.006	212	270	383	383	0	0	15	15	14	14	1	1	232	1	0	0	17	23	0	9	0	0	15	15	0	0	0	0	15	0				
+go-b	internal/gui/actions	0.023	0.004	228	250	306	306	0	0	13	13	8	8	5	5	120	0	0	0	18	22	0	12	0	0	13	13	0	0	0	0	13	0				
+go-b	internal/gui/arch	0.011	0.003	26	31	99	98	0	0	0	0	0	0	0	0	43	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
+go-b	internal/gui/config	0.02	0.004	315	324	379	379	0	0	18	18	11	11	7	7	99	0	0	0	21	25	0	11	0	0	18	18	0	0	0	0	18	0				
+go-b	internal/gui/conn	0.023	0.005	271	301	317	317	0	0	21	21	18	18	3	3	150	0	0	0	22	32	0	8	0	0	21	21	0	0	0	0	21	0				
+go-b	internal/gui/diag	0.02	0.005	252	271	321	321	0	0	14	14	9	9	5	5	99	0	0	0	17	21	0	8	0	0	14	14	0	0	0	0	14	0				
+go-b	internal/gui/flood	0.013	0.003	87	104	127	138	0	11	5	5	4	4	1	1	69	0	0	0	7	8	0	2	0	0	5	5	0	0	1	0	5	0		lastmark,mu,mutex,sync,total,used,всего,маркера		
+go-b	internal/gui/forwards	0.015	0.004	135	145	115	123	0	8	10	10	8	8	2	2	85	0	0	0	11	12	0	3	0	0	10	10	0	0	1	0	10	0		closemu,entry,errch,map,mu,mutex,once,sync		
+go-b	internal/gui/itest	0.012	0.004	33	36	127	126	0	0	0	0	0	0	0	0	38	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
+go-b	internal/gui/keys	0.03	0.006	391	441	472	472	0	0	25	25	18	18	7	7	272	1	0	0	29	35	0	16	0	0	25	25	0	0	0	0	25	0				
+go-b	internal/gui/log	0.025	0.004	407	443	275	294	0	19	31	31	27	27	4	4	257	0	0	0	36	45	0	8	0	0	31	31	0	0	1	0	31	0		06,mu,mutex,redact,sec,session,sync,выдаче		
+go-b	internal/gui/matrix	0.012	0.004	27	30	114	113	0	0	0	0	0	0	0	0	29	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
+go-b	internal/gui/model	0.019	0.004	256	265	221	221	0	0	15	15	9	9	6	6	80	0	0	0	17	24	0	9	0	0	15	15	0	0	0	0	15	0				
+go-b	internal/gui/perf	0.012	0.004	32	36	126	125	0	0	0	0	0	0	0	0	37	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
+go-b	internal/gui/reconnect	0.013	0.003	120	132	161	161	0	0	6	6	4	4	2	2	60	0	0	0	8	11	0	3	0	0	6	6	0	0	0	0	6	0				
+go-b	internal/gui/redact	0.014	0.004	146	161	174	181	0	7	10	10	9	9	1	1	71	0	0	0	12	14	0	8	0	0	10	10	0	0	1	0	10	0		mu,rwmutex,secrets,sync,длины,отсортированы,убыванию		
+go-b	internal/gui/sftp	0.044	0.008	707	755	516	522	0	6	54	54	40	40	14	14	390	0	0	0	61	71	0	20	0	0	54	54	0	0	3	0	54	0		gossh,mu,mutex,pkgsftp,sc,sync		
+go-b	internal/gui/state	0.015	0.003	196	204	183	183	0	0	13	13	10	10	3	3	72	0	0	0	16	17	0	9	0	0	13	13	0	0	0	0	13	0				
+go-b	internal/gui/vault	0.02	0.005	182	205	187	204	0	17	12	12	10	10	2	2	100	0	0	0	14	23	0	4	0	0	12	12	0	0	1	0	12	0		1,byte,data,ff,fileformat,int,legacy,map		
+go-b	internal/krl	0.016	0.005	89	96	99	107	0	8	7	7	6	6	1	1	69	0	0	0	7	7	0	2	0	0	7	7	0	0	1	0	7	0		certs,certsection,map,marshal,sha1,sha256,ключей,открытых		
+go-b	internal/mux	0.022	0.005	337	372	272	299	0	27	25	25	16	16	9	9	169	0	0	0	26	27	0	11	0	0	25	25	0	0	3	0	25	0		chan,conn,connmu,conns,done,exit,framewriter,fw		
+go-b	internal/portforward	0.017	0.004	157	175	165	165	0	0	13	13	11	11	2	2	114	1	0	0	13	13	0	10	0	0	13	13	0	0	0	0	13	0				
+go-b	internal/providerlist	0.012	0.003	37	44	91	91	0	0	1	1	1	1	0	0	31	0	0	0	1	1	0	1	0	0	1	1	0	0	0	0	1	0				
+go-b	internal/remote	0.013	0.003	56	64	131	131	0	0	3	3	2	2	1	1	39	1	0	0	3	3	0	2	0	0	3	3	0	0	0	0	3	0				
+go-b	internal/sftp	0.027	0.004	319	342	311	317	0	6	27	27	24	24	3	3	246	1	0	0	28	29	0	7	0	0	27	27	0	0	1	0	27	0		cmd,exec,sess,session,закрытия,сессия		
+go-b	internal/sshsession	0.018	0.004	163	169	214	215	0	1	11	11	9	9	2	2	87	1	0	0	11	11	0	5	0	0	11	11	0	0	1	0	11	0		atomic		
+go-b	internal/sshtest	0.022	0.004	193	219	230	250	0	20	17	17	14	14	3	3	108	0	0	0	17	17	0	5	0	0	17	17	0	0	1	0	17	0		chan,handler,listener,ln,net,once,srv,stall		
+go-b	internal/transfer	0.022	0.006	264	279	273	280	0	7	17	17	14	14	3	3	123	0	0	0	20	22	0	6	0	0	17	17	0	0	1	0	17	0		lim,limiter,весь,вызов,на,ограничитель,скорости		
+go-b	pkg/confdoc	0.027	0.005	2424	2434	2345	2345	0	0	0	0	0	0	0	0	30	4	0	0	1	2	0	1	0	0	0	0	0	0	0	0	1	1				
+go-b	pkg/crc/crc8	0.013	0.003	119	132	141	141	0	0	7	7	5	5	2	2	29	0	0	0	8	18	0	7	0	0	7	7	0	0	1	0	7	0				
+go-b	pkg/fuse	0.021	0.006	131	146	213	214	0	1	6	6	4	4	2	2	75	0	0	0	7	8	0	3	0	0	6	6	0	0	1	0	6	0		gofuse		
+go-b	pkg/genconf	0.025	0.005	281	325	329	329	0	0	17	17	14	14	3	3	208	2	0	0	21	27	0	11	0	0	17	17	0	0	0	0	17	0				
+go-b	pkg/hostname	0.011	0.003	35	35	39	39	0	0	2	2	2	2	0	0	16	0	0	0	2	2	0	2	0	0	2	2	0	0	0	0	2	0				
+go-b	pkg/p11	0.031	0.004	695	779	649	649	0	0	31	31	10	10	21	21	220	0	0	0	37	74	0	29	0	0	31	31	0	0	0	0	31	0				
+go-b	pkg/p11/pkcs11	0.03	0.008	64	89	293	292	0	0	0	0	0	0	0	0	109	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
+go-b	pkg/pam	0.019	0.004	169	191	186	194	0	8	11	11	7	7	4	4	92	0	0	0	13	22	0	6	0	0	11	11	0	0	1	0	11	0		convmem,id,laststatus,mu,mutex,pamh,sync,uintptr		
+go-b	pkg/passwordfile	0.013	0.004	107	115	137	137	0	0	5	5	5	5	0	0	32	0	0	0	7	13	0	7	0	0	5	5	0	0	0	0	5	0				
+go-b	pkg/pki	0.065	0.012	1063	1175	732	735	0	3	62	62	48	48	14	14	544	0	0	0	69	115	0	29	0	0	62	62	0	0	1	0	62	0		lists,map,serials		
+go-b	pkg/sftpfs	0.031	0.006	433	453	254	254	0	0	33	33	29	29	4	4	300	1	0	0	34	35	0	5	0	0	33	33	0	0	1	0	33	0				
+go-b	pkg/touchscroll	0.019	0.004	100	127	219	240	0	21	6	6	4	4	2	2	76	0	0	0	6	6	0	4	0	0	6	6	0	0	1	0	6	0		4,8,acc,cur,float64,lasty,map,slot		
+go-b	pkg/tpm	0.016	0.003	23	18	28	27	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
+go-b	pkg/version	0.014	0.003	133	152	152	152	0	0	4	4	4	4	0	0	40	0	0	0	8	16	0	6	0	0	4	4	0	0	0	0	4	0				
+go-b	pkg/vfs	0.011	0.003	86	89	127	127	0	0	2	2	0	0	2	2	11	0	0	0	2	2	0	2	0	0	2	2	0	0	0	0	2	0				
+go-b	pkg/xterm	0.092	0.018	1547	1819	1007	1075	0	68	97	99	83	85	14	14	782	5	0	0	103	191	0	27	0	0	97	99	0	2	4	0	97	0		atomic,buffer,bytes,cancelrun,ch,cond,done,fd		NewDeadlineReader,OnlyReader
+go-b	pkg/xterm/ansi	0.011	0.004	48	70	81	81	0	0	0	0	0	0	0	0	0	0	0	0	1	24	0	1	0	0	0	0	0	0	0	0	0	0				
+go-b	pkg/xterm/demo	0.01	0.003	17	14	33	32	0	0	0	0	0	0	0	0	4	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
+go-b	provider	0.039	0.008	2055	1706	831	795	36	0	35	35	42	42	33	33	203	0	0	0	42	101	0	36	0	0	35	35	0	0	0	0	35	0	1b54d01a4af5b9d5cc3d86d68d285462b19abc2475222f35c085122be4ba1ffa00ad30f8767b3a82384c6574f024c311e2a481332b08ef7f41797891c1646f48,6986,9d151eefd8590b89daa6ba6cb74af9275dd051026bb149a452fd84e5e57b5500,ac,agree,cm,continue,for			
+go-b	provider/builtin	0.013	0.005	50	65	154	153	0	0	0	0	0	0	0	0	71	2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
+go-b	provider/gocrypto	0.056	0.008	571	607	482	482	0	0	43	43	42	42	1	1	615	0	0	0	43	43	0	2	0	0	43	43	0	0	1	0	43	0				
+go-b	provider/internal/gostacpkm	0.015	0.004	92	104	121	121	0	0	6	6	2	2	4	4	41	0	0	0	7	8	0	5	0	0	6	6	0	0	0	0	6	0				
+go-b	provider/internal/gosttest	0.032	0.006	229	262	283	283	0	0	21	21	21	21	0	0	186	0	0	0	21	21	0	21	0	0	21	21	0	0	0	0	21	0				
+go-b	provider/internal/pkcs8enc	0.012	0.004	63	76	103	107	0	4	2	2	2	2	0	0	50	0	0	0	4	8	0	4	0	0	2	2	0	0	0	0	2	0		16,32,aeskeylen256,saltlen		
+go-b	provider/libcrypto	0.067	0.019	643	702	588	598	0	10	53	53	50	50	3	3	705	0	0	0	54	55	0	7	0	0	53	53	0	0	2	0	53	0		18,ecdhe,mlkem,off,s0,s1,s2,s3		
+go-b	provider/libcrypto1	0.063	0.014	631	683	572	579	0	7	53	53	50	50	3	3	704	0	0	0	54	55	0	7	0	0	53	53	0	0	2	0	53	0		18,s0,s1,s2,s3,uint32,vkomode		
+go-b	provider/libcrypto1_cgo	0.012	0.003	39	44	77	77	0	0	2	2	2	2	0	0	19	0	0	0	2	2	0	2	0	0	2	2	0	0	0	0	2	0				
+go-b	provider/libcrypto_cgo	0.065	0.019	666	723	584	592	0	8	53	53	50	50	3	3	667	0	0	0	54	55	0	7	0	0	53	53	0	0	2	0	53	0		18,mlkem,s0,s1,s2,s3,uint32,vkomode		
+go-b	provider/pkcs11	0.032	0.005	326	378	356	360	0	4	27	27	26	26	1	1	322	0	0	0	27	27	0	2	0	0	27	27	0	0	1	0	27	0		map,sigs,tokensigner,vkooff		
+go-b	provider/registry	0.025	0.004	219	262	304	304	0	0	15	15	14	14	2	2	141	0	0	0	16	18	0	15	0	0	15	15	0	0	0	0	15	0				
+go-b	provider/tpm	0.011	0.003	21	16	20	19	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
+go-b	provider/vipnet	0.075	0.02	637	770	810	831	0	21	45	45	44	44	1	1	966	17	0	0	45	45	0	3	0	0	45	45	0	0	1	0	45	0		build,engineerr,keypersist,mlkem,nil,vkomode,включает,генерацию		
+go-b	rnd/tpm	0.031	0.006	368	414	420	429	0	9	26	26	20	20	6	6	285	0	0	0	28	31	0	8	0	0	26	26	0	0	4	0	26	0		closer,name,primaryname,pub,readwriter,rw,tpmutil,tr		
+go-b	tests/interop	0.01	0.003	21	18	41	40	0	0	0	0	0	0	0	0	9	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
+go-b	tests/tools/echosrv	0.011	0.003	23	23	58	57	0	0	0	0	0	0	0	0	16	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
+go-b	tests/tools/x11fake	0.012	0.004	26	24	49	48	0	0	0	0	0	0	0	0	9	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
+go-b	tools/confdocs	0.011	0.003	25	24	62	61	0	0	0	0	0	0	0	0	6	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
+go-b	tools/yamldocs	0.016	0.004	27	31	87	86	0	0	0	0	0	0	0	0	22	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
+projD	cmd/blockctl	0.022	0.005	213	209	84	84	0	0	18	18	18	18	0	0	52	0	0	0	19	24	0	19	0	0	18	18	0	0	0	0	18	0				
+projD	cmd/bluectl	0.012	0.004	17	12	18	17	0	0	0	0	0	0	0	0	2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
+projD	cmd/devlist	0.013	0.004	52	45	29	29	0	0	2	2	2	2	0	0	7	0	0	0	4	5	0	3	0	0	2	2	0	0	0	0	2	0				
+projD	cmd/projCc	0.026	0.007	302	334	297	309	0	12	19	19	17	17	2	2	127	0	0	0	24	45	0	10	0	0	19	19	0	0	1	0	19	0		cокет,mu,mutex,rcv,recv,req,sync,компеонент		
+projD	cmd/projCd	0.026	0.005	210	221	272	272	0	0	8	8	8	8	0	0	121	3	2	2	14	22	0	10	0	0	8	8	0	0	0	0	8	0				
+projD	cmd/devmon	0.012	0.003	61	54	36	36	0	0	2	2	2	2	0	0	7	0	0	0	5	7	0	4	0	0	2	2	0	0	0	0	2	0				
+projD	cmd/gopkcs11	0.014	0.003	80	85	82	82	0	0	5	5	5	5	0	0	12	0	0	0	6	11	0	6	0	0	5	5	0	0	0	0	5	0				
+projD	cmd/gousers	0.017	0.004	115	121	88	88	0	0	6	6	6	6	0	0	16	0	0	0	10	16	0	8	0	0	6	6	0	0	0	0	6	0				
+projD	cmd/inpctl	0.013	0.003	17	12	18	17	0	0	0	0	0	0	0	0	2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
+projD	cmd/lstok	0.017	0.005	31	33	39	39	0	0	0	0	0	0	0	0	8	0	0	0	1	4	0	1	0	0	0	0	0	0	0	0	0	0				
+projD	cmd/netctl	0.011	0.003	17	12	18	17	0	0	0	0	0	0	0	0	2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
+projD	cmd/pcictl	0.012	0.003	17	12	18	17	0	0	0	0	0	0	0	0	2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
+projD	cmd/sndctl	0.011	0.003	17	12	18	17	0	0	0	0	0	0	0	0	2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
+projD	cmd/ttyctl	0.012	0.003	17	12	18	17	0	0	0	0	0	0	0	0	2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
+projD	cmd/usbctl	0.015	0.004	132	130	78	78	0	0	10	10	10	10	0	0	38	0	0	0	11	15	0	11	0	0	10	10	0	0	0	0	10	0				
+projD	cmd/videoctl	0.011	0.003	17	12	18	17	0	0	0	0	0	0	0	0	2	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				
+projD	dto	0.087	0.011	1506	1743	1868	1869	0	1	56	56	19	19	37	37	414	0	0	0	67	102	0	50	0	0	56	56	0	0	0	0	56	0		отсутсвует		
+projD	dto/devman	0.027	0.004	426	463	661	661	0	0	11	11	0	0	11	11	51	0	0	0	13	18	0	12	0	0	11	11	0	0	0	0	11	0				
+projD	dto/icon	0.038	0.005	729	809	881	884	0	3	19	19	0	0	19	19	107	5	1	1	21	37	0	20	0	0	19	19	0	0	0	0	19	0		fixme,todo,ли		
+projD	forked/miekg/pkcs11-2025-forked	0.073	0.01	1924	2836	1384	1390	0	6	92	93	76	77	16	16	897	0	0	0	97	960	0	18	0	0	92	93	0	1	3	0	92	0		allocate,arena,obj,ptr,ulong,void		GCMParams.Allocate
+projD	forked/miekg/pkcs11-2026.07.14	0.073	0.01	2108	3026	1503	1508	0	5	96	97	78	79	18	18	923	1	0	0	101	966	0	20	0	0	96	97	0	1	3	0	96	0		allocate,arena,obj,ptr,void		GCMParams.Allocate
+projD	internal/acl	0.068	0.017	1348	1569	786	866	0	80	65	65	58	58	7	7	615	0	0	0	100	118	0	48	0	0	65	65	0	0	1	0	65	0		06,09,10,12,14,15,17,2023		
+projD	internal/acl_notify	0.025	0.007	135	156	223	261	0	38	8	8	6	6	2	2	70	9	0	0	9	11	0	3	0	0	8	8	0	0	1	0	8	0		cancel,cancelfunc,ch,chan,closeonce,once,sync,usermsg		
+projD	internal/blockdev	0.022	0.005	206	227	211	211	0	0	15	15	15	15	0	0	120	0	0	0	18	25	0	17	0	0	15	15	0	0	0	0	15	0				
+projD	internal/bluedev	0.014	0.004	69	74	70	70	0	0	3	3	3	3	0	0	30	0	0	0	6	8	0	5	0	0	3	3	0	0	0	0	3	0				
+projD	internal/certsupport	0.017	0.005	76	85	107	107	0	0	4	4	4	4	0	0	19	0	0	0	4	4	0	4	0	0	4	4	0	0	0	0	4	0				
+projD	internal/com	0.016	0.004	154	153	97	97	0	0	13	13	13	13	0	0	67	0	0	0	14	15	0	14	0	0	13	13	0	0	0	0	13	0				
+projD	internal/config	0.031	0.008	528	601	762	765	0	3	20	20	10	10	10	10	109	0	0	0	21	81	0	11	0	0	20	20	0	0	0	0	20	0		aktiv,ecp,s		
+projD	internal/devices	0.068	0.017	1323	1386	832	832	0	0	88	88	70	70	18	18	526	1	0	0	92	103	0	70	0	0	88	88	0	0	0	0	88	0				
+projD	internal/devman	0.015	0.004	55	54	48	48	0	0	4	4	4	4	0	0	19	0	0	0	4	4	0	4	0	0	4	4	0	0	0	0	4	0				
+projD	internal/devmon	0.081	0.032	611	769	651	866	0	215	47	47	39	39	8	8	468	2	0	0	53	57	0	15	0	0	47	47	0	0	2	0	47	0		0055,0111,0640,0750,13,2,6952,addat		
+projD	internal/disp	0.092	0.04	485	646	741	929	0	188	30	30	26	26	4	4	341	14	0	0	34	47	0	17	0	0	30	30	0	0	2	0	30	0		0,0053,0107,022,11942,12342,aclerrmsg,aclerrmu		
+projD	internal/integrity	0.012	0.004	35	34	46	46	0	0	1	1	1	1	0	0	5	0	0	0	1	1	0	1	0	0	1	1	0	0	0	0	1	0				
+projD	internal/legacytrust	0.022	0.004	202	218	234	237	0	3	14	14	10	10	4	4	102	0	0	0	17	21	0	8	0	0	14	14	0	0	1	0	14	0		mu,rwmutex,sync		
+projD	internal/maintenancemode	0.013	0.003	54	56	53	53	0	0	3	3	3	3	0	0	7	0	0	0	4	5	0	4	0	0	3	3	0	0	0	0	3	0				
+projD	internal/migrate	0.013	0.004	54	60	53	53	0	0	1	1	1	1	0	0	7	0	0	0	4	6	0	3	0	0	1	1	0	0	0	0	1	0				
+projD	internal/misc	0.022	0.006	218	226	185	185	0	0	18	18	18	18	0	0	111	0	0	0	19	22	0	19	0	0	18	18	0	0	0	0	18	0				
+projD	internal/mnt	0.028	0.008	373	426	428	430	0	2	18	18	18	18	0	0	89	0	0	0	22	53	0	20	0	0	18	18	0	0	0	0	18	0		detach,mntdetach		
+projD	internal/trayicon	0.019	0.005	135	136	72	72	0	0	12	12	12	12	0	0	54	0	0	0	12	12	0	12	0	0	12	12	0	0	0	0	12	0				
+projD	internal/uplink	0.021	0.006	131	151	153	175	0	22	11	11	9	9	2	2	84	0	0	0	11	11	0	6	0	0	11	11	0	0	1	0	11	0		cachedendpoints,cfgttl,diallocalipfunc,dialtimeout,duration,error,fallbackifacesfunc,hostport		
+projD	pkg/certinfo	0.021	0.006	185	199	210	210	0	0	10	10	7	7	3	3	60	0	0	0	11	12	0	8	0	0	10	10	0	0	0	0	10	0				
+projD	pkg/cprocsp	0.024	0.006	290	311	209	210	0	1	24	24	18	18	6	6	178	0	0	0	26	28	0	9	0	0	24	24	0	0	2	0	24	0		uintptr		
+projD	pkg/dsign	0.089	0.016	1332	1566	1157	1169	0	12	61	61	53	53	9	9	441	21	0	0	66	90	0	27	0	0	61	61	0	0	1	0	61	0		certpool,intermediatecas,intermediates,sumdir,truststore,дополнительных,каталоги,контейнеров		
+projD	pkg/list	0.026	0.005	297	313	167	169	0	2	21	21	17	17	4	4	259	0	0	0	21	21	0	4	0	0	6	6	0	0	2	0	21	0		size,текущее		
+projD	pkg/p11	0.049	0.011	676	747	594	641	0	47	44	44	36	36	8	8	301	2	0	0	52	67	0	28	0	0	44	44	0	0	1	0	44	0		0x01,0x02,0x03,0x04,0x06,0x0a,0x14,0x2b		
+projD	pkg/pcsc	0.021	0.005	105	116	135	135	0	0	8	8	6	6	2	2	46	1	0	0	8	8	0	6	0	0	8	8	0	0	0	0	8	0				
+projD	pkg/queue	0.041	0.008	681	752	421	451	0	30	42	42	31	31	11	11	339	0	0	0	47	55	0	13	0	0	25	25	0	0	1	0	42	0		atomic,cancelfunc,entry,list,listpool,logger,logx,mu		
+projD	pkg/recv	0.014	0.005	83	88	83	97	0	14	6	6	4	4	2	2	55	0	0	0	6	6	0	2	0	0	3	3	0	0	1	0	6	0		buf,done,ich,och,sync,waitgroup,wg,входных		
+projD	pkg/throttler	0.019	0.005	142	179	179	207	0	28	7	7	5	5	2	2	50	0	0	0	7	7	0	2	0	0	7	7	0	0	1	0	7	0		cancelfunc,mu,rwmutex,skipcount,sync,timer,timeractive,waitgroup		
+projD	pkg/token	0.016	0.004	108	107	126	126	0	0	4	4	1	1	3	3	17	0	0	0	4	4	0	3	0	0	4	4	0	0	0	0	4	0				
+projD	pkg/uds	0.034	0.008	361	447	257	292	0	35	28	28	24	24	4	4	247	0	0	0	30	32	0	9	0	0	28	28	0	0	2	0	28	0		8,acceptloop,atomic,buf,cancel,cancelfunc,cap,closeonce		
+projD	pkg/utmp	0.057	0.013	908	1023	809	872	0	63	61	61	39	39	22	22	369	0	0	0	74	95	0	40	0	0	61	61	0	0	2	0	61	0		037,12341,7083,cancel,cancelfunc,dbus,evtchan,filtered		
+projD	pkg/waker	0.022	0.004	232	268	235	235	0	0	10	10	8	8	2	2	63	0	0	0	11	14	0	3	0	0	10	10	0	0	0	0	10	0				
+projD	tools/projCidx	0.03	0.01	27	29	59	59	0	0	0	0	0	0	0	0	62	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0				

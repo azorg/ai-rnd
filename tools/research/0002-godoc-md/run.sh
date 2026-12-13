@@ -5,7 +5,7 @@
 # по проектам. Рабочие копии не меняются: вывод идёт в build/research.
 #
 # Запуск: tools/research/0002-godoc-md/run.sh [проект ...]
-# По умолчанию: пилот B, пилот C, пилот A из $HOME/work.
+# Проекты: аргументы или переменная PROJECTS (пути через пробел).
 
 set -euo pipefail
 
@@ -14,7 +14,11 @@ cd "$root"
 
 projects=("$@")
 if [ ${#projects[@]} -eq 0 ]; then
-    projects=("$HOME/work/projB" "$HOME/work/пилот C" "$HOME/work/пилот A")
+    if [ -z "${PROJECTS:-}" ]; then
+        echo "usage: $0 <проект> [<проект> ...]  (или PROJECTS=\"...\")" >&2
+        exit 2
+    fi
+    read -r -a projects <<<"$PROJECTS"
 fi
 
 out="$root/build/research/0002"
@@ -26,6 +30,7 @@ python3 tools/research/0002-godoc-md/compare.py \
     --godocmd "$out/godocmd" \
     --gomarkdoc "$out/gomarkdoc" \
     --projects "${projects[*]}" \
+    ${LABELS:+--labels "$LABELS"} \
     --clean \
     --out "$root/doc/ai/research/artifacts/0002"
 

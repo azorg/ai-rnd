@@ -23,6 +23,7 @@ import (
 	"go/format"
 	"go/printer"
 	"go/token"
+	"net/url"
 	"path/filepath"
 	"sort"
 	"strings"
@@ -30,14 +31,18 @@ import (
 
 // config — параметры генерации.
 type config struct {
-	ImportPath  string // путь пакета (projB/metrics)
-	RepoURL     string // https://github.com/example/projB
-	Rev         string // ветка для ссылок на исходники (main)
-	RepoRoot    string // корень рабочей копии (для относительных путей)
-	Header      string // комментарий-шапка
-	Name        string // заголовок README (по умолчанию имя пакета)
-	Index       bool   // печатать оглавление
-	SourceLinks bool   // печатать ссылки на исходники
+	ImportPath   string // путь пакета (projB/metrics)
+	RepoURL      string // https://github.com/example/projB
+	Rev          string // ветка для ссылок на исходники (main)
+	RepoRoot     string // корень рабочей копии (для ссылок на репозиторий)
+	BaseDir      string // каталог пакета (для относительных ссылок)
+	Links        string // relative|file|remote|none; пусто = relative
+	Remote       string // имя git-remote для режима remote
+	Header       string // комментарий-шапка
+	Unexported   bool   // документировать неэкспортируемые объявления
+	OnlyExisting bool   // не создавать README там, где его не было
+	Name         string // заголовок README (по умолчанию имя пакета)
+	Index        bool   // печатать оглавление
 }
 
 // render собирает README.md пакета.
@@ -502,9 +507,16 @@ func (r *renderer) headingLink(name string, node ast.Node) string {
 	return "[" + name + "](<" + url + ">)"
 }
 
-// sourceURL строит ссылку на исходник объявления.
+// sourceURL строит ссылку на исходник объявления. Режим ссылок задаётся
+// cfg.Links:
+//
+//	relative — путь относительно README (doc.go#L10-L20): обезличенно,
+//	           без хостинга, переносимо; режим по умолчанию;
+//	file     — file:// абсолютный путь (локальная документация);
+//	remote   — https ко внешнему репозиторию (git-remote);
+//	none     — ссылок нет (полностью обезличенный вывод).
 func (r *renderer) sourceURL(node ast.Node) string {
-	if !r.cfg.SourceLinks || r.cfg.RepoURL == "" || node == nil {
+	if node == nil || r.cfg.Links == "" || r.cfg.Links == "none" {
 		return ""
 	}
 	start := r.fset.Position(node.Pos())
@@ -512,18 +524,44 @@ func (r *renderer) sourceURL(node ast.Node) string {
 	if start.Filename == "" {
 		return ""
 	}
-	rel := start.Filename
-	if r.cfg.RepoRoot != "" {
-		if r, err := filepath.Rel(r.cfg.RepoRoot, start.Filename); err == nil {
-			rel = r
-		}
-	}
-	url := fmt.Sprintf("%s/blob/%s/%s#L%d", strings.TrimRight(r.cfg.RepoURL, "/"),
-		r.cfg.Rev, filepath.ToSlash(rel), start.Line)
+	frag := fmt.Sprintf("L%d", start.Line)
 	if end.Line > start.Line {
-		url += fmt.Sprintf("-L%d", end.Line)
+		frag += fmt.Sprintf("-L%d", end.Line)
 	}
-	return url
+
+	switch r.cfg.Links {
+	case "file":
+		path := start.Filename
+		if !filepath.IsAbs(path) {
+			if abs, err := filepath.Abs(path); err == nil {
+				path = abs
+			}
+		}
+		u := url.URL{Scheme: "file", Path: path, Fragment: frag}
+		return u.String()
+	case "remote":
+		if r.cfg.RepoURL == "" {
+			return ""
+		}
+		rel := start.Filename
+		if r.cfg.RepoRoot != "" {
+			if p, err := filepath.Rel(r.cfg.RepoRoot, start.Filename); err == nil {
+				rel = p
+			}
+		}
+		return fmt.Sprintf("%s/blob/%s/%s#%s", strings.TrimRight(r.cfg.RepoURL, "/"),
+			r.cfg.Rev, filepath.ToSlash(rel), frag)
+	}
+	// relative: путь от каталога README (пакета), слаг для пробелов.
+	base := r.cfg.BaseDir
+	if base == "" {
+		base = filepath.Dir(start.Filename)
+	}
+	rel := start.Filename
+	if p, err := filepath.Rel(base, start.Filename); err == nil {
+		rel = p
+	}
+	return strings.ReplaceAll(filepath.ToSlash(rel), " ", "%20") + "#" + frag
 }
 
 // signature возвращает объявление функции без тела и doc-комментария.

@@ -186,6 +186,8 @@ def main():
     ap.add_argument("--godocmd", required=True, help="каталог с результатами godocmd")
     ap.add_argument("--gomarkdoc", required=True, help="каталог с результатами gomarkdoc")
     ap.add_argument("--projects", required=True, help="проекты через пробел")
+    ap.add_argument("--labels", default="",
+                    help="метки проектов через запятую (по умолчанию basename)")
     ap.add_argument("--out", default="doc/ai/research/artifacts/0002")
     ap.add_argument("--clean", action="store_true", help="пересобрать каталоги результатов")
     args = ap.parse_args()
@@ -201,8 +203,9 @@ def main():
     rows = []
     summary = {"projects": {}, "total": {}}
 
-    for project in args.projects.split():
-        name = os.path.basename(project.rstrip("/"))
+    labels = [x.strip() for x in args.labels.split(",") if x.strip()]
+    for i, project in enumerate(args.projects.split()):
+        name = labels[i] if i < len(labels) else os.path.basename(project.rstrip("/"))
         pkgs = list_packages(project)
         if args.clean:
             for base in (args.godocmd, args.gomarkdoc):
@@ -234,7 +237,7 @@ def main():
             miss_ours = api_gm - api_ours
             miss_gm = api_ours - api_gm
             rows.append({
-                "project": name, "package": ipath,
+                "project": name, "package": rel.replace(os.sep, "/"),
                 "time_gm": round(t_gm, 3), "time_ours": round(t_ours, 3),
                 "lines_gm": a_gm["lines"], "lines_ours": a_ours["lines"],
                 "words_gm": a_gm["words"], "words_ours": a_ours["words"],

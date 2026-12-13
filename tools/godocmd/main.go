@@ -12,15 +12,19 @@
 //     лишнего экранирования (`\-`, `\(`) в тексте нет;
 //   - doc-ссылки [Foo] ведут на локальные якоря README, внешние — на
 //     pkg.go.dev;
-//   - ссылки на исходники строятся по git (remote origin + ветка),
-//     отключаются флагом -no-source; без git вывод всё равно корректен;
+//   - режим ссылок на исходники (-links) выбирается: relative (по
+//     умолчанию: путь от README, без хостинга и владельца, работает для
+//     репозитория без remote), file (file:// абсолютный путь), remote
+//     (https выбранного git-remote, -remote NAME), none (без ссылок);
 //   - состав объявлений учитывает build-теги: файлы выбирает `go list`,
 //     поэтому README не зависит от платформы, на которой его собрали.
 //
 // Запуск (в каталоге пакета, как и gomarkdoc):
 //
-//	godocmd -o README.md
-//	godocmd -dir ./pkg/flow -repo https://github.com/example/projB -rev main
+//	godocmd -o README.md                     # относительные ссылки
+//	godocmd -o README.md -links file         # file:// (локальная копия)
+//	godocmd -o README.md -links remote -remote origin
+//	godocmd -o README.md -no-source          # без ссылок
 //
 // Параллельный режим (рядом с gomarkdoc, ничего не перезаписывая):
 //
@@ -54,8 +58,8 @@ import (
 
 func main() {
 	cfg := config{Index: true}
-	var dir, out, outdir string
-	var noSource, check, all bool
+	var dir, out, outdir, configPath string
+	var noSource, check, all, unexported, onlyExisting bool
 
 	flag.StringVar(&dir, "dir", ".", "package directory")
 	flag.StringVar(&out, "o", "", "output file (default: stdout)")
@@ -63,19 +67,47 @@ func main() {
 	flag.StringVar(&cfg.Rev, "rev", "", "branch or revision for source links")
 	flag.StringVar(&cfg.Header, "header", "", "header comment (default: generated marker)")
 	flag.BoolVar(&cfg.Index, "index", true, "include table of contents")
-	flag.BoolVar(&noSource, "no-source", false, "do not link to source files")
+	flag.BoolVar(&noSource, "no-source", false, "do not link to source files (same as -links none)")
+	flag.StringVar(&cfg.Links, "links", "relative", "source links: relative|file|remote|none")
+	flag.StringVar(&cfg.Remote, "remote", "origin", "git remote name for -links remote")
 	flag.BoolVar(&check, "check", false, "verify that the output is up to date")
 	flag.BoolVar(&all, "all", false, "render README for every package under -dir")
+	flag.BoolVar(&unexported, "u", false, "include unexported symbols and fields")
+	flag.BoolVar(&onlyExisting, "only-existing", false, "with -all: skip packages without README")
 	flag.StringVar(&outdir, "outdir", "build/readme", "output directory for -all")
+	flag.StringVar(&configPath, "config", "", "per-package flags for -all (default: godocmd.conf)")
 	flag.Parse()
-	cfg.SourceLinks = !noSource
+	if noSource {
+		cfg.Links = "none"
+	}
+	if cfg.Remote == "" {
+		cfg.Remote = "origin"
+	}
 
 	if check && out == "" && !all {
 		fmt.Fprintln(os.Stderr, "godocmd: -check requires -o or -all")
 		os.Exit(2)
 	}
+	cfg.Unexported = unexported
+	cfg.OnlyExisting = onlyExisting
 	if all {
-		if err := runAll(dir, outdir, cfg, check); err != nil {
+		opts, globals, err := loadConfig(dir, configPath)
+		if err != nil {
+			fmt.Fprintln(os.Stderr, "godocmd:", err)
+			os.Exit(1)
+		}
+		set := map[string]bool{}
+		flag.Visit(func(f *flag.Flag) { set[f.Name] = true })
+		if !set["links"] && globals.Links != "" {
+			cfg.Links = globals.Links
+		}
+		if !set["remote"] && globals.Remote != "" {
+			cfg.Remote = globals.Remote
+		}
+		if !set["rev"] && globals.Rev != "" {
+			cfg.Rev = globals.Rev
+		}
+		if err := runAll(dir, outdir, cfg, check, opts); err != nil {
 			fmt.Fprintln(os.Stderr, "godocmd:", err)
 			os.Exit(1)
 		}
@@ -91,7 +123,7 @@ func main() {
 // параллельная сборка по каталогам. Файлы пишутся в outdir с сохранением
 // структуры каталогов пакета; в режиме -check сравниваются с записанными.
 // Рабочая копия не меняется — это параллельный режим рядом с gomarkdoc.
-func runAll(root, outdir string, cfg config, check bool) error {
+func runAll(root, outdir string, cfg config, check bool, opts map[string]pkgOptions) error {
 	start := time.Now()
 	abs, err := filepath.Abs(root)
 	if err != nil {
@@ -105,9 +137,12 @@ func runAll(root, outdir string, cfg config, check bool) error {
 		return fmt.Errorf("no Go packages under %s", root)
 	}
 
-	// git-параметры одинаковы для всех пакетов: определяем один раз.
+	if err := resolveLinks(&cfg); err != nil {
+		return err
+	}
+	// Git-параметры одинаковы для всех пакетов: определяем один раз.
 	base := cfg
-	if base.SourceLinks {
+	if base.Links == "remote" {
 		detectGit(abs, &base)
 	}
 
@@ -130,6 +165,13 @@ func runAll(root, outdir string, cfg config, check bool) error {
 			c := base
 			c.ImportPath = p.ImportPath
 			c.Name = p.Name
+			c.BaseDir = p.Dir
+			if o := opts[filepath.ToSlash(p.Rel)]; o.Skip {
+				results[i].status = "skipped"
+				return
+			} else if o.Unexported {
+				c.Unexported = true
+			}
 			if c.Name == "main" && p.Rel != "." {
 				c.Name = filepath.Base(p.Rel)
 			}
@@ -143,11 +185,17 @@ func runAll(root, outdir string, cfg config, check bool) error {
 			}
 			res := result{importPath: p.ImportPath, out: out}
 			results[i] = res
+			if c.OnlyExisting {
+				if _, err := os.Stat(out); err != nil {
+					results[i].status = "skipped"
+					return
+				}
+			}
 
 			meta := &pkgMeta{Dir: p.Dir, ImportPath: p.ImportPath, Name: p.Name,
 				GoFiles: p.GoFiles, CgoFiles: p.CgoFiles,
 				TestGoFiles: p.TestGoFiles, XTestGoFiles: p.XTestGoFiles}
-			docPkg, fset, srcs, files, err := loadPackage(meta)
+			docPkg, fset, srcs, files, err := loadPackage(meta, c)
 			if err != nil {
 				results[i].status, results[i].err = "error", err
 				return
@@ -194,9 +242,9 @@ func runAll(root, outdir string, cfg config, check bool) error {
 			failed = append(failed, fmt.Sprintf("%s: %v", r.importPath, r.err))
 		}
 	}
-	fmt.Fprintf(os.Stderr, "godocmd: packages=%d written=%d up-to-date=%d stale=%d errors=%d in %s\n",
-		len(results), counts["written"], counts["up-to-date"], counts["stale"], counts["error"],
-		time.Since(start).Round(time.Millisecond))
+	fmt.Fprintf(os.Stderr, "godocmd: packages=%d written=%d up-to-date=%d stale=%d skipped=%d errors=%d in %s\n",
+		len(results), counts["written"], counts["up-to-date"], counts["stale"], counts["skipped"],
+		counts["error"], time.Since(start).Round(time.Millisecond))
 	if check && (counts["stale"] > 0 || counts["error"] > 0) {
 		for _, r := range results {
 			if r.status == "stale" {
@@ -216,6 +264,75 @@ type allPackage struct {
 	Dir, ImportPath, Name, Rel string
 	GoFiles, CgoFiles          []string
 	TestGoFiles, XTestGoFiles  []string
+}
+
+// pkgOptions — пакетные настройки генератора для режима -all.
+type pkgOptions struct {
+	Unexported bool // документировать неэкспортируемые объявления
+	Skip       bool // не генерировать README для пакета
+}
+
+// loadConfig читает файл пакетных флагов (по умолчанию godocmd.conf в
+// корне проекта). Формат: «путь/пакета: -u» (путь «.» — корневой пакет);
+// флаг skip исключает пакет. Комментарии — «#».
+func loadConfig(root, path string) (map[string]pkgOptions, config, error) {
+	opts := make(map[string]pkgOptions)
+	var globals config
+	if path == "" {
+		path = filepath.Join(root, "godocmd.conf")
+		if _, err := os.Stat(path); err != nil {
+			return opts, globals, nil
+		}
+	}
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return nil, globals, err
+	}
+	for no, line := range strings.Split(string(data), "\n") {
+		line = strings.TrimSpace(line)
+		if line == "" || strings.HasPrefix(line, "#") {
+			continue
+		}
+		if strings.HasPrefix(line, "@") {
+			key, val, ok := strings.Cut(strings.TrimPrefix(line, "@"), " ")
+			if !ok {
+				return nil, globals, fmt.Errorf("godocmd.conf:%d: want \"@key value\"", no+1)
+			}
+			val = strings.TrimSpace(val)
+			switch key {
+			case "links":
+				globals.Links = val
+			case "remote":
+				globals.Remote = val
+			case "rev":
+				globals.Rev = val
+			default:
+				return nil, globals, fmt.Errorf("godocmd.conf:%d: unknown key @%s", no+1, key)
+			}
+			continue
+		}
+		rel, flags, ok := strings.Cut(line, ":")
+		if !ok {
+			return nil, globals, fmt.Errorf("godocmd.conf:%d: want \"path: flags\"", no+1)
+		}
+		rel = strings.TrimSpace(rel)
+		if rel == "" {
+			return nil, globals, fmt.Errorf("godocmd.conf:%d: empty package path", no+1)
+		}
+		var po pkgOptions
+		for _, f := range strings.Fields(flags) {
+			switch f {
+			case "-u":
+				po.Unexported = true
+			case "skip":
+				po.Skip = true
+			default:
+				return nil, globals, fmt.Errorf("godocmd.conf:%d: unknown flag %q", no+1, f)
+			}
+		}
+		opts[rel] = po
+	}
+	return opts, globals, nil
 }
 
 // listAllPackages перечисляет пакеты проекта через `go list ./...` и
@@ -263,7 +380,7 @@ func run(dir, out string, cfg config, check bool) error {
 	if err != nil {
 		return err
 	}
-	pkg, fset, srcs, files, err := loadPackage(meta)
+	pkg, fset, srcs, files, err := loadPackage(meta, cfg)
 	if err != nil {
 		return err
 	}
@@ -276,8 +393,15 @@ func run(dir, out string, cfg config, check bool) error {
 			cfg.Name = filepath.Base(meta.Dir)
 		}
 	}
-	if cfg.SourceLinks {
+	cfg.BaseDir = meta.Dir
+	if err := resolveLinks(&cfg); err != nil {
+		return err
+	}
+	if cfg.Links == "remote" {
 		detectGit(meta.Dir, &cfg)
+		if cfg.RepoURL == "" {
+			return fmt.Errorf("no usable git remote %q for -links remote (use -repo or -links relative|file|none)", cfg.Remote)
+		}
 	}
 	data, err := render(pkg, fset, srcs, files, cfg)
 	if err != nil {
@@ -403,7 +527,7 @@ func listPackage(dir string) (*pkgMeta, error) {
 }
 
 // loadPackage разбирает файлы пакета и собирает документацию go/doc.
-func loadPackage(meta *pkgMeta) (*doc.Package, *token.FileSet, map[string][]byte, map[string]*ast.File, error) {
+func loadPackage(meta *pkgMeta, cfg config) (*doc.Package, *token.FileSet, map[string][]byte, map[string]*ast.File, error) {
 	fset := token.NewFileSet()
 	srcs := make(map[string][]byte)
 	byName := make(map[string]*ast.File)
@@ -429,25 +553,49 @@ func loadPackage(meta *pkgMeta) (*doc.Package, *token.FileSet, map[string][]byte
 		byName[path] = file
 		files = append(files, file)
 	}
-	pkg, err := doc.NewFromFiles(fset, files, meta.ImportPath, doc.PreserveAST)
+	mode := doc.PreserveAST
+	if cfg.Unexported {
+		mode |= doc.AllDecls
+	}
+	pkg, err := doc.NewFromFiles(fset, files, meta.ImportPath, mode)
 	if err != nil {
 		return nil, nil, nil, nil, err
 	}
 	return pkg, fset, srcs, byName, nil
 }
 
-// detectGit дополняет конфиг данными репозитория, если их не задали
-// флагами. Без git ссылки на источники просто отключаются.
+// resolveLinks проверяет режим ссылок: по умолчанию relative (обезличенно,
+// без хостинга); remote требует репозиторий, остальным git не нужен.
+func resolveLinks(cfg *config) error {
+	if cfg.Links == "" {
+		if cfg.RepoURL != "" {
+			cfg.Links = "remote"
+		} else {
+			cfg.Links = "relative"
+		}
+	}
+	switch cfg.Links {
+	case "relative", "file", "remote", "none":
+		return nil
+	}
+	return fmt.Errorf("unknown -links %q (want relative|file|remote|none)", cfg.Links)
+}
+
+// detectGit дополняет конфиг данными репозитория для режима remote:
+// адрес берётся из выбранного git-remote (по умолчанию origin).
 func detectGit(dir string, cfg *config) {
 	root, err := gitOutput(dir, "rev-parse", "--show-toplevel")
 	if err != nil {
-		cfg.SourceLinks = false
 		return
 	}
 	cfg.RepoRoot = strings.TrimSpace(root)
 	if cfg.RepoURL == "" {
-		if remote, err := gitOutput(cfg.RepoRoot, "remote", "get-url", "origin"); err == nil {
-			cfg.RepoURL = normalizeRemote(strings.TrimSpace(remote))
+		remote := cfg.Remote
+		if remote == "" {
+			remote = "origin"
+		}
+		if u, err := gitOutput(cfg.RepoRoot, "remote", "get-url", remote); err == nil {
+			cfg.RepoURL = normalizeRemote(strings.TrimSpace(u))
 		}
 	}
 	if cfg.Rev == "" {
@@ -457,9 +605,6 @@ func detectGit(dir string, cfg *config) {
 	}
 	if cfg.Rev == "" || cfg.Rev == "HEAD" {
 		cfg.Rev = "main"
-	}
-	if cfg.RepoURL == "" {
-		cfg.SourceLinks = false
 	}
 }
 
