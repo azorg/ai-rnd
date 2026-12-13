@@ -15,7 +15,7 @@ DIRTY     := $(shell git diff --quiet 2>/dev/null || echo .dirty)
 LDFLAGS   := -X $(MODULE)/version.Version=$(VERSION) \
              -X $(MODULE)/version.GitHash=$(GIT_HASH)$(DIRTY)
 
-.PHONY: help check gates test build fmt-check fmt simplify vet lint test-race index index-check docs hooks clean
+.PHONY: help check gates test build fmt-check fmt simplify vet lint test-race index index-check docs hooks clean readme readme-check
 
 help: ## эта справка
 	@grep -E '^[a-z0-9_-]+:.*##' $(MAKEFILE_LIST) | sed 's/:.*##/\t/' | column -t -s "$$(printf '\t')"
@@ -61,6 +61,19 @@ index-check: ## предупредить, если индекс устарел (
 
 hooks: ## git-хуки: лимит размера commit/push (AI_RND_MAX_MB=16)
 	@bash scripts/install-hooks.sh
+
+# README пакетов из doc-комментариев (только stdlib, ai-rnd/tools/godocmd).
+# Параллельно стороннему генератору: свой вывод — в build/readme, пока
+# не принят как основной. Убрать блок, если проект не на Go.
+GODOCMD ?= godocmd
+
+readme: ## README всех пакетов -> build/readme (параллельно gomarkdoc)
+	@command -v $(GODOCMD) >/dev/null 2>&1 || { echo "no $(GODOCMD)"; exit 1; }
+	@$(GODOCMD) -all -outdir build/readme
+
+readme-check: ## гейт свежести build/readme
+	@command -v $(GODOCMD) >/dev/null 2>&1 || { echo "no $(GODOCMD)"; exit 1; }
+	@$(GODOCMD) -all -outdir build/readme -check
 
 docs: ## релизные документы TXT/ODT/PDF
 	@[ -x "$(DOCS)" ] && $(DOCS) --formats txt,odt,pdf --book || \

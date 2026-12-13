@@ -138,6 +138,49 @@ func TestTrailingComment(t *testing.T) {
 	}
 }
 
+// TestRunAll проверяет параллельный режим: обход пакетов проекта,
+// запись в отдельный каталог, повторный прогон без изменений и -check.
+func TestRunAll(t *testing.T) {
+	dir := t.TempDir()
+	write := func(name, text string) {
+		path := filepath.Join(dir, name)
+		if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(path, []byte(text), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	write("go.mod", "module example.com/proj\n\ngo 1.21\n")
+	write("a/a.go", "// Package a — тестовый пакет.\npackage a\n\n// X — значение.\nconst X = 1\n")
+	write("cmd/x/main.go", "// Пакет x — команда.\npackage main\n\nfunc main() {}\n")
+
+	out := filepath.Join(dir, "build", "readme")
+	if err := runAll(dir, out, config{Index: true}, false); err != nil {
+		t.Fatalf("runAll: %v", err)
+	}
+	for _, rel := range []string{"a", "cmd/x"} {
+		data, err := os.ReadFile(filepath.Join(out, rel, "README.md"))
+		if err != nil {
+			t.Fatalf("missing README for %s: %v", rel, err)
+		}
+		if !strings.Contains(string(data), "import \"example.com/proj/") {
+			t.Fatalf("%s: import path missing:\n%s", rel, data)
+		}
+	}
+	// Повторный прогон в режиме -check: расхождений быть не должно.
+	if err := runAll(dir, out, config{Index: true}, true); err != nil {
+		t.Fatalf("check after write: %v", err)
+	}
+	// Порча файла должна ловиться гейтом.
+	if err := os.WriteFile(filepath.Join(out, "a", "README.md"), []byte("broken"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if err := runAll(dir, out, config{Index: true}, true); err == nil {
+		t.Fatal("check must fail on stale README")
+	}
+}
+
 // TestNormalizeRemote проверяет приведение git-remote к https-адресу.
 func TestNormalizeRemote(t *testing.T) {
 	cases := []struct{ in, want string }{

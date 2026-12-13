@@ -22,6 +22,11 @@
 //	godocmd -o README.md
 //	godocmd -dir ./pkg/flow -repo https://github.com/example/projB -rev main
 //
+// Параллельный режим (рядом с gomarkdoc, ничего не перезаписывая):
+//
+//	godocmd -all -outdir build/readme          # README всех пакетов проекта
+//	godocmd -all -outdir build/readme -check   # гейт: вывод не устарел
+//
 // В Makefile пакета:
 //
 //	README.md: *.go
@@ -41,13 +46,16 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"runtime"
 	"strings"
+	"sync"
+	"time"
 )
 
 func main() {
 	cfg := config{Index: true}
-	var dir, out string
-	var noSource, check bool
+	var dir, out, outdir string
+	var noSource, check, all bool
 
 	flag.StringVar(&dir, "dir", ".", "package directory")
 	flag.StringVar(&out, "o", "", "output file (default: stdout)")
@@ -56,18 +64,197 @@ func main() {
 	flag.StringVar(&cfg.Header, "header", "", "header comment (default: generated marker)")
 	flag.BoolVar(&cfg.Index, "index", true, "include table of contents")
 	flag.BoolVar(&noSource, "no-source", false, "do not link to source files")
-	flag.BoolVar(&check, "check", false, "verify that the output file is up to date")
+	flag.BoolVar(&check, "check", false, "verify that the output is up to date")
+	flag.BoolVar(&all, "all", false, "render README for every package under -dir")
+	flag.StringVar(&outdir, "outdir", "build/readme", "output directory for -all")
 	flag.Parse()
 	cfg.SourceLinks = !noSource
 
-	if check && out == "" {
-		fmt.Fprintln(os.Stderr, "godocmd: -check requires -o")
+	if check && out == "" && !all {
+		fmt.Fprintln(os.Stderr, "godocmd: -check requires -o or -all")
 		os.Exit(2)
+	}
+	if all {
+		if err := runAll(dir, outdir, cfg, check); err != nil {
+			fmt.Fprintln(os.Stderr, "godocmd:", err)
+			os.Exit(1)
+		}
+		return
 	}
 	if err := run(dir, out, cfg, check); err != nil {
 		fmt.Fprintln(os.Stderr, "godocmd:", err)
 		os.Exit(1)
 	}
+}
+
+// runAll рендерит README для всех пакетов проекта: один `go list`, затем
+// параллельная сборка по каталогам. Файлы пишутся в outdir с сохранением
+// структуры каталогов пакета; в режиме -check сравниваются с записанными.
+// Рабочая копия не меняется — это параллельный режим рядом с gomarkdoc.
+func runAll(root, outdir string, cfg config, check bool) error {
+	start := time.Now()
+	abs, err := filepath.Abs(root)
+	if err != nil {
+		return err
+	}
+	pkgs, err := listAllPackages(abs)
+	if err != nil {
+		return err
+	}
+	if len(pkgs) == 0 {
+		return fmt.Errorf("no Go packages under %s", root)
+	}
+
+	// git-параметры одинаковы для всех пакетов: определяем один раз.
+	base := cfg
+	if base.SourceLinks {
+		detectGit(abs, &base)
+	}
+
+	type result struct {
+		importPath string
+		out        string
+		status     string // written | up-to-date | stale | error
+		err        error
+	}
+	results := make([]result, len(pkgs))
+	sem := make(chan struct{}, runtime.GOMAXPROCS(0))
+	var wg sync.WaitGroup
+	for i, p := range pkgs {
+		wg.Add(1)
+		go func(i int, p allPackage) {
+			defer wg.Done()
+			sem <- struct{}{}
+			defer func() { <-sem }()
+
+			c := base
+			c.ImportPath = p.ImportPath
+			c.Name = p.Name
+			if c.Name == "main" && p.Rel != "." {
+				c.Name = filepath.Base(p.Rel)
+			}
+			rel := p.Rel
+			if rel == "" {
+				rel = "."
+			}
+			out := filepath.Join(outdir, rel, "README.md")
+			if rel == "." {
+				out = filepath.Join(outdir, "README.md")
+			}
+			res := result{importPath: p.ImportPath, out: out}
+			results[i] = res
+
+			meta := &pkgMeta{Dir: p.Dir, ImportPath: p.ImportPath, Name: p.Name,
+				GoFiles: p.GoFiles, CgoFiles: p.CgoFiles,
+				TestGoFiles: p.TestGoFiles, XTestGoFiles: p.XTestGoFiles}
+			docPkg, fset, srcs, files, err := loadPackage(meta)
+			if err != nil {
+				results[i].status, results[i].err = "error", err
+				return
+			}
+			data, err := render(docPkg, fset, srcs, files, c)
+			if err != nil {
+				results[i].status, results[i].err = "error", err
+				return
+			}
+			old, readErr := os.ReadFile(out)
+			if check {
+				switch {
+				case readErr != nil:
+					results[i].status = "stale"
+				case !bytes.Equal(old, data):
+					results[i].status = "stale"
+				default:
+					results[i].status = "up-to-date"
+				}
+				return
+			}
+			if readErr == nil && bytes.Equal(old, data) {
+				results[i].status = "up-to-date"
+				return
+			}
+			if err := os.MkdirAll(filepath.Dir(out), 0o755); err != nil {
+				results[i].status, results[i].err = "error", err
+				return
+			}
+			if err := os.WriteFile(out, data, 0o644); err != nil {
+				results[i].status, results[i].err = "error", err
+				return
+			}
+			results[i].status = "written"
+		}(i, p)
+	}
+	wg.Wait()
+
+	var counts = map[string]int{}
+	var failed []string
+	for _, r := range results {
+		counts[r.status]++
+		if r.err != nil {
+			failed = append(failed, fmt.Sprintf("%s: %v", r.importPath, r.err))
+		}
+	}
+	fmt.Fprintf(os.Stderr, "godocmd: packages=%d written=%d up-to-date=%d stale=%d errors=%d in %s\n",
+		len(results), counts["written"], counts["up-to-date"], counts["stale"], counts["error"],
+		time.Since(start).Round(time.Millisecond))
+	if check && (counts["stale"] > 0 || counts["error"] > 0) {
+		for _, r := range results {
+			if r.status == "stale" {
+				fmt.Fprintf(os.Stderr, "godocmd: out of date: %s (%s)\n", r.importPath, r.out)
+			}
+		}
+		return fmt.Errorf("%d package(s) out of date", counts["stale"])
+	}
+	if len(failed) > 0 {
+		return fmt.Errorf("errors:\n%s", strings.Join(failed, "\n"))
+	}
+	return nil
+}
+
+// allPackage — пакет проекта для режима -all.
+type allPackage struct {
+	Dir, ImportPath, Name, Rel string
+	GoFiles, CgoFiles          []string
+	TestGoFiles, XTestGoFiles  []string
+}
+
+// listAllPackages перечисляет пакеты проекта через `go list ./...` и
+// доописывает состав файлов через go/build (там же build-теги).
+func listAllPackages(root string) ([]allPackage, error) {
+	cmd := exec.Command("go", "list", "-e", "-f", "{{.Dir}}\t{{.ImportPath}}\t{{.Name}}", "./...")
+	cmd.Dir = root
+	var stderr bytes.Buffer
+	cmd.Stderr = &stderr
+	raw, err := cmd.Output()
+	if err != nil {
+		return nil, fmt.Errorf("go list: %v: %s", err, strings.TrimSpace(stderr.String()))
+	}
+	var pkgs []allPackage
+	for _, line := range strings.Split(string(raw), "\n") {
+		line = strings.TrimSpace(line)
+		if line == "" {
+			continue
+		}
+		parts := strings.Split(line, "\t")
+		if len(parts) != 3 || parts[2] == "" {
+			continue
+		}
+		dir := parts[0]
+		rel, err := filepath.Rel(root, dir)
+		if err != nil {
+			continue
+		}
+		bp, err := build.Default.ImportDir(dir, 0)
+		if err != nil {
+			continue
+		}
+		pkgs = append(pkgs, allPackage{
+			Dir: dir, ImportPath: parts[1], Name: parts[2], Rel: rel,
+			GoFiles: bp.GoFiles, CgoFiles: bp.CgoFiles,
+			TestGoFiles: bp.TestGoFiles, XTestGoFiles: bp.XTestGoFiles,
+		})
+	}
+	return pkgs, nil
 }
 
 // run — полный цикл: найти пакет, разобрать, отрендерить, записать.

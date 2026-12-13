@@ -32,6 +32,17 @@
 
 ## 2026-12-13 [Вс] (модель AI-ассистент, pi) <AI/pi>
 
+ * ДОБАВЛЕНО (параллельный режим, RSCH-0002): `godocmd -all -outdir`
+  — README всех пакетов проекта в отдельный каталог, `-check` как гейт;
+  цель `readme`/`readme-check` в `templates/Makefile`.
+ * ВНЕДРЕНО в пилот B (без замены gomarkdoc): `make readme-gen` пишет
+  `build/readme` (git-игнор), `make readme-check` проверяет свежесть;
+  README.md пакетов по-прежнему генерирует gomarkdoc.
+ * ПРОВЕРЕНО: пилот B — 225 пакетов за 1,7 с, `readme-check` up-to-date=225;
+  `make check` PASS (вкл. go test/vet tools/godocmd).
+
+## 2026-12-13 [Вс] (модель AI-ассистент, pi) <AI/pi>
+
  * ДОБАВЛЕНО `tools/godocmd/` — генератор `README.md` Go-пакета из
   doc-комментариев: только stdlib (`go/doc`, `go/doc/comment`), режим
   `-check` для гейта свежести, тесты + golden. Заменяет сторонний
