@@ -1,11 +1,16 @@
 # ai-rnd — проверки комплекта (Linux: bash, python3, make).
-.PHONY: check links docs skills doc-metrics tools-check godocmd readme-gen readme-check readme-all audit-projects list
+.PHONY: check links docs skills doc-metrics tools-check godocmd readme-gen readme-check readme-all audit-projects list hooks
 
 gates: check
 	@echo "gates: ok (ai-rnd)"
 
+hooks: ## git-хуки комплекта: commit-msg (§5.12.1) и размер (§5.11)
+	@chmod +x templates/githooks/*
+	@git config core.hooksPath templates/githooks
+	@echo "hooks: core.hooksPath=templates/githooks"
+
 check: links skills docs doc-metrics tools-check readme-check ## синтаксис скриптов + файлы + ссылки + скилы + документы + README пакетов
-	@for f in tools/*.sh templates/scripts/*.sh; do bash -n "$$f" && echo "ok: $$f"; done
+	@for f in tools/*.sh templates/scripts/*.sh templates/githooks/*; do bash -n "$$f" && echo "ok: $$f"; done
 	@for f in README.md AGENTS.md REGULATION.md COMPARISON.md \
 	          playbooks/A-legacy-to-ai.md playbooks/B-improve-existing.md playbooks/C-greenfield.md \
 	          playbooks/D-txt-to-md.md playbooks/E-changelog-migration.md \
@@ -23,6 +28,7 @@ check: links skills docs doc-metrics tools-check readme-check ## синтакс�
 	          templates/load-report.md \
 	          templates/doc/ai/quality/SAST-EXCEPTIONS.tsv \
 	          templates/TOOLS.md checklists/agent-loop.md \
+	          templates/githooks/commit-msg \
 	          doc/ai/quality/DOC-WIDTH.tsv; do \
 		[ -s "$$f" ] || { echo "missing: $$f" >&2; exit 1; }; done; echo "ok: files"
 	@! grep -rInE 'BEGIN [A-Z ]*PRIVATE KEY|sk-[A-Za-z0-9]{16,}' \

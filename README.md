@@ -31,14 +31,14 @@
 | [`playbooks/D-txt-to-md.md`](playbooks/D-txt-to-md.md) | сценарий **D**: перевод документов с TXT на Markdown (инвентарь, порог, пофайлово, гейты, откат) |
 | [`playbooks/E-changelog-migration.md`](playbooks/E-changelog-migration.md) | сценарий **E**: миграция журналов (`ChangeLog.ai` и др.) к нормативу §2.7 (инвентарь, карта, переименование, гейты) |
 | [`templates/`](templates/) | заготовки: `AGENTS.md`, `CODING-STANDARD.md`, `IDEA.md`, `SPEC.md`, приложения J/R/S/U/G/N, отчёты, решения, CR/ADR, риски/CAPA/baselines, `CLI-HELP.md`, `DOCS-INVENTORY.txt`, `SPEC-N-doc-tree.md`, `IDEA.md`, `plan.md`, `bug.md`, `adr.md`, `EXTERNAL.md` (реестр внешних модулей Go), `tracker-export.md` (экспорт в JIRA), `loop-prompt.md` (промпт цикла), `qa-report.md` (протокол прогона) |
-| [`patterns/`](patterns/) | процессные паттерны: архитектура, CR/CCB, ISO/ГОСТ, риски/CAPA, тестирование, TODO/PLAN, справка CLI, **цикл агента (loop)**, **портфель практик `PR-NN`** |
+| [`patterns/`](patterns/) | процессные паттерны: архитектура, CR/CCB, ISO/ГОСТ, риски/CAPA, тестирование, TODO/PLAN, справка CLI, **цикл агента (loop)**, **git-поток**, **портфель практик `PR-NN`** |
 | [`templates/scripts/`](templates/scripts/) | гейты и артефакты: `gates.sh` (уровни fast/full/night), `arch-check.sh` (границы), `itest.sh` (наборы + известные падения), `sast-gate.sh` (секреты+SAST с базой), `quality-metrics.sh` (история метрик), `checksums.sh` (суммы/подпись), `build-docs.sh` (TXT/ODT/PDF) |
 | [`templates/gitlab-ci.yml`](templates/gitlab-ci.yml) | CI теми же целями, что локально (§6.3) |
 | [`templates/scripts/index.sh`](templates/scripts/index.sh), [`templates/tools/idx/`](templates/tools/idx/) | поисковый/векторный индекс: SQLite FTS5 + опционально локальные эмбеддинги |
 | [`templates/agents/`](templates/agents/) | координация агентов: STATUS, locks, chat, sweep, watcher, HANDOFF |
 | [`templates/Makefile`](templates/Makefile), [`templates/gitignore.template`](templates/gitignore.template) | единые цели `check/gates/index/docs/hooks` и игнор артефактов |
-| [`templates/githooks/`](templates/githooks/) | опция: лимит размера commit/push (16 МиБ, `AI_RND_MAX_MB`) |
-| [`skills/`](skills/) | библиотека скилов Agent Skills: `spec-first`, `test-automation`, `bugfix-regression`, `architecture-change`, `release`, `android-quality`, `security-review`, `context-index`, `multi-agent`, `legacy-adoption` |
+| [`templates/githooks/`](templates/githooks/) | `commit-msg` (Conventional Commits, §5.12.1) и лимит размера commit/push (16 МиБ, `AI_RND_MAX_MB`) |
+| [`skills/`](skills/) | библиотека скилов Agent Skills: `spec-first`, `test-automation`, `bugfix-regression`, `architecture-change`, `release`, `git-flow`, `android-quality`, `security-review`, `context-index`, `multi-agent`, `legacy-adoption` |
 | [`checklists/`](checklists/) | чек-листы: сессия, дефект, возможность, архитектура, ревью SPEC, тестирование, выпуск, **цикл агента** |
 | [`tools/ai-rnd-check.sh`](tools/ai-rnd-check.sh) | аудит готовности проекта: оценка, P0/P1/P2, следующий шаг |
 | [`pilot/2026-12-12-cterm-xlog.md`](pilot/2026-12-12-cterm-xlog.md) | пилот на двух проектах: что сработало, какой долг появился, что исправлено в регламенте |

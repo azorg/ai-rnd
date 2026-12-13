@@ -4,10 +4,10 @@
 |---|---|
 | Версия | 0.0.2 DRAFT |
 | Дата | 2026-12-13 |
-| Статус | полный шаблон SPEC (ТЗ ГОСТ + ИИ), README-гейт |
-| Сделано | `agents/` как правило (дефект 0003, D-22), аудит `AG-01..AG-03`,
-разбор 0005 (14 кандидатов `PR-14..PR-27`); портфель практик `PR-NN` (`patterns/adoption.md`), триада
+| Статус | git-поток: ветки, Conventional Commits, merge --no-ff |
+| Сделано | git-поток (§5.12.1, D-25), `agents/` (дефект 0003, D-22),
+аудит `AG-01..AG-03`, разбор 0005 (14 кандидатов `PR-14..PR-27`); портфель практик `PR-NN` (`patterns/adoption.md`), триада
 инварианта (`templates/SPEC.md` §3), слой окружения
 (`templates/TOOLS.md`), детектор фантомных `spec:` (`TR-03`); REGULATION/COMPARISON/NORMS/playbooks/patterns/templates/checklists/skills/audit; doc/SPEC; TODO/PLAN; doc/ai; исследование 0001 (RFC vs Markdown); внедрение RSCH-0001: §4.10, REQ-SELF-008/009, REQ-DOC-005/006/007, шаблоны в Markdown, `make doc-metrics`, плейбук D; журналы: `AGENT-LOG.md`, `CHANGELOG.md` (D-09), уровни (D-10), playbook E; doc/ai/adr (D-12); миграция cterm/xlog/cdialog на Markdown + журналы (D-15/D-16); исследование 0002 и план 0003: `tools/godocmd` (README Go-пакетов) внедрён, пилот на всех пакетах, режимы ссылок relative/file/remote/none; D-20: README-гейт MD+TXT |
-| Открыто | AR-0001, AR-0003..0006, AR-0010..0012 |
-| Проверки | `make check`, `make readme-all` |
+| Открыто | AR-0001..0006, AR-0010..0012, AR-0023 |
+| Проверки | `make check`, `make hooks`, `make readme-all` |

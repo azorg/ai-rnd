@@ -85,3 +85,6 @@ NORM | templates/ | действует | владелец | CR
 NORM | checklists/ | действует | владелец | CR
 NORM | skills/ | действует | владелец | CR
 NORM | FAQ.md | действует | владелец | ревью
+NORM | patterns/git-workflow.md | действует | владелец | ревью
+NORM | skills/git-flow/SKILL.md | действует | владелец | make skills
+NORM | templates/githooks/commit-msg | действует | владелец | make check

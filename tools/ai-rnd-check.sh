@@ -474,6 +474,34 @@ if [ "$USE_GIT" -eq 1 ]; then
     done
 fi
 
+# 20a. Git-поток (REGULATION §5.12.1) — балл не меняется.
+# Формат коммита и наличие хука: дрейф дисциплины видно без разбора diff.
+if [ "$USE_GIT" -eq 1 ]; then
+    total=0; badc=0
+    while IFS= read -r subj; do
+        [ -n "$subj" ] || continue
+        total=$((total + 1))
+        case "$subj" in
+            Merge\ *|Revert\ \"*|fixup!*|squash!*|amend!*) continue ;;
+        esac
+        printf '%s' "$subj" | grep -Eq \
+            '^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|release|research|merge)(\([a-z0-9._/-]+\))?!?: .+' \
+            || badc=$((badc + 1))
+    done < <(git log -30 --no-merges --format=%s 2>/dev/null)
+    if [ "$total" -ge 10 ] && [ $((badc * 100 / total)) -ge 20 ]; then
+        p2 "GIT-01|$badc из $total последних коммитов вне Conventional Commits (§5.12.1): включить commit-msg"
+    fi
+    hook=0
+    hp=$(git config --get core.hooksPath 2>/dev/null || true)
+    [ -n "$hp" ] && [ -x "$hp/commit-msg" ] && hook=1
+    [ -x .githooks/commit-msg ] && hook=1
+    [ -x .git/hooks/commit-msg ] && hook=1
+    [ "$is_kit" -eq 1 ] && [ -x templates/githooks/commit-msg ] && hook=1
+    if [ "$hook" -eq 0 ]; then
+        p2 "GIT-02|нет хука commit-msg — формат коммита не проверяется (§5.12.1, make hooks)"
+    fi
+fi
+
 # 21. Формат документов (REGULATION §4.10, RSCH-0001) ----------------------
 # Документы — Markdown; TXT — только артефакт сборки/машинный реестр.
 # Здесь ищем «документы в TXT»: SPEC/приложения/рабочие документы агента.

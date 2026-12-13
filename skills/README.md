@@ -16,6 +16,7 @@
 | [`bugfix-regression`](bugfix-regression/SKILL.md) | дефект, флак, регресс | разработчик |
 | [`architecture-change`](architecture-change/SKILL.md) | смена способа/границы/контракта | архитектор |
 | [`release`](release/SKILL.md) | выпуск/тег/пакеты/документы | DevOps, владелец |
+| [`git-flow`](git-flow/SKILL.md) | ветка, коммит, push, merge | любой агент |
 | [`android-quality`](android-quality/SKILL.md) | Android/mobile/UI | Android-разработчик |
 | [`security-review`](security-review/SKILL.md) | доверенные границы, PKI, секреты, СЗИ | безопасность, архитектор |
 | [`cli-help`](cli-help/SKILL.md) | новый/изменённый CLI, выпуск | разработчик |
@@ -31,8 +32,10 @@
 4. У скила есть `name`, `description` (когда применять), порядок,
    запреты, DoD. Формат — Agent Skills (`SKILL.md`).
 5. Обязательные скилы: `test-automation` — для любой правки;
-   `go-lint` — для правки Go-кода; `bugfix-regression` — для дефекта; `android-quality` — для Android/UI;
-   `release` — для выпуска; `security-review` — при изменении границ.
+   `go-lint` — для правки Go-кода; `bugfix-regression` — для дефекта;
+   `android-quality` — для Android/UI; `release` — для выпуска;
+   `git-flow` — для любой ветки/коммита/push/merge; `security-review` —
+   при изменении границ.
 6. Проект может добавить свои скилы в `.agents/skills/`; правила
    проекта не должны существовать только в скиле.
 7. Изменение общего скила — через CR; проектная адаптация — с датой.

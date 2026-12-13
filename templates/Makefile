@@ -102,7 +102,7 @@ index: ## пересобрать поисковый/векторный инде�
 index-check: ## предупредить, если индекс устарел (не блокер)
 	@[ -x "$(IDX)" ] && $(IDX) check || true
 
-hooks: ## git-хуки: лимит размера commit/push (AI_RND_MAX_MB=16)
+hooks: ## git-хуки: формат коммита (commit-msg), лимит размера
 	@bash scripts/install-hooks.sh
 
 # README пакетов из doc-комментариев (REGULATION §2.8, CODING-STANDARD 10.6).

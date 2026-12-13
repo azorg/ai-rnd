@@ -92,6 +92,7 @@ ai-rnd ведётся по своим правилам: `doc/SPEC/SPEC.md` (ме
 | новая практика | `patterns/adoption.md`, шаблон, детектор |
 | тесты/автоматизация | `patterns/testing.md`, `templates/SPEC-G-test-basis.md`, `checklists/testing.md` |
 | размер коммита/push | `templates/githooks/`, `templates/scripts/install-hooks.sh` |
+| git-поток (ветки/коммиты) | §5.12.1, `patterns/git-workflow.md` |
 | гейты/SAST/метрики/артефакты | `REGULATION.md` §6.3–§6.5, §6.9, §10, §5.9; `templates/scripts/` |
 | линтеры/статика | `REGULATION.md` §6.13, `templates/SPEC-R-tools.md`, `templates/Makefile` (цель `lint`), `skills/go-lint/` |
 
@@ -120,8 +121,8 @@ ai-rnd ведётся по своим правилам: `doc/SPEC/SPEC.md` (ме
    без причины.
 6. Записать итог в журнал базы знаний (если он ведётся).
 7. Закоммитить атомарное изменение (auto-commit, P2 — `REGULATION`
-   §5.12): один коммит — одна причина; `push`/релиз — по указанию
-   владельца.
+   §5.12): один коммит — одна причина; ветка/коммит/слияние — §5.12.1;
+   `push`/релиз — по указанию владельца.
 
 ## 5. Запреты
 
@@ -138,6 +139,7 @@ ai-rnd ведётся по своим правилам: `doc/SPEC/SPEC.md` (ме
 
 ```bash
 make check                 # bash -n, файлы, ссылки, скилы, метрики, README
+make hooks                 # core.hooksPath: commit-msg + лимит размера
 make readme-all            # гейт README.md/README.txt во всех проектах
 ./tools/ai-rnd-check.sh .  # самооценка комплекта (эвристика)
 python3 tools/doc-metrics.py --check-width <изменённые-документы>
