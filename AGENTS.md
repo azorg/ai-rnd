@@ -136,7 +136,8 @@ ai-rnd ведётся по своим правилам: `doc/SPEC/SPEC.md` (ме
 ## 6. Проверки
 
 ```bash
-make check                 # bash -n, файлы, ссылки, скилы, метрики документов
+make check                 # bash -n, файлы, ссылки, скилы, метрики, README
+make readme-all            # гейт README.md/README.txt во всех проектах
 ./tools/ai-rnd-check.sh .  # самооценка комплекта (эвристика)
 python3 tools/doc-metrics.py --check-width <изменённые-документы>
 ```

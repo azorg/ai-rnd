@@ -78,6 +78,8 @@ audit-projects: ## аудит проектов-пилотов (PROJECTS=... пе
 readme-all: ## гейт README.md/README.txt во всех проектах (PROJECTS=...)
 	@for p in $(PROJECTS); do \
 		[ -f "$$p/Makefile" ] || continue; \
+		grep -q '^readme-check:' "$$p/Makefile" || { \
+			echo "=== $$p: нет цели readme-check (пропущен)"; continue; }; \
 		echo "=== $$p"; $(MAKE) --no-print-directory -C "$$p" readme-check || exit 1; done
 
 list: ## состав комплекта
