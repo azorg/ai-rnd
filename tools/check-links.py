@@ -10,7 +10,7 @@ bad = []
 checked = 0
 
 for dirpath, dirnames, filenames in os.walk(ROOT):
-    dirnames[:] = [d for d in dirnames if d not in {".git", "dist", "bin"}]
+    dirnames[:] = [d for d in dirnames if d not in {".git", "dist", "bin", "build", ".cache", "testdata"}]
     for name in filenames:
         if not name.endswith(".md"):
             continue
