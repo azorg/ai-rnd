@@ -7,7 +7,7 @@ cd "$(dirname "$0")/../../.."          # корень ai-rnd
 
 PY=${PY:-/tmp/tkenv/bin/python}
 BASE=${BASE:-http://127.0.0.1:8080/v1}
-MODEL=${MODEL:-/home/user/ai/qwen4/models/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf}
+MODEL=${MODEL:?укажите путь к локальной GGUF-модели}   # пример: /models/<model>.gguf
 OUT=doc/ai/research/artifacts/0001
 mkdir -p "$OUT"
 

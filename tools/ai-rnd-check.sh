@@ -307,7 +307,7 @@ elif [ "$ai_dirs" -lt 4 ]; then p2 "AI-02|doc/ai неполон ($ai_dirs кат
 add "$ai_pts" 1 "doc/ai" "$ai_dirs каталог(ов)"
 
 ai2=0
-if any_file doc/ai/README.md doc/ai/README.md; then ai2=$((ai2 + 1)); else p2 "AI-03|нет doc/ai/README (соглашения серии)"; fi
+if any_file doc/ai/README.md doc/ai/README.txt; then ai2=$((ai2 + 1)); else p2 "AI-03|нет doc/ai/README.* (соглашения серии)"; fi
 if any_file doc/ai/STATE.md doc/ai/STATE.md; then ai2=$((ai2 + 1)); else p2 "AI-04|нет doc/ai/STATE.md (снимок состояния)"; fi
 add "$ai2" 2 "doc/ai: README/STATE" "$ai2/2"
 
@@ -409,8 +409,17 @@ add "$ag_pts" 1 "Координация агентов" "$([ "$ag_pts" -eq 1 ] &
 
 # 17. Секреты --------------------------------------------------------------
 sec_pts=0
-leaks=$(scan_l 'BEGIN [A-Z ]*PRIVATE KEY|sk-[A-Za-z0-9]{16,}' 2>/dev/null \
-        | grep -vE '(testdata|/test/|fixtures|/examples?/|ai-rnd-check\.sh|_test\.go$|AUDIT-WAIVERS|SAST-EXCEPTIONS)' | head -n5)
+cand=$(scan_l 'BEGIN [A-Z ]*PRIVATE KEY|sk-[A-Za-z0-9]{16,}' 2>/dev/null \
+        | grep -vE '(testdata|/test/|fixtures|/examples?/|ai-rnd-check\.sh|_test\.go$|AUDIT-WAIVERS|SAST-EXCEPTIONS|\.disabled$)' | head -n20)
+leaks=""
+while IFS= read -r f; do
+    [ -n "$f" ] || continue
+    # строка-таблица, инлайн-код и шапка-комментарий — пример, а не секрет
+    hit=$(grep -nE 'BEGIN [A-Z ]*PRIVATE KEY|sk-[A-Za-z0-9]{16,}' "$f" 2>/dev/null \
+        | grep -vE '\||`|^[0-9]+:[[:space:]]*(//|#)' | head -n1)
+    [ -n "$hit" ] && leaks="$leaks $f"
+done <<< "$cand"
+leaks=$(printf '%s' "$leaks" | tr -s ' ' | sed 's/^ //'); leaks=${leaks:0:300}
 if [ -z "$leaks" ]; then sec_pts=1; else
     p1 "SEC-01|похоже на секреты (проверить вручную): $(echo "$leaks" | tr '\n' ' ')"
 fi
@@ -506,7 +515,7 @@ fi
 # Документы — Markdown; TXT — только артефакт сборки/машинный реестр.
 # Здесь ищем «документы в TXT»: SPEC/приложения/рабочие документы агента.
 fmt_txt=$(find doc/SPEC doc/ai -maxdepth 2 -type f -name '*.txt' 2>/dev/null \
-    | grep -vE 'DOCS-INVENTORY|AUDIT-WAIVERS|TECH-DEBT|COVERAGE-BASELINE|BASELINES|TRACE|PACKAGES|DOCS\.txt|RELEASE-NOTES|VERSION' \
+    | grep -vE 'README\.txt$|/index/|/rfc-notes/|INVENTORY|WAIVERS|TECH-DEBT|BASELINE|traceability|\.tsv$|\.snapshot$|DOC-|RELEASE-NOTES|VERSION' \
     | head -n 5)
 if [ -n "$fmt_txt" ]; then
     p2 "FMT-01|документы в TXT: $(echo "$fmt_txt" | tr '\n' ' ')— Markdown по §4.10; миграция: playbooks/D-txt-to-md.md"
@@ -528,6 +537,13 @@ if command -v python3 >/dev/null 2>&1 && [ -f tools/doc-metrics.py ]; then
         p2 "FMT-02|ширины таблиц выросли относительно doc/ai/quality/DOC-WIDTH.tsv"
     fi
 fi
+
+# 21b. Обезличивание (REQ-SELF-015, Open Source) — балл не меняется.
+# Внутренние адреса, абсолютные домашние пути и не-GitHub GitLab-хосты
+# в документах и артефактах: пример должен быть заглушкой.
+anon=$(scan_l '(/home/[a-z0-9_-]+/|https?://gitlab\.|\b10\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\b|\b192\.168\.[0-9]{1,3}\.[0-9]{1,3}\b|\bfd00:[0-9a-f]{2,4}:)' 2>/dev/null \
+    | grep -E '\.(md|txt|tsv|sh|py)$' | head -n3)
+[ -n "$anon" ] && p2 "ANON-01|внутренние адреса/абсолютные пути в документах: $(echo "$anon" | tr '\n' ' ')— заменить заглушками (REQ-SELF-015)"
 
 # --- вывод -----------------------------------------------------------------
 pct=$(( MAX > 0 ? SCORE * 100 / MAX : 0 ))

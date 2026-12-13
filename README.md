@@ -196,7 +196,17 @@ PRODUCT="Мой продукт" ./scripts/build-docs.sh --formats txt,odt,pdf --
   OpenAPI/CDC, SemVer/Conventional Commits, DORA, Diátaxis, OpenSSF/SLSA,
   Common Criteria/ГОСТ Р 56939 (подробно — `COMPARISON.md` §8.1).
 
-## 7. Статус и следующий шаг
+## 7. Участие, лицензия, безопасность
+
+* Участие и порядок правок — [`CONTRIBUTING.md`](CONTRIBUTING.md):
+  одна правка — одна причина, `make check`, обезличенные примеры.
+* Уязвимости — [`SECURITY.md`](SECURITY.md), приватно (GitHub Advisory).
+* Лицензия — MIT ([`LICENSE`](LICENSE)).
+* Документальная гигиена: в текстах нет имён, путей, доменов и хостов
+  конкретных проектов и организаций; опыт — профилями A–D и
+  обезличенными пилотами (`REQ-SELF-015`).
+
+## 8. Статус и следующий шаг
 
 Комплект — черновик для обсуждения. Перед принятием:
 
