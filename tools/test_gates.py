@@ -57,6 +57,28 @@ def test_json_clean_with_report():
 
 
 # spec: AC-SELF-2
+def test_template_gates():
+    """Заготовки гейтов: mutation SKIP без инструмента, инвентари валидны."""
+    with tempfile.TemporaryDirectory() as tmp:
+        res = subprocess.run(
+            ["bash", os.path.join(ROOT, "templates", "scripts", "mutation.sh")],
+            capture_output=True, text=True, cwd=tmp)
+        assert res.returncode == 0, res.stderr
+        assert "SKIP" in res.stderr + res.stdout, res.stderr
+        write(os.path.join(tmp, "UI-INVENTORY.tsv"),
+              "# id\tэкран\tэлемент\tдействие\tкод\tстатус\n"
+              "UI-1\tmain\tкнопка\tнажатие\tCHK-1\tесть\n")
+        res = subprocess.run(["make", "-f", os.path.join(ROOT, "templates", "Makefile"),
+                              "ui-inventory"], cwd=tmp, capture_output=True, text=True)
+        assert res.returncode == 0, res.stdout + res.stderr
+        write(os.path.join(tmp, "CONFIGS.tsv"),
+              "# ключ\tкод\tдокумент\tстатус\nx\ta.go\tREADME.md\tok\n")
+        res = subprocess.run(["make", "-f", os.path.join(ROOT, "templates", "Makefile"),
+                              "confdocs-check"], cwd=tmp, capture_output=True, text=True)
+        assert res.returncode == 0, res.stdout + res.stderr
+
+
+# spec: AC-SELF-2
 def test_precheck_fixtures():
     """Предкодовый контроль: чистая песочница — PASS, посеянные дефекты — FAIL."""
     bench = os.path.join(ROOT, "tools", "research", "0011-precode-gate")
