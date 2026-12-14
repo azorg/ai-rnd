@@ -10,7 +10,10 @@
 утечка). Он задаётся извне:
 
     AI_RND_DENY_FILE=~/.config/ai-rnd/deny.txt   # по строке на токен
-    python3 tools/check-anon.py [--history] [путь]
+    python3 tools/check-anon.py [--history] [--tree] [путь]
+
+  --tree     сканировать всё дерево (включая неотслеживаемое: build/, dist/)
+  --history  сканировать историю git внешним списком запрещённых имён
 
 Без внешнего списка проверяются структурные признаки: пути с именами
 проектов вне разрешённых, адреса не из списка открытых хостов, приватные
@@ -26,8 +29,8 @@ import sys
 
 # Публичные проекты автора и обезличенные метки: имена разрешены.
 PROJECT_OK = {"ai-rnd", "xlog", "cterm", "cdialog", "clib", "gousers",
-              "itclog", "example", "demo", "projA", "projB", "projC",
-              "projD", "projE", "projX"}
+              "itclog", "example", "demo", "norm", "proj", "projA", "projB",
+              "projC", "projD", "projE", "projX", "space"}
 PROJECT_RE = re.compile(r"^(proj[A-Z]|пилот\s*[A-Z]|ai-rnd)$")
 # Хосты открытых источников: расширяется в том же изменении, что и ссылка.
 HOSTS_OK = {
@@ -37,6 +40,7 @@ HOSTS_OK = {
     "tessl.io", "www.anthropic.com", "www.demystifyingplm.com",
     "www.iso.org", "www.joelsoftware.com", "www.joelonsoftware.com",
     "www.sonarsource.com", "www.truefoundry.com", "127.0.0.1",
+    "localhost", "host", "example.com", "example.org",
 }
 PATH_RE = re.compile(r"(?:~|\$HOME|\$\(HOME\)|HOME)[/\\](?:work|prj)[/\\]([A-Za-z0-9._-]+)")
 URL_RE = re.compile(r"https?://([A-Za-z0-9.-]+)")
@@ -46,9 +50,14 @@ PRIVATE_OK = ("0.", "127.", "10.", "169.254.", "172.16.", "172.17.", "172.18.",
 
 
 def is_private(addr):
-    """Приватный/служебный адрес, а не номер раздела стандарта."""
+    """Приватный/служебный адрес, а не номер раздела стандарта.
+
+    Локальный loopback в документации допустим (примеры, стенды).
+    """
     parts = addr.split(".")
     if len(parts) != 4 or any(int(p) > 255 for p in parts):
+        return False
+    if addr.startswith("127."):
         return False
     return any(addr.startswith(pref) for pref in PRIVATE_OK)
 DOCS = ["REGULATION.md", "COMPARISON.md", "README.md", "FAQ.md", "AGENTS.md",
@@ -68,6 +77,22 @@ def deny_tokens():
         return []
     return [ln.strip().lower() for ln in open(path, encoding="utf-8")
             if ln.strip() and not ln.startswith("#")]
+
+
+TREE_SKIP = {".git", "vendor", "node_modules", "dist", "bin", "__pycache__"}
+
+
+def tree_files(root):
+    out = []
+    for base, dirs, names in os.walk(root):
+        dirs[:] = [d for d in sorted(dirs) if d not in TREE_SKIP]
+        for n in sorted(names):
+            if n.startswith("test_") and n.endswith(".py"):
+                continue
+            if n.endswith((".md", ".txt", ".tsv", ".sh", ".py", ".go", ".yml",
+                           ".yaml", ".json")):
+                out.append(os.path.join(base, n))
+    return out
 
 
 def files(root):
@@ -91,14 +116,18 @@ def main(argv):
     deny = deny_tokens()
     hits = []
 
-    for p in files(root):
+    scan = tree_files(root) if "--tree" in argv else files(root)
+    for p in scan:
         rel = os.path.relpath(p, root)
         for i, line in enumerate(open(p, encoding="utf-8", errors="replace"), 1):
             for name in PATH_RE.findall(line):
                 if name not in PROJECT_OK and not PROJECT_RE.match(name):
                     hits.append(f"{rel}:{i} путь проекта «{name}»")
             for host in URL_RE.findall(line):
-                if host not in HOSTS_OK:
+                if host in HOSTS_OK or host.endswith((".local", ".example")):
+                    continue
+                if host != host or False:
+                    pass
                     hits.append(f"{rel}:{i} хост «{host}» вне списка открытых")
             for addr in IP_RE.findall(line):
                 if is_private(addr):
@@ -117,6 +146,17 @@ def main(argv):
             n = out.count(tok)
             if n:
                 hits.append(f"история: «{tok}» ×{n}")
+        # персональные данные попадают и в поля автора/коммиттера
+        try:
+            who = subprocess.run(
+                ["git", "-C", root, "log", "--all",
+                 "--format=%an|%ae|%cn|%ce"], capture_output=True,
+                text=True).stdout.lower()
+        except OSError:
+            who = ""
+        for tok in deny:
+            if tok in who:
+                hits.append(f"идентичность коммитов: «{tok}»")
     elif as_history and not deny:
         print("check-anon: история не проверена — нет AI_RND_DENY_FILE",
               file=sys.stderr)

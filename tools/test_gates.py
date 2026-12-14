@@ -143,6 +143,27 @@ def test_anon_sources():
         finally:
             del os.environ["AI_RND_DENY_FILE"]
 
+    # персональные данные в идентичности коммита и в содержимом
+    with tempfile.TemporaryDirectory() as tmp:
+        subprocess.run(["git", "init", "-q", tmp], check=True)
+        subprocess.run(["git", "-C", tmp, "config", "user.name", "Ivanov Ivan"],
+                       check=True)
+        subprocess.run(["git", "-C", tmp, "config", "user.email",
+                        "i.ivanov@example-corp.tld"], check=True)
+        write(os.path.join(tmp, "AGENTS.md"), "правила\n")
+        subprocess.run(["git", "-C", tmp, "add", "."], check=True)
+        subprocess.run(["git", "-C", tmp, "commit", "-qm", "init"], check=True)
+        deny = os.path.join(tmp, "..", os.path.basename(tmp) + "-deny.txt")
+        write(deny, "ivanov\n")
+        os.environ["AI_RND_DENY_FILE"] = deny
+        try:
+            res = run("check-anon.py", "--history", tmp)
+            assert res.returncode == 1, res.stdout
+            assert "идентичность" in res.stdout, res.stdout
+        finally:
+            del os.environ["AI_RND_DENY_FILE"]
+            os.remove(deny)
+
 
 # spec: AC-SELF-1
 def test_abbr_registry_complete():
