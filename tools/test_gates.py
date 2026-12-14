@@ -375,6 +375,27 @@ def test_bug_closure_gate():
         assert "BUG-03" not in res.stdout + res.stderr, res.stdout + res.stderr
 
 
+# spec: AC-DOC-4
+def test_old_school_templates():
+    """Шаблоны содержат основание, действия, возражения, приёмку."""
+    required = {
+        "templates/decision.md": ("Основание", "Пункты решения",
+                                  "Возражения", "Исполнение"),
+        "templates/adr.md": ("Основание", "Пункты решения",
+                             "Возражения", "Исполнение"),
+        "templates/review-protocol.md": ("Повестка", "Решения",
+                                         "Возражения", "Следующий обзор"),
+    }
+    def missing(text, needles):
+        return [n for n in needles if n not in text]
+    for rel, needles in required.items():
+        path = os.path.join(ROOT, rel)
+        assert os.path.isfile(path), rel
+        text = open(path, encoding="utf-8").read()
+        assert not missing(text, needles), (rel, missing(text, needles))
+    assert missing("# Файл\n", ("Основание",)) == ["Основание"]
+
+
 # spec: AC-SELF-6
 def test_protocol_fields():
     """Протокол qa/: полный PASS, без поля — QA-01."""
