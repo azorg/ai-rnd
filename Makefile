@@ -1,5 +1,5 @@
 # ai-rnd — проверки комплекта (Linux: bash, python3, make).
-.PHONY: check links docs skills doc-metrics tools-check godocmd readme-gen readme-check readme-all audit-projects list hooks pre-check terms abbr
+.PHONY: anon check links docs skills doc-metrics tools-check godocmd readme-gen readme-check readme-all audit-projects list hooks pre-check terms abbr
 
 gates: check
 	@echo "gates: ok (ai-rnd)"
@@ -13,7 +13,7 @@ hooks: ## git-хуки комплекта: commit-msg (§5.12.1) и размер
 	@git config core.hooksPath templates/githooks
 	@echo "hooks: core.hooksPath=templates/githooks"
 
-check: links skills docs terms abbr pre-check doc-metrics trace-check tools-check readme-check ## синтаксис скриптов + файлы + ссылки + скилы + документы + термины + README
+check: links skills docs terms abbr anon pre-check doc-metrics trace-check tools-check readme-check ## синтаксис скриптов + файлы + ссылки + скилы + документы + термины + README
 	@for f in tools/*.sh templates/scripts/*.sh templates/githooks/*; do bash -n "$$f" && echo "ok: $$f"; done
 	@for f in README.md AGENTS.md REGULATION.md COMPARISON.md \
 	          playbooks/A-legacy-to-ai.md playbooks/B-improve-existing.md playbooks/C-greenfield.md \
@@ -68,6 +68,9 @@ terms: ## терминология: запрещённые синонимы (§1
 
 abbr: ## сокращения: перечень ABBREVIATIONS.md полон (ABBR-01, P-18)
 	@python3 tools/check-abbr.py .
+
+anon: ## обезличивание комплекта: только открытые источники (ANON-02)
+	@python3 tools/check-anon.py .
 
 pre-check: ## предкодовый контроль: AC -> тест-план -> тест (§5.3 Э3)
 	@python3 tools/pre-check.py --check .

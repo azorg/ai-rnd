@@ -9,6 +9,7 @@ AC-SELF-2 | tools/test_gates.py:test_template_gates | -
 AC-SELF-3 | tools/test_gates.py:test_json_clean_with_report | -
 AC-SELF-3 | tools/test_gates.py:test_report_has_fields | -
 AC-SELF-4 | tools/test_gates.py:test_todo_hygiene | -
+AC-SELF-5 | tools/test_gates.py:test_anon_sources | -
 REQ-SELF-008 | tools/test_journal2md.py:test_header_names_legacy | bugs/0003
 REQ-SELF-008 | tools/test_txt2md.py:test_rfc_notes_protected | bugs/0002
 REQ-SELF-011 | tools/test_md2txt.py:test_heading_advances | bugs/0002

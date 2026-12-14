@@ -118,6 +118,32 @@ def test_report_has_fields():
         assert "UNCHANGED" in body, body
 
 
+# spec: AC-SELF-5
+def test_anon_sources():
+    """Обезличивание: путь проекта и внешний список запрещённых имён."""
+    with tempfile.TemporaryDirectory() as tmp:
+        write(os.path.join(tmp, "templates", "x.md"),
+              "Проект в `~/work/secret-proj` и адрес 192.168.1.5.\n")
+        res = run("check-anon.py", tmp)
+        assert res.returncode == 1, res.stdout
+        assert "secret-proj" in res.stdout and "192.168.1.5" in res.stdout
+        write(os.path.join(tmp, "templates", "x.md"), "Проект `~/work/projB`.\n")
+        res = run("check-anon.py", tmp)
+        assert res.returncode == 0, res.stdout
+        deny = os.path.join(tmp, "deny.txt")
+        write(deny, "secretcorp\n")
+        write(os.path.join(tmp, "templates", "y.md"), "Опыт secretcorp.\n")
+        os.environ["AI_RND_DENY_FILE"] = deny
+        try:
+            res = run("check-anon.py", tmp)
+            assert res.returncode == 1 and "secretcorp" in res.stdout, res.stdout
+            os.remove(os.path.join(tmp, "templates", "y.md"))
+            res = run("check-anon.py", tmp)
+            assert res.returncode == 0, res.stdout
+        finally:
+            del os.environ["AI_RND_DENY_FILE"]
+
+
 # spec: AC-SELF-1
 def test_abbr_registry_complete():
     """Сокращения: перечень полон, неизвестное сокращение — находка."""
