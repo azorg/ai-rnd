@@ -1,5 +1,5 @@
 # ai-rnd — проверки комплекта (Linux: bash, python3, make).
-.PHONY: brief anon check links docs skills doc-metrics tools-check godocmd readme-gen readme-check readme-all audit-projects list hooks pre-check terms abbr change-check change-archive plan-check decisions evidence-check
+.PHONY: brief anon check links docs skills doc-metrics tools-check godocmd readme-gen readme-check readme-all audit-projects list hooks pre-check terms abbr change-check change-archive plan-check decisions evidence-check features-pdf
 
 gates: check
 	@echo "gates: ok (ai-rnd)"
@@ -15,7 +15,7 @@ hooks: ## git-хуки комплекта: commit-msg (§5.12.1) и размер
 
 check: links skills docs terms abbr anon pre-check change-check plan-check decisions evidence-check doc-metrics trace-check tools-check readme-check ## синтаксис скриптов + файлы + ссылки + скилы + документы + термины + README
 	@for f in tools/*.sh templates/scripts/*.sh templates/githooks/*; do bash -n "$$f" && echo "ok: $$f"; done
-	@for f in README.md AGENTS.md REGULATION.md COMPARISON.md \
+	@for f in README.md FEATURES.md FEATURES.pdf AGENTS.md REGULATION.md COMPARISON.md \
 	          playbooks/A-legacy-to-ai.md playbooks/B-improve-existing.md playbooks/C-greenfield.md \
 	          playbooks/D-txt-to-md.md playbooks/E-changelog-migration.md \
 	          playbooks/F-audit-and-harvest.md templates/audit-report.md \
@@ -93,6 +93,9 @@ decisions: ## открытые решения класса B по влиянию
 
 evidence-check: ## пакет доказательств: отпечатки и STALE
 	@python3 tools/evidence.py check
+
+features-pdf: ## презентация: FEATURES.md -> FEATURES.pdf
+	@python3 tools/build_features.py
 
 tools-check: ## регрессионные тесты инструментов
 	@python3 tools/test_md2txt.py

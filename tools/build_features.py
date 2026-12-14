@@ -1,0 +1,151 @@
+#!/usr/bin/env python3
+"""Build FEATURES.pdf from FEATURES.md (pandoc + WeasyPrint).
+
+Usage:
+  python3 tools/build_features.py [--src FEATURES.md] [--out FEATURES.pdf]
+      [--weasyprint /path/to/weasyprint]
+
+Requires pandoc and WeasyPrint (CLI or `python3 -m weasyprint`).
+The Markdown source stays the source of truth; the PDF is derived.
+"""
+import argparse
+import html
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+
+CSS = r"""
+@page {
+  size: A4;
+  margin: 20mm 17mm 20mm 17mm;
+  @top-left { content: "ai-rnd · возможности и доказательства"; font: 8pt "Lato"; color: #6b7a90; }
+  @top-right { content: "0.0.2 DRAFT"; font: 8pt "Lato"; color: #6b7a90; }
+  @bottom-center { content: counter(page); font: 8pt "Lato"; color: #6b7a90; }
+}
+@page :first { margin: 0; @top-left { content: none; } @top-right { content: none; } @bottom-center { content: none; } }
+html { font-family: "Lato", "DejaVu Sans", sans-serif; font-size: 10.2pt; color: #1d2733; line-height: 1.45; }
+body { margin: 0; }
+.cover { height: 297mm; padding: 34mm 24mm 22mm 24mm; box-sizing: border-box;
+  background: linear-gradient(150deg, #0d2a4a 0%, #123f63 55%, #1f5f7a 100%); color: #fff; page-break-after: always; }
+.cover .kicker { font-size: 9pt; letter-spacing: .22em; text-transform: uppercase; color: #9fd3e6; }
+.cover h1 { color: #fff; font-size: 40pt; line-height: 1.02; margin: 12mm 0 4mm; font-weight: 800; letter-spacing: -.02em; }
+.cover .sub { font-size: 15pt; color: #d9eef6; margin: 0 0 8mm; }
+.cover .line { width: 44mm; height: 2.2mm; background: #f2a65a; margin: 0 0 12mm; }
+.cover .lead { font-size: 12pt; line-height: 1.5; color: #e8f4f8; max-width: 145mm; }
+.cover .meta { position: absolute; bottom: 22mm; left: 24mm; right: 24mm; display: flex; gap: 10mm;
+  border-top: 1px solid rgba(255,255,255,.35); padding-top: 5mm; font-size: 9pt; color: #cfe6ef; }
+.cover .meta b { color: #fff; font-weight: 700; }
+.toc { display: block; page-break-after: always; break-after: page; margin-top: 4mm; }
+.toc h2 { font-size: 20pt; color: #0d2a4a; border: 0; margin: 0 0 6mm; }
+.toc h2 { font-size: 20pt; color: #0d2a4a; border: 0; margin: 0 0 6mm; }
+.toc ul { list-style: none; padding-left: 0; margin: 0; }
+.toc ul ul { padding-left: 7mm; margin-top: 1mm; }
+.toc li { margin: 1.7mm 0; font-size: 10pt; }
+.toc a { color: #1d2733; text-decoration: none; }
+.toc a::after { content: " " target-counter(attr(href), page); color: #6b7a90; }
+h1, h2, h3, h4 { color: #0d2a4a; font-weight: 800; line-height: 1.15; }
+h1 { font-size: 21pt; margin: 0 0 6mm; padding-bottom: 2.5mm; border-bottom: 2px solid #f2a65a; page-break-before: always; }
+h1:first-of-type { page-break-before: auto; }
+h2 { font-size: 14pt; margin: 8mm 0 3mm; }
+h3 { font-size: 11.5pt; margin: 5mm 0 2mm; color: #123f63; }
+p { margin: 0 0 3mm; text-align: left; }
+ul, ol { margin: 0 0 3mm 5mm; padding-left: 5mm; }
+li { margin: 1.2mm 0; }
+a { color: #0b5f8a; text-decoration: none; }
+strong { color: #0d2a4a; }
+blockquote { margin: 5mm 0; padding: 4mm 5mm; background: #eef6fa; border-left: 3.5mm solid #1f5f7a; color: #17384d; }
+blockquote p { margin: 0; }
+code { font-family: "DejaVu Sans Mono", monospace; font-size: 8.8pt; background: #eef2f6; padding: 0 .6mm; }
+pre { background: #0d2a4a; color: #e9f4f8; padding: 4mm 5mm; line-height: 1.35; overflow: hidden;
+  font-family: "DejaVu Sans Mono", monospace; font-size: 8.4pt; margin: 4mm 0 5mm; }
+pre code { background: transparent; color: inherit; padding: 0; }
+table { width: 100%; border-collapse: collapse; margin: 4mm 0 6mm; font-size: 8.7pt; page-break-inside: auto; }
+thead { display: table-header-group; }
+tr { page-break-inside: avoid; }
+th { background: #e8f1f6; color: #0d2a4a; text-align: left; font-weight: 800; padding: 2mm 2.2mm; border-bottom: 1px solid #b9ceda; }
+td { padding: 1.8mm 2.2mm; border-bottom: .4pt solid #dce6ec; vertical-align: top; }
+tbody tr:nth-child(even) td { background: #f7fafc; }
+hr { border: 0; border-top: 1px solid #dce6ec; margin: 6mm 0; }
+"""
+
+
+def run(cmd, **kw):
+    p = subprocess.run(cmd, capture_output=True, text=True, **kw)
+    if p.returncode != 0:
+        sys.stderr.write(p.stdout + p.stderr)
+        raise SystemExit(f"command failed: {' '.join(cmd)}")
+    return p.stdout
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--src", default="FEATURES.md")
+    ap.add_argument("--out", default="FEATURES.pdf")
+    ap.add_argument("--weasyprint", default=os.environ.get("WEASYPRINT", "weasyprint"))
+    args = ap.parse_args()
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    src = os.path.join(root, args.src)
+    out = os.path.join(root, args.out)
+    text = open(src, encoding="utf-8").read()
+    lines = text.splitlines()
+    title = "ai-rnd"
+    if lines and lines[0].startswith("# "):
+        title = lines[0][2:].strip()
+        lines = lines[1:]
+    body_md = "\n".join(lines).lstrip("\n")
+    with tempfile.TemporaryDirectory() as tmp:
+        md = os.path.join(tmp, "body.md")
+        open(md, "w", encoding="utf-8").write(body_md)
+        tpl = os.path.join(tmp, "tpl.html")
+        open(tpl, "w", encoding="utf-8").write(
+            "<!doctype html><html><head><meta charset=\"utf-8\"></head>"
+            "<body><div class=\"toc\"><h2>Содержание</h2>$toc$</div>\n$body$</body></html>")
+        full = run(["pandoc", md, "-f", "markdown", "-t", "html5",
+                    "--toc", "--toc-depth=2", "--wrap=none", "--standalone",
+                    "--template", tpl, "--metadata", "lang=ru"])
+        import re
+        m = re.search(r"<body>(.*)</body>", full, re.S)
+        body = m.group(1) if m else full
+        doc = f"""<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<title>{html.escape(title)} — возможности и доказательства</title>
+<style>{CSS}</style></head><body>
+<section class="cover">
+  <div class="kicker">AI-RND · 0.0.2 DRAFT</div>
+  <h1>{html.escape(title)}</h1>
+  <div class="sub">Возможности, доказательства и границы</div>
+  <div class="line"></div>
+  <div class="lead">Спецификация, процесс и доказательства для совместной
+  работы человека и ИИ-агента: что делаем, чем подтверждаем, где границы.</div>
+  <div class="meta"><div><b>Версия</b><br>0.0.2 (DRAFT)</div>
+  <div><b>Дата</b><br>2026-12-14</div><div><b>Лицензия</b><br>MIT</div>
+  <div><b>Среда</b><br>Linux · bash · git</div></div>
+</section>
+{body}
+</body></html>"""
+        html_path = os.path.join(tmp, "features.html")
+        open(html_path, "w", encoding="utf-8").write(doc)
+        wp = args.weasyprint
+        if os.path.isfile(wp) or shutil.which(wp):
+            run([wp, "--quiet", html_path, out])
+        else:
+            proc = subprocess.run([sys.executable, "-m", "weasyprint",
+                                   "--quiet", html_path, out],
+                                  capture_output=True, text=True)
+            if proc.returncode != 0:
+                soffice = shutil.which("libreoffice") or shutil.which("soffice")
+                if not soffice:
+                    sys.stderr.write(proc.stdout + proc.stderr)
+                    raise SystemExit("need weasyprint or libreoffice")
+                run([soffice, "--headless", "--convert-to", "pdf",
+                     "--outdir", tmp, html_path])
+                produced = os.path.join(tmp, "features.pdf")
+                shutil.copyfile(produced, out)
+    if not os.path.isfile(out) or os.path.getsize(out) == 0:
+        raise SystemExit("PDF not created")
+    print(f"features-pdf: {args.out} ({os.path.getsize(out)} bytes)")
+
+
+if __name__ == "__main__":
+    main()

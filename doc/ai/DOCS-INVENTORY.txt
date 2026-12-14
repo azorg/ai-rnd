@@ -148,3 +148,6 @@ DERIVED | tools/change_check.py | действует | владелец | make c
 DERIVED | tools/decision_queue.py | действует | владелец | make decisions
 DERIVED | tools/plan_check.py | действует | владелец | make plan-check
 DERIVED | tools/evidence.py | действует | владелец | make evidence-check
+NORM | FEATURES.md | действует | владелец | ревью
+DERIVED | FEATURES.pdf | действует | владелец | make features-pdf
+DERIVED | tools/build_features.py | действует | владелец | make features-pdf

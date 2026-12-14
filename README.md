@@ -15,6 +15,8 @@
 | Политика git | **P2**: auto-commit атомарных правок без `push`; `push` и релиз — по указанию владельца (`REGULATION.md` §5.12, D-05) |
 | Самоприменение | ai-rnd ведётся по своим правилам: `doc/SPEC/`, `TODO/PLAN`, `doc/ai/`, история |
 
+Презентация возможностей — [`FEATURES.md`](FEATURES.md) и [`FEATURES.pdf`](FEATURES.pdf).
+
 ---
 
 ## Теги проекта
