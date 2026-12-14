@@ -153,3 +153,4 @@ DERIVED | FEATURES.pdf | действует | владелец | make features-p
 DERIVED | tools/build_features.py | действует | владелец | make features-pdf
 DERIVED | tools/check-md-lists.py | действует | владелец | make md-list-check
 WORK | doc/ai/bugs/0008.features-pdf-lists.md | ИСПРАВЛЕН | владелец | ревью
+WORK | pilot/2026-12-14-ai-rnd-0.0.2-migration.md | действует | владелец | сессия

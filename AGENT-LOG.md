@@ -1,5 +1,16 @@
 ## 2026-12-14 [Пн] (модель AI-ассистент, pi) <AI/pi>
 
+ * ВЫПОЛНЕНА миграция шести проектов на ai-rnd 0.0.2: cterm, cdialog,
+  closed-project-a, пилот D, closed-project-b, xlog. Добавлены `PROCESS-0.0.2.md`, пакеты
+  `changes/`, очередь и evidence, планы миграции, `process-check` в
+  Makefile; `AGENTS` ссылается на процессы. Код не менялся.
+ * ПРОВЕРКИ: `process-check` 6/6; `make check` cterm/cdialog/xlog — PASS;
+  closed-project-a G2a и пилот D G4 падают на существующих проверках, не связанных
+  с миграцией; closed-project-b `docs-metrics` — PASS. Коммиты и push — отчёт
+  `pilot/2026-12-14-ai-rnd-0.0.2-migration.md`.
+
+## 2026-12-14 [Пн] (модель AI-ассистент, pi) <AI/pi>
+
  * ИСПРАВЛЕН дефект 0008: в `FEATURES.pdf` §9 списки выводились абзацем
   с `*` — в Markdown не было пустой строки перед списком. Добавлены
   пустые строки, PDF пересобран (9 страниц).
