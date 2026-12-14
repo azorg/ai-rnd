@@ -19,6 +19,8 @@ import sys
 RFC_WORDS = {"MUST", "SHOULD", "MAY", "NOT", "SHALL", "REQUIRED"}
 # коды уровней/шагов/этапов и разделов: L0..L6, P0..P2, A1, B10, C3, F2, W3
 CODE_RE = re.compile(r"^(?:[LPCABFWEUS]\d{1,2}|NN|NNNN|N/?A|N/?R)$")
+# римские числа — нумерация, не сокращение
+ROMAN_RE = re.compile(r"^[IVX]{1,4}$")
 # имена файлов и каталогов-артефактов, которые сокращениями не являются
 FILE_WORDS = {"SPEC", "README", "TODO", "PLAN", "STATE", "AGENTS", "NORMS",
               "TOOLS", "RISKS", "LESSONS", "METRICS", "CONFIGS", "BASELINE",
@@ -73,7 +75,9 @@ def main(argv):
             tok = m.group(1)
             if tok in known or tok in RFC_WORDS or tok in FILE_WORDS:
                 continue
-            if CODE_RE.match(tok) or re.fullmatch(r"[A-Z]+-\d+", tok):
+            if CODE_RE.match(tok) or ROMAN_RE.match(tok):
+                continue
+            if re.fullmatch(r"[A-Z]+-\d+", tok):
                 continue
             hits.setdefault(tok, set()).add(os.path.relpath(p, root))
     for tok in sorted(hits):
