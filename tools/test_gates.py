@@ -1,0 +1,117 @@
+#!/usr/bin/env python3
+"""Гейты комплекта: терминология, предкодовый контроль, отчёт, TODO.
+
+Каждый тест помечен `# spec: AC-SELF-N`; критерии — `doc/SPEC/SPEC.md` §4.
+Запуск: `python3 tools/test_gates.py` (входит в `make tools-check`).
+"""
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PY = sys.executable
+
+
+def run(script, *args, cwd=None):
+    return subprocess.run([PY, os.path.join(ROOT, "tools", script)] + list(args),
+                          capture_output=True, text=True, cwd=cwd or ROOT)
+
+
+def write(path, text):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(text)
+
+
+# spec: AC-SELF-1
+def test_term_detector():
+    """Синоним в нормативном документе — находка; упоминание в правилах — нет."""
+    with tempfile.TemporaryDirectory() as tmp:
+        write(os.path.join(tmp, "templates", "x.md"),
+              "# Шаблон\n\nРаздел про тест-кейс без переименования.\n")
+        res = run("check-terms.py", tmp)
+        assert res.returncode == 1, res.stdout + res.stderr
+        assert "тест-кейс" in res.stdout, res.stdout
+        # определение синонима (строка «не использовать») не считается
+        write(os.path.join(tmp, "templates", "x.md"),
+              "# Шаблон\n\n«тест-кейс» — синоним, не использовать.\n")
+        res = run("check-terms.py", tmp)
+        assert res.returncode == 0, res.stdout + res.stderr
+
+
+# spec: AC-SELF-2
+def test_precheck_fixtures():
+    """Предкодовый контроль: чистая песочница — PASS, посеянные дефекты — FAIL."""
+    bench = os.path.join(ROOT, "tools", "research", "0011-precode-gate")
+    clean = run("pre-check.py", "--check", os.path.join(bench, "clean"))
+    assert clean.returncode == 0, clean.stdout
+    holes = run("pre-check.py", "--check", os.path.join(bench, "holes"))
+    assert holes.returncode == 1, holes.stdout
+    assert "PRE-01" in holes.stdout, holes.stdout
+    legacy = run("pre-check.py", "--check", os.path.join(bench, "legacy"))
+    assert legacy.returncode == 0 and "BLOCKED" in legacy.stdout, legacy.stdout
+
+
+# spec: AC-SELF-3
+def test_report_has_fields():
+    """Отчёт проверки содержит код, шкалу, «учтено», дельту и раздел BLOCKED."""
+    with tempfile.TemporaryDirectory() as tmp:
+        write(os.path.join(tmp, "TODO.md"),
+              "# TODO\n\n" + "\n".join(f"[ ] AR-{i:04d} пункт" for i in range(7)))
+        report = os.path.join(tmp, "report.md")
+        res = subprocess.run(
+            ["bash", os.path.join(ROOT, "tools", "ai-rnd-check.sh"),
+             "--quiet", "--report", report, tmp],
+            capture_output=True, text=True)
+        assert os.path.isfile(report), res.stderr
+        body = open(report, encoding="utf-8").read()
+        for needle in ("| P | Код |", "Учтено", "Дельта", "Не проверено",
+                       "AGENTS-02"):
+            assert needle in body, f"нет «{needle}» в отчёте"
+        # дельта: повторный прогон с базой помечает находку UNCHANGED
+        write(os.path.join(tmp, "prev.json"),
+              '{"p0":[],"p1":["AGENTS-02: нет AGENTS.md"],"p2":[]}')
+        res = subprocess.run(
+            ["bash", os.path.join(ROOT, "tools", "ai-rnd-check.sh"), "--quiet",
+             "--report", report, "--baseline",
+             os.path.join(tmp, "prev.json"), tmp], capture_output=True, text=True)
+        body = open(report, encoding="utf-8").read()
+        assert "UNCHANGED" in body, body
+
+
+# spec: AC-SELF-4
+def test_todo_hygiene():
+    """Гигиена списка: ≤ 6 пунктов — нет находки, 7 — находка TODO-01."""
+    with tempfile.TemporaryDirectory() as tmp:
+        write(os.path.join(tmp, "TODO.md"),
+              "# TODO\n\n" + "\n".join(f"[ ] AR-{i:04d} пункт" for i in range(7)))
+        res = subprocess.run(
+            ["bash", os.path.join(ROOT, "tools", "ai-rnd-check.sh"), "--quiet", tmp],
+            capture_output=True, text=True)
+        assert "TODO-01" in res.stdout + res.stderr, res.stdout + res.stderr
+        write(os.path.join(tmp, "TODO.md"), "# TODO\n\n[ ] AR-0001 один\n")
+        res = subprocess.run(
+            ["bash", os.path.join(ROOT, "tools", "ai-rnd-check.sh"), "--quiet", tmp],
+            capture_output=True, text=True)
+        assert "TODO-01" not in res.stdout + res.stderr
+
+
+def main():
+    tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
+    failed = 0
+    for fn in tests:
+        try:
+            fn()
+            print(f"ok   {fn.__name__}: {fn.__doc__.splitlines()[0]}")
+        except AssertionError as exc:
+            failed += 1
+            print(f"FAIL {fn.__name__}: {exc}")
+    print(f"gates: {len(tests) - failed}/{len(tests)}")
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

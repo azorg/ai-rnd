@@ -13,7 +13,6 @@
 
 ## Ждёт решения владельца
 
-[ ] AR-0030  `AC-*` в `doc/SPEC/SPEC.md` (16 `REQ`, 0 `AC`). Три
-    варианта и последствия — `doc/ai/research/0013-ac-in-spec.md`.
-    Решение: A (ввести AC для машинно проверяемых REQ), B (AC везде),
-    C (AC не вводить, эквивалент — DoD + детектор).
+[x] AR-0030  Решено `D-35`: вариант A — `AC` только с машинной
+    проверкой (`AC-SELF-1..4`, `tests/test-plan/self.md`,
+    `tools/test_gates.py`); `pre-check` в `make check`.
