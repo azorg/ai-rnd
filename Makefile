@@ -1,5 +1,5 @@
 # ai-rnd — проверки комплекта (Linux: bash, python3, make).
-.PHONY: anon check links docs skills doc-metrics tools-check godocmd readme-gen readme-check readme-all audit-projects list hooks pre-check terms abbr
+.PHONY: brief anon check links docs skills doc-metrics tools-check godocmd readme-gen readme-check readme-all audit-projects list hooks pre-check terms abbr
 
 gates: check
 	@echo "gates: ok (ai-rnd)"
@@ -68,6 +68,9 @@ terms: ## терминология: запрещённые синонимы (§1
 
 abbr: ## сокращения: перечень ABBREVIATIONS.md полон (ABBR-01, P-18)
 	@python3 tools/check-abbr.py .
+
+brief: ## справка для первой реплики: TODO, долг, планы, аудиты, ADR (§5.1)
+	@bash templates/scripts/brief.sh .
 
 anon: ## обезличивание комплекта: только открытые источники (ANON-02)
 	@python3 tools/check-anon.py .

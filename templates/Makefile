@@ -18,10 +18,14 @@ LDFLAGS   := -X $(MODULE)/version.Version=$(VERSION) \
 # Комплект ai-rnd: генераторы README пакетов (REGULATION §2.8).
 AI_RND    ?= $(HOME)/work/ai-rnd
 
-.PHONY: help check gates gates-fast gates-full gates-night test build fmt-check fmt simplify vet lint test-race index index-check docs hooks clean readme readme-check check-external arch-check itest sast-gate sast-update contracts contracts-check metrics checksums
+PHONY_OK=1
+.PHONY: help brief check gates gates-fast gates-full gates-night test build fmt-check fmt simplify vet lint test-race index index-check docs hooks clean readme readme-check check-external arch-check itest sast-gate sast-update contracts contracts-check metrics checksums
 
 help: ## эта справка
 	@grep -E '^[a-z0-9_-]+:.*##' $(MAKEFILE_LIST) | sed 's/:.*##/\t/' | column -t -s "$$(printf '\t')"
+
+brief: ## справка: TODO, долг, планы, аудиты, ADR (§5.1)
+	@bash scripts/brief.sh .
 
 check: fmt-check vet lint test index-check readme-check ## L0+L1, без записи
 	@echo "check: ok ($(PROJECT) $(VERSION))"

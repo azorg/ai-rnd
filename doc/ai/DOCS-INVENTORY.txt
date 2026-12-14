@@ -131,3 +131,4 @@ NORM | .gitlab-ci.yml | действует | владелец | CI
 DERIVED | tools/check-anon.py | действует | владелец | make anon
 NORM | templates/ANON-DENY.example | действует | владелец | ревью
 WORK | pilot/2026-12-14-transfer-four.md | ВЫПОЛНЕНО | владелец | ревью
+DERIVED | templates/scripts/brief.sh | действует | владелец | make brief

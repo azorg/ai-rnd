@@ -165,6 +165,29 @@ def test_anon_sources():
             os.remove(deny)
 
 
+# spec: AC-SELF-4
+def test_brief():
+    """Справка: открытые пункты, долг, планы, ADR считаются по статусам."""
+    with tempfile.TemporaryDirectory() as tmp:
+        write(os.path.join(tmp, "TODO.md"),
+              "# TODO\n\n| [ ] XL-0100 | одна |\n| [ ] XL-0101 | две |\n")
+        write(os.path.join(tmp, "doc/ai/debt/TECH-DEBT.md"),
+              "# Долг\n\nTD-001. P2. Открытая. Статус: ОТКРЫТО.\n\n"
+              "TD-002. P3. Закрытая. Статус: ЗАКРЫТО 2026.12.01.\n\n")
+        write(os.path.join(tmp, "doc/ai/plans/0001.plan-x.md"),
+              "# План\n\n| Статус | В РАБОТЕ |\n")
+        write(os.path.join(tmp, "doc/ai/adr/0001.dec.md"),
+              "# ADR\n\n| Статус | ПРЕДЛОЖЕНО |\n")
+        res = subprocess.run(
+            ["bash", os.path.join(ROOT, "templates/scripts/brief.sh"), tmp],
+            capture_output=True, text=True)
+        out = res.stdout
+        assert "TODO: 2" in out, out
+        assert "долг: 1" in out, out
+        assert "Планы: 1" in out, out
+        assert "ADR: 1" in out, out
+
+
 # spec: AC-SELF-1
 def test_abbr_registry_complete():
     """Сокращения: перечень полон, неизвестное сокращение — находка."""
