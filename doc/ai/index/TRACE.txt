@@ -4,6 +4,7 @@ ai-rnd - матрица трассировки (сгенерировано tools
 -----------|-----|--------------
 AC-DOC-1 | tools/test_gates.py:test_bug_closure_gate | -
 AC-DOC-2 | tools/test_gates.py:test_derived_requirement_gate | -
+AC-DOC-3 | tools/test_gates.py:test_protocol_method_link | -
 AC-DOC-4 | tools/test_gates.py:test_old_school_templates | -
 AC-SELF-1 | tools/test_gates.py:test_abbr_registry_complete | -
 AC-SELF-1 | tools/test_gates.py:test_term_detector | -

@@ -22,6 +22,11 @@ def heading(text, name):
     return re.search(r"^##\s+\d+\.\s*" + re.escape(name), text, re.M) is not None
 
 
+def number(path):
+    m = re.search(r"/(\d{4})\.protocol-", path.replace(os.sep, "/"))
+    return int(m.group(1)) if m else 0
+
+
 def check(path):
     text = open(path, encoding="utf-8").read()
     bad = []
@@ -48,6 +53,12 @@ def main():
     bad = []
     for p in sorted(paths):
         bad.extend(check(p))
+    for p in sorted(paths):
+        if number(p) >= 2:
+            text = open(p, encoding="utf-8").read()
+            val = field(text, "Методика")
+            if not val or val.startswith("<"):
+                bad.append(f"QA-02 {p}: no linked methodology (field Методика)")
     for b in bad:
         print(b)
     print(f"qa-check: protocols={len(paths)}, findings={len(bad)}")

@@ -375,6 +375,31 @@ def test_bug_closure_gate():
         assert "BUG-03" not in res.stdout + res.stderr, res.stdout + res.stderr
 
 
+# spec: AC-DOC-3
+def test_protocol_method_link():
+    """Новый протокол: без поля «Методика» со ссылкой — QA-02."""
+    with tempfile.TemporaryDirectory() as tmp:
+        qa = os.path.join(tmp, "doc/ai/qa")
+        base = ("# Протокол\n| Поле | Значение |\n|---|---|\n"
+                "| Дата | 2026-12-14 |\n| Время | сессия |\n"
+                "| Место | host |\n| Объект | сборка |\n"
+                "| Средства | tool |\n| Основание | план |\n"
+                "## 1. Воспроизводимость\nok\n## 2. Условия\nok\n"
+                "## 3. Методика\n1. шаг\n"
+                "## 4. Ожидаемый и полученный результат\nok\n"
+                "## 5. Недостатки\nнет\n## 6. Метрики\n1\n"
+                "## 7. Выводы и рекомендации\nPASS\n## 9. Evidence\nlog\n")
+        write(os.path.join(qa, "0002.protocol-x.md"), base)
+        res = run("protocol_check.py", "--check", "--root", tmp)
+        assert res.returncode == 1 and "QA-02" in res.stdout, res.stdout
+        write(os.path.join(qa, "0002.protocol-x.md"),
+              base.replace("| Основание | план |\n",
+                           "| Основание | план |\n"
+                           "| Методика | skill/spec-first шаг 1 |\n"))
+        res = run("protocol_check.py", "--check", "--root", tmp)
+        assert res.returncode == 0, res.stdout
+
+
 # spec: AC-DOC-4
 def test_old_school_templates():
     """Шаблоны содержат основание, действия, возражения, приёмку."""
@@ -385,6 +410,11 @@ def test_old_school_templates():
                              "Возражения", "Исполнение"),
         "templates/review-protocol.md": ("Повестка", "Решения",
                                          "Возражения", "Следующий обзор"),
+        "templates/plan.md": ("Заменяет/снимает", "ответственная роль"),
+        "templates/test-plan.md": ("Методика", "Нештатные случаи"),
+        "templates/protocol.md": ("| Методика |", "Шаг", "повторить"),
+        "templates/acceptance.md": ("Основание", "Объём", "Сдал", "Принял"),
+        "templates/qa-report.md": ("Исходная задача", "Недостатки"),
     }
     def missing(text, needles):
         return [n for n in needles if n not in text]
