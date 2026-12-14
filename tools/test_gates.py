@@ -412,7 +412,7 @@ def test_old_school_templates():
                                          "Возражения", "Следующий обзор"),
         "templates/plan.md": ("Заменяет/снимает", "ответственная роль"),
         "templates/test-plan.md": ("Методика", "Нештатные случаи"),
-        "templates/protocol.md": ("| Методика |", "Шаг", "повторить"),
+        "templates/protocol.md": ("| Методика |", "Шаг", "повторить", "Сдал", "Принял"),
         "templates/acceptance.md": ("Основание", "Объём", "Сдал", "Принял"),
         "templates/qa-report.md": ("Исходная задача", "Недостатки"),
     }

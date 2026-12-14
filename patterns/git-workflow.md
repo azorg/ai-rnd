@@ -54,7 +54,9 @@
 
 1. Ствол: `git switch <trunk> && git pull --ff-only`.
 2. Ветка: `git switch -c feat/0012-json-export`.
-3. Работа: атомарные коммиты по Conventional Commits.
+3. Работа: атомарные коммиты по Conventional Commits; «почему» в
+   записи `AGENT-LOG`/коммите — основание (дефект, план, CR, `D-*`,
+   аудит), формулировки понятны владельцу и смежным ролям.
 4. Перед push: `git fetch && git rebase @{u}`; гейты заново.
 5. Push: `git push -u origin HEAD`.
 6. Слияние: `git switch <trunk> && git pull --ff-only` и
