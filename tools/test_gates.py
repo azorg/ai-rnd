@@ -313,6 +313,59 @@ def test_md_list_preflight():
         res = run("check-md-lists.py", "--check", good)
         assert res.returncode == 0, res.stdout
 
+
+# spec: AC-SELF-6
+def test_changelog_order():
+    """CHANGELOG: старые записи ниже новых; обратный порядок — CL-01."""
+    with tempfile.TemporaryDirectory() as tmp:
+        bad = os.path.join(tmp, "CHANGELOG.md")
+        write(bad, "# Changelog\n\n## 2026.01.01\n\n- old\n\n## 2026.02.01\n\n- new\n")
+        res = run("check_changelog_order.py", "--check", bad)
+        assert res.returncode == 1 and "CL-01" in res.stdout, res.stdout
+        good = os.path.join(tmp, "CHANGELOG.md")
+        write(good, "# Changelog\n\n## 2026.02.01\n\n- new\n\n## 2026.01.01\n\n- old\n")
+        res = run("check_changelog_order.py", "--check", good)
+        assert res.returncode == 0, res.stdout
+
+
+# spec: AC-SELF-6
+def test_protocol_fields():
+    """Протокол qa/: полный PASS, без поля — QA-01."""
+    with tempfile.TemporaryDirectory() as tmp:
+        qa = os.path.join(tmp, "doc/ai/qa")
+        full = """# Протокол
+| Поле | Значение |
+|---|---|
+| Дата | 2026-12-14 |
+| Время | сессия |
+| Место | host |
+| Объект | сборка |
+| Средства | tool |
+| Основание | план |
+## 1. Воспроизводимость
+ok
+## 2. Условия
+ok
+## 3. Методика
+ok
+## 4. Ожидаемый и полученный результат
+ok
+## 5. Недостатки
+нет
+## 6. Метрики
+1
+## 7. Выводы и рекомендации
+PASS
+## 9. Evidence
+log
+"""
+        write(os.path.join(qa, "0001.protocol-x.md"), full)
+        res = run("protocol_check.py", "--check", "--root", tmp)
+        assert res.returncode == 0, res.stdout
+        write(os.path.join(qa, "0001.protocol-x.md"), full.replace("| Место | host |\n", ""))
+        res = run("protocol_check.py", "--check", "--root", tmp)
+        assert res.returncode == 1 and "QA-01" in res.stdout, res.stdout
+
 def main():
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     failed = 0
@@ -329,4 +382,6 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
+
+
 

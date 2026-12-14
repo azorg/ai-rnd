@@ -1,5 +1,5 @@
 # ai-rnd — проверки комплекта (Linux: bash, python3, make).
-.PHONY: brief anon check links docs skills doc-metrics tools-check godocmd readme-gen readme-check readme-all audit-projects list hooks pre-check terms abbr change-check change-archive plan-check decisions evidence-check features-pdf md-list-check
+.PHONY: brief anon check links docs skills doc-metrics tools-check godocmd readme-gen readme-check readme-all audit-projects list hooks pre-check terms abbr change-check change-archive plan-check decisions evidence-check features-pdf md-list-check changelog-check qa-check
 
 gates: check
 	@echo "gates: ok (ai-rnd)"
@@ -13,7 +13,7 @@ hooks: ## git-хуки комплекта: commit-msg (§5.12.1) и размер
 	@git config core.hooksPath templates/githooks
 	@echo "hooks: core.hooksPath=templates/githooks"
 
-check: links skills docs terms abbr anon pre-check md-list-check change-check plan-check decisions evidence-check doc-metrics trace-check tools-check readme-check ## синтаксис скриптов + файлы + ссылки + скилы + документы + термины + README
+check: links skills docs terms abbr anon pre-check md-list-check changelog-check qa-check change-check plan-check decisions evidence-check doc-metrics trace-check tools-check readme-check ## синтаксис скриптов + файлы + ссылки + скилы + документы + термины + README
 	@for f in tools/*.sh templates/scripts/*.sh templates/githooks/*; do bash -n "$$f" && echo "ok: $$f"; done
 	@for f in README.md FEATURES.md FEATURES.pdf AGENTS.md REGULATION.md COMPARISON.md \
 	          playbooks/A-legacy-to-ai.md playbooks/B-improve-existing.md playbooks/C-greenfield.md \
@@ -96,6 +96,12 @@ evidence-check: ## пакет доказательств: отпечатки и 
 
 md-list-check: ## список после абзаца без пустой строки (MD-01)
 	@python3 tools/check-md-lists.py --check FEATURES.md
+
+changelog-check: ## CHANGELOG.md: новые записи сверху (CL-01)
+	@python3 tools/check_changelog_order.py --check CHANGELOG.md
+
+qa-check: ## протоколы qa/: обязательные поля (QA-01)
+	@python3 tools/protocol_check.py --check
 
 features-pdf: md-list-check ## презентация: FEATURES.md -> FEATURES.pdf
 	@python3 tools/build_features.py

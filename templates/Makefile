@@ -54,6 +54,16 @@ evidence-check: ## доказательства и STALE
 		python3 "$(AI_RND)/tools/evidence.py" check --root .; \
 	else echo "evidence-check: SKIP"; fi
 
+changelog-check: ## CHANGELOG.md: новые записи сверху (CL-01)
+	@if [ -f CHANGELOG.md ] && [ -f "$(AI_RND)/tools/check_changelog_order.py" ]; then \
+		python3 "$(AI_RND)/tools/check_changelog_order.py" --check CHANGELOG.md; \
+	else echo "changelog-check: SKIP"; fi
+
+qa-check: ## протоколы qa/: обязательные поля (QA-01)
+	@if [ -d doc/ai/qa ] && [ -f "$(AI_RND)/tools/protocol_check.py" ]; then \
+		python3 "$(AI_RND)/tools/protocol_check.py" --check --root .; \
+	else echo "qa-check: SKIP"; fi
+
 gates: check ## полный локальный гейт (быстрый; см. gates-full/night)
 	@echo "gates: ok"
 
