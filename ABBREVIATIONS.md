@@ -184,6 +184,8 @@
 - `СЗИ` — средство защиты информации
 - `ФСТЭК` — регулятор сертификации СЗИ
 - `ACL` — access control list — список управления доступом
+- `ADDED` — added — добавленные требования (маркер дельты)
+- `CHG` — change package — пакет изменения SPEC
 - `AI` — artificial intelligence — искусственный интеллект
 - `ARM` — Advanced RISC Machine — архитектура процессора
 - `AWS` — Amazon Web Services — облачная платформа
@@ -201,7 +203,9 @@
 - `JIRA` — Jira — трекер задач
 - `MAJOR` — старшая часть версии (несовместимые изменения)
 - `MINOR` — младшая часть версии (совместимые изменения)
+- `MODIFIED` — modified — изменённые требования (маркер дельты)
 - `ODT` — Open Document Text — формат документа
+- `REMOVED` — removed — удалённые требования (маркер дельты)
 - `PKG` — package — пакет
 - `PO` — product owner — владелец продукта
 - `PWF` — Planning with Files — планирование файлами

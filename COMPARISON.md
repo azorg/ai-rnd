@@ -474,10 +474,12 @@ ai-rnd сильнее в трассировке, храповиках, реес�
 * пакет доказательств с fingerprint и триггером retired (Aegis,
   agentic-sdlc).
 
-Формальные evals агента остаются пробелом (§6.1): SWE-bench и
-mini-swe-agent показывают, как это устроено, но требуют отдельного
-стенда. Кандидаты заведены как `AR-0033..AR-0036`; полный разбор, таблицы и
-лицензии —
+Внедрено как `PR-49..PR-52` (§4.8, §5.3, §7.12, §6.1): гейты
+`make change-check`, `plan-check`, `decisions`, `evidence-check`;
+пакеты и записи — в `doc/ai/changes/`, `quality/DECISION-QUEUE.tsv`,
+`quality/EVIDENCE.tsv`. Формальные evals агента остаются пробелом
+(§6.1): SWE-bench и mini-swe-agent показывают, как это устроено, но
+требуют отдельного стенда. Полный разбор, таблицы и лицензии —
 [`doc/ai/research/0014.github-analogs.md`](doc/ai/research/0014.github-analogs.md).
 
 ---

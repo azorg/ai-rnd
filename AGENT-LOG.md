@@ -1,5 +1,19 @@
 ## 2026-12-14 [Пн] (модель AI-ассистент, pi) <AI/pi>
 
+ * ВЫПОЛНЕН план 0005: `PR-49` пакет изменения SPEC и `make change-check`;
+  `PR-50` DoR/очередь решений (`plan-check`, `decisions`); `PR-51`
+  волны/findings (`plan-check`); `PR-52` evidence/fingerprint/STALE
+  (`evidence-check`) и триггер удаления в долге.
+ * ДОБАВЛЕНО: `doc/ai/changes/`, `quality/DECISION-QUEUE.tsv`,
+  `quality/EVIDENCE.tsv`, шаблоны delta/tasks/findings/queue, четыре
+  инструмента, 4 негативных теста, цели в корневом и шаблонном Makefile.
+ * ПРОВЕРКИ: `make check` — PASS; `tools/test_gates.py` — 9/9;
+  `make plan-check` — 0 находок; `change-check`/`decisions`/`evidence-check`
+  — 0; `trace` обновлён.
+ * ЗАКРЫТО: `AR-0033..0036`; открыт только `AR-0037` (FEATURES).
+
+## 2026-12-14 [Пн] (модель AI-ассистент, pi) <AI/pi>
+
  * НАПИСАН план 0005: внедрение находок 0014 без развилок — пакет
   изменения SPEC (`PR-49`), DoR и очередь решений (`PR-50`), волны и
   findings (`PR-51`), evidence/fingerprint/retirement (`PR-52`).

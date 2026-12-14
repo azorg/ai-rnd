@@ -17,7 +17,7 @@ NORM | templates/loop-prompt.md | действует | владелец | рев
 NORM | checklists/agent-loop.md | действует | владелец | ревью
 WORK | doc/ai/research/0002.godoc-to-md.md | ВЫПОЛНЕНО | владелец | сессия
 WORK | doc/ai/plans/0004.plan-idea-from-texts.md | В РАБОТЕ | владелец | сессия
-WORK | doc/ai/plans/0005.plan-analog-adoption.md | К ИСПОЛНЕНИЮ | владелец | сессия
+WORK | doc/ai/plans/0005.plan-analog-adoption.md | ВЫПОЛНЕНО | владелец | сессия
 NORM | templates/SPEC-source-inventory.md | действует | владелец | ревью
 WORK | doc/ai/plans/0003.plan-godocmd.md | ВЫПОЛНЕНО | владелец | сессия
 DERIVED | tools/godocmd/ | действует | владелец | make tools-check
@@ -136,3 +136,15 @@ DERIVED | tools/check-anon.py | действует | владелец | make ano
 NORM | templates/ANON-DENY.example | действует | владелец | ревью
 WORK | pilot/2026-12-14-transfer-four.md | ВЫПОЛНЕНО | владелец | ревью
 DERIVED | templates/scripts/brief.sh | действует | владелец | make brief
+NORM | templates/spec-delta.md | действует | владелец | change-check
+NORM | templates/change-tasks.md | действует | владелец | change-check
+NORM | templates/findings.md | действует | владелец | plan-check
+NORM | templates/DECISION-QUEUE.tsv | действует | владелец | decisions
+WORK | doc/ai/changes/README.md | действует | владелец | change-check
+WORK | doc/ai/quality/DECISION-QUEUE.tsv | действует | владелец | decisions
+WORK | doc/ai/quality/EVIDENCE.tsv | действует | владелец | evidence-check
+WORK | doc/ai/plans/0005.findings.md | действует | владелец | plan-check
+DERIVED | tools/change_check.py | действует | владелец | make change-check
+DERIVED | tools/decision_queue.py | действует | владелец | make decisions
+DERIVED | tools/plan_check.py | действует | владелец | make plan-check
+DERIVED | tools/evidence.py | действует | владелец | make evidence-check

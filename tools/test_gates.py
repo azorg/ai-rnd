@@ -233,3 +233,85 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
+
+
+# spec: AC-SELF-2
+def test_change_package_gate():
+    """Пакет изменения: валидный проходит, без дельты — CHG-01."""
+    with tempfile.TemporaryDirectory() as tmp:
+        base = os.path.join(tmp, "doc/ai/changes/0001-test")
+        write(os.path.join(base, "proposal.md"),
+              "| Поле | Значение |\n|---|---|\n| CHG | CHG-0001 |\n"
+              "| Статус | DRAFT |\n| Владелец | роль |\n"
+              "| Дата | 2026-12-14 |\n| Решение | нет |\n")
+        write(os.path.join(base, "spec-delta.md"),
+              "## ADDED\n\n### REQ-A-1\nТекст.\n\n- AC: AC-A-1\n"
+              "- Сценарий: TC-A-1\n")
+        write(os.path.join(base, "tasks.md"),
+              "| Шаг | Что | Владелец | Проверка | Статус |\n"
+              "|---|---|---|---|---|\n| 1 | x | роль | TC-A-1 | НЕ НАЧАТО |\n"
+              "## Приёмка\n| AC | TC |\n|---|---|\n| AC-A-1 | TC-A-1 |\n")
+        res = run("change_check.py", "--check", "--root", tmp)
+        assert res.returncode == 0, res.stdout
+        os.remove(os.path.join(base, "spec-delta.md"))
+        res = run("change_check.py", "--check", "--root", tmp)
+        assert res.returncode == 1 and "CHG-01" in res.stdout, res.stdout
+
+
+# spec: AC-SELF-2
+def test_plan_dor_waves():
+    """План 0005+: DoR, волны и findings; открытый B — PLAN-02."""
+    with tempfile.TemporaryDirectory() as tmp:
+        plans = os.path.join(tmp, "doc/ai/plans")
+        write(os.path.join(plans, "0005.plan-x.md"),
+              "| Поле | Значение |\n|---|---|\n| Дата | 2026-12-14 |\n"
+              "| Статус | К ИСПОЛНЕНИЮ |\n\n## 2a. Готовность (DoR)\n\n"
+              "| Поле | Значение |\n|---|---|\n| Владелец | роль |\n"
+              "| Решения B | нет |\n| AC/тест-план | AC-A-1 |\n"
+              "| Откат | revert |\n| Доказательства | make check |\n\n"
+              "## 2b. Волны\n\n| Волна | Вход | Шаги | Выход | Проверка | Свежая сессия |\n"
+              "|---|---|---|---|---|---|\n| 1 | план | шаг | итог | make check | да |\n")
+        write(os.path.join(plans, "0005.findings.md"),
+              "# Находки\n\n## Факты\n\n- факт\n\n## Ссылки\n\n- план\n")
+        res = run("plan_check.py", "--check", "--root", tmp)
+        assert res.returncode == 0, res.stdout
+        write(os.path.join(tmp, "doc/ai/quality/DECISION-QUEUE.tsv"),
+              "# id\tclass\tquestion\timpact\towner\tstatus\tdue\tdecision\n"
+              "Q-001\tB\tвопрос\tP1\tроль\tOPEN\t2026-12-31\t\n")
+        text = open(os.path.join(plans, "0005.plan-x.md"), encoding="utf-8").read()
+        write(os.path.join(plans, "0005.plan-x.md"),
+              text.replace("| Решения B | нет |", "| Решения B | Q-001 |"))
+        res = run("plan_check.py", "--check", "--root", tmp)
+        assert res.returncode == 1 and "PLAN-02" in res.stdout, res.stdout
+
+
+# spec: AC-SELF-2
+def test_decision_queue_gate():
+    """Очередь решений: класс/статус проверяются, brief сортирует B."""
+    with tempfile.TemporaryDirectory() as tmp:
+        path = os.path.join(tmp, "doc/ai/quality/DECISION-QUEUE.tsv")
+        write(path, "# id\tclass\tquestion\timpact\towner\tstatus\tdue\tdecision\n"
+                    "Q-001\tX\tвопрос\tP1\tроль\tOPEN\t2026-12-31\t\n")
+        res = run("decision_queue.py", "--check", "--root", tmp)
+        assert res.returncode == 1 and "QUEUE-02" in res.stdout, res.stdout
+        write(path, "# id\tclass\tquestion\timpact\towner\tstatus\tdue\tdecision\n"
+                    "Q-001\tB\tвопрос\tP1\tроль\tOPEN\t2026-12-31\t\n")
+        res = run("decision_queue.py", "--brief", "--root", tmp)
+        assert res.returncode == 0 and "Q-001" in res.stdout, res.stdout
+
+
+# spec: AC-SELF-2
+def test_evidence_stale():
+    """Evidence: запись проходит, правка файла делает STALE."""
+    with tempfile.TemporaryDirectory() as tmp:
+        write(os.path.join(tmp, "f.txt"), "one\n")
+        reg = os.path.join(tmp, "EVIDENCE.tsv")
+        res = run("evidence.py", "record", "--root", tmp, "--file", reg,
+                  "--plan", "0005", "--ac", "AC-A-1", "--risk", "none",
+                  "--files", "f.txt", "--", PY, "-c", "print('ok')")
+        assert res.returncode == 0, res.stdout + res.stderr
+        res = run("evidence.py", "check", "--root", tmp, "--file", reg)
+        assert res.returncode == 0, res.stdout
+        write(os.path.join(tmp, "f.txt"), "two\n")
+        res = run("evidence.py", "check", "--root", tmp, "--file", reg)
+        assert res.returncode == 1 and "STALE" in res.stdout, res.stdout
