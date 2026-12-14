@@ -14,7 +14,7 @@ doc/ai/quality/AUDIT-WAIVERS.txt         Дата: ГГГГ-ММ-ДД
     КОД | причина | владелец | до ГГГГ-ММ-ДД
 
     Коды: AGENTS-01..04, IDEA-01..02, SPEC-01..02, APP-01..03,
-    SUB-01, CON-01, TR-01..02, MAT-01, AI-01..04, BUG-01..02,
+    SUB-01, CON-01, TR-01..02, MAT-01, AI-01..04, BUG-01..03,
     DD-01..02, GATE-01..02, RAT-01, DOC-01, J-01, AG-01, SEC-01,
     VER-01.
 

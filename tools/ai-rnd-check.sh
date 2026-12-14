@@ -338,6 +338,22 @@ else
 fi
 add "$bug_pts" 2 "Дефекты" "$bugs отчёт(ов)"
 
+# 10a. Закрытый дефект нового образца без ссылки/даты закрытия (BUG-03).
+bug_closure=""
+for f in $(find doc/ai/bugs -maxdepth 1 -type f -name '*.md' 2>/dev/null); do
+    base=$(basename "$f")
+    case "$base" in README*) continue ;; esac
+    num=${base%%[!0-9]*}
+    [ -n "$num" ] || continue
+    [ "$num" -ge 11 ] 2>/dev/null || continue
+    grep -qE '^\|[[:space:]]*Статус[[:space:]]*\|[^|]*(ИСПРАВЛЕН|ЗАКРЫТ)' "$f" || continue
+    val=$(grep -m1 -E '^\|[[:space:]]*Закрытие[[:space:]]*\|' "$f" | cut -d'|' -f3 | xargs)
+    if [ -z "$val" ] || [ "${val#<}" != "$val" ]; then
+        bug_closure="$bug_closure $base"
+    fi
+done
+[ -n "$bug_closure" ] && p2 "BUG-03|закрытый дефект без ссылки/даты закрытия:$bug_closure (§5.2)"
+
 # 11. Долг/решения ---------------------------------------------------------
 dd_pts=0
 if [ -d doc/ai/debt ] || [ -d doc/ai/dept ] || any_file doc/ai/TECH-DEBT.txt doc/ai/debt/TECH-DEBT.txt; then dd_pts=$((dd_pts + 1)); else p1 "DD-01|нет реестра техдолга"; fi

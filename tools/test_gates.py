@@ -328,6 +328,26 @@ def test_changelog_order():
         assert res.returncode == 0, res.stdout
 
 
+# spec: AC-DOC-1
+def test_bug_closure_gate():
+    """Закрытый дефект нового образца: без поля «Закрытие» — BUG-03."""
+    with tempfile.TemporaryDirectory() as tmp:
+        write(os.path.join(tmp, "doc/ai/bugs/0011.x.md"),
+              "# Дефект\n\n| Поле | Значение |\n|---|---|\n"
+              "| Статус | ИСПРАВЛЕН |\n")
+        res = subprocess.run(
+            ["bash", os.path.join(ROOT, "tools/ai-rnd-check.sh"), "--quiet", tmp],
+            capture_output=True, text=True)
+        assert "BUG-03" in res.stdout + res.stderr, res.stdout + res.stderr
+        write(os.path.join(tmp, "doc/ai/bugs/0011.x.md"),
+              "# Дефект\n\n| Поле | Значение |\n|---|---|\n"
+              "| Статус | ИСПРАВЛЕН |\n| Закрытие | коммит abc; 2026-12-14 |\n")
+        res = subprocess.run(
+            ["bash", os.path.join(ROOT, "tools/ai-rnd-check.sh"), "--quiet", tmp],
+            capture_output=True, text=True)
+        assert "BUG-03" not in res.stdout + res.stderr, res.stdout + res.stderr
+
+
 # spec: AC-SELF-6
 def test_protocol_fields():
     """Протокол qa/: полный PASS, без поля — QA-01."""
