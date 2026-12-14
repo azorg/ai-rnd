@@ -545,6 +545,17 @@ rfc_md=$(find . -not -path './.git/*' -not -path './doc/history/*' \
 if [ -n "$rfc_md" ]; then
     p2 "FMT-03|RFC-стиль переведён в Markdown: $(echo "$rfc_md" | tr '\n' ' ')— вернуть TXT (§4.10)"
 fi
+# FMT-04: машинные реестры обязаны оставаться TXT (REGULATION §4.10,
+# дефект 0007): файлы, читаемые кодом (инвентари, чеки, храповики,
+# статусы), не мигрируют в Markdown. Признаки — по txt2md.
+if command -v python3 >/dev/null 2>&1 && [ -f tools/machine-registry-scan.py ]; then
+    mr_md=$(find . -not -path './.git/*' -not -path './doc/history/*' \
+        -name '*.md' -print0 2>/dev/null \
+        | xargs -0 python3 tools/machine-registry-scan.py 2>/dev/null)
+    if [ -n "$mr_md" ]; then
+        p2 "FMT-04|машинный реестр в Markdown: $(echo "$mr_md" | tr '\n' ' ')— вернуть TXT (§4.10, дефект 0007)"
+    fi
+fi
 # 21a. Служебные маркеры в документах (REGULATION §2, PR-16).
 # Маркеры `File:`/`EOF` допустимы в исходниках, но не в тексте документов.
 markers=$(scan_l '^EOF$' 2>/dev/null | grep -E '\.(md|txt)$' | head -n3)

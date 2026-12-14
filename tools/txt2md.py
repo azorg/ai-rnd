@@ -377,6 +377,72 @@ def looks_like_rfc(text):
                 or RFC_NOT.search(text))
 
 
+# Машинные реестры не конвертируются: файлы, которые ЧИТАЕТ КОД проекта
+# (парсеры, гейты, тесты, CI) — инвентари элементов управления, чеки
+# приёмки, храповики/baseline, статусы, машинные индексы (REGULATION
+# §4.10, дефект 0007). Признаки содержания (безымянные, общие):
+#   - табулированные записи: «ключ<TAB>значение» доминиров над строками;
+#   - трубчатые записи с ID и статусным словарём: «C-01 | ... | ok | ...»
+#     без markdown-разделителя (|---|), с одинаковым числом полей.
+#Markdown-таблица всегда имеет разделительную строку и заголовок —
+#она под признаки не подпадает (проверка на ложные срабатывания).
+#Строки внутри code-ограждений (```) игнорируются: документ может
+#цитировать реестр как пример — это не реестр (проверка на ложные
+#срабатывания, дефект 0007).
+MR_ID_PIPE = re.compile(r"^\s*[A-Za-z][A-Za-z0-9]*-\d+\s*\|")
+MR_SEP = re.compile(r"^\s*\|?\s*:?-{3,}")
+# Табуляция = разделитель полей «ключ<TAB>значение» (ключ без пробелов),
+# а не отступ списка: табулированный отступ «\t* текст» признаком не
+# считается (ложное срабатывание на журналах с табовым отступом).
+MR_TAB = re.compile(r"^\s*[^\s\t]+\t\S")
+MR_STATUS = {"ok", "drift", "removed", "pending", "open", "closed",
+             "active", "idle", "working", "done", "waived"}
+
+
+def looks_like_machine_registry(text):
+    """Похож ли текст на машинный реестр, читаемый кодом.
+
+    Табулированные записи «ключ<TAB>значение» (≥5 строк и ≥50 %
+    непустых строк без учёта комментариев/заголовков и code-ограждений;
+    табуляция-отступ признаком не считается) ИЛИ трубчатые записи с
+    ID, статусным словарём и без markdown-разделителя (≥5 строк,
+    одинаковое число полей). Обычные документы и Markdown-таблицы под
+    признаки не попадают.
+    """
+    lines, fence = [], False
+    for l in text.splitlines():
+        stripped = l.lstrip()
+        if stripped.startswith(("```", "~~~")):
+            fence = not fence
+            continue
+        if not fence and l.strip():
+            lines.append(l)
+    if not lines:
+        return False
+    body = [l for l in lines
+            if not l.lstrip().startswith(("#", "//", "/*", "*"))]
+    if not body:
+        return False
+    # признак 1: табулированные записи «ключ<TAB>значение»
+    tabs = sum(1 for l in body if MR_TAB.match(l))
+    if tabs >= 5 and tabs * 2 >= len(body):
+        return True
+    # признак 2: трубчатые записи с ID и статусом
+    pipes = [l for l in body if MR_ID_PIPE.match(l)]
+    if len(pipes) < 5:
+        return False
+    counts = {len([f for f in l.split("|")]) for l in pipes}
+    if len(counts) != 1:
+        return False
+    if any(MR_SEP.match(l) for l in body if "|" in l):
+        return False  # markdown-разделитель: это таблица документа
+    for l in pipes:
+        fields = {f.strip().lower() for f in l.split("|")}
+        if fields & MR_STATUS:
+            return True
+    return False
+
+
 def migration_protected(path, text=None):
     """Причина, по которой файл нельзя конвертировать (или пустая строка).
 
@@ -384,6 +450,11 @@ def migration_protected(path, text=None):
     безусловно: это формат для реализаторов протокола, вёрстка и
     нумерация значимы, независимо от роли документа (норматив или
     артефакт). --force их не открывает (REGULATION §4.10, дефект 0002).
+
+    Машинные реестры (файлы, читаемые кодом: парсеры/гейты/тесты/CI)
+    защищены безусловно также: конвертация ломает парсеры и гейты
+    проекта-потребителя (REGULATION §4.10, дефект 0007). --force не
+    действует.
     """
     norm = path.replace(os.sep, "/")
     if RFC_NOTES_DIR.search(norm):
@@ -392,6 +463,9 @@ def migration_protected(path, text=None):
         return "файл RFC-стиля (rfc-*) остаётся TXT"
     if text is not None and looks_like_rfc(text):
         return "документ оформлен как дополнение/заметка к RFC — TXT"
+    if text is not None and looks_like_machine_registry(text):
+        return ("машинный реестр (читается кодом: парсеры/гейты/тесты) "
+                "остаётся TXT")
     return ""
 
 
@@ -416,11 +490,12 @@ def main():
             rc = 1
             continue
         src_text = open(path, encoding="utf-8", errors="replace").read()
-        # RFC-подобные документы защищены безусловно: --force не действует.
+        # RFC-подобные документы и машинные реестры защищены безусловно:
+        # --force не действует.
         reason = migration_protected(path, src_text)
         if reason:
             print(f"skip: {path} — {reason} (REGULATION §4.10, "
-                  f"безусловно; дефект 0002)", file=sys.stderr)
+                  f"безусловно; дефекты 0002/0007)", file=sys.stderr)
             rc = 1
             continue
         src = open(path, encoding="utf-8").read()

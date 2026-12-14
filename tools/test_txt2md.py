@@ -40,6 +40,77 @@ class TestProtection(unittest.TestCase):
         self.assertFalse(txt2md.migration_protected("doc/SPEC/SPEC.txt"))
         self.assertFalse(txt2md.migration_protected("doc/ai/plans/0001.plan.txt"))
 
+    # spec: REQ-SELF-008
+    # origin: bugs/0007
+    def test_machine_registry_tab_protected(self):
+        # храповик/baseline: табулированные записи «ключ<TAB>значение»
+        baseline = ("# baseline - храповик (только сокращается)\n"
+                    "literal\tAdd package and file:line (src-pkg)\n"
+                    "literal\tAdd source file:line (src)\n"
+                    "literal\tNetwork secret\n"
+                    "literal\tProfile name\n"
+                    "literal\tRetry later\n"
+                    "key\tapp_name\n")
+        self.assertTrue(txt2md.looks_like_machine_registry(baseline))
+        self.assertTrue(txt2md.migration_protected("doc/i18n-baseline.txt",
+                                                   baseline))
+
+    def test_machine_registry_pipe_protected(self):
+        # инвентарь/чеки: «ID | ... | статус | ...» без markdown-
+        # разделителя, статусный словарь
+        controls = (
+            "0. ПРАВИЛА\n\n"
+            "    0.1. ID неизменяемы.\n"
+            "    C-01 | screen    | §9.1  | app/MainActivity.kt:44 | ok    | экран\n"
+            "    C-02 | list      | §9.13 | app/MainActivity.kt:55 | ok    | строки\n"
+            "    C-03 | button    | §9.1  | app/MainActivity.kt:87 | drift | кнопка\n"
+            "    C-04 | dialog    | §9.13 | app/MainActivity.kt:300 | removed | диалог\n"
+            "    C-05 | toggle    | §9.1  | app/MainActivity.kt:238 | pending | переключатель\n")
+        self.assertTrue(txt2md.looks_like_machine_registry(controls))
+        self.assertTrue(txt2md.migration_protected("doc/CONTROLS.txt",
+                                                   controls))
+
+    def test_markdown_table_not_protected(self):
+        # markdown-таблица имеет разделитель и заголовок - не реестр
+        md = ("# Отчёт\n\n| Имя | Версия | Статус |\n"
+              "| --- | --- | --- |\n"
+              "| bash | 4.4 | ok |\n"
+              "| curl | 8.0 | ok |\n"
+              "| git | 2.39 | drift |\n"
+              "| make | 4.3 | ok |\n"
+              "| sed | 4.9 | ok |\n")
+        self.assertFalse(txt2md.looks_like_machine_registry(md))
+
+    def test_tab_indented_journal_not_protected(self):
+        # журнал с табовым отступом списков (AGENT-LOG): табуляция —
+        # отступ, а не разделитель полей (ложное срабатывание 0007)
+        journal = "# Журнал\n\n"
+        journal += "2026.12.06 - pi (AI)\n"
+        for i in range(6):
+            journal += ("\t* файл.go: функция - описание изменения "
+                        f"строки {i}\n\t\tпродолжение описания.\n")
+        self.assertFalse(txt2md.looks_like_machine_registry(journal))
+
+    def test_document_quoting_registry_not_protected(self):
+        # документ, цитирующий реестр внутри code-ограждения, - не реестр
+        doc = ("# Отчёт\n\n    Формат строки реестра:\n\n"
+               "```\n"
+               "    C-01 | screen | §9.1 | app/X.kt:44 | ok | экран\n"
+               "    C-02 | list | §9.13 | app/X.kt:55 | ok | строки\n"
+               "    C-03 | button | §9.1 | app/X.kt:87 | ok | кнопка\n"
+               "    C-04 | dialog | §9.13 | app/X.kt:300 | ok | диалог\n"
+               "    C-05 | toggle | §9.1 | app/X.kt:238 | ok | ключ\n"
+               "```\n\n    Текст после ограждения.\n")
+        self.assertFalse(txt2md.looks_like_machine_registry(doc))
+
+    def test_prose_not_protected(self):
+        prose = ("1.  Раздел\n\n    Текст абзаца без табов и ID-записей.\n\n"
+                 "2.  Раздел\n\n    Ещё текст, Pipe | символы не считаются.\n"
+                 "    C-01 | здесь одна запись - ниже порога в 5.\n")
+        self.assertFalse(txt2md.looks_like_machine_registry(prose))
+        self.assertFalse(txt2md.migration_protected("doc/ai/plans/x.txt",
+                                                    prose))
+
 
 class TestConvert(unittest.TestCase):
     def test_heading_levels(self):
