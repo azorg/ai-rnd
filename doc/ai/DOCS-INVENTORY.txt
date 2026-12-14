@@ -140,12 +140,15 @@ DERIVED | templates/scripts/brief.sh | действует | владелец | m
 NORM | templates/spec-delta.md | действует | владелец | change-check
 NORM | templates/change-tasks.md | действует | владелец | change-check
 NORM | templates/findings.md | действует | владелец | plan-check
+NORM | templates/decision.md | действует | владелец | ревью
+NORM | templates/review-protocol.md | действует | владелец | ревью
 NORM | templates/DECISION-QUEUE.tsv | действует | владелец | decisions
 WORK | doc/ai/changes/README.md | действует | владелец | change-check
+WORK | doc/ai/changes/archive/2026-12-14-0001-old-school/ | действует | владелец | change-check
 WORK | doc/ai/quality/DECISION-QUEUE.tsv | действует | владелец | decisions
 WORK | doc/ai/quality/EVIDENCE.tsv | действует | владелец | evidence-check
 WORK | doc/ai/plans/0005.findings.md | действует | владелец | plan-check
-WORK | doc/ai/plans/0006.plan-old-school-adaptation.md | НА СОГЛАСОВАНИИ | владелец | plan-check
+WORK | doc/ai/plans/0006.plan-old-school-adaptation.md | ВЫПОЛНЕНО | владелец | plan-check
 WORK | doc/ai/plans/0006.findings.md | действует | владелец | plan-check
 DERIVED | tools/change_check.py | действует | владелец | make change-check
 DERIVED | tools/decision_queue.py | действует | владелец | make decisions
