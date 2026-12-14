@@ -4,6 +4,10 @@ ai-rnd - матрица трассировки (сгенерировано tools
 -----------|-----|--------------
 AC-SELF-1 | tools/test_gates.py:test_abbr_registry_complete | -
 AC-SELF-1 | tools/test_gates.py:test_term_detector | -
+AC-SELF-2 | tools/test_gates.py:test_change_package_gate | -
+AC-SELF-2 | tools/test_gates.py:test_decision_queue_gate | -
+AC-SELF-2 | tools/test_gates.py:test_evidence_stale | -
+AC-SELF-2 | tools/test_gates.py:test_plan_dor_waves | -
 AC-SELF-2 | tools/test_gates.py:test_precheck_fixtures | -
 AC-SELF-2 | tools/test_gates.py:test_template_gates | -
 AC-SELF-3 | tools/test_gates.py:test_json_clean_with_report | -

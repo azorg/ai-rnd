@@ -27,8 +27,32 @@ help: ## эта справка
 brief: ## справка: TODO, долг, планы, аудиты, ADR (§5.1)
 	@bash scripts/brief.sh .
 
-check: fmt-check vet lint test index-check readme-check ## L0+L1, без записи
+check: fmt-check vet lint test index-check readme-check plan-check change-check evidence-check ## L0+L1, без записи
 	@echo "check: ok ($(PROJECT) $(VERSION))"
+
+plan-check: ## DoR, волны и findings планов (если есть каталог)
+	@if [ -d doc/ai/plans ] && [ -f "$(AI_RND)/tools/plan_check.py" ]; then \
+		python3 "$(AI_RND)/tools/plan_check.py" --check --root .; \
+	else echo "plan-check: SKIP"; fi
+
+change-archive: ## архив пакета: make change-archive ID=CHG-0001
+	@test -n "$(ID)" || { echo "change-archive: set ID=CHG-NNNN" >&2; exit 2; }
+	@python3 "$(AI_RND)/tools/change_check.py" --archive "$(ID)" --root .
+
+change-check: ## пакеты изменения SPEC (если есть каталог)
+	@if [ -d doc/ai/changes ] && [ -f "$(AI_RND)/tools/change_check.py" ]; then \
+		python3 "$(AI_RND)/tools/change_check.py" --check --root .; \
+	else echo "change-check: SKIP"; fi
+
+decisions: ## очередь решений класса B
+	@if [ -f doc/ai/quality/DECISION-QUEUE.tsv ] && [ -f "$(AI_RND)/tools/decision_queue.py" ]; then \
+		python3 "$(AI_RND)/tools/decision_queue.py" --brief --root .; \
+	else echo "decisions: SKIP"; fi
+
+evidence-check: ## доказательства и STALE
+	@if [ -f doc/ai/quality/EVIDENCE.tsv ] && [ -f "$(AI_RND)/tools/evidence.py" ]; then \
+		python3 "$(AI_RND)/tools/evidence.py" check --root .; \
+	else echo "evidence-check: SKIP"; fi
 
 gates: check ## полный локальный гейт (быстрый; см. gates-full/night)
 	@echo "gates: ok"

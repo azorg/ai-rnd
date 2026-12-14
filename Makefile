@@ -1,5 +1,5 @@
 # ai-rnd — проверки комплекта (Linux: bash, python3, make).
-.PHONY: brief anon check links docs skills doc-metrics tools-check godocmd readme-gen readme-check readme-all audit-projects list hooks pre-check terms abbr
+.PHONY: brief anon check links docs skills doc-metrics tools-check godocmd readme-gen readme-check readme-all audit-projects list hooks pre-check terms abbr change-check change-archive plan-check decisions evidence-check
 
 gates: check
 	@echo "gates: ok (ai-rnd)"
@@ -13,7 +13,7 @@ hooks: ## git-хуки комплекта: commit-msg (§5.12.1) и размер
 	@git config core.hooksPath templates/githooks
 	@echo "hooks: core.hooksPath=templates/githooks"
 
-check: links skills docs terms abbr anon pre-check doc-metrics trace-check tools-check readme-check ## синтаксис скриптов + файлы + ссылки + скилы + документы + термины + README
+check: links skills docs terms abbr anon pre-check change-check plan-check decisions evidence-check doc-metrics trace-check tools-check readme-check ## синтаксис скриптов + файлы + ссылки + скилы + документы + термины + README
 	@for f in tools/*.sh templates/scripts/*.sh templates/githooks/*; do bash -n "$$f" && echo "ok: $$f"; done
 	@for f in README.md AGENTS.md REGULATION.md COMPARISON.md \
 	          playbooks/A-legacy-to-ai.md playbooks/B-improve-existing.md playbooks/C-greenfield.md \
@@ -77,6 +77,22 @@ anon: ## обезличивание комплекта: только откры�
 
 pre-check: ## предкодовый контроль: AC -> тест-план -> тест (§5.3 Э3)
 	@python3 tools/pre-check.py --check .
+
+change-check: ## пакет изменения SPEC: proposal + delta + tasks
+	@python3 tools/change_check.py --check
+
+change-archive: ## архив пакета: make change-archive ID=CHG-0001
+	@test -n "$(ID)" || { echo "change-archive: set ID=CHG-NNNN" >&2; exit 2; }
+	@python3 tools/change_check.py --archive $(ID)
+
+plan-check: ## DoR, волны и findings новых планов (0005+)
+	@python3 tools/plan_check.py --check
+
+decisions: ## открытые решения класса B по влиянию
+	@python3 tools/decision_queue.py --brief
+
+evidence-check: ## пакет доказательств: отпечатки и STALE
+	@python3 tools/evidence.py check
 
 tools-check: ## регрессионные тесты инструментов
 	@python3 tools/test_md2txt.py
