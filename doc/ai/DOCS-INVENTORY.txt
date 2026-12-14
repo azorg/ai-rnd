@@ -123,6 +123,7 @@ DERIVED | templates/scripts/mutation.sh | действует | владелец 
 DERIVED | doc/ai/quality/MUTATION-BASELINE.tsv | действует | владелец | mutation.sh
 WORK | doc/ai/research/0013-ac-in-spec.md | ИДЁТ | владелец | сессия
 WORK | doc/ai/research/0014.github-analogs.md | ВЫПОЛНЕНО | владелец | сессия
+WORK | doc/ai/research/0015.old-docs-borrowings.md | ВЫПОЛНЕНО | владелец | сессия
 DERIVED | tools/research/0014-analog-search/ | действует | владелец | по требованию
 WORK | doc/ai/research/artifacts/0014/ | действует | владелец | по требованию
 DERIVED | tools/test_gates.py | действует | владелец | make tools-check
@@ -144,6 +145,8 @@ WORK | doc/ai/changes/README.md | действует | владелец | change
 WORK | doc/ai/quality/DECISION-QUEUE.tsv | действует | владелец | decisions
 WORK | doc/ai/quality/EVIDENCE.tsv | действует | владелец | evidence-check
 WORK | doc/ai/plans/0005.findings.md | действует | владелец | plan-check
+WORK | doc/ai/plans/0006.plan-old-school-adaptation.md | НА СОГЛАСОВАНИИ | владелец | plan-check
+WORK | doc/ai/plans/0006.findings.md | действует | владелец | plan-check
 DERIVED | tools/change_check.py | действует | владелец | make change-check
 DERIVED | tools/decision_queue.py | действует | владелец | make decisions
 DERIVED | tools/plan_check.py | действует | владелец | make plan-check
