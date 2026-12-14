@@ -2,6 +2,7 @@ ai-rnd - матрица трассировки (сгенерировано tools
 
 Требование | Тест | Происхождение
 -----------|-----|--------------
+AC-SELF-1 | tools/test_gates.py:test_abbr_registry_complete | -
 AC-SELF-1 | tools/test_gates.py:test_term_detector | -
 AC-SELF-2 | tools/test_gates.py:test_precheck_fixtures | -
 AC-SELF-3 | tools/test_gates.py:test_report_has_fields | -

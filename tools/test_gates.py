@@ -82,6 +82,18 @@ def test_report_has_fields():
         assert "UNCHANGED" in body, body
 
 
+# spec: AC-SELF-1
+def test_abbr_registry_complete():
+    """Сокращения: перечень полон, неизвестное сокращение — находка."""
+    assert run("check-abbr.py", ROOT).returncode == 0
+    with tempfile.TemporaryDirectory() as tmp:
+        shutil.copy(os.path.join(ROOT, "ABBREVIATIONS.md"), tmp)
+        write(os.path.join(tmp, "templates", "x.md"),
+              "Требование с сокращением XYZQ без расшифровки.\n")
+        res = run("check-abbr.py", tmp)
+        assert res.returncode == 1 and "XYZQ" in res.stdout, res.stdout
+
+
 # spec: AC-SELF-4
 def test_todo_hygiene():
     """Гигиена списка: ≤ 6 пунктов — нет находки, 7 — находка TODO-01."""

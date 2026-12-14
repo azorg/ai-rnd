@@ -1,0 +1,206 @@
+# Сокращения комплекта
+
+Один перечень на весь комплект: одна строка — одно сокращение.
+
+Правило (`P-18`): в документе сокращение раскрывается при первом
+употреблении; новое — добавляется сюда в том же изменении.
+Проверка — `make abbr` (`ABBR-01`): сокращение в нормативном документе
+вне этого перечня — находка.
+
+- `ABI` — Application Binary Interface — двоичный интерфейс приложения
+- `AC` — acceptance criterion — критерий приёмки
+- `ADR` — Architecture Decision Record — документ архитектурного решения
+- `AGENT-LOG` — журнал ИИ-агента (ведётся безусловно)
+- `AGENTS` — тонкий индекс правил для агента
+- `ANSI` — American National Standards Institute — институт стандартов США
+- `API` — Application Programming Interface — программный интерфейс
+- `API / DTO` — Application Programming Interface / Data Transfer Object — контракты
+- `AR` — action request (бэклог комплекта) — задача-остаток в `TODO`
+- `ARP4754A` — Aerospace Recommended Practice — практика разработки авионики
+- `ASIL` — Automotive Safety Integrity Level — уровень полноты безопасности
+- `AST` — Abstract Syntax Tree — синтаксическое дерево (снимки, индексы)
+- `ASVS` — Application Security Verification Standard — стандарт проверки безопасности (OWASP)
+- `AUTOSAR` — AUTomotive Open System ARchitecture — архитектура ПО автомобиля
+- `BDD` — Behaviour-Driven Development — разработка через поведение
+- `BPMN` — Business Process Model and Notation — нотация бизнес-процессов
+- `C4` — модель архитектуры: контекст, контейнеры, компоненты, код
+- `CA` — certificate authority — удостоверяющий центр
+- `CAPA` — Corrective and Preventive Action — корректирующие/предупреждающие действия
+- `CAS` — compare-and-swap — атомарная операция сравнения с обменом
+- `CCB` — Change Control Board — коллегиальный орган решений по изменениям
+- `CEM` — Common Evaluation Methodology — методика оценки (Common Criteria)
+- `CGO` — cgo — механизм вызова C из Go
+- `CHANGELOG` — журнал выпусков/для потребителя
+- `CI / CD` — continuous integration / delivery — конвейер сборки и поставки
+- `CISPR` — специальный комитет по радиопомехам (МЭК)
+- `CLI / TUI / GUI / UI / UX` — командный/текстовый/графический интерфейс, пользовательский
+интерфейс, опыт
+- `CM` — configuration management — управление конфигурацией
+- `CMMI` — Capability Maturity Model Integration — модель зрелости процессов
+- `CMP` — compare — операция сравнения
+- `CPU` — central processing unit — процессор
+- `CR` — Change Request — запрос на изменение
+- `CT` — continuous testing — непрерывное тестирование
+- `CVSS` — Common Vulnerability Scoring System — оценка уязвимостей
+- `DAG` — directed acyclic graph — направленный ациклический граф
+- `DAL` — Design Assurance Level — уровень гарантии проектирования
+- `DEB` — формат пакетов Debian
+- `DLP` — data loss prevention — защита от утечек данных
+- `DOCS-INVENTORY` — инвентарь документов (тип/путь/статус/владелец)
+- `DoD` — Definition of Done — проверяемый чек-лист готовности
+- `DORA` — DevOps Research and Assessment — исследование практик доставки
+- `DRC` — design rule check — проверка проектных норм (PCB)
+- `DTO` — Data Transfer Object — объект передачи данных
+- `EARS` — Easy Approach to Requirements Syntax — шаблоны формулировок требований
+- `EOF` — end of file — признак конца файла
+- `EOL` — end of line — признак конца строки
+- `ERC` — electrical rule check — проверка электрических цепей (PCB)
+- `FAQ` — Frequently Asked Questions — частые вопросы
+- `FIPS` — Federal Information Processing Standards — стандарты США
+- `FMEA` — Failure Mode and Effects Analysis — анализ видов и последствий отказов
+- `FTS5` — full-text search 5 — полнотекстовый поиск SQLite
+- `GUI` — graphical user interface — графический интерфейс
+- `HANDOFF` — передача смены между агентами/людьми
+- `HDL` — hardware description language — язык описания аппаратуры
+- `HIL` — hardware-in-the-loop — проверка с реальным оборудованием
+- `HTML` — HyperText Markup Language — язык разметки
+- `HTTP` — HyperText Transfer Protocol — протокол передачи
+- `ICD` — interface control document — документ управления интерфейсами
+- `ID` — identifier — идентификатор
+- `IDE` — integrated development environment — среда разработки
+- `IDEA` — информативный документ замысла
+- `IDEF0` — нотация функционального моделирования
+- `IDOR` — insecure direct object reference — доступ к чужому объекту
+- `IEC` — International Electrotechnical Commission — электротехническая комиссия
+- `IEEE` — Institute of Electrical and Electronics Engineers — институт инженеров
+- `INV` — invariant — инвариант
+- `ISO` — International Organization for Standardization — организация стандартизации
+- `ISO / IEC / IEEE` — международные организации стандартизации
+- `ISTQB` — International Software Testing Qualifications Board
+- `JSON` — JavaScript Object Notation — формат обмена данными
+- `JVM` — Java Virtual Machine — виртуальная машина Java
+- `KPI` — key performance indicator — ключевой показатель эффективности
+- `L0–L6` — уровни проверок (fmt/lint → приёмка/аудит), §6.2
+- `LLM` — large language model — большая языковая модель
+- `MAST` — Multi-Agent System failure Taxonomy — таксономия отказов MAS (RSCH-0003)
+- `MCP` — Model Context Protocol — протокол контекста моделей
+- `MD` — Markdown — язык разметки
+- `MD / TXT / TSV / JSON / YAML / ODT / PDF` — форматы файлов
+- `MDA` — Model-Driven Architecture — архитектура, управляемая моделями
+- `MDD` — Model-Driven Development — разработка, управляемая моделями
+- `MFA` — multi-factor authentication — многофакторная аутентификация
+- `MISRA` — Motor Industry Software Reliability Association — стандарт C
+- `MIT` — лицензия MIT
+- `MR` — merge request — запрос на слияние
+- `MTTR` — mean time to repair — среднее время восстановления
+- `N/A, N/R` — не применимо / не выполнено (с причиной)
+- `NFR` — non-functional requirement — нефункциональное требование
+- `NIST` — National Institute of Standards and Technology — институт стандартов США
+- `OMG` — Object Management Group — консорциум стандартов
+- `OWASP` — Open Worldwide Application Security Project — проект по безопасности
+- `P0 / P1 / P2` — приоритет находки: блокер / важное / прочее
+- `PASS / FAIL / SKIP / BLOCKED` — результат проверки / прогона
+- `PCB` — printed circuit board — печатная плата
+- `PDF` — Portable Document Format — формат документа
+- `PII` — personally identifiable information — персональные данные
+- `PKI` — public key infrastructure — инфраструктура открытых ключей
+- `PLAN` — направления и этапы
+- `PM / DevOps` — project manager / operations — роли
+- `POSIX` — Portable Operating System Interface — стандарт интерфейса ОС
+- `PSF` — Python Software Foundation — фонд Python
+- `PTY` — pseudo-terminal — псевдотерминал (терминальные тесты)
+- `QA` — Quality Assurance — обеспечение качества
+- `QA / QC` — Quality Assurance / Control — обеспечение/контроль качества
+- `QC` — Quality Control — контроль качества
+- `RACI` — Responsible, Accountable, Consulted, Informed — матрица ролей
+- `RAG` — retrieval-augmented generation — генерация с поиском
+- `RAM` — random access memory — оперативная память
+- `RAMS` — Reliability, Availability, Maintainability, Safety — свойства надёжности
+- `RBAC` — role-based access control — ролевой доступ
+- `README` — обзор/использование (производный)
+- `RED` — Rate, Errors, Duration — метрики сервиса
+- `RELEASE-NOTES` — что изменилось для пользователя
+- `REQ` — requirement — требование
+- `RFC` — Request for Comments — документ стандарта
+- `RFC (2119/8174)` — Request for Comments — MUST/SHOULD/MAY
+- `RPM` — RPM Package Manager — формат пакетов
+- `RSCH` — research — исследование (`doc/ai/research/NNNN`)
+- `RTM` — Requirements Traceability Matrix — матрица трассировки
+- `SAMM` — Software Assurance Maturity Model — модель зрелости безопасности
+- `SAST` — static application security testing — статический анализ
+- `SAST / SCA / SBOM` — static analysis / composition analysis / software bill of materials —
+безопасность цепочки поставки
+- `SBOM` — software bill of materials — состав ПО
+- `SCA` — software composition analysis — анализ зависимостей
+- `SDD` — spec-driven development — подход «спецификация первична»
+- `SDK` — software development kit — комплект разработки
+- `SDLC` — software development life cycle — жизненный цикл ПО
+- `SEI` — Software Engineering Institute — институт программной инженерии
+- `SemVer` — Semantic Versioning (`MAJOR.MINOR.BUILD/PATCH`)
+- `SHA` — secure hash algorithm — алгоритм хеширования
+- `SIL` — Safety Integrity Level — уровень полноты безопасности (МЭК 61508)
+- `SLA` — service level agreement — соглашение об уровне обслуживания
+- `SLA / SLO` — service level agreement / objective — соглашение/цель уровня обслуживания
+- `SLO` — service level objective — цель уровня обслуживания
+- `SLSA` — Supply-chain Levels for Software Artifacts — уровни цепочки поставки
+- `SOTIF` — Safety Of The Intended Functionality — безопасность функций
+- `SP` — Special Publication — серия публикаций NIST
+- `SPDX` — Software Package Data Exchange — формат состава ПО
+- `SPEC` — specification — нормативная спецификация, источник истины
+- `SQAP` — Software Quality Assurance Plan — план обеспечения качества
+- `SRE` — site reliability engineering — инженерия надёжности
+- `SSDF` — Secure Software Development Framework — основы безопасной разработки
+- `STATE` — снимок состояния для человека и агента
+- `STRIDE` — Spoofing, Tampering, Repudiation, Information disclosure, Denial, Elevation — модель
+  угроз
+- `TC` — test case — тестовый сценарий (`TC-<домен>-NN`)
+- `TD` — technical debt — технический долг
+- `TLS` — Transport Layer Security — протокол защиты транспорта
+- `TODO` — порядок задач (одна строка — одна задача)
+- `TSV` — tab-separated values — таблица с разделителем табуляцией
+- `TTL` — time to live — время жизни
+- `TTY` — teletype — терминал
+- `TUI` — text user interface — текстовый интерфейс
+- `TXT` — текстовый файл
+- `UAT` — User Acceptance Testing — приёмочное тестирование пользователем
+- `UI` — user interface — пользовательский интерфейс
+- `UML` — Unified Modeling Language — язык моделирования
+- `URL` — uniform resource locator — адрес ресурса
+- `USB` — universal serial bus — универсальная шина
+- `USE` — Utilization, Saturation, Errors — метрики ресурсов
+- `UTC` — Coordinated Universal Time — всемирное координированное время
+- `UTF-8` — кодировка текста
+- `UUID` — universally unique identifier — универсальный уникальный идентификатор
+- `UX` — user experience — опыт пользователя
+- `V&V` — Verification and Validation — верификация и валидация
+- `VHDL` — VHSIC Hardware Description Language — язык описания аппаратуры
+- `VM` — virtual machine — виртуальная машина
+- `WIP` — work in progress (в работе)
+- `WSL` — Windows Subsystem for Linux — подсистема Linux в Windows
+- `YAML` — YAML Ain't Markup Language — формат конфигурации
+- `ГОСТ / ГОСТ Р` — межгосударственный/национальный стандарт РФ
+- `ОУД` — оценочный уровень доверия (Common Criteria)
+- `ПМИ` — программа и методика испытаний
+- `СЗИ` — средство защиты информации
+- `ФСТЭК` — регулятор сертификации СЗИ
+- `ACL` — access control list — список управления доступом
+- `AI` — artificial intelligence — искусственный интеллект
+- `ARM` — Advanced RISC Machine — архитектура процессора
+- `AWS` — Amazon Web Services — облачная платформа
+- `BSD` — Berkeley Software Distribution — лицензия/семейство ОС
+- `CC` — Common Criteria — общие критерии оценки безопасности
+- `CFR` — change failure rate — доля неудачных выпусков
+- `CVE` — Common Vulnerabilities and Exposures — реестр уязвимостей
+- `ENV` — environment — окружение, переменные окружения
+- `GNU` — GNU is Not Unix — проект свободного ПО
+- `GOARM` — переменная Go: версия набора команд ARM
+- `GOST` — ГОСТ (латиницей в коде и тестах)
+- `GPL` — GNU General Public License — свободная лицензия
+- `JIRA` — Jira — трекер задач
+- `MAJOR` — старшая часть версии (несовместимые изменения)
+- `MINOR` — младшая часть версии (совместимые изменения)
+- `ODT` — Open Document Text — формат документа
+- `PKG` — package — пакет
+- `PO` — product owner — владелец продукта
+- `SE` — systems engineering — системная инженерия
+- `SRS` — software requirements specification — спецификация требований
