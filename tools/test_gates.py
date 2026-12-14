@@ -42,6 +42,20 @@ def test_term_detector():
         assert res.returncode == 0, res.stdout + res.stderr
 
 
+# spec: AC-SELF-3
+def test_json_clean_with_report():
+    """Отчёт и JSON вместе: stdout — только JSON."""
+    import json
+    with tempfile.TemporaryDirectory() as tmp:
+        write(os.path.join(tmp, "TODO.md"), "# TODO\n\n[ ] AR-0001 один\n")
+        res = subprocess.run(
+            ["bash", os.path.join(ROOT, "tools", "ai-rnd-check.sh"),
+             "--json", "--report", os.path.join(tmp, "r.md"), tmp],
+            capture_output=True, text=True)
+        data = json.loads(res.stdout)
+        assert "score" in data, res.stdout[:200]
+
+
 # spec: AC-SELF-2
 def test_precheck_fixtures():
     """Предкодовый контроль: чистая песочница — PASS, посеянные дефекты — FAIL."""

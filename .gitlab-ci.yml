@@ -1,0 +1,51 @@
+# CI комплекта ai-rnd: те же цели, что локально (REGULATION §6.3).
+# CI может быть только строже; отдельного набора правил нет.
+stages: [check, audit, release]
+
+variables:
+  GIT_DEPTH: "0"
+
+g0-check:
+  stage: check
+  image: python:3.12
+  before_script:
+    - apt-get update -qq && apt-get install -y -qq bash make git golang-go >/dev/null
+  script:
+    - make check
+  artifacts:
+    when: always
+    paths: [doc/ai/index/TRACE.txt]
+    expire_in: 1 week
+
+g1-audit:
+  stage: audit
+  image: python:3.12
+  before_script:
+    - apt-get update -qq && apt-get install -y -qq bash make git >/dev/null
+  script:
+    - mkdir -p dist
+    - ./tools/ai-rnd-check.sh --report dist/audit.md --json . > dist/audit.json || true
+    - python3 - <<'PY'
+import json
+d = json.load(open("dist/audit.json"))
+print(f"score={d['score']}/{d['max']} level={d['level']}")
+if d["p0"]:
+    raise SystemExit("P0 findings: " + "; ".join(d["p0"]))
+PY
+  artifacts:
+    when: always
+    paths: [dist/audit.md, dist/audit.json]
+    expire_in: 1 month
+
+g2-release:
+  stage: release
+  image: python:3.12
+  rules:
+    - if: $CI_COMMIT_TAG
+      when: never
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      when: manual
+      allow_failure: true
+  script:
+    - echo "Тег ставится по решению владельца после сборки (D-27/D-28, §5.9):"
+    - echo "  git tag -a v\$(cat VERSION.txt) -m 'release: ai-rnd \$(cat VERSION.txt)'"

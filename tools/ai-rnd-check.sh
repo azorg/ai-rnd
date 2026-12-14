@@ -738,7 +738,7 @@ write_report() { # файл
         echo "Закрыть P0/P1 (P0 — до любых новых задач), затем BLOCKED;"
         echo "находки с «не учтено» завести как \`TD-\`/\`AR-\` (\`REGULATION\` §5.7)."
     } > "$out"
-    echo "report: $out"
+    echo "report: $out" >&2
 }
 
 if [ -n "$REPORT" ]; then write_report "$REPORT"; fi

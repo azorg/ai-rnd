@@ -19,6 +19,7 @@ g1-unit:
   script:
     - make test
     - make arch-check
+    - make readme-check
 
 g2-protocol:
   stage: protocol
@@ -28,6 +29,17 @@ g2-protocol:
   allow_failure: false
   rules:
     - if: $CI_PIPELINE_SOURCE != "schedule"
+
+g2a-audit:
+  stage: gate
+  image: python:3.12
+  script:
+    - mkdir -p dist
+    - ./tools/ai-rnd-check.sh --report dist/audit.md --json . > dist/audit.json || true
+  artifacts:
+    when: always
+    paths: [dist/audit.md, dist/audit.json]
+    expire_in: 1 month
 
 g3-gate:
   stage: gate
