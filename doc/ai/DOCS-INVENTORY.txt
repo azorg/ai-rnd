@@ -108,3 +108,9 @@ NORM | templates/githooks/commit-msg | действует | владелец | m
 NORM | CONTRIBUTING.md | действует | автор | ревью
 NORM | SECURITY.md | действует | автор | ревью
 NORM | LICENSE | действует | автор | ревью
+NORM | templates/test-plan.md | действует | владелец | make pre-check
+NORM | templates/CODEOWNERS | действует | владелец | ревью
+DERIVED | tools/pre-check.py | действует | владелец | make tools-check
+DERIVED | tools/check-terms.py | действует | владелец | make terms
+DERIVED | tools/research/0011-precode-gate/ | действует | владелец | make tools-check
+WORK | doc/ai/research/0011.precode-gate.md | ВЫПОЛНЕНО | владелец | сессия

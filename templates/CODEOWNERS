@@ -1,0 +1,21 @@
+# CODEOWNERS: шаблон для проекта (владельцы зон записи, `REGULATION` §2.9)
+
+# Замените @owner на реальные учётные записи. Файл кладётся в корень
+# проекта или в `.gitlab/`/`.github/` по правилам площадки.
+# Правило: зона владения = зона записи из §2.9; агент не правит чужую.
+
+# Ядро: нормативные документы и стандарты
+/SPEC/ @owner
+/doc/SPEC/ @owner
+/CODING-STANDARD.md @owner
+/AGENTS.md @owner
+
+# Инструменты и гейты
+/scripts/ @owner
+/tools/ @owner
+/Makefile @owner
+/.gitlab-ci.yml @owner
+
+# Код и тесты: разработчик пишет, QA утверждает (не тот же человек)
+/ @owner
+/tests/ @owner

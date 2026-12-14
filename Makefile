@@ -1,5 +1,5 @@
 # ai-rnd — проверки комплекта (Linux: bash, python3, make).
-.PHONY: check links docs skills doc-metrics tools-check godocmd readme-gen readme-check readme-all audit-projects list hooks
+.PHONY: check links docs skills doc-metrics tools-check godocmd readme-gen readme-check readme-all audit-projects list hooks pre-check terms
 
 gates: check
 	@echo "gates: ok (ai-rnd)"
@@ -13,12 +13,13 @@ hooks: ## git-хуки комплекта: commit-msg (§5.12.1) и размер
 	@git config core.hooksPath templates/githooks
 	@echo "hooks: core.hooksPath=templates/githooks"
 
-check: links skills docs doc-metrics trace-check tools-check readme-check ## синтаксис скриптов + файлы + ссылки + скилы + документы + README пакетов
+check: links skills docs terms doc-metrics trace-check tools-check readme-check ## синтаксис скриптов + файлы + ссылки + скилы + документы + термины + README
 	@for f in tools/*.sh templates/scripts/*.sh templates/githooks/*; do bash -n "$$f" && echo "ok: $$f"; done
 	@for f in README.md AGENTS.md REGULATION.md COMPARISON.md \
 	          playbooks/A-legacy-to-ai.md playbooks/B-improve-existing.md playbooks/C-greenfield.md \
 	          playbooks/D-txt-to-md.md playbooks/E-changelog-migration.md \
 	          playbooks/F-audit-and-harvest.md templates/audit-report.md \
+	          templates/test-plan.md templates/CODEOWNERS \
 	          checklists/audit.md \
 	          templates/AGENTS.md templates/CODING-STANDARD.md templates/SPEC.md \
 	          templates/IDEA.md templates/scripts/build-docs.sh \
@@ -62,12 +63,19 @@ trace: ## перегенерировать матрицу трассировки
 trace-check: ## гейт: матрица трассировки соответствует тегам spec:/origin:
 	@python3 tools/trace.py
 
+terms: ## терминология: запрещённые синонимы (§13.F.2, P-18)
+	@python3 tools/check-terms.py .
+
+pre-check: ## предкодовый контроль: AC -> тест-план -> тест (§5.3 Э3)
+	@python3 tools/pre-check.py --check .
+
 tools-check: ## регрессионные тесты инструментов
 	@python3 tools/test_md2txt.py
 	@python3 tools/test_txt2md.py
 	@python3 tools/test_journal2md.py
 	@python3 tools/trace.py --write >/dev/null
 	@bash templates/scripts/check-external.sh --self-test
+	@bash tools/research/0011-precode-gate/run.sh --quiet
 	@if command -v go >/dev/null 2>&1; then \
 		( cd tools/godocmd && go vet ./... && go test ./... ); \
 	else echo "skip: go not found (tools/godocmd)"; fi

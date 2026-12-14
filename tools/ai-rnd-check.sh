@@ -6,6 +6,11 @@
 #
 # Использование:
 #   tools/ai-rnd-check.sh [--strict] [--json] [--quiet] <путь-к-проекту>
+#   tools/ai-rnd-check.sh --report <файл> [--baseline <json>] <путь>
+#
+#   --report FILE    записать markdown-отчёт: тяжесть, «чем учтено»,
+#                    new/unchanged против --baseline, что не проверено
+#   --baseline FILE  предыдущий отчёт (--json) для дельты находок
 #
 # Коды возврата:
 #   0 — критичных (P0) находок нет
@@ -17,16 +22,21 @@
 set -uo pipefail
 
 PROG=${0##*/}
+SELF_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 STRICT=0
 JSON=0
 QUIET=0
 ROOT=""
+REPORT=""
+BASELINE=""
 
 while [ $# -gt 0 ]; do
     case "$1" in
         --strict) STRICT=1; shift ;;
         --json)   JSON=1; shift ;;
         --quiet)  QUIET=1; shift ;;
+        --report)   REPORT=$2; shift 2 ;;
+        --baseline) BASELINE=$2; shift 2 ;;
         -h|--help)
             sed -n '2,20p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
         -*) echo "$PROG: unknown option $1" >&2; exit 2 ;;
@@ -43,6 +53,9 @@ EXCLUDES=(--exclude-dir=.git --exclude-dir=vendor --exclude-dir=node_modules
 
 USE_GIT=0
 git rev-parse --is-inside-work-tree >/dev/null 2>&1 && USE_GIT=1
+[ "$USE_GIT" -eq 0 ] && blocked "git: не репозиторий — история/трассировка не проверялись"
+command -v python3 >/dev/null 2>&1 || blocked "python3: ссылки/матрица/метрики не проверялись"
+command -v go >/dev/null 2>&1 || { [ -f go.mod ] && blocked "go: тулчейн отсутствует — сборка/L1 не проверялись"; }
 
 have_file() { [ -f "$1" ]; }
 any_file() { local p; for p in "$@"; do [ -f "$p" ] && return 0; done; return 1; }
@@ -54,7 +67,7 @@ scan_l() { # pattern [pathspec...]
     local pat=$1; shift
     if [ "$USE_GIT" -eq 1 ]; then
         git grep -l -E "$pat" -- . ':!vendor' ':!node_modules' ':!dist' \
-            ':!build' ':!target' ':!bin' ':!.venv' 2>/dev/null
+            ':!build' ':!target' ':!bin' ':!.venv' ':!tools/research' 2>/dev/null
     else
         grep -rIl "${EXCLUDES[@]}" -E "$pat" "${@:-.}" 2>/dev/null
     fi
@@ -68,7 +81,7 @@ has_target() { [ -f Makefile ] && grep -qE "^$1[[:space:]]*:" Makefile; }
 
 SCORE=0
 MAX=0
-P0=(); P1=(); P2=(); WAIVED=()
+P0=(); P1=(); P2=(); WAIVED=(); BLOCKED=()
 DETAIL=()
 
 add() { # points max name detail
@@ -88,6 +101,7 @@ if [ -f "$WAIVER_FILE" ]; then
     done < "$WAIVER_FILE"
 fi
 waived() { [ -n "${WAIVED_CODES[$1]:-}" ]; }
+blocked() { BLOCKED+=("$1"); }
 
 finding() { # level code text
     local lvl=$1 code=$2 text=$3
@@ -271,7 +285,7 @@ if defined:
     files = glob.glob('**/*_test.go', recursive=True) + \
         glob.glob('**/*.sh', recursive=True)
     for p in files:
-        if '/vendor/' in p or '/node_modules/' in p:
+        if '/vendor/' in p or '/node_modules/' in p or 'tools/research/' in p:
             continue
         for line in open(p, encoding='utf-8', errors='replace'):
             m = re.search(r'(?://|#)\s*spec:\s*(.+)$', line)
@@ -586,6 +600,14 @@ anon=$(scan_l '(/home/[a-z0-9_-]+/|https?://gitlab\.|\b10\.[0-9]{1,3}\.[0-9]{1,3
     | grep -E '\.(md|txt|tsv|sh|py)$' | head -n3)
 [ -n "$anon" ] && p2 "ANON-01|внутренние адреса/абсолютные пути в документах: $(echo "$anon" | tr '\n' ' ')— заменить заглушками (REQ-SELF-015)"
 
+# 21g. Терминология: запрещённые синонимы (P-18, §13.F.2) — P2.
+# Нормативные документы используют один термин; синоним — дефект
+# документации, а не стиль. Список берётся из §13.F.2 REGULATION.md.
+if command -v python3 >/dev/null 2>&1 && [ -f REGULATION.md ]; then
+    bad_terms=$(python3 "$SELF_DIR/check-terms.py" "$ROOT" 2>/dev/null | head -n4)
+    [ -n "$bad_terms" ] && p2 "TERM-01|синоним вместо принятого термина: $(echo "$bad_terms" | tr '\n' ';')(§13.F.2, P-18)"
+fi
+
 # --- вывод -----------------------------------------------------------------
 pct=$(( MAX > 0 ? SCORE * 100 / MAX : 0 ))
 if   [ "$pct" -ge 85 ]; then LVL=5
@@ -614,6 +636,85 @@ case "$LVL" in
 esac
 [ -n "$CAP" ] && level="$level; уровень ограничен: $CAP"
 
+# --- дельта, учтённость и отчёт (--report/--baseline) ---------------------
+find_codes() { for x in "${P0[@]}" "${P1[@]}" "${P2[@]}"; do printf '%s\n' "${x%%:*}"; done | sort -u; }
+FIND_CODES=$(find_codes)
+PREV_CODES=""
+if [ -n "$BASELINE" ] && [ -f "$BASELINE" ]; then
+    PREV_CODES=$(grep -oE '\b[A-Z]{2,8}-[0-9]{1,2}\b' "$BASELINE" 2>/dev/null | sort -u)
+fi
+is_new() { # code -> NEW|UNCHANGED|-
+    [ -z "$PREV_CODES" ] && { echo "-"; return; }
+    printf '%s\n' "$PREV_CODES" | grep -qx "$1" && echo "UNCHANGED" || echo "NEW"
+}
+tracked_by() { # code -> файл:строка | «не учтено»
+    local f
+    f=$(grep -rlE "\\b$1\\b" TODO.md PLAN.md doc/ai/debt doc/ai/bugs \
+            doc/ai/plans doc/ai/audit 2>/dev/null | head -n1)
+    if [ -n "$f" ]; then printf '%s' "$f"; else printf 'не учтено'; fi
+}
+
+
+write_report() { # файл
+    local out=$1
+    {
+        echo "# Отчёт проверки: $ROOT"
+        echo
+        echo "| Поле | Значение |"
+        echo "|---|---|"
+        echo "| Дата | $(date +%F) |"
+        echo "| Оценка | $SCORE/$MAX ($pct%) — $level |"
+        echo "| Команда | ai-rnd-check.sh $([ -n "$BASELINE" ] && echo "--baseline $BASELINE ")${ROOT} |"
+        echo "| Находок | P0=${#P0[@]}, P1=${#P1[@]}, P2=${#P2[@]}, освобождено=${#WAIVED[@]} |"
+        echo "| Шкала | P0 — блокирует, P1 — важно, P2 — улучшение (§1, P-09) |"
+        echo
+        echo "## Статус проверок"
+        echo
+        echo "| Статус | Что |"
+        echo "|---|---|"
+        if [ ${#P0[@]} -gt 0 ] || [ ${#P1[@]} -gt 0 ]; then
+            echo "| FAILED | есть находки P0/P1 — см. таблицу ниже |"
+        else
+            echo "| PASSED | находок P0/P1 нет |"
+        fi
+        if [ ${#BLOCKED[@]} -gt 0 ]; then
+            for b in "${BLOCKED[@]}"; do echo "| BLOCKED | $b |"; done
+        else
+            echo "| PASSED | все проверки выполнены |"
+        fi
+        echo
+        echo "## Находки"
+        echo
+        echo "| P | Код | Находка | Учтено | Дельта |"
+        echo "|---|---|---|---|---|"
+        for lvl in P0 P1 P2; do
+            eval "arr=(\"\${${lvl}[@]}\")"
+            for x in "${arr[@]}"; do
+                local code=${x%%:*} text=${x#*:}
+                echo "| $lvl | $code | ${text# } | $(tracked_by "$code") | $(is_new "$code") |"
+            done
+        done
+        if [ -z "$FIND_CODES" ]; then echo "| — | — | находок нет | — | — |"; fi
+        echo
+        echo "## Не проверено (BLOCKED)"
+        echo
+        if [ ${#BLOCKED[@]} -eq 0 ]; then echo "Нет: все проверки выполнены в этом окружении."
+        else for b in "${BLOCKED[@]}"; do echo "- $b"; done; fi
+        echo
+        echo "## Освобождено (waiver)"
+        echo
+        if [ ${#WAIVED[@]} -eq 0 ]; then echo "Нет."; else for x in "${WAIVED[@]}"; do echo "- $x"; done; fi
+        echo
+        echo "## Следующий шаг"
+        echo
+        echo "Закрыть P0/P1 (P0 — до любых новых задач), затем BLOCKED;"
+        echo "находки с «не учтено» завести как \`TD-\`/\`AR-\` (\`REGULATION\` §5.7)."
+    } > "$out"
+    echo "report: $out"
+}
+
+if [ -n "$REPORT" ]; then write_report "$REPORT"; fi
+
 if [ "$JSON" -eq 1 ]; then
     esc() { printf '%s' "$1" | sed 's/\\/\\\\/g; s/"/\\"/g'; }
     printf '{"path":"%s","score":%d,"max":%d,"percent":%d,"level":"%s",' \
@@ -624,6 +725,8 @@ if [ "$JSON" -eq 1 ]; then
     for i in "${!P1[@]}"; do [ "$i" -gt 0 ] && printf ','; printf '"%s"' "$(esc "${P1[$i]}")"; done
     printf '],"p2":['
     for i in "${!P2[@]}"; do [ "$i" -gt 0 ] && printf ','; printf '"%s"' "$(esc "${P2[$i]}")"; done
+    printf '],"blocked":['
+    for i in "${!BLOCKED[@]}"; do [ "$i" -gt 0 ] && printf ','; printf '"%s"' "$(esc "${BLOCKED[$i]}")"; done
     printf '],"waived":['
     for i in "${!WAIVED[@]}"; do [ "$i" -gt 0 ] && printf ','; printf '"%s"' "$(esc "${WAIVED[$i]}")"; done
     printf ']}\n'
