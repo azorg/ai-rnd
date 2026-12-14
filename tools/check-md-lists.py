@@ -33,7 +33,7 @@ def check(path):
         if fence or not (LIST.match(line) or NUM.match(line)) or i == 0:
             continue
         prev = lines[i - 1]
-        if prev.strip() and not SKIP_PREV.match(prev):
+        if prev.strip() and not SKIP_PREV.match(prev) and not re.match(r"^\s{2,}\S", prev):
             bad.append(f"MD-01 {path}:{i}: list after paragraph without blank line")
     return bad
 
