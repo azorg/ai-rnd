@@ -115,3 +115,9 @@ DERIVED | tools/check-terms.py | действует | владелец | make te
 DERIVED | tools/research/0011-precode-gate/ | действует | владелец | make tools-check
 WORK | doc/ai/research/0011.precode-gate.md | ВЫПОЛНЕНО | владелец | сессия
 WORK | doc/ai/research/0012.colleagues-harness.md | ВЫПОЛНЕНО | владелец | сессия
+NORM | templates/MODEL-CALIBRATION.md | действует | владелец | ревью
+NORM | templates/UI-INVENTORY.tsv | действует | владелец | ревью
+NORM | templates/CONFIGS.tsv | действует | владелец | ревью
+DERIVED | templates/scripts/mutation.sh | действует | владелец | make check
+DERIVED | doc/ai/quality/MUTATION-BASELINE.tsv | действует | владелец | mutation.sh
+WORK | doc/ai/research/0013-ac-in-spec.md | ИДЁТ | владелец | сессия

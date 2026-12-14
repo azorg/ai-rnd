@@ -622,6 +622,12 @@ if [ -n "$OWNERS_FILE" ]; then
     [ -n "$personal" ] && p2 "OWN-01|$OWNERS_FILE: личные учётки вместо ролей/групп: $personal — «роль → люди» вне репозитория (§2.9)"
 fi
 
+# 21i. Гигиена списка работ (§5.14a) — P2.
+if [ -f TODO.md ]; then
+    todo_open=$(grep -cE '^\[ \] ' TODO.md || true)
+    [ "$todo_open" -gt 6 ] && p2 "TODO-01|в TODO $todo_open открытых пунктов (> 6) — список стал хранилищем (§5.14a)"
+fi
+
 # --- вывод -----------------------------------------------------------------
 pct=$(( MAX > 0 ? SCORE * 100 / MAX : 0 ))
 if   [ "$pct" -ge 85 ]; then LVL=5
