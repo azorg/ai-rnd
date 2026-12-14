@@ -96,6 +96,8 @@ def check_plan(path, root):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--since", type=int, default=5,
+                    help="check plans with NNNN >= since (default 5)")
     ap.add_argument("--root", default=os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     args = ap.parse_args()
     root = args.root
@@ -104,7 +106,7 @@ def main():
     if os.path.isdir(plans):
         for name in sorted(os.listdir(plans)):
             m = re.match(r"^(\d{4})\.plan-.*\.md$", name)
-            if not m or int(m.group(1)) < 5:
+            if not m or int(m.group(1)) < args.since:
                 continue
             checked += 1
             bad.extend(check_plan(os.path.join(plans, name), root))
