@@ -608,6 +608,20 @@ if command -v python3 >/dev/null 2>&1 && [ -f REGULATION.md ]; then
     [ -n "$bad_terms" ] && p2 "TERM-01|синоним вместо принятого термина: $(echo "$bad_terms" | tr '\n' ';')(§13.F.2, P-18)"
 fi
 
+# 21h. Владельцы зон — роли, а не люди (§2.9) — P2.
+# Личная учётка в CODEOWNERS устаревает при кадровом изменении;
+# владелец зоны объявляется ролью/группой, состав — вне репозитория.
+OWNERS_FILE=""
+for c in CODEOWNERS .gitlab/CODEOWNERS .github/CODEOWNERS docs/CODEOWNERS; do
+    [ -f "$c" ] && { OWNERS_FILE=$c; break; }
+done
+if [ -n "$OWNERS_FILE" ]; then
+    personal=$(grep -vE '^[[:space:]]*(#|$)' "$OWNERS_FILE" 2>/dev/null \
+        | sed 's/#.*//' | grep -oE '@[A-Za-z0-9_./-]+' | grep -v '/' \
+        | sort -u | head -n3 | tr '\n' ' ')
+    [ -n "$personal" ] && p2 "OWN-01|$OWNERS_FILE: личные учётки вместо ролей/групп: $personal — «роль → люди» вне репозитория (§2.9)"
+fi
+
 # --- вывод -----------------------------------------------------------------
 pct=$(( MAX > 0 ? SCORE * 100 / MAX : 0 ))
 if   [ "$pct" -ge 85 ]; then LVL=5
