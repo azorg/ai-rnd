@@ -126,9 +126,16 @@ def check(args):
     root = args.root
     path = args.file if os.path.isabs(args.file) else os.path.join(root, args.file)
     bad = []
-    for n, rec, raw in read_rows(path):
+    rows = read_rows(path)
+    latest = {}
+    for n, rec, raw in rows:
+        if rec is not None:
+            latest[(rec.get("plan"), rec.get("ac"))] = rec.get("id")
+    for n, rec, raw in rows:
         if rec is None:
             bad.append(f"EV-02 line {n}: {len(raw)} cols")
+            continue
+        if rec.get("id") != latest.get((rec.get("plan"), rec.get("ac"))):
             continue
         for key in ("id", "plan", "ac", "fingerprint", "artifact"):
             if not rec.get(key):
