@@ -17,6 +17,51 @@
 
 ---
 
+## Теги проекта
+
+Чтобы проект находили по тем же запросам, что и аналоги (исследование
+[`0014`](doc/ai/research/0014.github-analogs.md)), ниже — парный список
+тегов. GitHub topics — латинские варианты; список отражает содержимое,
+а не обещает того, чего в комплекте нет.
+
+| English | Русский |
+|---|---|
+| spec-driven development | разработка от спецификации |
+| specifications, requirements | спецификации и требования |
+| requirements engineering | инженерия требований |
+| requirements traceability | трассировка требований |
+| acceptance criteria | критерии приёмки |
+| AI agents | ИИ-агенты |
+| agentic coding | агентная разработка |
+| AI coding agent | ИИ-агент разработки |
+| agent harness | обвязка агента |
+| AGENTS.md | правила для агента |
+| context engineering | инженерия контекста |
+| agent skills | навыки агента |
+| AI governance | управление ИИ |
+| AI SDLC | ЖЦ разработки с ИИ |
+| quality gates | шлюзы качества |
+| technical debt | технический долг |
+| multi-agent | мультиагентность |
+| human-in-the-loop | человек в цикле |
+| AI R&D | ИИ-НИОКР |
+| knowledge base | база знаний |
+| engineering methodology | инженерная методология |
+| AI development (RU) | ИИ-разработка |
+
+GitHub topics: `ai-rnd`, `spec-driven-development`, `sdd`,
+`requirements-engineering`, `requirements-traceability`,
+`acceptance-criteria`, `ai-agents`, `agentic-coding`, `ai-coding`,
+`agents-md`, `context-engineering`, `agent-skills`, `ai-governance`,
+`ai-sdlc`, `quality-gates`, `technical-debt`, `multi-agent`,
+`human-in-the-loop`, `ai-development`, `engineering-methodology`.
+
+Библиотека тегов и запросов, по которым искали аналоги, —
+[`tags.tsv`](tools/research/0014-analog-search/tags.tsv) и
+[`queries.tsv`](tools/research/0014-analog-search/queries.tsv).
+
+---
+
 ## 1. Что внутри
 
 | Файл | Что это |
