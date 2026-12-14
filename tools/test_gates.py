@@ -226,7 +226,9 @@ def test_change_package_gate():
         write(os.path.join(base, "proposal.md"),
               "| Поле | Значение |\n|---|---|\n| CHG | CHG-0001 |\n"
               "| Статус | DRAFT |\n| Владелец | роль |\n"
-              "| Дата | 2026-12-14 |\n| Решение | нет |\n")
+              "| Дата | 2026-12-14 |\n| Решение | нет |\n"
+              "| Основание | дефект |\n\n"
+              "## 2a. Производное требование\n\n- Условия: тест.\n")
         write(os.path.join(base, "spec-delta.md"),
               "## ADDED\n\n### REQ-A-1\nТекст.\n\n- AC: AC-A-1\n"
               "- Сценарий: TC-A-1\n")
@@ -239,6 +241,31 @@ def test_change_package_gate():
         os.remove(os.path.join(base, "spec-delta.md"))
         res = run("change_check.py", "--check", "--root", tmp)
         assert res.returncode == 1 and "CHG-01" in res.stdout, res.stdout
+
+
+# spec: AC-DOC-2
+def test_derived_requirement_gate():
+    """Пакет изменения: без секции «Производное требование» — CHG-06."""
+    with tempfile.TemporaryDirectory() as tmp:
+        base = os.path.join(tmp, "doc/ai/changes/0001-test")
+        write(os.path.join(base, "proposal.md"),
+              "| Поле | Значение |\n|---|---|\n| CHG | CHG-0001 |\n"
+              "| Статус | DRAFT |\n| Владелец | роль |\n"
+              "| Дата | 2026-12-14 |\n| Решение | нет |\n"
+              "| Основание | дефект |\n")
+        write(os.path.join(base, "spec-delta.md"),
+              "## ADDED\n\n### REQ-A-1\nТекст.\n\n- AC: AC-A-1\n"
+              "- Сценарий: TC-A-1\n")
+        write(os.path.join(base, "tasks.md"),
+              "| Шаг | Что | Владелец | Проверка | Статус |\n"
+              "|---|---|---|---|---|\n| 1 | x | роль | TC-A-1 | НЕ НАЧАТО |\n"
+              "## Приёмка\n| AC | TC |\n|---|---|\n| AC-A-1 | TC-A-1 |\n")
+        res = run("change_check.py", "--check", "--root", tmp)
+        assert res.returncode == 1 and "CHG-06" in res.stdout, res.stdout
+        with open(os.path.join(base, "proposal.md"), "a", encoding="utf-8") as fh:
+            fh.write("\n## 2a. Производное требование\n\n- Условия: тест.\n")
+        res = run("change_check.py", "--check", "--root", tmp)
+        assert res.returncode == 0, res.stdout
 
 
 # spec: AC-SELF-2

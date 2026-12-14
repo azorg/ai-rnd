@@ -5,7 +5,7 @@ Usage:
   python3 tools/change_check.py --check [--root PATH]
   python3 tools/change_check.py --archive CHG-0001 [--root PATH]
 
-Codes: CHG-01..CHG-05. Exit: 0 clean, 1 findings, 2 usage/error.
+Codes: CHG-01..CHG-06. Exit: 0 clean, 1 findings, 2 usage/error.
 """
 import argparse
 import datetime as dt
@@ -20,7 +20,7 @@ REQ_RE = re.compile(r"\b(?:REQ|INV)-[A-Z0-9]+-\d+\b")
 AC_RE = re.compile(r"\bAC-[A-Z0-9]+-\d+\b")
 TC_RE = re.compile(r"\bTC-[A-Z0-9]+-\d+\b")
 STATUSES = {"DRAFT", "READY", "APPLIED", "ARCHIVED"}
-REQUIRED = ("CHG", "Статус", "Владелец", "Дата", "Решение")
+REQUIRED = ("CHG", "Статус", "Владелец", "Дата", "Решение", "Основание")
 
 
 def read(path):
@@ -106,6 +106,9 @@ def check_package(path):
                 bad.append(f"CHG-03 REMOVED without Причина: {block.splitlines()[0][:50]}")
     if not TC_RE.search(ttext):
         bad.append("CHG-04 tasks: no TC-*")
+    derived = sections(ptext).get("2A. ПРОИЗВОДНОЕ ТРЕБОВАНИЕ", [])
+    if not any(line.strip() and not line.strip().startswith("#") for line in derived):
+        bad.append("CHG-06 proposal: no section 2a «Производное требование»")
     if status == "APPLIED":
         if "НЕ НАЧАТО" in ttext or "[ ]" in ttext:
             bad.append("CHG-04 APPLIED with unfinished tasks")
