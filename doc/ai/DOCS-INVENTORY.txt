@@ -114,3 +114,4 @@ DERIVED | tools/pre-check.py | действует | владелец | make tool
 DERIVED | tools/check-terms.py | действует | владелец | make terms
 DERIVED | tools/research/0011-precode-gate/ | действует | владелец | make tools-check
 WORK | doc/ai/research/0011.precode-gate.md | ВЫПОЛНЕНО | владелец | сессия
+WORK | doc/ai/research/0012.colleagues-harness.md | ВЫПОЛНЕНО | владелец | сессия

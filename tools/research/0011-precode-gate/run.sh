@@ -30,15 +30,18 @@ expect() { # имя режим ожидаемый_статус ожидаемы�
     return 0
 }
 
-expect clean  --before-code PASS 0
-expect clean  --check       PASS 0
-expect holes  --before-code FAIL 4
-expect holes  --check       FAIL 5
-expect legacy --before-code BLOCKED 0
-expect legacy --check       BLOCKED 0
+expect clean   --before-code PASS 0
+expect clean   --check       PASS 0
+expect holes   --before-code FAIL 3
+expect holes   --check       FAIL 4
+expect draft   --check       BLOCKED 0
+expect skipped --check       FAIL 2
+expect legacy  --before-code BLOCKED 0
+expect legacy  --check       BLOCKED 0
 
 if [ "$QUIET" -eq 0 ]; then
     echo
-    echo "Ожидания: clean 0/0, holes 4 (до кода) и 5 (после), legacy BLOCKED."
+    echo "Ожидания: clean 0, holes 3/4, draft BLOCKED (покрытие не требуется),"
+    echo "skipped 2 (тег у пропущенного теста не считается), legacy BLOCKED."
 fi
 exit "$fail"

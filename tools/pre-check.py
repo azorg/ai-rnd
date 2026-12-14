@@ -33,7 +33,8 @@ VIEWS = {"позитивная": "happy", "граничная": "boundary",
          "безопасность": "security", "вручную": "manual",
          "отложено": "deferred"}
 MARKERS = ("[вручную]", "[отложено]")
-READY_RE = re.compile(r"готово к реализации", re.I)
+ENFORCED = ("готово к реализации", "в ревью", "реализовано", "выпущено")
+STATUS_RE = re.compile(r"^\|\s*Статус\s*\|\s*([^|]+?)\s*\|", re.M)
 TRACK_DIRS = ("TODO.md", "PLAN.md", "doc/ai/debt", "doc/ai/bugs",
               "doc/ai/plans", "doc/ai/audit")
 
@@ -61,6 +62,11 @@ def is_spec(p, f):
 def is_test(p, f):
     return (f.endswith("_test.go") or (f.startswith("test_") and f.endswith(".py"))
             or (f.endswith(".sh") and "test" in f))
+
+
+def case_status(text):
+    m = STATUS_RE.search(text)
+    return (m.group(1).strip().lower() if m else "")
 
 
 def is_case(p, f):
@@ -92,11 +98,10 @@ def collect_acs(root):
 
 def collect_cases(root):
     """Список сценариев: id, acs, classes, src, ready."""
-    cases, suites_ready = [], False
+    cases, statuses = [], []
     for p in walk(root, is_case):
         text = read(p)
-        if READY_RE.search(text):
-            suites_ready = True
+        statuses.append(case_status(text))
         for i, line in enumerate(text.splitlines(), 1):
             if not line.strip().startswith("|"):
                 continue
@@ -111,20 +116,32 @@ def collect_cases(root):
                     classes.append("manual" if "вручную" in m else "deferred")
             cases.append({"id": tc.group(0), "acs": acs, "classes": classes,
                           "src": f"{p}:{i}"})
-    return cases, suites_ready
+    return cases, statuses
+
+
+SKIP_RE = re.compile(r"\.skip\b|\.todo\b|\bxit\b|\bxdescribe\b|"
+                    r"t\.Skip|@unittest\.skip|@pytest\.mark\.skip")
 
 
 def collect_tags(root):
-    """AC, упомянутые в тегах spec: в тестах."""
-    tagged = {}
+    """AC из тегов spec:, кроме тегов над пропущенными тестами."""
+    tagged, skipped = {}, {}
     for p in walk(root, is_test):
-        text = read(p)
-        for i, line in enumerate(text.splitlines(), 1):
+        lines = read(p).splitlines()
+        for i, line in enumerate(lines, 1):
             if "spec:" not in line and "spec :" not in line:
                 continue
-            for ac in AC_RE.findall(line.split("spec:", 1)[-1]):
+            acs = AC_RE.findall(line.split("spec:", 1)[-1])
+            if not acs:
+                continue
+            tail = lines[i:i + 4]
+            if SKIP_RE.search(line) or any(SKIP_RE.search(t) for t in tail):
+                for ac in acs:
+                    skipped.setdefault(ac, f"{p}:{i}")
+                continue
+            for ac in acs:
                 tagged.setdefault(ac, f"{p}:{i}")
-    return tagged
+    return tagged, skipped
 
 
 def tracked(root, ac):
@@ -169,8 +186,11 @@ def main(argv):
     for p in walk(root, is_spec):
         reqs.update(REQ_RE.findall(read(p)))
     acs = collect_acs(root)
-    cases, suites_ready = collect_cases(root)
-    tagged = collect_tags(root)
+    cases, statuses = collect_cases(root)
+    tagged, skipped = collect_tags(root)
+    enforced = bool(statuses) and all(
+        any(e in st for e in ENFORCED) for st in statuses)
+    draft = bool(statuses) and not enforced
     code = bool(walk(root, lambda p, f: f.endswith((".go", ".py", ".rs", ".c", ".cpp"))
                      and not is_test(p, f))[:1])
 
@@ -189,17 +209,24 @@ def main(argv):
     if mode == "before-code" or known:
         if known and not cases:
             add("P0", "PRE-04", "нет тест-плана (tests/test-plan/*.md) при наличии AC — код начинать нельзя")
-        if known and cases and not suites_ready:
+        if mode == "before-code" and known and cases and not enforced:
             add("P1", "PRE-04", "тест-план без статуса «готово к реализации»")
+    if draft:
+        blocked.append(f"тест-план в статусе «{statuses[0] or 'нет'}»: "
+                       "покрытие не требуется до готовности")
 
     for ac, meta in sorted(acs.items()):
         own = [c for c in cases if ac in c["acs"]]
         if meta["marker"] in MARKERS:
             continue
-        if not own:
+        if draft and not own:
+            continue
+        if not own and not draft:
             add("P0", "PRE-01", f"{ac}: нет сценария (и нет [вручную]/[отложено])", ac)
             continue
         classes = {c for case in own for c in case["classes"]}
+        if draft:
+            continue
         if not classes & {"happy"}:
             add("P1", "PRE-03", f"{ac}: нет позитивной проверки", ac)
         if not classes & {"boundary", "failure", "security"}:
@@ -210,7 +237,7 @@ def main(argv):
         if mode == "check" and ac not in tagged:
             auto = [c for c in own if "manual" not in c["classes"]
                     and "deferred" not in c["classes"]]
-            if auto:
+            if auto and not draft:
                 add("P1", "PRE-05", f"{ac}: сценарий автоматизируемый, "
                                        f"но тега spec: в тестах нет", ac)
 
@@ -225,9 +252,10 @@ def main(argv):
             add("P2", "PRE-03", f"{c['id']}: не указан вид проверки")
 
     result = {"tool": "pre-check", "mode": mode, "root": os.path.abspath(root),
+              "enforced": enforced, "plan_status": statuses[0] if statuses else "",
               "counts": {"req": len(reqs), "ac": len(acs), "tc": len(cases),
                          "tagged": len(tagged), "code": int(code)},
-              "findings": findings, "blocked": blocked,
+              "findings": findings, "blocked": blocked, "skipped_tags": skipped,
               "status": "FAIL" if findings else ("BLOCKED" if blocked else "PASS")}
 
     if as_json:
@@ -239,6 +267,8 @@ def main(argv):
         for f in findings:
             tr = f" (учтено: {f['tracked_by']})" if f["tracked_by"] else ""
             print(f"  {f['severity']:7} {f['code']} {f['text']}{tr}")
+        for ac, src in skipped.items():
+            print(f"  заметка: тег у пропущенного теста не считается ({src})")
         for b in blocked:
             print(f"  BLOCKED {b}")
     return 1 if findings else 0
