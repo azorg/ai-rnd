@@ -1,0 +1,93 @@
+# Паттерны поиска GitHub для исследования 0014 (TSV, UTF-8).
+# Колонки: qid | facet | lang | query | sort | tags | зачем.
+# sort: stars — популярные первыми; updated — свежие первыми.
+Q01	SDD	en	topic:spec-driven-development	stars	T01,T02	сообщество SDD
+Q02	SDD	en	"spec-driven development" in:name,description,readme	stars	T01	точная фраза
+Q03	SDD	en	"spec-driven" in:name,description	stars	T02	имя/описание
+Q04	SDD	en	"specification-driven" in:name,description,readme	stars	T03	альтернативный термин
+Q05	SDD	en	"spec first" in:name,description,readme	stars	T04	spec-first
+Q06	SDD	en	SDD toolkit in:name,description,readme	stars	T05	инструменты SDD
+Q07	SDD	en	"requirements engineering" AI in:name,description,readme	stars	T06	RE + ИИ
+Q08	SDD	en	traceability requirements in:name,description,readme	stars	T07	трассировка
+Q09	SDD	en	"acceptance criteria" agent in:name,description,readme	stars	T08	AC и агент
+Q10	SDD	en	"RFC 2119" in:name,description,readme	stars	T09	нормативные требования
+Q11	SDD	en	EARS requirements in:name,description,readme	stars	T10	EARS
+Q12	INSTR	en	"AGENTS.md" in:name,description,readme	stars	T11	стандарт инструкций
+Q13	INSTR	en	"CLAUDE.md" in:name,description,readme	stars	T12	инструкции Claude
+Q14	INSTR	en	"agent rules" in:name,description	stars	T13	правила агента
+Q15	INSTR	en	"cursor rules" in:name,description	stars	T14	правила Cursor
+Q16	INSTR	en	"copilot instructions" in:name,description	stars	T15	инструкции Copilot
+Q17	INSTR	en	"AI coding guidelines" in:name,description,readme	stars	T16	руководства
+Q18	INSTR	en	"system prompt" coding agent in:name,description	stars	T17	системные промпты
+Q19	INSTR	en	constitution AI coding in:name,description,readme	stars	T18	конституция
+Q20	AGENT	en	agentic coding in:name,description,readme	stars	T19	агентный кодинг
+Q21	AGENT	en	"coding agent" in:name,description	stars	T20	кодовые агенты
+Q22	AGENT	en	"AI coding agent" in:name,description	stars	T21	ИИ-агенты
+Q23	AGENT	en	"software engineering agent" in:name,description,readme	stars	T22	агенты-инженеры
+Q24	AGENT	en	"agentic software engineering" in:name,description,readme	stars	T23	агентная разработка
+Q25	AGENT	en	"agent harness" in:name,description,readme	stars	T24	обвязки
+Q26	AGENT	en	"coding harness" in:name,description	stars	T25	обвязки кодинга
+Q27	AGENT	en	"agent workflow" software in:name,description	stars	T26	процессы
+Q28	AGENT	en	multi-agent coding in:name,description	stars	T27	мультиагентность
+Q29	AGENT	en	orchestrator coding agent in:name,description	stars	T28	оркестрация
+Q30	AGENT	en	subagents coding in:name,description	stars	T29	подагенты
+Q31	AUTO	en	"autonomous software engineer" in:name,description,readme	stars	T30	автономный инженер
+Q32	AUTO	en	"AI software engineer" in:name,description	stars	T31	ИИ-инженер
+Q33	AUTO	en	"autonomous coding agent" in:name,description	stars	T32	автономный агент
+Q34	AUTO	en	"human-in-the-loop" coding agent in:name,description,readme	stars	T33	человек в цикле
+Q35	AUTO	en	minimal human coding agent in:name,description,readme	stars	T34	минимум человека
+Q36	AUTO	en	self-improving agent code in:name,description	stars	T35	самоулучшение
+Q37	AUTO	en	"AI scientist" in:name,description	stars	T36	ИИ-исследователь
+Q38	AUTO	en	"automated research" code agent in:name,description,readme	stars	T37	авто-НИОКР
+Q39	VERIFY	en	"AI code review" in:name,description	stars	T38	ИИ-ревью
+Q40	VERIFY	en	"LLM code review" in:name,description	stars	T39	LLM-ревью
+Q41	VERIFY	en	"quality gates" AI in:name,description,readme	stars	T40	шлюзы качества
+Q42	VERIFY	en	guardrails coding agent in:name,description,readme	stars	T41	ограничители
+Q43	VERIFY	en	"LLM evaluation" in:name,description	stars	T42	оценка моделей
+Q44	VERIFY	en	SWE-bench in:name,description	stars	T43	бенчмарк
+Q45	VERIFY	en	test generation LLM in:name,description	stars	T44	генерация тестов
+Q46	VERIFY	en	mutation testing in:name,description	stars	T45	мутации
+Q47	VERIFY	en	static analysis AI in:name,description,readme	stars	T46	статанализ
+Q48	CTX	en	"context engineering" in:name,description	stars	T47	контекст
+Q49	CTX	en	"agent skills" in:name,description	stars	T48	навыки
+Q50	CTX	en	"memory bank" AI in:name,description	stars	T49	память
+Q51	CTX	en	"agent memory" in:name,description	stars	T50	память агента
+Q52	CTX	en	RAG codebase in:name,description	stars	T51	RAG по коду
+Q53	CTX	en	repository index AI in:name,description	stars	T52	индекс
+Q54	CTX	en	prompt library coding in:name,description	stars	T53	промпты
+Q55	METHOD	en	"AI governance" software in:name,description	stars	T54	управление
+Q56	METHOD	en	"AI SDLC" in:name,description,readme	stars	T55	ЖЦ
+Q57	METHOD	en	"AI-native" engineering in:name,description,readme	stars	T56	ИИ-нативность
+Q58	METHOD	en	"engineering playbook" in:name,description,readme	stars	T57	регламент
+Q59	METHOD	en	developer productivity AI in:name,description	stars	T58	производительность
+Q60	METHOD	en	"R&D automation" in:name,description,readme	stars	T59	автоматизация НИОКР
+Q61	METHOD	en	"AI project template" in:name,description	stars	T60	шаблоны
+Q62	RU	ru	"ИИ-разработка" in:readme	stars	T61	русский термин
+Q63	RU	ru	"агентная разработка" in:readme	stars	T62	агентная
+Q64	RU	ru	"разработка с ИИ" in:name,description,readme	stars	T63	общая фраза
+Q65	RU	ru	"ИИ-агент" разработка in:readme	stars	T64	ИИ-агент
+Q66	RU	ru	регламент ИИ разработка in:readme	stars	T65	регламент
+Q67	RU	ru	спецификация ИИ разработка in:readme	stars	T66	спецификация
+Q68	RU	ru	"вайб-кодинг" in:readme	stars	T67	вайб-кодинг
+Q69	RU	ru	нейросети разработка in:name,description,readme	stars	T68	нейросети
+Q70	ZH	zh	"AI编程" in:name,description,readme	stars	T69	ИИ-кодинг
+Q71	ZH	zh	"人工智能编程" in:name,description,readme	stars	T70	ИИ-программирование
+Q72	ZH	zh	"规范驱动开发" in:readme	stars	T71	SDD (CN)
+Q73	ZH	zh	"规格驱动开发" in:readme	stars	T72	SDD (CN)
+Q74	ZH	zh	"智能体" 开发 in:name,description	stars	T73	агенты
+Q75	ZH	zh	"AI智能体" in:name,description,readme	stars	T74	ИИ-агенты
+Q76	ZH	zh	"代码智能体" in:name,description,readme	stars	T75	кодовые агенты
+Q77	ZH	zh	"上下文工程" in:readme	stars	T76	контекст (CN)
+Q78	ZH	zh	"提示词工程" in:readme	stars	T77	промпты (CN)
+Q79	ZH	zh	"AI研发" in:name,description,readme	stars	T78	ИИ-НИОКР
+Q80	ZH	zh	"研发效能" AI in:readme	stars	T79	эффективность
+Q81	ZH	zh	"质量门禁" in:readme	stars	T80	шлюзы (CN)
+Q82	SDD	en	"spec-driven development" stars:0..100 in:name,description	stars	T01	маргинальные, но релевантные
+Q83	INSTR	en	"AGENTS.md" stars:0..100 in:name,description	stars	T11	маргинальные инструкции
+Q84	AGENT	en	"agentic coding" stars:0..100 in:name,description	stars	T19	маргинальные агентные
+Q85	AGENT	en	"AI coding agent" stars:0..100 in:name,description	stars	T21	маргинальные агенты
+Q86	AUTO	en	"autonomous coding agent" stars:0..100 in:name,description	stars	T32	маргинальные автономные
+Q87	VERIFY	en	"AI code review" stars:0..100 in:name,description	stars	T38	маргинальные ревью
+Q88	METHOD	en	"AI development" methodology stars:0..100 in:name,description	stars	T55	маргинальные методологии
+Q89	RU	ru	"ИИ-разработка" stars:0..100 in:name,description,readme	stars	T61	маргинальные RU
+Q90	ZH	zh	"AI编程" stars:0..100 in:name,description,readme	stars	T69	маргинальные ZH

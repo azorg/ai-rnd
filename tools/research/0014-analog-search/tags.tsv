@@ -1,0 +1,86 @@
+# Библиотека тегов поиска аналогов ai-rnd (TSV, UTF-8).
+# Колонки: tag_id | facet | lang | term | смысл (ru) | как искать на GitHub.
+# facet: SDD — спецификация/требования; INSTR — инструкции агенту;
+# AGENT — агентная разработка; AUTO — автономность/минимальный человек;
+# VERIFY — проверка и качество; CTX — контекст/память/навыки;
+# METHOD — методология/регламент/управление; RU, ZH — языковой слой.
+T01	SDD	en	spec-driven development	разработка, где спецификация первична	"spec-driven development" in:name,description,readme
+T02	SDD	en	spec-driven	спек-ориентированный	"spec-driven" in:name,description
+T03	SDD	en	specification-driven	разработка от спецификации	"specification-driven" in:name,description,readme
+T04	SDD	en	spec first	сначала спецификация	"spec first" in:name,description,readme
+T05	SDD	en	SDD toolkit	инструментарий SDD	SDD toolkit in:name,description,readme
+T06	SDD	en	requirements engineering	инженерия требований	"requirements engineering" AI in:name,description,readme
+T07	SDD	en	requirements traceability	трассировка требований	traceability requirements in:name,description,readme
+T08	SDD	en	acceptance criteria	критерии приёмки	"acceptance criteria" agent in:name,description,readme
+T09	SDD	en	rfc 2119	mодальные требования	"RFC 2119" in:name,description,readme
+T10	SDD	en	ears requirements	шаблоны EARS	EARS requirements in:name,description,readme
+T11	INSTR	en	AGENTS.md	файл инструкций агенту	"AGENTS.md" in:name,description,readme
+T12	INSTR	en	CLAUDE.md	инструкции Claude Code	"CLAUDE.md" in:name,description,readme
+T13	INSTR	en	agent rules	правила для агента	"agent rules" in:name,description
+T14	INSTR	en	cursor rules	правила Cursor	"cursor rules" in:name,description
+T15	INSTR	en	copilot instructions	инструкции Copilot	"copilot instructions" in:name,description
+T16	INSTR	en	AI coding guidelines	руководство по ИИ-кодингу	"AI coding guidelines" in:name,description,readme
+T17	INSTR	en	system prompt coding	системный промпт для кода	"system prompt" coding agent in:name,description
+T18	INSTR	en	constitution	конституция проекта	constitution AI coding in:name,description,readme
+T19	AGENT	en	agentic coding	агентный кодинг	agentic coding in:name,description,readme
+T20	AGENT	en	coding agent	кодовый агент	"coding agent" in:name,description
+T21	AGENT	en	AI coding agent	ИИ-агент разработки	"AI coding agent" in:name,description
+T22	AGENT	en	software engineering agent	агент-инженер ПО	"software engineering agent" in:name,description,readme
+T23	AGENT	en	agentic software engineering	агентная разработка ПО	"agentic software engineering" in:name,description,readme
+T24	AGENT	en	agent harness	обвязка агента	"agent harness" in:name,description,readme
+T25	AGENT	en	coding harness	обвязка кодинга	"coding harness" in:name,description
+T26	AGENT	en	agent workflow	процесс агента	"agent workflow" software in:name,description
+T27	AGENT	en	multi-agent	несколько агентов	multi-agent coding in:name,description
+T28	AGENT	en	orchestrator agent	оркестратор агентов	orchestrator coding agent in:name,description
+T29	AGENT	en	subagents	подагенты	subagents coding in:name,description
+T30	AUTO	en	autonomous software engineer	автономный инженер ПО	"autonomous software engineer" in:name,description,readme
+T31	AUTO	en	AI software engineer	ИИ-инженер ПО	"AI software engineer" in:name,description
+T32	AUTO	en	autonomous coding agent	автономный кодовый агент	"autonomous coding agent" in:name,description
+T33	AUTO	en	human-in-the-loop	человек в цикле	"human-in-the-loop" coding agent in:name,description,readme
+T34	AUTO	en	minimal human	минимум человека	minimal human coding agent in:name,description,readme
+T35	AUTO	en	self-improving	самоулучшение	self-improving agent code in:name,description
+T36	AUTO	en	AI scientist	ИИ-исследователь	"AI scientist" in:name,description
+T37	AUTO	en	automated R&D	автоматизация НИОКР	"automated research" code agent in:name,description,readme
+T38	VERIFY	en	AI code review	ИИ-ревью кода	"AI code review" in:name,description
+T39	VERIFY	en	LLM code review	LLM-ревью кода	"LLM code review" in:name,description
+T40	VERIFY	en	quality gates	шлюзы качества	"quality gates" AI in:name,description,readme
+T41	VERIFY	en	guardrails	ограничители	guardrails coding agent in:name,description,readme
+T42	VERIFY	en	LLM evaluation	оценка LLM	"LLM evaluation" in:name,description
+T43	VERIFY	en	SWE-bench	бенчмарк агентов	SWE-bench in:name,description
+T44	VERIFY	en	test generation	генерация тестов	test generation LLM in:name,description
+T45	VERIFY	en	mutation testing	мутационное тестирование	mutation testing in:name,description
+T46	VERIFY	en	static analysis	статический анализ	static analysis AI in:name,description,readme
+T47	CTX	en	context engineering	инженерия контекста	"context engineering" in:name,description
+T48	CTX	en	agent skills	навыки агента	"agent skills" in:name,description
+T49	CTX	en	memory bank	банк памяти	"memory bank" AI in:name,description
+T50	CTX	en	agent memory	память агента	"agent memory" in:name,description
+T51	CTX	en	RAG code	поиск по коду	RAG codebase in:name,description
+T52	CTX	en	repository index	индекс репозитория	repository index AI in:name,description
+T53	CTX	en	prompt library	библиотека промптов	prompt library coding in:name,description
+T54	METHOD	en	AI governance	управление ИИ	"AI governance" software in:name,description
+T55	METHOD	en	AI SDLC	ЖЦ разработки с ИИ	"AI SDLC" in:name,description,readme
+T56	METHOD	en	AI-native engineering	ИИ-нативная разработка	"AI-native" engineering in:name,description,readme
+T57	METHOD	en	engineering playbook	инженерный регламент	"engineering playbook" in:name,description,readme
+T58	METHOD	en	developer productivity	производительность разработки	developer productivity AI in:name,description
+T59	METHOD	en	R&D automation	автоматизация разработки	"R&D automation" in:name,description,readme
+T60	METHOD	en	AI project template	шаблон ИИ-проекта	"AI project template" in:name,description
+T61	RU	ru	ИИ-разработка	разработка с ИИ	"ИИ-разработка" in:readme
+T62	RU	ru	агентная разработка	разработка агентами	"агентная разработка" in:readme
+T63	RU	ru	разработка с ИИ	разработка при участии ИИ	"разработка с ИИ" in:name,description,readme
+T64	RU	ru	ИИ-агент	агент на ИИ	"ИИ-агент" разработка in:readme
+T65	RU	ru	регламент ИИ	правила ИИ-разработки	регламент ИИ разработка in:readme
+T66	RU	ru	спецификация ИИ	спецификация для ИИ	спецификация ИИ разработка in:readme
+T67	RU	ru	вайб-кодинг	кодинг «по вайбу»	"вайб-кодинг" in:readme
+T68	RU	ru	нейросети в разработке	ИИ в разработке	нейросети разработка in:name,description,readme
+T69	ZH	zh	AI编程	ИИ-программирование	"AI编程" in:name,description,readme
+T70	ZH	zh	人工智能编程	ИИ-программирование	"人工智能编程" in:name,description,readme
+T71	ZH	zh	规范驱动开发	разработка от спецификации	"规范驱动开发" in:readme
+T72	ZH	zh	规格驱动开发	разработка от спецификации	"规格驱动开发" in:readme
+T73	ZH	zh	智能体	агент	"智能体" 开发 in:name,description
+T74	ZH	zh	AI智能体	ИИ-агент	"AI智能体" in:name,description,readme
+T75	ZH	zh	代码智能体	кодовый агент	"代码智能体" in:name,description,readme
+T76	ZH	zh	上下文工程	инженерия контекста	"上下文工程" in:readme
+T77	ZH	zh	提示词工程	промпт-инжиниринг	"提示词工程" in:readme
+T78	ZH	zh	AI研发	ИИ-НИОКР	"AI研发" in:name,description,readme
+T79	ZH	zh	研发效能	эффективность разработки	"研发效能" AI in:readme
+T80	ZH	zh	质量门禁	шлюзы качества	"质量门禁" in:readme

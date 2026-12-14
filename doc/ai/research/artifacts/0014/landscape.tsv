@@ -1,0 +1,59 @@
+repo	family	role	verdict	note	stars	pushed	license	created	url
+github/spec-kit	SDD	SDD-тулкит, эталон рынка	частично	presets/extensions/analyze; спека живёт в ветке	155502	2026-12-11	MIT	2025-08-21	https://github.com/github/spec-kit
+Fission-AI/OpenSpec	SDD	spec deltas + архив изменений	берём	changes/ + specs/ + archive; brownfield	77053	2026-12-14	MIT	2025-08-05	https://github.com/Fission-AI/OpenSpec
+bmad-code-org/BMAD-METHOD	SDD	адаптивный agile-процесс, роли	частично	fast lane/full depth, роли; тяжёлая церемония	56669	2026-12-14	NOASSERTION	2025-04-13	https://github.com/bmad-code-org/BMAD-METHOD
+open-gsd/gsd-core	SDD	фазовый цикл, свежий контекст	берём	discuss→plan→execute→verify→ship; fresh-context	12247	2026-12-14	MIT	2026-05-22	https://github.com/open-gsd/gsd-core
+buildermethods/agent-os	SDD	стандарты кода → спеки	частично	discover/deploy standards	5690	2026-10-07	MIT	2025-07-16	https://github.com/buildermethods/agent-os
+spec-kitty/spec-kitty	SDD	governed work packages + worktrees	берём	lanes, review/accept/merge, retro	1777	2026-12-14	MIT	2025-10-09	https://github.com/spec-kitty/spec-kitty
+gotalab/cc-sdd	SDD	одобренная спека → автономная реализация	берём	boundary/depends, per-task review	3805	2026-10-22	MIT	2025-07-17	https://github.com/gotalab/cc-sdd
+sdi2200262/agentic-project-management	SDD	planner/manager/workers, файловая шина	частично	message bus, tracker, handoff	2465	2026-12-13	NOASSERTION	2025-05-12	https://github.com/sdi2200262/agentic-project-management
+Pimzino/spec-workflow-mcp	SDD	MCP-обвязка spec-workflow	фон	MCP-зависимость, не процесс	4303	2026-07-03	GPL-3.0	2025-08-07	https://github.com/Pimzino/spec-workflow-mcp
+ai-sdlc-framework/ai-sdlc	SDD	decision engine + DoR + governance	берём	DoR gate, decision catalog, DSSE	472	2026-12-14	Apache-2.0	2026-02-07	https://github.com/ai-sdlc-framework/ai-sdlc
+ericgandrade/agentic-sdlc	SDD	7 стадий, 13 агентов, 4 подписи	частично	3 пути по размеру/риску, evidence	116	2026-11-30	MIT	2026-02-01	https://github.com/ericgandrade/agentic-sdlc
+obra/superpowers	HARNESS	методология + навыки + подагенты	частично	subagent-driven development	337612	2026-12-12	MIT	2025-10-09	https://github.com/obra/superpowers
+addyosmani/agent-skills	HARNESS	26 инженерных навыков, 10 команд	частично	constraints/quality bar, /build auto	124685	2026-12-03	MIT	2026-02-15	https://github.com/addyosmani/agent-skills
+OthmanAdi/planning-with-files	HARNESS	3 файла плана/находок/прогресса	берём	findings.md отдельно от плана	28567	2026-12-13	MIT	2026-01-03	https://github.com/OthmanAdi/planning-with-files
+snarktank/ralph	HARNESS	автономный цикл до выполнения PRD	берём	fresh instance, progress.txt, prd.json	22473	2026-02-02	MIT	2026-01-07	https://github.com/snarktank/ralph
+affaan-m/ECC	HARNESS	«ОС обвязки» агента	фон	большой набор навыков/инстинктов	322687	2026-12-14	MIT	2026-01-18	https://github.com/affaan-m/ECC
+ruvnet/ruflo	HARNESS	мультиагентный harness	фон	swarm-ориентация	84297	2026-12-14	MIT	2025-06-02	https://github.com/ruvnet/ruflo
+cobusgreyling/loop-engineering	HARNESS	паттерны loop engineering	частично	повторяемые циклы, starters	11920	2026-12-14	MIT	2026-06-09	https://github.com/cobusgreyling/loop-engineering
+maxritter/qualitylayer	VERIFY	plan→implement→verify, детерминированные проверки	частично	ql verify, no auto-commit	2182	2026-12-14	NOASSERTION	2025-10-18	https://github.com/maxritter/qualitylayer
+GanyuanRan/Aegis	VERIFY	method pack: baseline→evidence→done	берём	evidence pack, retirement trigger	1482	2026-12-09	MIT	2026-04-30	https://github.com/GanyuanRan/Aegis
+OpenHands/OpenHands	AUTO	среда/контрольный центр агентов	фон	исполнение, а не методология	95531	2026-12-14	MIT	2024-03-13	https://github.com/OpenHands/OpenHands
+SWE-agent/SWE-agent	AUTO	агент для GitHub issue, траектории	частично	trajectory, sandbox	20978	2026-12-08	MIT	2024-04-02	https://github.com/SWE-agent/SWE-agent
+SWE-agent/mini-swe-agent	AUTO	минимальный агент (100 строк)	частично	простота, SWE-bench	10557	2026-12-08	MIT	2025-06-28	https://github.com/SWE-agent/mini-swe-agent
+Aider-AI/aider	AUTO	парное программирование в терминале	фон	repomap, git-интеграция	50472	2026-05-22	Apache-2.0	2023-05-09	https://github.com/Aider-AI/aider
+cline/cline	AUTO	автономный агент в IDE	фон	IDE-вязка	72244	2026-12-13	Apache-2.0	2024-07-06	https://github.com/cline/cline
+SakanaAI/AI-Scientist	AUTO	автономный исследовательский цикл	частично	идея→эксперимент→статья	15124	2026-12-09	NOASSERTION	2024-08-12	https://github.com/SakanaAI/AI-Scientist
+aiming-lab/AutoResearchClaw	AUTO	автономный research pipeline	фон	 research, не разработка	15083	2026-08-19	MIT	2026-03-15	https://github.com/aiming-lab/AutoResearchClaw
+PrimeIntellect-ai/prime-agent	AUTO	самоулучшающийся агент	фон	долгий горизонт	23125	2026-12-14	NOASSERTION	2026-05-08	https://github.com/PrimeIntellect-ai/prime-agent
+SWE-bench/SWE-bench	VERIFY	бенчмарк задач + скрытые тесты	берём	agent eval harness	6330	2026-09-18	MIT	2023-10-04	https://github.com/SWE-bench/SWE-bench
+confident-ai/deepeval	VERIFY	фреймворк оценки LLM	частично	eval-метрики, CI	20238	2026-12-12	Apache-2.0	2023-08-10	https://github.com/confident-ai/deepeval
+kodustech/kodus-ai	VERIFY	self-hosted AI code review	частично	review как гейт	1724	2026-12-14	NOASSERTION	2025-03-28	https://github.com/kodustech/kodus-ai
+vercel-labs/openreview	VERIFY	self-hosted review bot	частично	review bot	1724	2026-03-06		2026-03-02	https://github.com/vercel-labs/openreview
+stryker-mutator/stryker-js	VERIFY	mutation testing	фон	уже есть PR-22	3510	2026-12-14	Apache-2.0	2016-02-12	https://github.com/stryker-mutator/stryker-js
+sourcery-ai/sourcery	VERIFY	AI code review	фон	коммерческий уклон	1896	2026-11-10	MIT	2019-07-15	https://github.com/sourcery-ai/sourcery
+anthropics/skills	CTX	формат Agent Skills	частично	progressive disclosure, trigger	207933	2026-12-04		2025-09-22	https://github.com/anthropics/skills
+muratcankoylan/Agent-Skills-for-Context-Engineering	CTX	навыки управления контекстом	частично	context budget	18521	2026-11-27	MIT	2025-12-21	https://github.com/muratcankoylan/Agent-Skills-for-Context-Engineering
+vanzan01/cursor-memory-bank	CTX	memory bank как контекст	частично	постоянная память	3059	2026-05-26		2025-03-22	https://github.com/vanzan01/cursor-memory-bank
+rohitg00/agentmemory	CTX	память агента	фон	продукт/бенчмарк	30922	2026-12-14	Apache-2.0	2026-02-25	https://github.com/rohitg00/agentmemory
+O2eg/prompt-and-agent-engineering	RU	русский учебник агентной разработки	берём	harness, ревью, приёмка, стоимость	608	2026-12-13	Apache-2.0	2026-12-10	https://github.com/O2eg/prompt-and-agent-engineering
+jointime1/state-of-ai	RU	русский гайд по Claude Code	фон	инструмент-специфично	32	2026-05-31		2026-03-20	https://github.com/jointime1/state-of-ai
+prikotov/task-agents-playbook	RU	task-driven playbook, роли, todo/	частично	task = spec, роли	23	2026-05-23	MIT	2026-02-16	https://github.com/prikotov/task-agents-playbook
+Desko77/claude-code-skills-1c	RU	скилы/правила для 1С	фон	домен 1С	106	2026-12-03	MIT	2026-02-25	https://github.com/Desko77/claude-code-skills-1c
+vgtitov/bsl-ai-toolkit	RU	agentic toolkit для 1С	фон	домен 1С	37	2026-12-13	MIT	2026-06-18	https://github.com/vgtitov/bsl-ai-toolkit
+justxor/Harness_ru	RU	курс по Harness	фон	обучение, не методология	365	2026-10-04		2026-08-14	https://github.com/justxor/Harness_ru
+LKosoj/sdd-book	RU	книга по SDD	фон	мало звёзд, учебник	9	2026-12-11	NOASSERTION	2026-05-15	https://github.com/LKosoj/sdd-book
+Linfee/spec-kit-cn	ZH	китайская локализация spec-kit	частично	локализация как вход	717	2026-08-02	MIT	2025-09-16	https://github.com/Linfee/spec-kit-cn
+ForceInjection/OpenSpec-practise	ZH	практика OpenSpec	частично	практика, не метод	673	2026-12-14	Apache-2.0	2026-01-27	https://github.com/ForceInjection/OpenSpec-practise
+huangjia2019/sdd-in-action	ZH	учебник SDD + кейсы	частично	книга/курс	192	2026-08-25	MIT	2026-04-13	https://github.com/huangjia2019/sdd-in-action
+catlog22/maestro-flow	ZH	intent-driven мультиагентная оркестрация	частично	knowledge self-enhancement	582	2026-10-26		2026-03-17	https://github.com/catlog22/maestro-flow
+leo-kuang-ai/spec-first	ZH	repo-native harness, spec-first	частично	governed/verifiable loop	117	2026-12-14	MIT	2026-03-01	https://github.com/leo-kuang-ai/spec-first
+jnMetaCode/agency-agents-zh	ZH	277 ролей-агентов	фон	роли без процесса	22719	2026-12-02	MIT	2026-03-06	https://github.com/jnMetaCode/agency-agents-zh
+jnMetaCode/superpowers-zh	ZH	китайская версия superpowers	фон	локализация	8720	2026-12-08	MIT	2026-03-20	https://github.com/jnMetaCode/superpowers-zh
+Engineering4AI/awesome-spec-driven-development	LIST	каталог SDD-ресурсов	фон	карта поля	335	2026-12-13		2025-11-27	https://github.com/Engineering4AI/awesome-spec-driven-development
+ai-boost/awesome-harness-engineering	LIST	каталог harness-инженерии	фон	карта поля	5369	2026-12-14	NOASSERTION	2026-03-29	https://github.com/ai-boost/awesome-harness-engineering
+RyanAlberts/best-of-Agent-Harnesses	LIST	ранжированный список harness	фон	карта поля	1739	2026-12-14	CC-BY-SA-4.0	2026-03-07	https://github.com/RyanAlberts/best-of-Agent-Harnesses
+bradAGI/awesome-cli-coding-agents	LIST	каталог CLI-агентов	фон	карта поля	1538	2026-12-07		2026-02-07	https://github.com/bradAGI/awesome-cli-coding-agents
+PatrickJS/awesome-cursorrules	LIST	каталог правил Cursor	фон	экосистема инструкций	41236	2026-05-30	CC0-1.0	2024-09-16	https://github.com/PatrickJS/awesome-cursorrules
+steipete/agent-rules	LIST	правила/знания для агентов	частично	идея переносимых правил	5659	2026-05-03	MIT	2025-06-12	https://github.com/steipete/agent-rules

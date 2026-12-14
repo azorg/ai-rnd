@@ -1,0 +1,40 @@
+# Курированный набор для сравнительного анализа 0014 (TSV).
+# group: SDD — спецификация/процесс; HARNESS — обвязка/цикл; AUTO — автономные
+# агенты; VERIFY — проверка/оценка; CTX — контекст/память/навыки;
+# METHOD — методология/управление; RU, ZH — языковой слой.
+repo	group	зачем в сравнении
+github/spec-kit	SDD	эталон SDD-инструмента, уже в COMPARISON §3.2
+Fission-AI/OpenSpec	SDD	spec deltas и архив изменений
+bmad-code-org/BMAD-METHOD	SDD	ролевой agile-процесс для ИИ
+gsd-build/get-shit-done	SDD	фазы, контекст, мета-промптинг
+buildermethods/agent-os	SDD	стандарты кодовой базы → спеки
+spec-kitty/spec-kitty	SDD	организационное управление спеками
+gotalab/cc-sdd	SDD	одобренная спека → длинная автономная реализация
+sdi2200262/agentic-project-management	SDD	многoагентное управление задачами
+obra/superpowers	HARNESS	навыки + методология агентной разработки
+addyosmani/agent-skills	HARNESS	инженерные навыки агента
+OthmanAdi/planning-with-files	HARNESS	планирование файлами, свежий контекст
+snarktank/ralph	HARNESS	автономный цикл до выполнения PRD
+affaan-m/ECC	HARNESS	оптимизация обвязки агента
+maxritter/qualitylayer	VERIFY	план → реализация → проверка
+GanyuanRan/Aegis	VERIFY	архитектурно-осознанная проверка
+ai-sdlc-framework/ai-sdlc	METHOD	декларативное управление AI-SDLC
+ericgandrade/agentic-sdlc	METHOD	метод Agentic SDLC
+OpenHands/OpenHands	AUTO	автономный инженер, среда исполнения
+SWE-agent/SWE-agent	AUTO	агент для GitHub issue, траектории
+SWE-agent/mini-swe-agent	AUTO	минимальный агент, 100 строк
+Aider-AI/aider	AUTO	парное программирование в терминале
+cline/cline	AUTO	автономный кодовый агент в IDE
+SWE-bench/SWE-bench	VERIFY	бенчмарк задач и скрытые тесты
+SakanaAI/AI-Scientist	AUTO	автономный исследовательский цикл
+anthropics/skills	CTX	формат Agent Skills
+muratcankoylan/Agent-Skills-for-Context-Engineering	CTX	навыки управления контекстом
+vanzan01/cursor-memory-bank	CTX	memory bank как постоянный контекст
+Linfee/spec-kit-cn	ZH	китайская локализация SDD
+ForceInjection/OpenSpec-practise	ZH	практика OpenSpec (CN)
+huangjia2019/sdd-in-action	ZH	учебник SDD (CN)
+catlog22/maestro-flow	ZH	intent-driven оркестрация (CN)
+O2eg/prompt-and-agent-engineering	RU	русское руководство по агентной разработке
+jointime1/state-of-ai	RU	русский гайд по агентной разработке
+prikotov/task-agents-playbook	RU	playbook задач для агентов (RU)
+Desko77/claude-code-skills-1c	RU	скилы/правила для 1С (RU)

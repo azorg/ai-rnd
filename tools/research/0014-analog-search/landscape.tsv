@@ -1,0 +1,63 @@
+# Курированный ландшафт 0014: репозиторий, семейство, роль, вердикт.
+# Вердикт: берём — кандидат в практики; частично — идея/элемент; фон — контекст,
+# не переносим; не берём — по причине (лицензия/вязка/церемония).
+# Семейство: SDD, HARNESS, AUTO, VERIFY, CTX, RU, ZH, LIST.
+repo	family	role	verdict	заметка
+github/spec-kit	SDD	SDD-тулкит, эталон рынка	частично	presets/extensions/analyze; спека живёт в ветке
+Fission-AI/OpenSpec	SDD	spec deltas + архив изменений	берём	changes/ + specs/ + archive; brownfield
+bmad-code-org/BMAD-METHOD	SDD	адаптивный agile-процесс, роли	частично	fast lane/full depth, роли; тяжёлая церемония
+open-gsd/gsd-core	SDD	фазовый цикл, свежий контекст	берём	discuss→plan→execute→verify→ship; fresh-context
+buildermethods/agent-os	SDD	стандарты кода → спеки	частично	discover/deploy standards
+spec-kitty/spec-kitty	SDD	governed work packages + worktrees	берём	lanes, review/accept/merge, retro
+gotalab/cc-sdd	SDD	одобренная спека → автономная реализация	берём	boundary/depends, per-task review
+sdi2200262/agentic-project-management	SDD	planner/manager/workers, файловая шина	частично	message bus, tracker, handoff
+Pimzino/spec-workflow-mcp	SDD	MCP-обвязка spec-workflow	фон	MCP-зависимость, не процесс
+ai-sdlc-framework/ai-sdlc	SDD	decision engine + DoR + governance	берём	DoR gate, decision catalog, DSSE
+ericgandrade/agentic-sdlc	SDD	7 стадий, 13 агентов, 4 подписи	частично	3 пути по размеру/риску, evidence
+obra/superpowers	HARNESS	методология + навыки + подагенты	частично	subagent-driven development
+addyosmani/agent-skills	HARNESS	26 инженерных навыков, 10 команд	частично	constraints/quality bar, /build auto
+OthmanAdi/planning-with-files	HARNESS	3 файла плана/находок/прогресса	берём	findings.md отдельно от плана
+snarktank/ralph	HARNESS	автономный цикл до выполнения PRD	берём	fresh instance, progress.txt, prd.json
+affaan-m/ECC	HARNESS	«ОС обвязки» агента	фон	большой набор навыков/инстинктов
+ruvnet/ruflo	HARNESS	мультиагентный harness	фон	swarm-ориентация
+cobusgreyling/loop-engineering	HARNESS	паттерны loop engineering	частично	повторяемые циклы, starters
+maxritter/qualitylayer	VERIFY	plan→implement→verify, детерминированные проверки	частично	ql verify, no auto-commit
+GanyuanRan/Aegis	VERIFY	method pack: baseline→evidence→done	берём	evidence pack, retirement trigger
+OpenHands/OpenHands	AUTO	среда/контрольный центр агентов	фон	исполнение, а не методология
+SWE-agent/SWE-agent	AUTO	агент для GitHub issue, траектории	частично	trajectory, sandbox
+SWE-agent/mini-swe-agent	AUTO	минимальный агент (100 строк)	частично	простота, SWE-bench
+Aider-AI/aider	AUTO	парное программирование в терминале	фон	repomap, git-интеграция
+cline/cline	AUTO	автономный агент в IDE	фон	IDE-вязка
+SakanaAI/AI-Scientist	AUTO	автономный исследовательский цикл	частично	идея→эксперимент→статья
+aiming-lab/AutoResearchClaw	AUTO	автономный research pipeline	фон	 research, не разработка
+PrimeIntellect-ai/prime-agent	AUTO	самоулучшающийся агент	фон	долгий горизонт
+SWE-bench/SWE-bench	VERIFY	бенчмарк задач + скрытые тесты	берём	agent eval harness
+confident-ai/deepeval	VERIFY	фреймворк оценки LLM	частично	eval-метрики, CI
+kodustech/kodus-ai	VERIFY	self-hosted AI code review	частично	review как гейт
+vercel-labs/openreview	VERIFY	self-hosted review bot	частично	review bot
+stryker-mutator/stryker-js	VERIFY	mutation testing	фон	уже есть PR-22
+sourcery-ai/sourcery	VERIFY	AI code review	фон	коммерческий уклон
+anthropics/skills	CTX	формат Agent Skills	частично	progressive disclosure, trigger
+muratcankoylan/Agent-Skills-for-Context-Engineering	CTX	навыки управления контекстом	частично	context budget
+vanzan01/cursor-memory-bank	CTX	memory bank как контекст	частично	постоянная память
+rohitg00/agentmemory	CTX	память агента	фон	продукт/бенчмарк
+O2eg/prompt-and-agent-engineering	RU	русский учебник агентной разработки	берём	harness, ревью, приёмка, стоимость
+jointime1/state-of-ai	RU	русский гайд по Claude Code	фон	инструмент-специфично
+prikotov/task-agents-playbook	RU	task-driven playbook, роли, todo/	частично	task = spec, роли
+Desko77/claude-code-skills-1c	RU	скилы/правила для 1С	фон	домен 1С
+vgtitov/bsl-ai-toolkit	RU	agentic toolkit для 1С	фон	домен 1С
+justxor/Harness_ru	RU	курс по Harness	фон	обучение, не методология
+LKosoj/sdd-book	RU	книга по SDD	фон	мало звёзд, учебник
+Linfee/spec-kit-cn	ZH	китайская локализация spec-kit	частично	локализация как вход
+ForceInjection/OpenSpec-practise	ZH	практика OpenSpec	частично	практика, не метод
+huangjia2019/sdd-in-action	ZH	учебник SDD + кейсы	частично	книга/курс
+catlog22/maestro-flow	ZH	intent-driven мультиагентная оркестрация	частично	knowledge self-enhancement
+leo-kuang-ai/spec-first	ZH	repo-native harness, spec-first	частично	governed/verifiable loop
+jnMetaCode/agency-agents-zh	ZH	277 ролей-агентов	фон	роли без процесса
+jnMetaCode/superpowers-zh	ZH	китайская версия superpowers	фон	локализация
+Engineering4AI/awesome-spec-driven-development	LIST	каталог SDD-ресурсов	фон	карта поля
+ai-boost/awesome-harness-engineering	LIST	каталог harness-инженерии	фон	карта поля
+RyanAlberts/best-of-Agent-Harnesses	LIST	ранжированный список harness	фон	карта поля
+bradAGI/awesome-cli-coding-agents	LIST	каталог CLI-агентов	фон	карта поля
+PatrickJS/awesome-cursorrules	LIST	каталог правил Cursor	фон	экосистема инструкций
+steipete/agent-rules	LIST	правила/знания для агентов	частично	идея переносимых правил

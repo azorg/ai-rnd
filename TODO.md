@@ -6,5 +6,23 @@
 
 ## Открытые пункты
 
-Нет. Текущая работа — по плану и запросу владельца; закрытое живёт в
+### Кандидаты из обзора аналогов (RSCH-0014)
+
+Решение по каждому — отдельное `D-*`; без решения в регламент не
+переносится. Источник и цена — `doc/ai/research/0014.github-analogs.md` §5.
+
+[ ] AR-0033  Пакет изменения SPEC (spec-delta + архив) по OpenSpec:
+    `proposal` + дельта `REQ` + сценарии + `tasks`; после слияния —
+    архив. Куда: §4.8, `templates/change-request.md`, `pre-check`.
+[ ] AR-0034  Definition-of-Ready и очередь решений по ai-sdlc: задача
+    не стартует при открытом классе B; вопросы — по рычагу. Куда:
+    §5.3, `templates/plan.md`, `checklists/feature.md`.
+[ ] AR-0035  Свежий контекст как единица работы по GSD/Ralph/PWF:
+    волны плана, `findings` отдельно от `progress`. Куда: §7.12,
+    `templates/loop-prompt.md`, `patterns/agent-loop.md`.
+[ ] AR-0036  Пакет доказательств с fingerprint и триггером retired по
+    Aegis/agentic-sdlc. Куда: §6.1/§6.7, `templates/qa-report.md`,
+    `checklists/testing.md`.
+
+Текущая работа — по плану и запросу владельца; закрытое живёт в
 git, `AGENT-LOG.md`, реестрах `doc/ai/` и решениях `D-*`.

@@ -187,12 +187,14 @@
 - `AI` — artificial intelligence — искусственный интеллект
 - `ARM` — Advanced RISC Machine — архитектура процессора
 - `AWS` — Amazon Web Services — облачная платформа
+- `BMAD` — Breakthrough Method for Agile AI-Driven Development — методология
 - `BSD` — Berkeley Software Distribution — лицензия/семейство ОС
 - `CC` — Common Criteria — общие критерии оценки безопасности
 - `CFR` — change failure rate — доля неудачных выпусков
 - `CVE` — Common Vulnerabilities and Exposures — реестр уязвимостей
 - `ENV` — environment — окружение, переменные окружения
 - `GNU` — GNU is Not Unix — проект свободного ПО
+- `GSD` — Git. Ship. Done. — фазовый цикл разработки
 - `GOARM` — переменная Go: версия набора команд ARM
 - `GOST` — ГОСТ (латиницей в коде и тестах)
 - `GPL` — GNU General Public License — свободная лицензия
@@ -202,5 +204,6 @@
 - `ODT` — Open Document Text — формат документа
 - `PKG` — package — пакет
 - `PO` — product owner — владелец продукта
+- `PWF` — Planning with Files — планирование файлами
 - `SE` — systems engineering — системная инженерия
 - `SRS` — software requirements specification — спецификация требований
