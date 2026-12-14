@@ -217,23 +217,6 @@ def test_todo_hygiene():
         assert "TODO-01" not in res.stdout + res.stderr
 
 
-def main():
-    tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
-    failed = 0
-    for fn in tests:
-        try:
-            fn()
-            print(f"ok   {fn.__name__}: {fn.__doc__.splitlines()[0]}")
-        except AssertionError as exc:
-            failed += 1
-            print(f"FAIL {fn.__name__}: {exc}")
-    print(f"gates: {len(tests) - failed}/{len(tests)}")
-    return 1 if failed else 0
-
-
-if __name__ == "__main__":
-    sys.exit(main())
-
 
 # spec: AC-SELF-2
 def test_change_package_gate():
@@ -315,3 +298,35 @@ def test_evidence_stale():
         write(os.path.join(tmp, "f.txt"), "two\n")
         res = run("evidence.py", "check", "--root", tmp, "--file", reg)
         assert res.returncode == 1 and "STALE" in res.stdout, res.stdout
+
+
+# spec: AC-SELF-2
+def test_md_list_preflight():
+    """MD -> PDF: список после абзаца без пустой строки — MD-01."""
+    with tempfile.TemporaryDirectory() as tmp:
+        bad = os.path.join(tmp, "bad.md")
+        write(bad, "Текст:\n* пункт\n")
+        res = run("check-md-lists.py", "--check", bad)
+        assert res.returncode == 1 and "MD-01" in res.stdout, res.stdout
+        good = os.path.join(tmp, "good.md")
+        write(good, "Текст:\n\n* пункт\n")
+        res = run("check-md-lists.py", "--check", good)
+        assert res.returncode == 0, res.stdout
+
+def main():
+    tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
+    failed = 0
+    for fn in tests:
+        try:
+            fn()
+            print(f"ok   {fn.__name__}: {fn.__doc__.splitlines()[0]}")
+        except AssertionError as exc:
+            failed += 1
+            print(f"FAIL {fn.__name__}: {exc}")
+    print(f"gates: {len(tests) - failed}/{len(tests)}")
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+

@@ -1553,6 +1553,12 @@ sast-update`, `--write-baseline`, `metrics --write`) с причиной в
 * Формат источника и артефакта различаются намеренно: источник —
   Markdown (правится), артефакт — TXT/ODT/PDF (читается, генерируется).
   Обратный порядок (источник в TXT, артефакт в Markdown) запрещён §4.10.
+* **Предконвертационный контроль.** Markdown → ODT/TXT/PDF/HTML идёт
+  через `tools/check-md-lists.py` (`MD-01`): список после абзаца без
+  пустой строки — ошибка источника, а не артефакта. Проверка входит в
+  `make md-list-check` и вызывается сборщиками; шаблон —
+  `templates/scripts/build-docs.sh`, паттерн —
+  [`patterns/documentation-sync.md`](patterns/documentation-sync.md) §4a.
 * Метрика обзора документов — `python3 tools/doc-metrics.py <файлы>`:
   слова, токены на 100 слов, max ширина строки и ячейки таблицы.
 

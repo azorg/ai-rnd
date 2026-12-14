@@ -88,6 +88,9 @@ def main():
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     src = os.path.join(root, args.src)
     out = os.path.join(root, args.out)
+    checker = os.path.join(root, "tools/check-md-lists.py")
+    if os.path.isfile(checker):
+        run([sys.executable, checker, "--check", src])
     text = open(src, encoding="utf-8").read()
     lines = text.splitlines()
     title = "ai-rnd"

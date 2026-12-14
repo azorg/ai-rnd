@@ -1,5 +1,17 @@
 ## 2026-12-14 [Пн] (модель AI-ассистент, pi) <AI/pi>
 
+ * ИСПРАВЛЕН дефект 0008: в `FEATURES.pdf` §9 списки выводились абзацем
+  с `*` — в Markdown не было пустой строки перед списком. Добавлены
+  пустые строки, PDF пересобран (9 страниц).
+ * ДОБАВЛЕН preflight `tools/check-md-lists.py` (`MD-01`): список после
+  абзаца без пустой строки; вызовы в `build_features.py` и
+  `templates/scripts/build-docs.sh`; цель `make md-list-check` в `check`;
+  тест в `tools/test_gates.py` (14/14).
+ * ОБНОВЛЕНО: `REGULATION` §6.8, `patterns/documentation-sync.md` §4a,
+  реестр дефектов, `DOCS-INVENTORY`, `STATE`.
+
+## 2026-12-14 [Пн] (модель AI-ассистент, pi) <AI/pi>
+
  * ЗАКРЫТ дефект 0007 (проверка): `tools/test_txt2md.py` — 14/14;
   `tools/machine-registry-scan.py .` — 0 находок; правило §4.10,
   защита конвертера, `FMT-04` и 7 тестов на месте. Открытых пунктов нет.

@@ -151,3 +151,5 @@ DERIVED | tools/evidence.py | действует | владелец | make evide
 NORM | FEATURES.md | действует | владелец | ревью
 DERIVED | FEATURES.pdf | действует | владелец | make features-pdf
 DERIVED | tools/build_features.py | действует | владелец | make features-pdf
+DERIVED | tools/check-md-lists.py | действует | владелец | make md-list-check
+WORK | doc/ai/bugs/0008.features-pdf-lists.md | ИСПРАВЛЕН | владелец | ревью

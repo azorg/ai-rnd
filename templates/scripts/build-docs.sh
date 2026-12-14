@@ -77,6 +77,7 @@ DEFAULT_FORMATS=${FORMATS:-${FORMATS_DEFAULT:-txt,odt,pdf}}
 TITLE=${TITLE:-$PRODUCT — документация}
 LANG_LC=${LANG_LC:-C.UTF-8}
 COLUMNS_TXT=${COLUMNS_TXT:-78}
+MD_LIST_CHECK=${MD_LIST_CHECK:-${AI_RND:-$HOME/work/ai-rnd}/tools/check-md-lists.py}
 
 if [ -n "$VERSION_OVERRIDE" ]; then
     VERSION=$VERSION_OVERRIDE
@@ -340,6 +341,10 @@ for i in "${!SRC[@]}"; do
     subst "$SOURCE_DIR/${SRC[$i]}" "$md" || die "substitution failed" 2
     if ! check_placeholders "$md"; then
         [ "$STRICT" -eq 1 ] && exit 3
+    fi
+    if [ -f "$MD_LIST_CHECK" ] && ! python3 "$MD_LIST_CHECK" --check "$md"; then
+        FAILED+=("${BASE[$i]}.* (MD-01)")
+        [ "$STRICT" -eq 1 ] && exit 2
     fi
     build_one "$md" "${BASE[$i]}" "${TITLE_ITEM[$i]}" "${FMT_ITEM[$i]}"
 done

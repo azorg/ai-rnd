@@ -7,6 +7,7 @@ AC-SELF-1 | tools/test_gates.py:test_term_detector | -
 AC-SELF-2 | tools/test_gates.py:test_change_package_gate | -
 AC-SELF-2 | tools/test_gates.py:test_decision_queue_gate | -
 AC-SELF-2 | tools/test_gates.py:test_evidence_stale | -
+AC-SELF-2 | tools/test_gates.py:test_md_list_preflight | -
 AC-SELF-2 | tools/test_gates.py:test_plan_dor_waves | -
 AC-SELF-2 | tools/test_gates.py:test_precheck_fixtures | -
 AC-SELF-2 | tools/test_gates.py:test_template_gates | -
