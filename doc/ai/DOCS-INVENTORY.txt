@@ -17,6 +17,7 @@ NORM | templates/loop-prompt.md | действует | владелец | рев
 NORM | checklists/agent-loop.md | действует | владелец | ревью
 WORK | doc/ai/research/0002.godoc-to-md.md | ВЫПОЛНЕНО | владелец | сессия
 WORK | doc/ai/plans/0004.plan-idea-from-texts.md | В РАБОТЕ | владелец | сессия
+WORK | doc/ai/plans/0005.plan-analog-adoption.md | К ИСПОЛНЕНИЮ | владелец | сессия
 NORM | templates/SPEC-source-inventory.md | действует | владелец | ревью
 WORK | doc/ai/plans/0003.plan-godocmd.md | ВЫПОЛНЕНО | владелец | сессия
 DERIVED | tools/godocmd/ | действует | владелец | make tools-check

@@ -205,5 +205,6 @@
 - `PKG` — package — пакет
 - `PO` — product owner — владелец продукта
 - `PWF` — Planning with Files — планирование файлами
+- `RU` — Russian — русский (язык/локаль)
 - `SE` — systems engineering — системная инженерия
 - `SRS` — software requirements specification — спецификация требований
