@@ -216,6 +216,28 @@ append-only истории). Статус: норма.
 * Норма: `checklists/feature.md` («Перед MR»), `PR-29`.
 * **Статус: норма.**
 
+`PR-49` Пакет изменения SPEC: `proposal`, `spec-delta`, `tasks`.
+* Триггер: меняются `REQ/AC/INV` или контракт.
+* Проверка: `make change-check`, `tools/change_check.py`.
+* Норма: §4.8, `doc/ai/changes/`. **Статус: норма.**
+
+`PR-50` Definition-of-Ready и очередь решений.
+* Триггер: план `0005+`.
+* Проверка: `make plan-check`, `make decisions`.
+* Норма: §5.3, `doc/ai/quality/DECISION-QUEUE.tsv`.
+* **Статус: норма.**
+
+`PR-51` Волны и findings в свежих сессиях.
+* Триггер: план `0005+` с несколькими шагами.
+* Проверка: `make plan-check`, `templates/findings.md`.
+* Норма: §7.12, `patterns/agent-loop.md`. **Статус: норма.**
+
+`PR-52` Пакет доказательств, fingerprint и триггер удаления.
+* Триггер: есть `AC` или удаляемая ветка.
+* Проверка: `make evidence-check`, `tools/evidence.py`.
+* Норма: §6.1, §5.7, `doc/ai/quality/EVIDENCE.tsv`.
+* **Статус: норма.**
+
 Кандидаты ведутся в `TODO.md` (`AR-*`) — по одному решению на практику,
 чтобы приём нормы не смешивался с переносом в проект.
 
