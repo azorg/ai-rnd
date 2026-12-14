@@ -81,6 +81,7 @@ WORK | doc/ai/bugs/0005.plan-bug-no-status.md | ИСПРАВЛЕН | владе�
 WORK | doc/ai/bugs/0004.audit-report-no-status.md | ИСПРАВЛЕН | владелец | ревью
 WORK | doc/ai/bugs/0003.no-agent-coordination.md | ИСПРАВЛЕН | владелец | ревью
 WORK | doc/ai/research/0009.norms-usage-audit.md | ВЫПОЛНЕНО | владелец | сессия
+WORK | doc/ai/research/0010.peer-framework.md | ВЫПОЛНЕНО | владелец | сессия
 WORK | doc/ai/research/0008.harvest-more-pilots.md | ВЫПОЛНЕНО | владелец | сессия
 WORK | doc/ai/research/0007.harvest-pilots.md | ВЫПОЛНЕНО | владелец | сессия
 WORK | doc/ai/research/0005.borrowings-gap.md | ВЫПОЛНЕНО | владелец | сессия

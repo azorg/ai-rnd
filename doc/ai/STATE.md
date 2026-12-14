@@ -3,11 +3,11 @@
 | Поле | Значение |
 |---|---|
 | Версия | 0.0.2 DRAFT |
-| Дата | 2026-12-13 |
+| Дата | 2026-12-14 |
 | Статус | git-поток: рекомендации + формат коммита |
 | Сделано | git-поток (§5.12.1, D-25), `agents/` (дефект 0003, D-22),
 аудит `AG-01..AG-03`, разбор 0005 (14 кандидатов `PR-14..PR-27`); портфель практик `PR-NN` (`patterns/adoption.md`), триада
 инварианта (`templates/SPEC.md` §3), слой окружения
-(`templates/TOOLS.md`), детектор фантомных `spec:` (`TR-03`); REGULATION/COMPARISON/NORMS/playbooks/patterns/templates/checklists/skills/audit; doc/SPEC; TODO/PLAN; doc/ai; исследование 0001 (RFC vs Markdown); внедрение RSCH-0001: §4.10, REQ-SELF-008/009, REQ-DOC-005/006/007, шаблоны в Markdown, `make doc-metrics`, плейбук D; журналы: `AGENT-LOG.md`, `CHANGELOG.md` (D-09), уровни (D-10), playbook E; doc/ai/adr (D-12); миграция cterm/xlog/cdialog на Markdown + журналы (D-15/D-16); исследование 0002 и план 0003: `tools/godocmd` (README Go-пакетов) внедрён, пилот на всех пакетах, режимы ссылок relative/file/remote/none; D-20: README-гейт MD+TXT; исследование 0006 (тест Джоуэла): строго 6–10/12, адаптированно 6–10/12, 5 кандидатов `PR-J1..J5` |
-| Открыто | AR-0001..0006, AR-0010..0012, AR-0023..0028 |
+(`templates/TOOLS.md`), детектор фантомных `spec:` (`TR-03`); REGULATION/COMPARISON/NORMS/playbooks/patterns/templates/checklists/skills/audit; doc/SPEC; TODO/PLAN; doc/ai; исследование 0001 (RFC vs Markdown); внедрение RSCH-0001: §4.10, REQ-SELF-008/009, REQ-DOC-005/006/007, шаблоны в Markdown, `make doc-metrics`, плейбук D; журналы: `AGENT-LOG.md`, `CHANGELOG.md` (D-09), уровни (D-10), playbook E; doc/ai/adr (D-12); миграция cterm/xlog/cdialog на Markdown + журналы (D-15/D-16); исследование 0002 и план 0003: `tools/godocmd` (README Go-пакетов) внедрён, пилот на всех пакетах, режимы ссылок relative/file/remote/none; D-20: README-гейт MD+TXT; исследование 0006 (тест Джоуэла): строго 6–10/12, адаптированно 6–10/12, 5 кандидатов `PR-J1..J5`; исследование 0010 (обзор каркаса коллег, обезличенно): 12 совпадений, 8 пробелов, кандидаты `PR-36..PR-44` |
+| Открыто | AR-0001..0006, AR-0010..0012, AR-0023..0029 |
 | Проверки | `make check`, `make hooks`, `make readme-all` |
