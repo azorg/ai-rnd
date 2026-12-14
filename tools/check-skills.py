@@ -24,6 +24,30 @@ for d in sorted(os.listdir(ROOT)):
         bad.append(f"{p}: description too short/missing")
     if len(text.splitlines()) > 200:
         bad.append(f"{p}: {len(text.splitlines())} lines > 200")
+# PR-47: цели `make X`, названные в скилах, должны существовать.
+import subprocess
+root = os.path.dirname(os.path.abspath(ROOT))
+targets = set()
+# Скилы описывают команды проекта: цели берём из Makefile комплекта и
+# из шаблона проекта (templates/Makefile).
+for mk in (os.path.join(root, "Makefile"),
+           os.path.join(root, "templates", "Makefile")):
+    if not os.path.isfile(mk):
+        continue
+    for line in open(mk, encoding="utf-8"):
+        m = re.match(r"^([A-Za-z0-9_.-]+):", line)
+        if m:
+            targets.add(m.group(1))
+
+if targets:
+    for d in sorted(os.listdir(ROOT)):
+        p = os.path.join(ROOT, d, "SKILL.md")
+        if not os.path.isfile(p):
+            continue
+        text = open(p, encoding="utf-8").read()
+        for m in re.finditer(r"`make\s+([A-Za-z0-9_.-]+)", text):
+            if m.group(1) not in targets:
+                bad.append(f"{p}: make {m.group(1)} — цели нет в Makefile (PR-47)")
 for b in bad: print(b, file=sys.stderr)
 print(f"skills: checked={count}, bad={len(bad)}")
 sys.exit(1 if bad else 0)

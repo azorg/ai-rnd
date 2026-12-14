@@ -125,3 +125,5 @@ DERIVED | tools/test_gates.py | действует | владелец | make too
 NORM | tests/test-plan/self.md | действует | владелец | make pre-check
 NORM | ABBREVIATIONS.md | действует | владелец | make abbr
 DERIVED | tools/check-abbr.py | действует | владелец | make abbr
+NORM | templates/README.md | действует | владелец | ревью
+WORK | doc/ai/bugs/0006.foreign-wip-commit.md | ИСПРАВЛЕН | владелец | ревью

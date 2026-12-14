@@ -62,6 +62,19 @@ contracts-check:
 	@bash scripts/api-snapshot.sh
 
 # Покрытие и флейки (REGULATION §6.4, §6.5).
+mutation: ## мутационный прогон (L4), база — doc/ai/quality
+	@scripts/mutation.sh
+
+ui-inventory: ## инвентарь UI: есть файл и колонки (PR-23)
+	@test -f UI-INVENTORY.tsv || { echo "ui-inventory: нет UI-INVENTORY.tsv"; exit 1; }
+	@awk -F'\t' '!/^#/ && NF && NF!=6 {print "ui-inventory: ожидается 6 колонок: " NR; bad=1} END{exit bad}' UI-INVENTORY.tsv
+	@echo "ui-inventory: ok"
+
+confdocs-check: ## реестр настроек: ключ есть в коде (PR-26)
+	@test -f CONFIGS.tsv || { echo "confdocs-check: нет CONFIGS.tsv"; exit 1; }
+	@awk -F'\t' '!/^#/ && NF && NF!=4 {print "confdocs-check: ожидается 4 колонки: " NR; bad=1} END{exit bad}' CONFIGS.tsv
+	@echo "confdocs-check: ok"
+
 coverage:
 	@bash scripts/coverage-gate.sh
 

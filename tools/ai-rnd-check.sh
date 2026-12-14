@@ -628,6 +628,14 @@ if [ -f TODO.md ]; then
     [ "$todo_open" -gt 6 ] && p2 "TODO-01|в TODO $todo_open открытых пунктов (> 6) — список стал хранилищем (§5.14a)"
 fi
 
+# 21j. Протокол агентов: грязное дерево при STATUS=IDLE (§7.6) — P2.
+if [ "$USE_GIT" -eq 1 ] && [ -f agents/STATUS ]; then
+    if [ "$(head -n1 agents/STATUS 2>/dev/null | tr -d '[:space:]')" = "IDLE" ] \
+        && [ -n "$(git status --porcelain 2>/dev/null | head -n1)" ]; then
+        p2 "GIT-03|agents/STATUS=IDLE, но дерево грязное — протокол не ведётся (§7.6)"
+    fi
+fi
+
 # --- вывод -----------------------------------------------------------------
 pct=$(( MAX > 0 ? SCORE * 100 / MAX : 0 ))
 if   [ "$pct" -ge 85 ]; then LVL=5
