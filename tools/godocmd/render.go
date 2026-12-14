@@ -31,8 +31,8 @@ import (
 
 // config — параметры генерации.
 type config struct {
-	ImportPath   string // путь пакета (projB/metrics)
-	RepoURL      string // https://github.com/example/projB
+	ImportPath   string // путь пакета (project/metrics)
+	RepoURL      string // https://github.com/example/repo
 	Rev          string // ветка для ссылок на исходники (main)
 	RepoRoot     string // корень рабочей копии (для ссылок на репозиторий)
 	BaseDir      string // каталог пакета (для относительных ссылок)

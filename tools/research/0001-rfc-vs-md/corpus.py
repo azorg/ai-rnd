@@ -36,7 +36,7 @@ PROJECT_TXT = [
     ("пилот A-u", os.path.expanduser("~/work/пилот A-develop/doc/SPEC/U.normative-refs.txt")),
 ]
 PROJECT_MD = [
-    ("пилот B-u", os.path.expanduser("~/work/projB/doc/SPEC/SPEC-U-normative-refs.txt")),
+    ("projB-u", os.path.expanduser("~/work/projB/doc/SPEC/SPEC-U-normative-refs.txt")),
     ("cdialog-j", os.path.expanduser("~/work/cdialog/doc/SPEC/SPEC-J-external-norms.txt")),
 ]
 

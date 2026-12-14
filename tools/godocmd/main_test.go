@@ -304,9 +304,9 @@ func TestRunAllTags(t *testing.T) {
 // TestNormalizeRemote проверяет приведение git-remote к https-адресу.
 func TestNormalizeRemote(t *testing.T) {
 	cases := []struct{ in, want string }{
-		{"git@github.com:example/projB.git", "https://github.com/example/projB"},
-		{"https://github.com/example/projB.git", "https://github.com/example/projB"},
-		{"https://github.com/example/projB", "https://github.com/example/projB"},
+		{"git@github.com:example/repo.git", "https://github.com/example/repo"},
+		{"https://github.com/example/repo.git", "https://github.com/example/repo"},
+		{"https://github.com/example/repo", "https://github.com/example/repo"},
 		{"ssh://git@gitea.local:22/grp/repo.git", "https://gitea.local:22/grp/repo"},
 		{"file:///tmp/repo", ""},
 		{"", ""},
@@ -348,9 +348,9 @@ func TestSourceURL(t *testing.T) {
 	}{
 		{
 			mode: "remote",
-			cfg:  config{Links: "remote", RepoURL: "https://github.com/example/projB", Rev: "main", RepoRoot: filepath.Join("testdata", "sample")},
+			cfg:  config{Links: "remote", RepoURL: "https://github.com/example/repo", Rev: "main", RepoRoot: filepath.Join("testdata", "sample")},
 			check: func(t *testing.T, url string) {
-				if !strings.HasPrefix(url, "https://github.com/example/projB/blob/main/sample.go#L") {
+				if !strings.HasPrefix(url, "https://github.com/example/repo/blob/main/sample.go#L") {
 					t.Fatalf("remote url: %q", url)
 				}
 			},

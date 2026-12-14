@@ -127,3 +127,4 @@ NORM | ABBREVIATIONS.md | действует | владелец | make abbr
 DERIVED | tools/check-abbr.py | действует | владелец | make abbr
 NORM | templates/README.md | действует | владелец | ревью
 WORK | doc/ai/bugs/0006.foreign-wip-commit.md | ИСПРАВЛЕН | владелец | ревью
+NORM | .gitlab-ci.yml | действует | владелец | CI

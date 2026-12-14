@@ -13,13 +13,13 @@
 
 Сравнение идёт с БАЗОВОЙ ЛИНИЕЙ — свежим выводом gomarkdoc в отдельном
 каталоге (`--baseline-dir`), а не с закоммиченными README.md: они
-устаревают (в пилот B 124 из 225 не совпадают с текущим кодом).
+устаревают (в проекте 124 из 225 не совпадают с текущим кодом).
 
-Запуск (приёмка пилота пилот B):
+Запуск (приёмка проекта):
   tmpsh: for each pkg: gomarkdoc -o /tmp/gm-projB/<pkg>/README.md
   python3 tools/research/0002-godoc-md/audit.py \
       --project ~/work/projB --readme-dir ~/work/projB/build/readme \
-      --baseline-dir /tmp/gm-пилот B \
+      --baseline-dir /tmp/gm-projB \
       --sample route/orp pkg/flow config metrics node streamer \
                auth/mpa tunnel registry console
 """
