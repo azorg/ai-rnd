@@ -1,7 +1,7 @@
 # ai-rnd — регламент и каркас ИИ-разработки
 
 Комплект для перевода инженерных проектов на ИИ-рельсы: единый регламент,
-сопоставление с известными аналогами, три сценария внедрения, шаблоны
+сопоставление с известными аналогами, шесть сценариев внедрения, шаблоны
 документов, чек-листы и инструмент аудита готовности.
 
 | Поле | Значение |
@@ -30,7 +30,7 @@
 | [`playbooks/C-greenfield.md`](playbooks/C-greenfield.md) | сценарий **В**: новый проект с нуля (дерево, IDEA, SPEC, гейты, первый срез) |
 | [`playbooks/D-txt-to-md.md`](playbooks/D-txt-to-md.md) | сценарий **D**: перевод документов TXT → Markdown |
 | [`playbooks/E-changelog-migration.md`](playbooks/E-changelog-migration.md) | сценарий **E**: миграция журналов (`ChangeLog.ai` и др.) к нормативу §2.7 (инвентарь, карта, переименование, гейты) |
-| [F](playbooks/F-audit-and-harvest.md) | **F**: аудит и перенос |
+| [`playbooks/F-audit-and-harvest.md`](playbooks/F-audit-and-harvest.md) | сценарий **F**: аудит проекта и обратный перенос практик (отчёт, план, `PR-*`) |
 | [`templates/`](templates/) | заготовки: `AGENTS.md`, `CODING-STANDARD.md`, `IDEA.md`, `SPEC.md`, приложения J/R/S/U/G/N, отчёты (`qa-report`, `audit-report`), решения, CR/ADR, риски/CAPA/baselines, `CLI-HELP.md`, `EXTERNAL.md`, `tracker-export.md`, `loop-prompt.md` |
 | [`patterns/`](patterns/) | процессные паттерны: архитектура, CR/CCB, ISO/ГОСТ, риски/CAPA, тестирование, TODO/PLAN, справка CLI, **цикл агента (loop)**, **git-поток**, **портфель практик `PR-NN`** |
 | [`templates/scripts/`](templates/scripts/) | гейты и артефакты: `gates.sh` (уровни fast/full/night), `arch-check.sh` (границы), `itest.sh` (наборы + известные падения), `sast-gate.sh` (секреты+SAST с базой), `quality-metrics.sh` (история метрик), `checksums.sh` (суммы/подпись), `build-docs.sh` (TXT/ODT/PDF) |
@@ -78,7 +78,7 @@ P0/P1/P2 и следующий шаг. По находкам — соответ�
 | идея есть, кода нет (или пустой репозиторий) | **В** — [`playbooks/C-greenfield.md`](playbooks/C-greenfield.md) |
 | дерево документов живёт в TXT, а документы правятся часто | **D** — [`playbooks/D-txt-to-md.md`](playbooks/D-txt-to-md.md) |
 | журналы ведутся стихийно (несколько `ChangeLog*`, `ChangeLog.ai`, смешаны роли) | **E** — [`playbooks/E-changelog-migration.md`](playbooks/E-changelog-migration.md) |
-| аудит и перенос практик | [F](playbooks/F-audit-and-harvest.md) |
+| аудит и перенос практик | **F** — [`playbooks/F-audit-and-harvest.md`](playbooks/F-audit-and-harvest.md) |
 
 ### 2.3. Развернуть каркас в новом проекте
 
