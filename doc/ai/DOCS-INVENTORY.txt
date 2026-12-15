@@ -124,6 +124,7 @@ DERIVED | doc/ai/quality/MUTATION-BASELINE.tsv | действует | владе
 WORK | doc/ai/research/0013-ac-in-spec.md | ИДЁТ | владелец | сессия
 WORK | doc/ai/research/0014.github-analogs.md | ВЫПОЛНЕНО | владелец | сессия
 WORK | doc/ai/research/0015.old-docs-borrowings.md | ВЫПОЛНЕНО | владелец | сессия
+WORK | doc/ai/research/0016.network-stack-harness.md | ВЫПОЛНЕНО | владелец | сессия
 DERIVED | tools/research/0014-analog-search/ | действует | владелец | по требованию
 WORK | doc/ai/research/artifacts/0014/ | действует | владелец | по требованию
 DERIVED | tools/test_gates.py | действует | владелец | make tools-check
