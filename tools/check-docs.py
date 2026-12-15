@@ -53,6 +53,10 @@ if 'Инвентарь ВСЕХ артефактов репозитория' not
     bad.append('playbook A: missing all-artifacts inventory step')
 if 'инвентарь ВСЕХ артефактов репозитория' not in reg:
     bad.append('REGULATION: missing all-artifacts inventory rule')
+if 'Doxygen' not in pa or 'rustdoc' not in pa or 'docstrings' not in pa or 'JSDoc' not in pa:
+    bad.append('playbook A: missing language doc notations table')
+if 'Doxygen' not in reg:
+    bad.append('REGULATION: missing language doc notations rule')
 for line in bad:
     print(line, file=sys.stderr)
 print(f'docs: checked={len(need)}, bad={len(bad)}, version={version}')

@@ -234,7 +234,10 @@
   артефакт есть следствие требования SPEC либо исключение в SPEC;
   фантом — bug/debt с ID) + полный разбор исторических текстовых
   артефактов (README, ROADMAP, PRESENTATION, FEATURES, TRUST-MODEL,
-  концепция) + go doc + код/тесты; расхождения — в реестр противоречий
+  концепция) + документация всех языков/нотаций (go doc, Doxygen,
+  rustdoc, KDoc/Javadoc, docstrings Sphinx/Google/NumPy, JSDoc/TSDoc,
+  Proto/OpenAPI/DDL, UML/Mermaid/PlantUML и др.; при отсутствии —
+  сигнатуры/код/тесты и пробел в реестр) + код/тесты; расхождения — в реестр противоречий
   (`templates/CONTRADICTIONS.md`, в проекте `doc/SPEC/CONTRADICTIONS.md`)
   с решением владельца; пересказ только кода/тестов без этого — дефект
   миграции.
