@@ -464,6 +464,124 @@ log
         res = run("protocol_check.py", "--check", "--root", tmp)
         assert res.returncode == 1 and "QA-01" in res.stdout, res.stdout
 
+
+# spec: AC-DOC-5
+def test_knowledge_records():
+    """Классы знания: шаблоны полны, неполная запись — INV/PIT/BENCH-01."""
+    req = {
+        "templates/CODE-INVARIANTS.md": ("Правило", "Куплено", "Граница", "Регресс-тест"),
+        "templates/pitfall.md": ("Симптом", "Как поймать", "Правильный замер", "Регресс"),
+        "templates/bench-log.md": ("Статус", "Профиль", "Результат", "Репро"),
+    }
+    for rel, needles in req.items():
+        text = open(os.path.join(ROOT, rel), encoding="utf-8").read()
+        for n in needles:
+            assert n in text, (rel, n)
+    with tempfile.TemporaryDirectory() as tmp:
+        write(os.path.join(tmp, "doc/ai/quality/CODE-INVARIANTS.md"),
+              "# Инварианты\n\nПравило без причины.\n")
+        write(os.path.join(tmp, "doc/ai/quality/PITFALLS.md"),
+              "# Ловушки\n\nСимптом есть, остальное нет.\n")
+        write(os.path.join(tmp, "doc/ai/load/BENCH-LOG.md"),
+              "# Журнал\n\nСтатус есть.\n")
+        res = subprocess.run(
+            ["bash", os.path.join(ROOT, "tools/ai-rnd-check.sh"), "--quiet", tmp],
+            capture_output=True, text=True)
+        out = res.stdout + res.stderr
+        for code in ("INV-01", "PIT-01", "BENCH-01"):
+            assert code in out, (code, out)
+        write(os.path.join(tmp, "doc/ai/quality/CODE-INVARIANTS.md"),
+              "# Инварианты\nПравило. Куплено. Граница. Регресс-тест.\n")
+        write(os.path.join(tmp, "doc/ai/quality/PITFALLS.md"),
+              "# Ловушки\nСимптом. Как поймать. Правильный замер. Регресс.\n")
+        write(os.path.join(tmp, "doc/ai/load/BENCH-LOG.md"),
+              "# Журнал\nСтатус. Профиль. Результат. Репро.\n")
+        res = subprocess.run(
+            ["bash", os.path.join(ROOT, "tools/ai-rnd-check.sh"), "--quiet", tmp],
+            capture_output=True, text=True)
+        out = res.stdout + res.stderr
+        for code in ("INV-01", "PIT-01", "BENCH-01"):
+            assert code not in out, (code, out)
+
+
+# spec: AC-DOC-6
+def test_gate_artifacts_stamp():
+    """Самопроверка и штамп: шаблоны полны, приёмка без штампа — ACC-01."""
+    req = {
+        "templates/baseline.md": ("Железо/ОС", "Серия/шум", "измеренного разброса"),
+        "templates/acceptance.md": ("Штамп артефакта", "Чистота контура", "Точка раскатки"),
+        "templates/protocol.md": ("Штамп артефакта", "Чистота контура", "Точка раскатки"),
+        "checklists/testing.md": ("негативную фикстуру", "мутанта", "отрицательный"),
+    }
+    for rel, needles in req.items():
+        text = open(os.path.join(ROOT, rel), encoding="utf-8").read()
+        for n in needles:
+            assert n in text, (rel, n)
+    with tempfile.TemporaryDirectory() as tmp:
+        write(os.path.join(tmp, "doc/ai/qa/0001.acceptance-x.md"),
+              "# Приёмка\n\n| Поле | Ревизия |\n|---|---|\n| Ревизия | abc |\n")
+        res = subprocess.run(
+            ["bash", os.path.join(ROOT, "tools/ai-rnd-check.sh"), "--quiet", tmp],
+            capture_output=True, text=True)
+        assert "ACC-01" in res.stdout + res.stderr, res.stdout + res.stderr
+        write(os.path.join(tmp, "doc/ai/qa/0001.acceptance-x.md"),
+              "# Приёмка\n\nШтамп артефакта. Чистота контура. Точка раскатки.\n")
+        res = subprocess.run(
+            ["bash", os.path.join(ROOT, "tools/ai-rnd-check.sh"), "--quiet", tmp],
+            capture_output=True, text=True)
+        assert "ACC-01" not in res.stdout + res.stderr, res.stdout + res.stderr
+
+
+# spec: AC-DOC-7
+def test_handoff_notice_state():
+    """HANDOFF/HAND-01, записка/CONS-01, развилка и дрейф в шаблонах."""
+    req = {
+        "templates/decision.md": ("Варианты и цена", "Рекомендация", "блокирует"),
+        "templates/drift-audit.md": ("Доказано", "покраснеет", "Опровержение"),
+        "templates/notice.md": ("Что делать потребителю", "Памятка интеграции"),
+    }
+    for rel, needles in req.items():
+        text = open(os.path.join(ROOT, rel), encoding="utf-8").read()
+        for n in needles:
+            assert n in text, (rel, n)
+    with tempfile.TemporaryDirectory() as tmp:
+        write(os.path.join(tmp, "docs/HANDOFF-state.md"), "состояние\n")
+        write(os.path.join(tmp, "agents/HANDOFF-active.md"), "передача\n")
+        write(os.path.join(tmp, "doc/ai/changes/0003-x/proposal.md"),
+              "Предлагаемое изменение: меняется внешний контракт API.\n")
+        res = subprocess.run(
+            ["bash", os.path.join(ROOT, "tools/ai-rnd-check.sh"), "--quiet", tmp],
+            capture_output=True, text=True)
+        out = res.stdout + res.stderr
+        assert "HAND-01" in out, out
+        assert "CONS-01" in out, out
+        os.remove(os.path.join(tmp, "docs/HANDOFF-state.md"))
+        write(os.path.join(tmp, "doc/ai/changes/0003-x/proposal.md"),
+              "внешний контракт API; потребители и записка потребителю.\n")
+        res = subprocess.run(
+            ["bash", os.path.join(ROOT, "tools/ai-rnd-check.sh"), "--quiet", tmp],
+            capture_output=True, text=True)
+        out = res.stdout + res.stderr
+        assert "HAND-01" not in out, out
+        assert "CONS-01" not in out, out
+
+
+# spec: AC-SELF-1
+def test_terminology_unified():
+    """Единая терминология: §13.F, FAQ, ABBREVIATIONS согласованы."""
+    reg = open(os.path.join(ROOT, "REGULATION.md"), encoding="utf-8").read()
+    faq = open(os.path.join(ROOT, "FAQ.md"), encoding="utf-8").read()
+    abbr = open(os.path.join(ROOT, "ABBREVIATIONS.md"), encoding="utf-8").read()
+    terms = ("инвариант реализации", "ловушка", "журнал значимых замеров",
+             "негативный контроль", "штамп артефакта", "пакет развилки",
+             "аудит дрейфа", "записка потребителю")
+    for t in terms:
+        assert t.lower() in reg.lower(), ("REGULATION §13.F", t)
+        assert t.lower() in faq.lower(), ("FAQ", t)
+    for a in ("`INV`", "`PIT`", "`PITFALLS`", "`CHG`"):
+        assert a in abbr, ("ABBREVIATIONS", a)
+
+
 def main():
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     failed = 0

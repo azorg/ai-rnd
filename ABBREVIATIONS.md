@@ -212,3 +212,5 @@
 - `RU` — Russian — русский (язык/локаль)
 - `SE` — systems engineering — системная инженерия
 - `SRS` — software requirements specification — спецификация требований
+- `PIT` — pitfall — ловушка измерения/диагностики
+- `PITFALLS` — реестр ловушек (файл)

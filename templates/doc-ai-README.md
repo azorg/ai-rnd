@@ -26,6 +26,9 @@
 | `research/` | `NNNN.<тема>.md` | исследования и эксперименты |
 | `adr/` | `NNNN.<тема>.md` | архитектурные решения (ADR) |
 | `quality/` | реестры `*.md`/`*.txt` | DECISIONS, RISKS, CAPA, BASELINES, CHANGE-CONTROL, LESSONS, AUDIT-WAIVERS |
+| `quality/CODE-INVARIANTS.md` | реестр | инварианты реализации |
+| `quality/PITFALLS.md` | реестр | ловушки замера и диагностики |
+| `load/` | `NNNN.<сценарий>.md` | нагрузочные отчёты и журнал замеров |
 | `qa/` | `NNNN.<тема>.md` | отчёты прогонов |
 | `index/` | `PACKAGES.txt`, `DOCS.txt` | карты (генерируются) |
 | `STATE.md` | один файл | снимок состояния проекта |

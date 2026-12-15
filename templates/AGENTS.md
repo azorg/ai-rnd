@@ -64,6 +64,9 @@
 | `doc/ai/debt/` | техдолг + реестр |
 | `doc/ai/research/` | исследования/эксперименты |
 | `doc/ai/quality/` | `DECISIONS.md`, риски, baselines, уроки |
+| `doc/ai/quality/CODE-INVARIANTS.md` | инварианты реализации |
+| `doc/ai/quality/PITFALLS.md` | реестр ловушек |
+| `doc/ai/load/` | нагрузочные отчёты, `BENCH-LOG.md` |
 | `doc/ai/qa/` | отчёты прогонов (Markdown) |
 | `doc/ai/index/` | карты (генерируются) |
 | `doc/ai/STATE.md` | снимок состояния |

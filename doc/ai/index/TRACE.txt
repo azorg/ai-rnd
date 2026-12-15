@@ -6,8 +6,12 @@ AC-DOC-1 | tools/test_gates.py:test_bug_closure_gate | -
 AC-DOC-2 | tools/test_gates.py:test_derived_requirement_gate | -
 AC-DOC-3 | tools/test_gates.py:test_protocol_method_link | -
 AC-DOC-4 | tools/test_gates.py:test_old_school_templates | -
+AC-DOC-5 | tools/test_gates.py:test_knowledge_records | -
+AC-DOC-6 | tools/test_gates.py:test_gate_artifacts_stamp | -
+AC-DOC-7 | tools/test_gates.py:test_handoff_notice_state | -
 AC-SELF-1 | tools/test_gates.py:test_abbr_registry_complete | -
 AC-SELF-1 | tools/test_gates.py:test_term_detector | -
+AC-SELF-1 | tools/test_gates.py:test_terminology_unified | -
 AC-SELF-2 | tools/test_gates.py:test_change_package_gate | -
 AC-SELF-2 | tools/test_gates.py:test_decision_queue_gate | -
 AC-SELF-2 | tools/test_gates.py:test_evidence_stale | -

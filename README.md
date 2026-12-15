@@ -93,7 +93,13 @@ GitHub topics: `ai-rnd`, `spec-driven-development`, `sdd`,
 | [`pilot/2026-12-12-cdialog.md`](pilot/2026-12-12-cdialog.md) | пилот на Go-проекте: паритет, гейты, уроки |
 | [`pilot/2026-12-13-txt-migration.md`](pilot/2026-12-13-txt-migration.md) | инвентарь TXT-документов на 5 проектах и план миграции на Markdown (очередь, объём, риски) |
 
-Текущий план развития комплекта — [`0005`](doc/ai/plans/0005.plan-analog-adoption.md).
+Текущий план развития комплекта — [`0007`](doc/ai/plans/0007.plan-harness-borrowings.md)
+(практики RSCH-0016 и единая терминология). Единая терминология:
+[`REGULATION.md`](REGULATION.md) §13.F — нормативные определения,
+[`FAQ.md`](FAQ.md) — развёрнутые объяснения и аналоги,
+[`ABBREVIATIONS.md`](ABBREVIATIONS.md) — сокращения. Новые заготовки:
+`pitfall.md`, `bench-log.md`, `CODE-INVARIANTS.md`, `drift-audit.md`,
+`notice.md`.
 Термины: **каркас** — готовая структура проекта; **заготовка** — шаблон
 файла; **сценарий внедрения** — пошаговая инструкция (плейбук);
 **комплект** — всё перечисленное выше. «Скелетон»/«болванка» — только

@@ -57,6 +57,8 @@
 | `TODO.md` | WORK | текущие задачи |
 | `PLAN.md` | WORK | направления/этапы |
 | `doc/ai/` | WORK | планы/баги/аудит/долг/QA/STATE |
+| `doc/ai/quality/` | WORK | DECISIONS, инварианты, ловушки |
+| `doc/ai/load/` | WORK | нагрузочные отчёты и `BENCH-LOG.md` |
 | `doc/ai/adr/` | WORK | ADR (`NNNN.<тема>.md`) |
 | `doc/ai/index/` | GEN | карты/матрицы (генерируются) |
 | `doc/man/`, `manual/` | DERIVED | man/руководства |

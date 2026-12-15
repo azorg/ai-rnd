@@ -10,6 +10,11 @@ WORK | doc/ai/research/0003.agent-loop-failures.md | ВЫПОЛНЕНО | вла
 WORK | doc/ai/research/0004.pilot-a-borrowings.md | ВЫПОЛНЕНО | владелец | сессия
 NORM | playbooks/F-audit-and-harvest.md | действует | владелец | ревью
 NORM | templates/audit-report.md | действует | владелец | ревью
+NORM | templates/CODE-INVARIANTS.md | действует | владелец | ревью
+NORM | templates/pitfall.md | действует | владелец | ревью
+NORM | templates/bench-log.md | действует | владелец | ревью
+NORM | templates/drift-audit.md | действует | владелец | ревью
+NORM | templates/notice.md | действует | владелец | ревью
 NORM | checklists/audit.md | действует | владелец | ревью
 NORM | templates/qa-report.md | действует | владелец | ревью
 NORM | patterns/agent-loop.md | действует | владелец | ревью
@@ -146,6 +151,7 @@ NORM | templates/review-protocol.md | действует | владелец | р
 NORM | templates/DECISION-QUEUE.tsv | действует | владелец | decisions
 WORK | doc/ai/changes/README.md | действует | владелец | change-check
 WORK | doc/ai/changes/archive/2026-12-14-0001-old-school/ | действует | владелец | change-check
+WORK | doc/ai/changes/archive/2026-12-15-0002-harness-borrowings | действует | change-check
 WORK | doc/ai/quality/DECISION-QUEUE.tsv | действует | владелец | decisions
 WORK | doc/ai/quality/EVIDENCE.tsv | действует | владелец | evidence-check
 WORK | doc/ai/plans/0005.findings.md | действует | владелец | plan-check

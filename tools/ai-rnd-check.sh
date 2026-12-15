@@ -649,6 +649,55 @@ if [ -n "$OWNERS_FILE" ]; then
     [ -n "$personal" ] && p2 "OWN-01|$OWNERS_FILE: личные учётки вместо ролей/групп: $personal — «роль → люди» вне репозитория (§2.9)"
 fi
 
+# 21k. Классы знания: инварианты, ловушки, журнал замеров (§5.6, §5.2,
+# PR-53..55) — P2; проверяются только существующие файлы, старые записи
+# не переписываются.
+if [ -f doc/ai/quality/CODE-INVARIANTS.md ]; then
+    miss=""
+    for k in "Правило" "Куплено" "Граница" "Регресс"; do
+        grep -q "$k" doc/ai/quality/CODE-INVARIANTS.md || miss="$miss $k"
+    done
+    [ -n "$miss" ] && p2 "INV-01|CODE-INVARIANTS: нет полей$miss — шаблон templates/CODE-INVARIANTS.md"
+fi
+if [ -f doc/ai/quality/PITFALLS.md ]; then
+    miss=""
+    for k in "Симптом" "Как поймать" "Правильный замер" "Регресс"; do
+        grep -q "$k" doc/ai/quality/PITFALLS.md || miss="$miss $k"
+    done
+    [ -n "$miss" ] && p2 "PIT-01|PITFALLS: нет полей$miss — шаблон templates/pitfall.md"
+fi
+if [ -f doc/ai/load/BENCH-LOG.md ]; then
+    miss=""
+    for k in "Статус" "Профиль" "Результат" "Репро"; do
+        grep -q "$k" doc/ai/load/BENCH-LOG.md || miss="$miss $k"
+    done
+    [ -n "$miss" ] && p2 "BENCH-01|BENCH-LOG: нет полей$miss — шаблон templates/bench-log.md"
+fi
+
+# 21l. Приёмка на живом контуре: штамп артефакта, чистота, точка
+# раскатки (PR-58) — P2 для файлов приёмки.
+acc_bad=""
+for f in $(find doc/ai/qa -maxdepth 1 -type f -name '*acceptance*.md' 2>/dev/null); do
+    for k in "Штамп артефакта" "Чистота контура" "Точка раскатки"; do
+        grep -q "$k" "$f" || { acc_bad="$acc_bad $f"; break; }
+    done
+done
+[ -n "$acc_bad" ] && p2 "ACC-01|приёмка без штампа/чистоты/точки раскатки:$acc_bad — templates/acceptance.md"
+
+# 21m. Запрет HANDOFF о состоянии (PR-59) — P2, кроме agents/ и templates.
+hand_bad=$(find . -not -path './.git/*' -not -path './doc/history/*'     -not -path './agents/*' -not -path './templates/*'     -name 'HANDOFF-*.md' 2>/dev/null | head -n3 | tr '\n' ' ')
+[ -n "$hand_bad" ] && p2 "HAND-01|HANDOFF о состоянии проекта:$hand_bad — вход сессии в постоянном плане (§5.10)"
+
+# 21n. Уведомление потребителей при изменении внешнего контракта
+# (PR-62) — P2 для активных пакетов изменения SPEC.
+cons_bad=""
+for f in $(find doc/ai/changes -mindepth 2 -maxdepth 2 -name 'proposal.md'         -not -path '*/archive/*' 2>/dev/null); do
+    if grep -qiE 'внешн[а-я]+ (API|контракт|протокол|SDK|формат)|меняется (API|контракт|протокол|SDK|формат)' "$f"        && ! grep -qiE 'потребител|уведом|записк|notice' "$f"; then
+        cons_bad="$cons_bad $f"
+    fi
+done
+[ -n "$cons_bad" ] && p2 "CONS-01|внешний контракт без списка потребителей/записки:$cons_bad — templates/notice.md"
+
 # 21i. Гигиена списка работ (§5.14a) — P2.
 if [ -f TODO.md ]; then
     todo_open=$(grep -cE '^\[ \] ' TODO.md || true)
