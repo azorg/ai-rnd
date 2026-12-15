@@ -40,6 +40,8 @@
 - `CMP` — compare — операция сравнения
 - `CPU` — central processing unit — процессор
 - `CR` — Change Request — запрос на изменение
+- `CSPRNG` — Cryptographically Secure Pseudo-Random Number Generator —
+криптографически стойкий генератор псевдослучайных чисел (`crypto/rand`)
 - `CT` — continuous testing — непрерывное тестирование
 - `CVSS` — Common Vulnerability Scoring System — оценка уязвимостей
 - `DAG` — directed acyclic graph — направленный ациклический граф
@@ -132,6 +134,7 @@
 - `RPM` — RPM Package Manager — формат пакетов
 - `RSCH` — research — исследование (`doc/ai/research/NNNN`)
 - `RTM` — Requirements Traceability Matrix — матрица трассировки
+- `SA1012` — код проверки staticcheck: nil context не передаётся в API
 - `SAMM` — Software Assurance Maturity Model — модель зрелости безопасности
 - `SAST` — static application security testing — статический анализ
 - `SAST / SCA / SBOM` — static analysis / composition analysis / software bill of materials —
@@ -157,6 +160,7 @@
 - `SQAP` — Software Quality Assurance Plan — план обеспечения качества
 - `SRE` — site reliability engineering — инженерия надёжности
 - `SSDF` — Secure Software Development Framework — основы безопасной разработки
+- `ST1003` — код проверки staticcheck: инициализмы в именах заглавными
 - `STATE` — снимок состояния для человека и агента
 - `STRIDE` — Spoofing, Tampering, Repudiation, Information disclosure, Denial, Elevation — модель
   угроз

@@ -66,7 +66,7 @@ SPEC).
 | Скилы | Agent Skills, проектные skills | библиотека процедур + обязательные для задач, без дубля SPEC | адаптация |
 | TODO/PLAN | issue tracker, roadmap, Kanban | один TODO + PLAN, без истории/дублей, проверка актуальности | адаптация |
 | AGENTS.md | README/CONTRIBUTING/onboarding, `.editorconfig` | машинное потребление, бюджет инструкций, иерархия, «что не делать» | новое (AI) |
-| CODING-STANDARD | MISRA, Google Style, внутренние стандарты | генерация README из go-doc, проверка линтером, агентские запреты | стандарт |
+| CODING-STANDARD | MISRA, Google Style, Uber Go Style Guide, внутренние стандарты | генерация README из go-doc, проверка линтером, агентские запреты | стандарт |
 | Исследования/эксперименты | Spike, prototype, experiment | ветка `research/`, отрицательный результат — актив, запрет прямого merge | адаптация |
 | Матрица платформ | Test/configuration matrix | обязательная дешёвая кросс-проверка (32-бит, qemu), `STAND` с протоколом | адаптация |
 | NFR-бюджеты | Performance engineering, SLO, budgets | бюджет памяти на поток/узел + гейт | адаптация |
@@ -532,6 +532,13 @@ ai-rnd сильнее в трассировке, храповиках, реес�
 * ISO/IEC 15408 (Common Criteria); ГОСТ Р 56939 (безопасная разработка
   ПО); нормативные документы ФСТЭК России по сертификации СЗИ.
 * OWASP ASVS; NIST SSDF (SP 800-218) — безопасная разработка.
+* Uber Go Style Guide — <https://github.com/uber-go/guide> (нулевые
+  значения мьютексов, границы слайсов/карт, время, типы ошибок, запрет
+  init()/fire-and-forget).
+* Effective Go; Go Code Review Comments —
+  <https://github.com/golang/go/wiki/CodeReviewComments>; Go Proverbs
+  (R. Pike); staticcheck (ST1003 инициализмы, SA1012 nil context).
+  Источник Go-практик шаблона `CODING-STANDARD.md` ред. 0.2.
 
 ### 8.2. Собственный опыт (обобщённо)
 

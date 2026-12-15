@@ -13,6 +13,7 @@
 | [`rfc-requirements`](rfc-requirements/SKILL.md) | формулировки REQ/INV (RFC 2119+EARS), парсинг требований | аналитик, архитектор |
 | [`test-automation`](test-automation/SKILL.md) | любая правка кода/тестов | разработчик, QA |
 | [`go-lint`](go-lint/SKILL.md) | любая правка Go-кода, гейты L0/L1 | Go-разработчик |
+| [`go-coding-standard`](go-coding-standard/SKILL.md) | создание/аудит стандарта Go | Go-разработчик, техлид |
 | [`bugfix-regression`](bugfix-regression/SKILL.md) | дефект, флак, регресс | разработчик |
 | [`architecture-change`](architecture-change/SKILL.md) | смена способа/границы/контракта | архитектор |
 | [`release`](release/SKILL.md) | выпуск/тег/пакеты/документы | DevOps, владелец |
