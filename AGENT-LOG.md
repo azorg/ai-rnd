@@ -1367,3 +1367,16 @@
   ячейками/строками в `playbooks/A-legacy-to-ai.md`, bug-доках,
   `templates/CONTRADICTIONS.md`, `templates/SPEC-N-doc-tree.md`);
   требует отдельного исправления автором изменений.
+
+## 2026-12-15 [Вт] (модель AI-ассистент, pi) <AI/pi>
+
+ * ВОССТАНОВЛЕН храповик ширины (`make doc-metrics`, §6.4): таблицы
+  вечерних изменений переформатированы (ячейки ≤40, строки ≤100):
+  `doc/ai/bugs/` (шапки 0011–0015, реестр), `templates/CONTRADICTIONS.md`,
+  `templates/SPEC-N-doc-tree.md`, `playbooks/A-legacy-to-ai.md` (A10 —
+  список вместо широкой таблицы). Baseline не менялся.
+ * ЗАКРЫТИЕ дефектов по §5.2 (BUG-03): в 0011–0015 добавлена строка
+  «Закрытие» со ссылкой на коммит-исправление и датой; находка
+  аудита `ai-rnd-check.sh` закрыта (остался прежний ANON-01:
+  `tools/test_gates.py`).
+ * ПРОВЕРЕНО: `make check` — PASS; `ai-rnd-check.sh` — BUG-03 нет.
