@@ -573,8 +573,9 @@ if command -v python3 >/dev/null 2>&1 && [ -f tools/machine-registry-scan.py ]; 
     fi
 fi
 # 21a. Служебные маркеры в документах (REGULATION §2, PR-16).
-# Маркеры `File:`/`EOF` допустимы в исходниках, но не в тексте документов.
-markers=$(scan_l '^EOF$' 2>/dev/null | grep -E '\.(md|txt)$' | head -n3)
+# Маркеры `File:`/`EOF` допустимы в исходниках, но не в тексте документов
+# (ловить любые формы: // EOF:, # EOF:, ; EOF:, EOF: - в т.ч. без комментария).
+markers=$(scan_l "^[[:space:]]*(//[[:space:]]*|#[[:space:]]*|;[[:space:]]*)?EOF:([[:space:]]*[\"']?[^[:space:]\"']*[\"']?)?[[:space:]]*\$" 2>/dev/null | grep -E '\.(md|txt)$' | head -n3)
 [ -n "$markers" ] && p2 "DOC-02|«хвост» EOF в документах: $(echo "$markers" | tr '\n' ' ')— §2, PR-16"
 
 if command -v python3 >/dev/null 2>&1 && [ -f tools/doc-metrics.py ]; then
