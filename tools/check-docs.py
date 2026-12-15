@@ -42,6 +42,13 @@ if 'Все файлы — артефакты SPEC' not in reg:
     bad.append('REGULATION: missing norm all-files-artifacts')
 if '5b. Исключения фантомных файлов' not in tpl or 'REQ-DOC-013' not in tpl:
     bad.append('templates/SPEC-N: missing phantom-exceptions/REQ-DOC-013')
+pa = open('playbooks/A-legacy-to-ai.md', encoding='utf-8').read()
+if 'A3.0. Восстановление SPEC из исторических артефактов и go doc' not in pa:
+    bad.append('playbook A: missing A3.0 spec recovery')
+if not os.path.isfile('templates/CONTRADICTIONS.md'):
+    bad.append('templates/CONTRADICTIONS.md missing')
+if 'реестр противоречий' not in reg:
+    bad.append('REGULATION: missing contradiction register rule')
 for line in bad:
     print(line, file=sys.stderr)
 print(f'docs: checked={len(need)}, bad={len(bad)}, version={version}')
