@@ -36,6 +36,12 @@ if version not in spec:
 for root_file in ('SPEC.txt','IDEA.txt'):
     if os.path.exists(root_file):
         bad.append(f'stale root: {root_file}')
+reg = open('REGULATION.md', encoding='utf-8').read()
+tpl = open('templates/SPEC-N-doc-tree.md', encoding='utf-8').read()
+if 'Все файлы — артефакты SPEC' not in reg:
+    bad.append('REGULATION: missing norm all-files-artifacts')
+if '5b. Исключения фантомных файлов' not in tpl or 'REQ-DOC-013' not in tpl:
+    bad.append('templates/SPEC-N: missing phantom-exceptions/REQ-DOC-013')
 for line in bad:
     print(line, file=sys.stderr)
 print(f'docs: checked={len(need)}, bad={len(bad)}, version={version}')
