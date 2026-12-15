@@ -178,3 +178,4 @@ WORK | doc/ai/qa/0001.protocol-docs-render.md | ПРОВЕДЁН | владел�
 WORK | doc/ai/bugs/0010.qa-protocols-missing.md | ИСПРАВЛЕН | владелец | ревью
 DERIVED | tools/protocol_check.py | действует | владелец | make qa-check
 DERIVED | tools/check_changelog_order.py | действует | владелец | make changelog-check
+WORK | pilot/2026-12-15-ai-rnd-0007-migration.md | ВЫПОЛНЕНО | владелец | сессия
