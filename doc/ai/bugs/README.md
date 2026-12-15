@@ -12,11 +12,11 @@
 | [0008](0008.features-pdf-lists.md) | списки FEATURES.md сломаны в PDF | ИСПРАВЛЕН |
 | [0009](0009.changelog-order.md) | нарушен порядок CHANGELOG.md | ИСПРАВЛЕН |
 | [0010](0010.qa-protocols-missing.md) | протоколы проверок не копились | ИСПРАВЛЕН |
-| [0011](0011.all-files-artifacts-norm-missing.md) | нет нормы «все файлы — артефакты SPEC» | ИСПРАВЛЕН |
-| [0012](0012.spec-recovery-from-legacy-artifacts.md) | плейбук A не восстанавливал SPEC из исторических артефактов/go doc | ИСПРАВЛЕН |
-| [0013](0013.legacy-artifacts-not-considered.md) | A3.0 не учитывал все артефакты репозитория как следствие SPEC | ИСПРАВЛЕН |
-| [0014](0014.doc-notation-languages-missing.md) | A3.0 учитывал только go doc, без других языков/нотаций | ИСПРАВЛЕН |
-| [0015](0015.spec-refinements-rfcplus-research.md) | нет правил NORM-уточнений, RFC+дополнений, границы research/SPEC, TODO.md | ИСПРАВЛЕН |
+| [0011](0011.all-files-artifacts-norm-missing.md) | все файлы — артефакты SPEC | ИСПРАВЛЕН |
+| [0012](0012.spec-recovery-from-legacy-artifacts.md) | восстановление SPEC без A3.0 | ИСПРАВЛЕН |
+| [0013](0013.legacy-artifacts-not-considered.md) | нет инвентаря всех артефактов | ИСПРАВЛЕН |
+| [0014](0014.doc-notation-languages-missing.md) | только go doc, без других нотаций | ИСПРАВЛЕН |
+| [0015](0015.spec-refinements-rfcplus-research.md) | нет норм NORM/RFC+/границы/TODO | ИСПРАВЛЕН |
 
 Дефект оформляется `NNNN.<тема>.md`: симптом, основание, ожидание/факт,
 объект/окружение, причина, происхождение, триаж владельца, исправление,
