@@ -49,6 +49,10 @@ if not os.path.isfile('templates/CONTRADICTIONS.md'):
     bad.append('templates/CONTRADICTIONS.md missing')
 if 'реестр противоречий' not in reg:
     bad.append('REGULATION: missing contradiction register rule')
+if 'Инвентарь ВСЕХ артефактов репозитория' not in pa:
+    bad.append('playbook A: missing all-artifacts inventory step')
+if 'инвентарь ВСЕХ артефактов репозитория' not in reg:
+    bad.append('REGULATION: missing all-artifacts inventory rule')
 for line in bad:
     print(line, file=sys.stderr)
 print(f'docs: checked={len(need)}, bad={len(bad)}, version={version}')
