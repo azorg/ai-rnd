@@ -1286,3 +1286,21 @@
   особенности по типу пилота, шаблон записи в план, стоп-условия.
  * ОФОРМЛЕНЫ `0007.findings.md`, реестр планов, `TODO`, `PLAN`,
   `STATE`, `DOCS-INVENTORY`. Правила не менялись.
+
+## 2026-12-15 [Вт] (модель AI-ассистент, pi) <AI/pi>
+
+ * ВЫПОЛНЕН план 0007 (D-38, CHG-0002, `ce7b3fb`): практики `PR-53..PR-62`
+  и отдельный этап единой терминологии.
+ * ВНЕДРЕНО: шаблоны CODE-INVARIANTS/pitfall/bench-log/baseline/
+  acceptance/protocol/decision/drift-audit/notice/bug/CR/tasks/
+  load-report/audit-report; правила REGULATION (§4.7–4.8, §5.2, §5.6,
+  §5.10, §5.14, §6.1–6.4, §6.8, §6.10, §7.12, §8.1, §13.F, §13.C);
+  чек-листы и паттерны; P2-проверки INV-01/PIT-01/BENCH-01/ACC-01/
+  HAND-01/CONS-01; фикстуры AC-DOC-5..7 (24/24).
+ * ТЕРМИНОЛОГИЯ: §13.F пополнен, FAQ.md §10, ABBREVIATIONS.md,
+  шаблоны GLOSSARY/SPEC-P; `make terms`, `make abbr` — PASS.
+ * ПИЛОТЫ: `doc/ai/plans/0007.migration-pilots.md` дополнены шагом
+  терминологии и глоссария; обезличено.
+ * ПРОВЕРЕНО: `make check`, `make tools-check`, `make plan-check`,
+  `make change-check`, `make qa-check`, `make terms`, `make abbr` —
+  PASS; CHG-0002 применён и заархивирован; `AR-0038` закрыт.

@@ -157,7 +157,7 @@ WORK | doc/ai/quality/EVIDENCE.tsv | действует | владелец | evi
 WORK | doc/ai/plans/0005.findings.md | действует | владелец | plan-check
 WORK | doc/ai/plans/0006.plan-old-school-adaptation.md | ВЫПОЛНЕНО | владелец | plan-check
 WORK | doc/ai/plans/0006.findings.md | действует | владелец | plan-check
-WORK | doc/ai/plans/0007.plan-harness-borrowings.md | НА СОГЛАСОВАНИИ | владелец | plan-check
+WORK | doc/ai/plans/0007.plan-harness-borrowings.md | ВЫПОЛНЕНО | владелец | plan-check
 WORK | doc/ai/plans/0007.findings.md | действует | владелец | plan-check
 WORK | doc/ai/plans/0007.migration-pilots.md | действует | владелец | plan-check
 DERIVED | tools/change_check.py | действует | владелец | make change-check
