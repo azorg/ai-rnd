@@ -1,5 +1,5 @@
 # ai-rnd — проверки комплекта (Linux: bash, python3, make).
-.PHONY: brief anon check links docs skills doc-metrics tools-check godocmd readme-gen readme-check readme-all audit-projects list hooks pre-check terms abbr change-check change-archive plan-check decisions evidence-check features-pdf md-list-check changelog-check qa-check
+.PHONY: brief anon check links docs skills doc-metrics tools-check godocmd readme-gen readme-check readme-all audit-projects list hooks pre-check terms abbr change-check change-archive plan-check decisions evidence-check features-pdf md-list-check changelog-check qa-check code-docrefs
 
 gates: check
 	@echo "gates: ok (ai-rnd)"
@@ -13,7 +13,7 @@ hooks: ## git-хуки комплекта: commit-msg (§5.12.1) и размер
 	@git config core.hooksPath templates/githooks
 	@echo "hooks: core.hooksPath=templates/githooks"
 
-check: links skills docs terms abbr anon pre-check md-list-check changelog-check qa-check change-check plan-check decisions evidence-check doc-metrics trace-check tools-check readme-check ## синтаксис скриптов + файлы + ссылки + скилы + документы + термины + README
+check: links skills docs terms abbr anon pre-check md-list-check changelog-check qa-check change-check plan-check decisions evidence-check doc-metrics trace-check tools-check readme-check code-docrefs ## синтаксис скриптов + файлы + ссылки + скилы + документы + термины + README
 	@for f in tools/*.sh templates/scripts/*.sh templates/githooks/*; do bash -n "$$f" && echo "ok: $$f"; done
 	@for f in README.md FEATURES.md FEATURES.pdf AGENTS.md REGULATION.md COMPARISON.md \
 	          playbooks/A-legacy-to-ai.md playbooks/B-improve-existing.md playbooks/C-greenfield.md \
@@ -113,6 +113,10 @@ tools-check: ## регрессионные тесты инструментов
 	@python3 tools/test_journal2md.py
 	@python3 tools/trace.py --write >/dev/null
 	@bash templates/scripts/check-external.sh --self-test
+	@bash templates/scripts/code-docrefs.sh --self-test
+
+code-docrefs: ## гейт: в коде комплекта нет ссылок на doc/ai (§6.12; conf — code-docrefs.conf)
+	@bash templates/scripts/code-docrefs.sh --root .
 	@bash tools/research/0011-precode-gate/run.sh --quiet
 	@if command -v go >/dev/null 2>&1; then \
 		( cd tools/godocmd && go vet ./... && go test ./... ); \

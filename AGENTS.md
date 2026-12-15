@@ -99,6 +99,8 @@ ai-rnd ведётся по своим правилам: `doc/SPEC/SPEC.md` (ме
 | размер коммита/push | `templates/githooks/`, `templates/scripts/install-hooks.sh` |
 | git-поток (ветки/коммиты) | §5.12.1, `patterns/git-workflow.md` |
 | гейты/SAST/метрики/артефакты | `REGULATION.md` §6.3–§6.5, §6.9, §10, §5.9; `templates/scripts/` |
+| ссылки в коде на `doc/ai` (норма) | REGULATION §6.12; CODING-STANDARD §10.7 |
+| ссылки в коде на `doc/ai` (проверка) | `code-docrefs.sh`; цель `code-docrefs` |
 | линтеры/статика | `REGULATION.md` §6.13, `templates/SPEC-R-tools.md`, `templates/Makefile` (цель `lint`), `skills/go-lint/` |
 
 Документация пакетов (Go): README.md — `tools/godocmd/`, README.txt —

@@ -19,7 +19,7 @@ LDFLAGS   := -X $(MODULE)/version.Version=$(VERSION) \
 AI_RND    ?= $(HOME)/work/ai-rnd
 
 PHONY_OK=1
-.PHONY: help brief check gates gates-fast gates-full gates-night test build fmt-check fmt simplify vet lint test-race index index-check docs hooks clean readme readme-check check-external arch-check itest sast-gate sast-update contracts contracts-check metrics checksums
+.PHONY: help brief check gates gates-fast gates-full gates-night test build fmt-check fmt simplify vet lint test-race index index-check docs hooks clean readme readme-check check-external arch-check itest sast-gate sast-update contracts contracts-check metrics checksums code-docrefs
 
 help: ## эта справка
 	@grep -E '^[a-z0-9_-]+:.*##' $(MAKEFILE_LIST) | sed 's/:.*##/\t/' | column -t -s "$$(printf '\t')"
@@ -27,7 +27,7 @@ help: ## эта справка
 brief: ## справка: TODO, долг, планы, аудиты, ADR (§5.1)
 	@bash scripts/brief.sh .
 
-check: fmt-check vet lint test index-check readme-check plan-check change-check evidence-check ## L0+L1, без записи
+check: fmt-check vet lint test index-check readme-check plan-check change-check evidence-check code-docrefs ## L0+L1, без записи
 	@echo "check: ok ($(PROJECT) $(VERSION))"
 
 plan-check: ## DoR, волны и findings планов (если есть каталог)
@@ -142,6 +142,11 @@ check-external: ## сверить go.mod с pkg/EXTERNAL.md
 	elif [ -f go.mod ]; then echo "check-external: FAIL: no scripts/check-external.sh"; \
 	  echo "  взять: <ai-rnd>/templates/scripts/check-external.sh"; exit 1; \
 	else echo "check-external: SKIP (no go.mod)"; fi
+
+code-docrefs: ## гейт: в коде продукта нет ссылок на doc/ai (REGULATION §6.12, КС 10.7)
+	@if [ -x scripts/code-docrefs.sh ]; then scripts/code-docrefs.sh; \
+	else echo "code-docrefs: FAIL: no scripts/code-docrefs.sh"; \
+	  echo "  взять: <ai-rnd>/templates/scripts/code-docrefs.sh"; exit 1; fi
 
 build: ## сборка с версией и git hash (+<sha>)
 	@mkdir -p bin
