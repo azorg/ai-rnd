@@ -6,7 +6,7 @@
 
 | Поле | Значение |
 |---|---|
-| Версия | 0.1 (DRAFT при 0.0.2) |
+| Версия | 0.1 (DRAFT при 0.0.3) |
 | Дата | 2026-12-13 |
 | Статус | действует (информативное; обязательность — в прил. J проекта) |
 | Связи | `REGULATION.md` §4.3, §6, §13.E; `templates/SPEC-U-normative-refs.md`, `templates/SPEC-J-external-norms.md`; `patterns/iso-gost.md` |

@@ -21,7 +21,7 @@ CSS = r"""
   size: A4;
   margin: 20mm 17mm 20mm 17mm;
   @top-left { content: "ai-rnd · возможности и доказательства"; font: 8pt "Lato"; color: #6b7a90; }
-  @top-right { content: "0.0.2 DRAFT"; font: 8pt "Lato"; color: #6b7a90; }
+  @top-right { content: "__VERSION__ DRAFT"; font: 8pt "Lato"; color: #6b7a90; }
   @bottom-center { content: counter(page); font: 8pt "Lato"; color: #6b7a90; }
 }
 @page :first { margin: 0; @top-left { content: none; } @top-right { content: none; } @bottom-center { content: none; } }
@@ -92,6 +92,12 @@ def main():
     if os.path.isfile(checker):
         run([sys.executable, checker, "--check", src])
     text = open(src, encoding="utf-8").read()
+    import re
+    ver_path = os.path.join(root, "VERSION.txt")
+    version = open(ver_path, encoding="utf-8").read().strip() if os.path.isfile(ver_path) else "0.0.0"
+    mdate = re.search(r"^\|\s*Дата\s*\|\s*([0-9]{4}-[0-9]{2}-[0-9]{2})\s*\|", text, re.M)
+    doc_date = mdate.group(1) if mdate else ""
+    css = CSS.replace("__VERSION__", version)
     lines = text.splitlines()
     title = "ai-rnd"
     if lines and lines[0].startswith("# "):
@@ -108,21 +114,20 @@ def main():
         full = run(["pandoc", md, "-f", "markdown", "-t", "html5",
                     "--toc", "--toc-depth=2", "--wrap=none", "--standalone",
                     "--template", tpl, "--metadata", "lang=ru"])
-        import re
         m = re.search(r"<body>(.*)</body>", full, re.S)
         body = m.group(1) if m else full
         doc = f"""<!doctype html><html lang="ru"><head><meta charset="utf-8">
 <title>{html.escape(title)} — возможности и доказательства</title>
-<style>{CSS}</style></head><body>
+<style>{css}</style></head><body>
 <section class="cover">
-  <div class="kicker">AI-RND · 0.0.2 DRAFT</div>
+  <div class="kicker">AI-RND · {version} DRAFT</div>
   <h1>{html.escape(title)}</h1>
   <div class="sub">Возможности, доказательства и границы</div>
   <div class="line"></div>
   <div class="lead">Спецификация, процесс и доказательства для совместной
   работы человека и ИИ-агента: что делаем, чем подтверждаем, где границы.</div>
-  <div class="meta"><div><b>Версия</b><br>0.0.2 (DRAFT)</div>
-  <div><b>Дата</b><br>2026-12-14</div><div><b>Лицензия</b><br>MIT</div>
+  <div class="meta"><div><b>Версия</b><br>{version} (DRAFT)</div>
+  <div><b>Дата</b><br>{doc_date}</div><div><b>Лицензия</b><br>MIT</div>
   <div><b>Среда</b><br>Linux · bash · git</div></div>
 </section>
 {body}

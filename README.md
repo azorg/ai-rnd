@@ -6,9 +6,9 @@
 
 | Поле | Значение |
 |---|---|
-| Версия | 0.0.2 (DRAFT) |
-| Дата | 2026-12-13 |
-| Статус | проект для обсуждения; после решения владельца — `ACTIVE` |
+| Версия | 0.0.3 (DRAFT) |
+| Дата | 2026-12-15 |
+| Статус | DRAFT; активная работа, пилоты |
 | Среда | текущая — Linux; Windows — возможная будущая (переносимость учитывается) |
 | База | обобщённый собственный опыт + внешние SDD-практики |
 | Репозиторий | отдельный (вынесен); издание версий — тегами `vX.Y` при выпуске |
@@ -70,7 +70,7 @@ GitHub topics: `ai-rnd`, `spec-driven-development`, `sdd`,
 |---|---|
 | [`REGULATION.md`](REGULATION.md) | **единый регламент**: принципы, артефакты, проект/подпроекты, формат SPEC, процессы, качество, правила агента, уроки, метрики |
 | [`COMPARISON.md`](COMPARISON.md) | **сопоставление с аналогами**: собственный опыт (профили), Spec Kit, Kiro, Tessl, AGENTS.md, ISO 29148/12207/15288, ADR, BDD, OpenAPI, DORA, Diátaxis; карта «велосипед или нет» |
-| [`FAQ.md`](FAQ.md) | **гейты и храповики**, ГОСТ/ФСТЭК |
+| [`FAQ.md`](FAQ.md) | гейты, терминология, ГОСТ/ФСТЭК |
 | [`NORMS.md`](NORMS.md) | **коллекция нормативных ссылок**: на чём стоят методологии качественной, надёжной и безопасной разработки ПО, аппаратного обеспечения и документации (требования, процессы, тесты, документация, безопасность, функц. безопасность, PCB/HDL/ЭМС, поставка, ЕСПД/АС) |
 | [`playbooks/A-legacy-to-ai.md`](playbooks/A-legacy-to-ai.md) | сценарий **А**: старый проект → ИИ-рельсы (as-built SPEC, каркас, baseline, пилот) |
 | [`playbooks/B-improve-existing.md`](playbooks/B-improve-existing.md) | сценарий **Б**: улучшение существующей схемы (оценка зрелости, roadmap 30/90/180, анти-дрейф) |
@@ -78,7 +78,7 @@ GitHub topics: `ai-rnd`, `spec-driven-development`, `sdd`,
 | [`playbooks/D-txt-to-md.md`](playbooks/D-txt-to-md.md) | сценарий **D**: перевод документов TXT → Markdown |
 | [`playbooks/E-changelog-migration.md`](playbooks/E-changelog-migration.md) | сценарий **E**: миграция журналов (`ChangeLog.ai` и др.) к нормативу §2.7 (инвентарь, карта, переименование, гейты) |
 | [`playbooks/F-audit-and-harvest.md`](playbooks/F-audit-and-harvest.md) | сценарий **F**: аудит проекта и обратный перенос практик (отчёт, план, `PR-*`) |
-| [`templates/`](templates/) | заготовки: `AGENTS.md`, `CODING-STANDARD.md`, `IDEA.md`, `SPEC.md`, приложения J/R/S/U/G/N, отчёты (`qa-report`, `audit-report`), решения, CR/ADR, риски/CAPA/baselines, `CLI-HELP.md`, `EXTERNAL.md`, `tracker-export.md`, `loop-prompt.md` |
+| [`templates/`](templates/) | заготовки: `AGENTS.md`, `CODING-STANDARD.md`, `IDEA.md`, `SPEC.md`, приложения J/R/S/U/G/N, отчёты (`qa-report`, `audit-report`, `CODE-INVARIANTS`, `pitfall`, `bench-log`, `drift-audit`, `notice`), решения, CR/ADR, риски/CAPA/baselines, `CLI-HELP.md`, `EXTERNAL.md`, `tracker-export.md`, `loop-prompt.md` |
 | [`patterns/`](patterns/) | процессные паттерны: архитектура, CR/CCB, ISO/ГОСТ, риски/CAPA, тестирование, TODO/PLAN, справка CLI, **цикл агента (loop)**, **git-поток**, **портфель практик `PR-NN`** |
 | [`templates/scripts/`](templates/scripts/) | гейты и артефакты: `gates.sh` (уровни fast/full/night), `arch-check.sh` (границы), `itest.sh` (наборы + известные падения), `sast-gate.sh` (секреты+SAST с базой), `quality-metrics.sh` (история метрик), `checksums.sh` (суммы/подпись), `build-docs.sh` (TXT/ODT/PDF) |
 | [`templates/gitlab-ci.yml`](templates/gitlab-ci.yml) | CI теми же целями, что локально (§6.3) |
@@ -87,19 +87,21 @@ GitHub topics: `ai-rnd`, `spec-driven-development`, `sdd`,
 | [`templates/Makefile`](templates/Makefile), [`templates/gitignore.template`](templates/gitignore.template) | единые цели `check/gates/index/docs/hooks` и игнор артефактов |
 | [`templates/githooks/`](templates/githooks/) | `commit-msg` (Conventional Commits, §5.12.1) и лимит размера commit/push (16 МиБ, `AI_RND_MAX_MB`) |
 | [`skills/`](skills/) | библиотека скилов Agent Skills: `spec-first`, `test-automation`, `bugfix-regression`, `architecture-change`, `release`, `git-flow`, `android-quality`, `security-review`, `context-index`, `multi-agent`, `legacy-adoption` |
-| [`checklists/`](checklists/) | чек-листы: сессия, дефект, возможность, архитектура, ревью SPEC, тестирование, выпуск, **цикл агента** |
+| [`checklists/`](checklists/) | чек-листы: сессия, дефект, возможность, архитектура, ревью SPEC, тестирование, аудит, выпуск, **цикл агента** |
 | [`tools/ai-rnd-check.sh`](tools/ai-rnd-check.sh) | аудит готовности проекта: оценка, P0/P1/P2, следующий шаг |
 | [`pilot/2026-12-12-cterm-xlog.md`](pilot/2026-12-12-cterm-xlog.md) | пилот на двух проектах: что сработало, какой долг появился, что исправлено в регламенте |
 | [`pilot/2026-12-12-cdialog.md`](pilot/2026-12-12-cdialog.md) | пилот на Go-проекте: паритет, гейты, уроки |
 | [`pilot/2026-12-13-txt-migration.md`](pilot/2026-12-13-txt-migration.md) | инвентарь TXT-документов на 5 проектах и план миграции на Markdown (очередь, объём, риски) |
 
-Текущий план развития комплекта — [`0007`](doc/ai/plans/0007.plan-harness-borrowings.md)
-(практики RSCH-0016 и единая терминология). Единая терминология:
-[`REGULATION.md`](REGULATION.md) §13.F — нормативные определения,
-[`FAQ.md`](FAQ.md) — развёрнутые объяснения и аналоги,
-[`ABBREVIATIONS.md`](ABBREVIATIONS.md) — сокращения. Новые заготовки:
-`pitfall.md`, `bench-log.md`, `CODE-INVARIANTS.md`, `drift-audit.md`,
-`notice.md`.
+Текущее состояние (0.0.3): план [`0007`](doc/ai/plans/0007.plan-harness-borrowings.md)
+выполнен — практики RSCH-0016 (`PR-53..PR-62`) и единая терминология;
+6 пилотных проектов мигрированы на этот каркас (отчёт
+`pilot/2026-12-15-ai-rnd-0007-migration.md`, обезличенно; код пилотов
+не менялся). Единая терминология: [`REGULATION.md`](REGULATION.md)
+§13.F — нормативные определения, [`FAQ.md`](FAQ.md) — развёрнутые
+объяснения и аналоги, [`ABBREVIATIONS.md`](ABBREVIATIONS.md) —
+сокращения. Новые заготовки: `pitfall.md`, `bench-log.md`,
+`CODE-INVARIANTS.md`, `drift-audit.md`, `notice.md`.
 Термины: **каркас** — готовая структура проекта; **заготовка** — шаблон
 файла; **сценарий внедрения** — пошаговая инструкция (плейбук);
 **комплект** — всё перечисленное выше. «Скелетон»/«болванка» — только
@@ -227,6 +229,12 @@ PRODUCT="Мой продукт" ./scripts/build-docs.sh --formats txt,odt,pdf --
 9. **Процессы — из паттернов, а не каждый раз с нуля:** CR/CCB, ADR,
    baselines, риски/CAPA; ISO 9000/9001, безопасная разработка и ФСТЭК —
    в приложениях J/U (проект может исключить с причиной).
+10. **Знания и измерения — классами:** инварианты реализации (куплено
+    дефектом), ловушки (что врёт молча), журнал значимых замеров; старые
+    записи и числа не переписываются, отзыв — статусом с причиной.
+11. **Приёмка и терминология:** на живом контуре — штамп исполняемого
+    артефакта, чистота и точка раскатки; единая терминология и
+    глоссарий без дублей (§13.F, FAQ, ABBREVIATIONS).
 
 ---
 
@@ -291,6 +299,11 @@ PRODUCT="Мой продукт" ./scripts/build-docs.sh --formats txt,odt,pdf --
 2. провести пилот сценария A или B на одном проекте (2–4 недели);
 3. собрать уроки пилота и обновить регламент/шаблоны;
 4. сменить линию версии (`MAJOR`/`MINOR`) — только по отдельному указанию
-   владельца (сейчас `0.0.2` DRAFT; коммит версию не меняет — только сборка).
+   владельца (сейчас `0.0.3` DRAFT; коммит версию не меняет — только
+   сборка, `D-27`/`D-28`).
 
-Репозиторий вынесен; остаток по AR-0004 — CI и релизные теги.
+Текущее состояние (2026-12-15): 6 пилотных проектов мигрированы на
+актуальный каркас (план 0007; обезличенно, код пилотов не менялся); выполнен
+обзор RSCH-0016 → план 0007 (`PR-53..PR-62`, единая терминология).
+Следующие шаги — повторный аудит пилотов через 2–4 недели, обратная
+связь и подготовка приёмки 1.0; релизный тег — по решению владельца.
