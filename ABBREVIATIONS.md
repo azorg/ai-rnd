@@ -44,6 +44,7 @@
 - `CVSS` — Common Vulnerability Scoring System — оценка уязвимостей
 - `DAG` — directed acyclic graph — направленный ациклический граф
 - `DAL` — Design Assurance Level — уровень гарантии проектирования
+- `DDL` — Data Definition Language — язык описания данных (SQL-схемы)
 - `DEB` — формат пакетов Debian
 - `DLP` — data loss prevention — защита от утечек данных
 - `DOCS-INVENTORY` — инвентарь документов (тип/путь/статус/владелец)
@@ -52,6 +53,7 @@
 - `DRC` — design rule check — проверка проектных норм (PCB)
 - `DTO` — Data Transfer Object — объект передачи данных
 - `EARS` — Easy Approach to Requirements Syntax — шаблоны формулировок требований
+- `EBNF` — Extended Backus-Naur Form — расширенная форма Бэкуса — Наора (грамматики)
 - `EOF` — end of file — признак конца файла
 - `EOL` — end of line — признак конца строки
 - `ERC` — electrical rule check — проверка электрических цепей (PCB)
@@ -77,6 +79,7 @@
 - `ISO` — International Organization for Standardization — организация стандартизации
 - `ISO / IEC / IEEE` — международные организации стандартизации
 - `ISTQB` — International Software Testing Qualifications Board
+- `JS` — JavaScript — язык программирования (нотация документации: JSDoc)
 - `JSON` — JavaScript Object Notation — формат обмена данными
 - `JVM` — Java Virtual Machine — виртуальная машина Java
 - `KPI` — key performance indicator — ключевой показатель эффективности
@@ -89,6 +92,7 @@
 - `MDA` — Model-Driven Architecture — архитектура, управляемая моделями
 - `MDD` — Model-Driven Development — разработка, управляемая моделями
 - `MFA` — multi-factor authentication — многофакторная аутентификация
+- `META` — metadata — метаданные (служебные файлы, не продукт)
 - `MISRA` — Motor Industry Software Reliability Association — стандарт C
 - `MIT` — лицензия MIT
 - `MR` — merge request — запрос на слияние
@@ -102,6 +106,7 @@
 - `PASS / FAIL / SKIP / BLOCKED` — результат проверки / прогона
 - `PCB` — printed circuit board — печатная плата
 - `PDF` — Portable Document Format — формат документа
+- `PEP` — Python Enhancement Proposal — предложение по улучшению Python (PEP 257 — docstrings)
 - `PII` — personally identifiable information — персональные данные
 - `PKI` — public key infrastructure — инфраструктура открытых ключей
 - `PLAN` — направления и этапы
@@ -123,6 +128,7 @@
 - `REQ` — requirement — требование
 - `RFC` — Request for Comments — документ стандарта
 - `RFC (2119/8174)` — Request for Comments — MUST/SHOULD/MAY
+- `ROADMAP` — дорожная карта проекта (артефакт)
 - `RPM` — RPM Package Manager — формат пакетов
 - `RSCH` — research — исследование (`doc/ai/research/NNNN`)
 - `RTM` — Requirements Traceability Matrix — матрица трассировки
@@ -143,6 +149,7 @@
 - `SLA / SLO` — service level agreement / objective — соглашение/цель уровня обслуживания
 - `SLO` — service level objective — цель уровня обслуживания
 - `SLSA` — Supply-chain Levels for Software Artifacts — уровни цепочки поставки
+- `SOCKS5` — версия 5 протокола SOCKS — сетевой прокси (RFC 1928)
 - `SOTIF` — Safety Of The Intended Functionality — безопасность функций
 - `SP` — Special Publication — серия публикаций NIST
 - `SPDX` — Software Package Data Exchange — формат состава ПО
