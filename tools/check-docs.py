@@ -55,6 +55,16 @@ if 'инвентарь ВСЕХ артефактов репозитория' not
     bad.append('REGULATION: missing all-artifacts inventory rule')
 if 'Doxygen' not in pa or 'rustdoc' not in pa or 'docstrings' not in pa or 'JSDoc' not in pa:
     bad.append('playbook A: missing language doc notations table')
+for kw in ('Расширения стандартов (RFC+)', 'Граница research/SPEC', 'TODO.md вместо last-plan'):
+    if kw not in pa:
+        bad.append(f'playbook A: missing rule {kw!r}')
+if 'RFC+' not in reg or 'Производные требования ОКР/research' not in reg:
+    bad.append('REGULATION: missing RFC+/research boundary rules')
+sd = open('templates/SPEC-D-interfaces.md', encoding='utf-8').read()
+if 'Расширения протоколов (RFC+)' not in sd:
+    bad.append('templates/SPEC-D: missing RFC+ extensions section')
+if '`TODO.md` (корень и подпроекты)' not in tpl:
+    bad.append('templates/SPEC-N: missing TODO.md root/subproject row')
 if 'Doxygen' not in reg:
     bad.append('REGULATION: missing language doc notations rule')
 for line in bad:

@@ -56,7 +56,7 @@
 | `README.txt` + `README.md` пакета | DERIVED | go doc, две формы (D-14) |
 | `AGENTS.md` | NORM | правила агента |
 | `CODING-STANDARD.md` | NORM | стандарт кода |
-| `TODO.md` | WORK | текущие задачи |
+| `TODO.md` (корень и подпроекты) | WORK | текущие задачи; планы координации; `last-plan.md` не ведутся |
 | `PLAN.md` | WORK | направления/этапы |
 | `doc/ai/` | WORK | планы/баги/аудит/долг/QA/STATE |
 | `doc/ai/quality/` | WORK | DECISIONS, инварианты, ловушки |
