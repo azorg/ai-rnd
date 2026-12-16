@@ -1,3 +1,15 @@
+## 2026-12-16 [Ср] (модель DeepSeek 4.1 flash, pi) <AI/pi>
+
+ * ДОБАВЛЕНО: REGULATION §5.12.1.0 — обязательный регламент git-flow
+  проекта в репозитории (AGENTS.md/SPEC/doc/) с обязательными
+  пунктами; рекомендуемые схемы: GitHub Flow/trunk-based,
+  Classic Git Flow, GitLab Flow/release-ветки.
+ * ОБНОВЛЕНО: patterns/git-workflow.md (схемы и выбор проекта),
+  templates/AGENTS.md (блок объявления регламента), templates/SPEC.md
+  (REQ-SDLC-009), templates/subproject-SPEC.md (наследование),
+  skills/git-flow/SKILL.md, checklists/session.md, COMPARISON.md.
+ * ПРОВЕРЕНО: make check — PASS; посторонние имена не добавлялись.
+
 ## 2026-12-15 [Вт] (модель AI-ассистент, pi-cs) <AI/pi-cs>
 
  * ВЫПОЛНЕН запрос владельца (одобрено): Go-практики в шаблон

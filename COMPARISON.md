@@ -310,6 +310,7 @@ AGENTS.md: «правила есть, но агент их не выполняе
 | Conventional Branch | имена веток `<type>/<desc>` | §5.12.1: `<тип>/<NNNN>-<slug>` |
 | Git Flow (Driessen, 2010) | develop/release/hotfix, долгие ветки | вариант для поддержки релизов |
 | GitHub Flow / trunk-based | короткие ветки от ствола | §5.12.1: ствол + тема-ветки |
+| GitLab Flow | основная ветка + release/YYYY.i | §5.12.1.0: релизные линии |
 | Keep a Changelog | формат журнала | `CHANGELOG.md`/`RELEASE-NOTES` §2.7 |
 | DORA (Accelerate) | lead time, CFR, MTTR | §10 |
 | Mutation testing | качество тестов | L4 §6.2, §10 |
