@@ -128,6 +128,7 @@
 - `RED` — Rate, Errors, Duration — метрики сервиса
 - `RELEASE-NOTES` — что изменилось для пользователя
 - `REQ` — requirement — требование
+- `REST` — Representational State Transfer — архитектурный стиль API
 - `RFC` — Request for Comments — документ стандарта
 - `RFC (2119/8174)` — Request for Comments — MUST/SHOULD/MAY
 - `ROADMAP` — дорожная карта проекта (артефакт)

@@ -24,6 +24,7 @@
 | [`context-index`](context-index/SKILL.md) | навигация/поиск по репозиторию | любой агент |
 | [`multi-agent`](multi-agent/SKILL.md) | >1 агента в дереве | координатор |
 | [`legacy-adoption`](legacy-adoption/SKILL.md) | перевод старого проекта | техлид |
+| [`jira-confluence`](jira-confluence/SKILL.md) | Jira/Confluence: задачи, страницы | любой агент |
 
 ## Правила
 

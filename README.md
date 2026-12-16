@@ -86,7 +86,7 @@ GitHub topics: `ai-rnd`, `spec-driven-development`, `sdd`,
 | [`templates/agents/`](templates/agents/) | координация агентов: STATUS, locks, chat, sweep, watcher, HANDOFF |
 | [`templates/Makefile`](templates/Makefile), [`templates/gitignore.template`](templates/gitignore.template) | единые цели `check/gates/index/docs/hooks` и игнор артефактов |
 | [`templates/githooks/`](templates/githooks/) | `commit-msg` (Conventional Commits, §5.12.1) и лимит размера commit/push (16 МиБ, `AI_RND_MAX_MB`) |
-| [`skills/`](skills/) | библиотека скилов Agent Skills: `spec-first`, `test-automation`, `bugfix-regression`, `architecture-change`, `release`, `git-flow`, `android-quality`, `security-review`, `context-index`, `multi-agent`, `legacy-adoption` |
+| [`skills/`](skills/) | библиотека скилов Agent Skills: `spec-first`, `test-automation`, `bugfix-regression`, `architecture-change`, `release`, `git-flow`, `android-quality`, `security-review`, `context-index`, `multi-agent`, `legacy-adoption`, `jira-confluence` |
 | [`checklists/`](checklists/) | чек-листы: сессия, дефект, возможность, архитектура, ревью SPEC, тестирование, аудит, выпуск, **цикл агента** |
 | [`tools/ai-rnd-check.sh`](tools/ai-rnd-check.sh) | аудит готовности проекта: оценка, P0/P1/P2, следующий шаг |
 | [`pilot/2026-12-12-cterm-xlog.md`](pilot/2026-12-12-cterm-xlog.md) | пилот на двух проектах: что сработало, какой долг появился, что исправлено в регламенте |
