@@ -1,5 +1,18 @@
 ## 2026-12-17 [Чт] (модель DeepSeek 4.1 flash, pi) <AI/pi>
 
+ * ИСПРАВЛЕНО качество `doc/SPEC/IDEA.pdf`: причина — отсутствие
+   WeasyPrint, fallback на LibreOffice игнорировал CSS обложки
+   (градиент/абсолютное позиционирование), белый текст стал невидим на
+   белом фоне. `tools/build_features.py` выбирает движок
+   WeasyPrint → Chromium (полный CSS, `--print-to-pdf`) → LibreOffice
+   (упрощённый высококонтрастный CSS); добавлен `--chromium`/`CHROMIUM`
+   и печать фонов; PDF пересобран (12 стр., Skia/PDF, обложка и
+   типографика корректны, отпечаток `IDEA-SHA256` сохранён).
+ * ОБНОВЛЕНО: `templates/SPEC-R-tools.md` — Chromium как optional
+   движок PDF. ПРОВЕРЕНО: `make check` — PASS; `make idea-check` — PASS.
+
+## 2026-12-17 [Чт] (модель DeepSeek 4.1 flash, pi) <AI/pi>
+
  * IDEA доработана как замысел-спецификация на спецификацию и живой
    артефакт: 36 принципов (`I-01..I-36`), достаточность для производной
    SPEC, оценка эффективности на фактах (RSCH-0001/0006/0009/0011/0012,

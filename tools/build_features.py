@@ -5,10 +5,11 @@ Usage:
   python3 tools/build_features.py [--profile features|idea]
       [--src FEATURES.md] [--out FEATURES.pdf]
       [--weasyprint /path/to/weasyprint]
+      [--chromium /path/to/chromium]
 
 Profiles: `features` (default, FEATURES.md) and `idea` (doc/SPEC/IDEA.md,
 embeds an IDEA-SHA256 fingerprint for the freshness gate).
-Requires pandoc and WeasyPrint or LibreOffice.
+Requires pandoc and one of: WeasyPrint, Chromium, LibreOffice.
 The Markdown source stays the source of truth; the PDF is derived.
 """
 import argparse
@@ -89,6 +90,7 @@ def main():
     ap.add_argument("--src", default=None)
     ap.add_argument("--out", default=None)
     ap.add_argument("--weasyprint", default=os.environ.get("WEASYPRINT", "weasyprint"))
+    ap.add_argument("--chromium", default=os.environ.get("CHROMIUM", ""))
     args = ap.parse_args()
     if args.profile == "idea":
         args.src = args.src or "doc/SPEC/IDEA.md"
@@ -125,8 +127,76 @@ def main():
         title = lines[0][2:].strip()
         lines = lines[1:]
     body_md = "\n".join(lines).lstrip("\n")
+    # Choose the best available PDF engine: WeasyPrint (CLI/module),
+    # Chromium (full CSS in headless print), LibreOffice (simple fallback).
+    engine = ""
+    wp = args.weasyprint
+    if os.path.isfile(wp) or shutil.which(wp):
+        engine = "weasy"
+    else:
+        probe = subprocess.run([sys.executable, "-c", "import weasyprint"],
+                               capture_output=True)
+        if probe.returncode == 0:
+            engine = "pyweasy"
+    chromium = args.chromium or ""
+    if not engine:
+        for cand in (chromium, "chromium", "chromium-browser",
+                     "google-chrome", "google-chrome-stable", "chrome"):
+            if not cand:
+                continue
+            if os.path.isfile(cand) or shutil.which(cand):
+                chromium = cand
+                engine = "chromium"
+                break
+    soffice = shutil.which("libreoffice") or shutil.which("soffice")
+    if not engine:
+        if soffice:
+            engine = "libreoffice"
+        else:
+            raise SystemExit("need WeasyPrint, Chromium or LibreOffice")
+    if engine == "chromium":
+        css += ("\nhtml, body, .cover, table th, table td {"
+                " -webkit-print-color-adjust: exact;"
+                " print-color-adjust: exact; }\n")
+    if engine == "libreoffice":
+        # LibreOffice HTML import ignores gradients, flex, absolute layout,
+        # @page margin boxes and page-break rules in complex CSS: use a
+        # simple high-contrast profile instead of white-on-white cover.
+        css = r"""
+@page { size: A4; margin: 18mm 16mm 18mm 16mm; }
+html { font-family: "DejaVu Sans", sans-serif; font-size: 10.5pt;
+  color: #1d2733; line-height: 1.42; }
+h1, h2, h3, h4 { color: #0d2a4a; font-weight: bold; }
+h1 { font-size: 20pt; border-bottom: 2px solid #f2a65a; margin: 0 0 6mm; }
+h2 { font-size: 14pt; margin: 7mm 0 3mm; }
+h3 { font-size: 11.5pt; margin: 5mm 0 2mm; color: #123f63; }
+p { margin: 0 0 3mm; }
+ul, ol { margin: 0 0 3mm 5mm; padding-left: 5mm; }
+table { width: 100%; border-collapse: collapse; margin: 4mm 0 6mm; }
+th, td { border: 1px solid #b9ceda; padding: 1.8mm 2.2mm;
+  vertical-align: top; font-size: 9pt; }
+th { background-color: #e8f1f6; color: #0d2a4a; text-align: left; }
+a { color: #0b5f8a; text-decoration: none; }
+code { font-family: "DejaVu Sans Mono", monospace; font-size: 8.8pt; }
+pre { background-color: #eef2f6; padding: 4mm 5mm; line-height: 1.35;
+  font-family: "DejaVu Sans Mono", monospace; font-size: 8.4pt; }
+.cover { border: 2px solid #0d2a4a; padding: 14mm; margin: 0 0 8mm;
+  page-break-after: always; break-after: page; }
+.cover .kicker { font-size: 9pt; color: #123f63; text-transform: uppercase; }
+.cover h1 { color: #0d2a4a; font-size: 28pt; border: 0; margin: 8mm 0 3mm; }
+.cover .sub { font-size: 14pt; color: #123f63; margin: 0 0 6mm; }
+.cover .line { display: none; }
+.cover .lead { font-size: 11pt; margin: 0 0 8mm; }
+.cover .meta { display: block; }
+.cover .meta div { margin: 1.5mm 0; font-size: 9pt; }
+.cover .stamp { font-size: 6pt; color: #6b7a90; word-break: break-all; }
+.toc { page-break-after: always; break-after: page; }
+.toc ul { list-style: none; padding-left: 0; }
+.toc ul ul { padding-left: 7mm; }
+"""
+        css = css.replace("__VERSION__", version)
     base = "idea" if idea_profile else "features"
-    page_title = (f"{html.escape(title)} — замысел" if idea_profile
+    page_title = (html.escape(title) if idea_profile
                   else f"{html.escape(title)} — возможности и доказательства")
     kicker = (f"AI-RND · IDEA · {version} DRAFT" if idea_profile
               else f"AI-RND · {version} DRAFT")
@@ -168,22 +238,26 @@ def main():
 </body></html>"""
         html_path = os.path.join(tmp, base + ".html")
         open(html_path, "w", encoding="utf-8").write(doc)
-        wp = args.weasyprint
-        if os.path.isfile(wp) or shutil.which(wp):
+        if engine == "weasy":
             run([wp, "--quiet", html_path, out])
+        elif engine == "pyweasy":
+            run([sys.executable, "-m", "weasyprint", "--quiet", html_path, out])
+        elif engine == "chromium":
+            profile = os.path.join(tmp, "chromium-profile")
+            cmd = [chromium, "--headless", "--no-sandbox", "--disable-gpu",
+                   "--no-pdf-header-footer", "--virtual-time-budget=5000",
+                   "--user-data-dir=" + profile,
+                   "--print-to-pdf=" + out, "file://" + html_path]
+            proc = subprocess.run(cmd, capture_output=True, text=True,
+                                  timeout=120)
+            if proc.returncode != 0 or not os.path.isfile(out):
+                sys.stderr.write(proc.stdout + proc.stderr)
+                raise SystemExit("chromium print-to-pdf failed")
         else:
-            proc = subprocess.run([sys.executable, "-m", "weasyprint",
-                                   "--quiet", html_path, out],
-                                  capture_output=True, text=True)
-            if proc.returncode != 0:
-                soffice = shutil.which("libreoffice") or shutil.which("soffice")
-                if not soffice:
-                    sys.stderr.write(proc.stdout + proc.stderr)
-                    raise SystemExit("need weasyprint or libreoffice")
-                run([soffice, "--headless", "--convert-to", "pdf",
-                     "--outdir", tmp, html_path])
-                produced = os.path.join(tmp, base + ".pdf")
-                shutil.copyfile(produced, out)
+            run([soffice, "--headless", "--convert-to", "pdf",
+                 "--outdir", tmp, html_path])
+            produced = os.path.join(tmp, base + ".pdf")
+            shutil.copyfile(produced, out)
     if not os.path.isfile(out) or os.path.getsize(out) == 0:
         raise SystemExit("PDF not created")
     label = "idea-pdf" if idea_profile else "features-pdf"
