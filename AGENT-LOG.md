@@ -1,5 +1,22 @@
 ## 2026-12-17 [Чт] (модель Qwen4 35B, pi) <AI/pi>
 
+ * ДОБАВЛЕНА задача eval T-000 «logscale» (сжатие 0..2^24 в байт,
+   Go-микропакет): карточки `eval/tasks/T000-logscale/{TASK,EVAL}.md`
+   (контракт + скрытые проверки F-01..F-13 + вторичные метрики),
+   реестр `eval/TASKS.tsv` (order 0, draft).
+ * ЭТАЛОН: человеческое решение `cnet/pkg/logscale` скопировано в
+   `eval/etalons/T000-logscale/` (doc/logscale/test/README/
+   ChangeLog/Makefile); `eval/etalons/README.md` — правило
+   применения; research-постановка «one prompt» —
+   `doc/ai/research/0017.logscale-one-prompt.md` (гипотезы H1..H3,
+   методика режимы A/B, эталон как reference-числа).
+ * D-51: контракт T-000 (имена API, клампинг, линейный участок
+   >=7, контракт кодов, точность 2^N, без веб-поиска); алгоритм на
+   выбор исполнителя, подсказки запрещены.
+ * ПРОВЕРЕНО: `eval-check` tasks=6 findings=0; `make check` — PASS.
+
+## 2026-12-17 [Чт] (модель Qwen4 35B, pi) <AI/pi>
+
  * BASELINE T-001 завершён (вне репозитория, `../ai-rnd-eval/...`,
    D-48): impl на deepseek.com ($0.053/1.27 млн ток.), eval после
    починки промпта роли (`role_prompt`: eval → evaluator.md,

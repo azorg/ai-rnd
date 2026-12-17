@@ -138,10 +138,10 @@ def collect(paths):
                                         ".cache", "__pycache__", "node_modules"}
                            and os.path.relpath(os.path.join(root, d),
                                                ".").replace(os.sep, "/")
-                           not in ("tests/pilot",)
+                           not in ("tests/pilot", "eval/etalons")
                            and not os.path.relpath(os.path.join(root, d),
                                                    ".").replace(os.sep, "/")
-                           .startswith("tests/pilot/")]
+                           .startswith(("tests/pilot/", "eval/etalons/"))]
                 for n in sorted(names):
                     if n.endswith((".md", ".txt")):
                         files.append(os.path.join(root, n))

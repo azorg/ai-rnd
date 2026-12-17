@@ -155,3 +155,12 @@ implementer/owner-LLM по этапам `spec → owner → impl → accept` и
 4. Проверить `python3 tools/eval_check.py --check --root .`.
 5. Не превращать TASK в готовый SPEC: SPEC, IDEA, планы и тесты
    строит implementer; задача даёт только замысел и ограничения.
+
+## Эталоны
+
+`eval/etalons/` — артефакты-эталоны для сравнения (reference-
+числа LOC/бенчмарка и прогон скрытых проверок). Этоталоны не
+копируются в workspace исполнителя; см. `eval/etalons/README.md`.
+Первый эталон: `T000-logscale` (человеческий алгоритм упаковки
+`0..2^24` в байт); постановка исследования «one prompt» —
+`doc/ai/research/0017.logscale-one-prompt.md`.

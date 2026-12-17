@@ -196,3 +196,8 @@ WORK | eval/NOTES.md | действует | владелец | make eval-check
 NORM | templates/eval-note.md | действует | владелец | make check
 WORK | doc/ai/qa/0002.protocol-eval-T-001.md | действует | владелец | make qa-check
 WORK | doc/ai/qa/0003.protocol-eval-t001.md | действует | владелец | make qa-check
+WORK | eval/tasks/T000-logscale/TASK.md | действует | владелец | eval-check
+WORK | eval/tasks/T000-logscale/EVAL.md | действует | владелец | eval-check
+WORK | eval/etalons/README.md | действует | владелец | eval-check
+WORK | eval/etalons/T000-logscale/ | действует | владелец | eval-check
+WORK | doc/ai/research/0017.logscale-one-prompt.md | действует | владелец | research-check

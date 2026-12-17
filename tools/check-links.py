@@ -23,7 +23,7 @@ for dirpath, dirnames, filenames in os.walk(ROOT):
             target = target.strip().split()[0]
             if target.startswith(("http://", "https://", "mailto:", "#")):
                 continue
-            target = target.split("#", 1)[0]
+            target = target.split("#", 1)[0].strip("<>")
             if not target:
                 continue
             checked += 1

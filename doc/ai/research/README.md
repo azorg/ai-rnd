@@ -23,3 +23,4 @@
 | [0014](0014.github-analogs.md) | Аналоги: теги, поиск | ВЫПОЛНЕНО | 90/7278; 58; AR-33..36 |
 | [0015](0015.old-docs-borrowings.md) | Старая школа → doc/ai | ВЫПОЛНЕНО | план 0006 |
 | [0016](0016.network-stack-harness.md) | Каркас сетевого стека | ВЫПОЛНЕНО | PR-53..PR-62 |
+| [0017](0017.logscale-one-prompt.md) | logscale: one prompt? | ПОСТАНОВКА | T-000; эталон |
