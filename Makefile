@@ -24,10 +24,10 @@ check: links skills docs terms abbr anon pre-check md-list-check changelog-check
 	          templates/AGENTS.md templates/CODING-STANDARD.md templates/SPEC.md \
 	          templates/IDEA.md templates/scripts/build-docs.sh \
           IDEA.md IDEA.pdf tools/idea_check.py tools/eval_check.py \
-          eval/TASKS.tsv eval/README.md eval/SCORING.md \
+          eval/TASKS.tsv eval/README.md eval/SCORING.md eval/NOTES.md \
           tools/eval_pilot.py \
           playbooks/G-eval-effectiveness.md templates/eval-task.md \
-          templates/eval-eval.md templates/eval-report.md \
+          templates/eval-eval.md templates/eval-report.md templates/eval-note.md \
 	          tools/doc-metrics.py tools/txt2md.py tools/md2txt.py \
 	          tools/journal2md.py tools/trace.py \
 	          templates/tracker-export.md templates/loop-prompt.md templates/qa-report.md \

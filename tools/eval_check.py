@@ -101,6 +101,9 @@ def main(argv):
     gi = os.path.join(root, ".gitignore")
     if not os.path.isfile(gi) or "/tests/pilot/" not in read(gi):
         findings.append("EVAL-09 .gitignore must ignore /tests/pilot/")
+    for rel in ("eval/NOTES.md", "templates/eval-note.md"):
+        if not os.path.isfile(os.path.join(root, rel)):
+            findings.append(f"EVAL-10 missing {rel}")
     for f in findings:
         print(f)
     print(f"eval-check: tasks={len(rows)}, findings={len(findings)}")

@@ -1,5 +1,14 @@
 ## 2026-12-17 [Чт] (модель DeepSeek 4.1 flash, pi) <AI/pi>
 
+ * ДОБАВЛЕНЫ правила заметок/блокеров по ходу испытаний (D-46):
+   `eval/NOTES.md`, `templates/eval-note.md`, `doc/ai/eval-notes.md`
+   как рабочий журнал; critical → `PAUSED/BLOCKED` (приостановка),
+   minor → фиксируется и прогон продолжается; записи append-only.
+   Обновлены playbook G, eval README, REGULATION §9.4, промпты ролей,
+   `eval_check` (наличие реестра/шаблона), Makefile/инвентарь.
+
+## 2026-12-17 [Чт] (модель DeepSeek 4.1 flash, pi) <AI/pi>
+
  * ДОБАВЛЕНЫ `tests/pilot/` (в `.gitignore`) и `tools/eval_pilot.py`
    (D-45): `make pilot TASK=T-001 [MODE=treatment] [RUN_ID=pilot1]`
    создаёт изолированный workspace, запускает этапы owner-LLM/

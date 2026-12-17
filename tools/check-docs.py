@@ -17,9 +17,10 @@ need = [
  'templates/qa-report.md',
  'doc/ai/bugs/README.md','doc/ai/debt/TECH-DEBT.md',
  'doc/ai/quality/DECISIONS.md','doc/history/README.md',
- 'eval/README.md','eval/SCORING.md','eval/TASKS.tsv',
+ 'eval/README.md','eval/SCORING.md','eval/TASKS.tsv','eval/NOTES.md',
  'playbooks/G-eval-effectiveness.md','templates/eval-task.md',
  'templates/eval-eval.md','templates/eval-report.md',
+ 'templates/eval-note.md',
 ]
 bad=[]
 for f in need:

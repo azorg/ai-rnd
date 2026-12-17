@@ -2471,7 +2471,11 @@ budget, «context rot», lost-in-the-middle), развилка без крите
 4. Результаты протоколируются в `doc/ai/qa/NNNN.protocol-eval-*.md`
    (шаблон `templates/eval-report.md`); отрицательный результат
    сохраняется; правило/метод меняется по режиму 2 (CR-подобно).
-5. Реестр проверяется `make eval-check` (входит в `make check`).
+5. Замечания/рекомендации/предложения и блокеры по ходу фиксируются
+   сразу (`doc/ai/eval-notes.md` → `eval/NOTES.md`, шаблон
+   `templates/eval-note.md`): критичный блокер приостанавливает
+   испытание (`PAUSED`/`BLOCKED`) до решения, некритичный — нет.
+6. Реестр проверяется `make eval-check` (входит в `make check`).
 
 ---
 

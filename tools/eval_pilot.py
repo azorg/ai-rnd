@@ -84,8 +84,16 @@ def kit_commit():
 def copy_kit(ws):
     dst = os.path.join(ws, "ai-rnd")
     os.makedirs(dst, exist_ok=True)
-    for name in ("REGULATION.md", "FAQ.md", "ABBREVIATIONS.md"):
+    for name in ("REGULATION.md", "FAQ.md", "ABBREVIATIONS.md",
+                 "COMPARISON.md", "NORMS.md"):
         shutil.copy2(os.path.join(ROOT, name), os.path.join(dst, name))
+    for rel in ("doc/ai/research/0001.rfc-vs-md.md",
+                "doc/ai/plans/0002.plan-txt-to-md.md"):
+        p = os.path.join(ROOT, rel)
+        if os.path.isfile(p):
+            q = os.path.join(dst, rel)
+            os.makedirs(os.path.dirname(q), exist_ok=True)
+            shutil.copy2(p, q)
     for d in ("playbooks", "patterns", "checklists", "templates", "skills"):
         shutil.copytree(os.path.join(ROOT, d), os.path.join(dst, d),
                         dirs_exist_ok=True)
@@ -299,9 +307,9 @@ def stage_prompt(task, mode, stage):
         return ("Просмотри IDEA.md, doc/SPEC/SPEC.md, план и вопросы в "
                 "doc/ai/owner-qa.md. Ответь на вопросы и утверди/отклони "
                 "IDEA, SPEC и изюминку по TASK/политике владельца. "
-                "Разрешено изменять только doc/ai/owner-qa.md и "
-                "doc/ai/owner-decision.md; не пиши код и SPEC, не меняй "
-                "другие файлы. Зафиксируй решения и основания.")
+                "Разрешено изменять только doc/ai/owner-qa.md, "
+                "doc/ai/owner-decision.md и doc/ai/eval-notes.md; не "
+                "пиши код и SPEC. Зафиксируй решения и основания.")
     if stage == "impl":
         return ("Продолжи реализацию задачи по ai-rnd: прочитай ответы "
                 "owner-LLM в doc/ai/owner-qa.md и owner-decision.md, "
@@ -315,8 +323,8 @@ def stage_prompt(task, mode, stage):
                 "отчёты, артефакты, тесты) на соответствие task/TASK.md, "
                 "IDEA и SPEC. Запиши решение о приёмке в "
                 "doc/ai/owner-decision.md. Разрешено изменять только "
-                "doc/ai/owner-qa.md и doc/ai/owner-decision.md; не правь "
-                "код/SPEC/тесты.")
+                "doc/ai/owner-qa.md, doc/ai/owner-decision.md и "
+                "doc/ai/eval-notes.md; не правь код/SPEC/тесты.")
     if stage == "eval":
         return ("Проведи независимую оценку результата по EVAL.md и "
                 "SCORING.md в текущем каталоге evaluator. Рабочее дерево "
@@ -437,7 +445,8 @@ def run_command(args):
         after = changed_files(ws)
         res["changed_files"] = after
         if role == "owner":
-            allowed = {"doc/ai/owner-qa.md", "doc/ai/owner-decision.md"}
+            allowed = {"doc/ai/owner-qa.md", "doc/ai/owner-decision.md",
+                       "doc/ai/eval-notes.md"}
             bad = [f for f in after if f not in allowed]
             if bad:
                 run["violations"].append(
@@ -447,6 +456,30 @@ def run_command(args):
             run["violations"].append(
                 f"eval: evaluator changed workspace files: {after}")
             res["violation"] = after
+        # Collect run notes and stop on critical blockers.
+        note_path = os.path.join(ws, "doc", "ai", "eval-notes.md")
+        if os.path.isfile(note_path):
+            shutil.copy2(note_path, os.path.join(run_dir, "NOTES.md"))
+            ntext = open(note_path, encoding="utf-8",
+                         errors="replace").read()
+            critical = []
+            for block in re.split(r"(?=^###\s+N-)", ntext, flags=re.M):
+                if not block.startswith("### N-"):
+                    continue
+                if re.search(r"Критичность\s*\|\s*critical", block) and \
+                        re.search(r"Статус\s*\|\s*(OPEN|PAUSED|BLOCKED)",
+                                  block):
+                    nid = block.splitlines()[0].replace("###", "").strip()
+                    critical.append(nid)
+            if critical:
+                run["blockers"] = critical
+                res["blockers"] = critical
+                run["status"] = "paused"
+                run["stages"][stage] = res
+                write_run(run_json, run)
+                print(f"eval-pilot: PAUSED: critical blocker(s): "
+                      f"{', '.join(critical)}", file=sys.stderr)
+                return 1
         if stage in ("spec", "owner", "impl", "accept"):
             res["checkpoint"] = snapshot_commit(ws, f"{run['task']} {stage}")
         run["stages"][stage] = res

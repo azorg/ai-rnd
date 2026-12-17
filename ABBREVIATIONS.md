@@ -116,6 +116,7 @@
 - `OWASP` — Open Worldwide Application Security Project — проект по безопасности
 - `P0 / P1 / P2` — приоритет находки: блокер / важное / прочее
 - `PASS / FAIL / SKIP / BLOCKED` — результат проверки / прогона
+- `PAUSED / RESOLVED` — статусы заметки/блокера испытания
 - `PCB` — printed circuit board — печатная плата
 - `PDF` — Portable Document Format — формат документа
 - `PEP` — Python Enhancement Proposal — предложение по улучшению Python (PEP 257 — docstrings)
