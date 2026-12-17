@@ -1,5 +1,16 @@
 ## 2026-12-17 [Чт] (модель DeepSeek 4.1 flash, pi) <AI/pi>
 
+ * ДОБАВЛЕНЫ `tests/pilot/` (в `.gitignore`) и `tools/eval_pilot.py`
+   (D-45): `make pilot TASK=T-001 [MODE=treatment] [RUN_ID=pilot1]`
+   создаёт изолированный workspace, запускает этапы owner-LLM/
+   implementer-LLM (`spec,owner,impl,accept`), пишет JSONL-логи,
+   сессии, `run.json`, стоимость/время; `make pilot-eval` — оценка,
+   `make pilot-status` — статус. В рабочее дерево не попадают `eval/`
+   и `EVAL.md`. `eval_check` проверяет `.gitignore`/playbook G.
+ * ПРОВЕРЕНО: `make eval-check`, `make check` — PASS.
+
+## 2026-12-17 [Чт] (модель DeepSeek 4.1 flash, pi) <AI/pi>
+
  * ДОБАВЛЕН стенд оценки эффективности `eval/` (D-44) и playbook G
    (`playbooks/G-eval-effectiveness.md`): реестр `eval/TASKS.tsv` с
    задачами T-001..T-005 (S/M/L/XL, CLI/Python, GUI/Fyne/Go,

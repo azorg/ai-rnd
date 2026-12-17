@@ -389,3 +389,12 @@
   `doc/ai/qa/NNNN.protocol-eval-*.md`. Templates: `eval-task.md`,
   `eval-eval.md`, `eval-report.md`; промпты — `eval/prompts/`.
 
+- D-45 ПРИНЯТО (2026-12-17, решение владельца): **рабочие места eval —
+  `tests/pilot/` (в `.gitignore`) и одна команда `make pilot TASK=...`.**
+  Оркестратор `tools/eval_pilot.py` создаёт изолированный проект
+  (`workspace/` без `eval/`/`EVAL.md`), запускает этапы
+  `spec → owner → impl → accept`, логирует JSONL/стоимость/время и
+  хранит `run.json`; `make pilot-eval` — независимая оценка,
+  `make pilot-status` — статус. В репозиторий результаты прогонов не
+  коммитятся (только протоколы/выводы).
+

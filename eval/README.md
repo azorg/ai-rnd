@@ -63,6 +63,26 @@
 хранятся в репозитории; рабочее дерево проекта создаётся заново из
 `templates/` и копии TASK.
 
+## 3a. Одна команда и рабочее место
+
+Рабочие места прогонов создаются в `tests/pilot/<TASK>/<RUN_ID>/`
+(каталог в `.gitignore`, в репозиторий не попадает). Внутри:
+`workspace/` — изолированный git-проект (без `eval/` и `EVAL.md`),
+`logs/` — JSONL/логи сессий, `sessions/`, `evaluator/`, `run.json`.
+
+```bash
+make pilot TASK=T-001 MODE=treatment RUN_ID=pilot1
+make pilot-status TASK=T-001
+make pilot-eval TASK=T-001 RUN_ID=pilot1
+```
+
+`make pilot` одной командой создаёт рабочее место, запускает
+implementer/owner-LLM по этапам `spec → owner → impl → accept` и
+сохраняет чекпоинты; `STAGES=...` позволяет выбрать этапы,
+`MODE=baseline` — контрольный режим без каркаса. `make pilot-eval`
+запускает независимую оценку (`STAGES=eval`). Альтернатива без Make:
+`python3 tools/eval_pilot.py run --task T-001`.
+
 ## 4. Порядок прогона
 
 1. Выбрать задачу из реестра (первый прогон — `T-001`, самый простой).

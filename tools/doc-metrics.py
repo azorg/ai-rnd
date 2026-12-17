@@ -135,7 +135,13 @@ def collect(paths):
             for root, dirs, names in os.walk(p):
                 dirs[:] = [d for d in dirs
                            if d not in {".git", "dist", "bin", "build",
-                                        ".cache", "__pycache__", "node_modules"}]
+                                        ".cache", "__pycache__", "node_modules"}
+                           and os.path.relpath(os.path.join(root, d),
+                                               ".").replace(os.sep, "/")
+                           not in ("tests/pilot",)
+                           and not os.path.relpath(os.path.join(root, d),
+                                                   ".").replace(os.sep, "/")
+                           .startswith("tests/pilot/")]
                 for n in sorted(names):
                     if n.endswith((".md", ".txt")):
                         files.append(os.path.join(root, n))

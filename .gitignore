@@ -11,3 +11,4 @@ __pycache__/
 
 # 0014: per-query snapshot (raw.json.gz is the committed snapshot)
 /doc/ai/research/artifacts/0014/raw/
+/tests/pilot/

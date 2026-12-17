@@ -1,5 +1,5 @@
 # ai-rnd — проверки комплекта (Linux: bash, python3, make).
-.PHONY: brief anon check links docs skills doc-metrics tools-check godocmd readme-gen readme-check readme-all audit-projects list hooks pre-check terms abbr change-check change-archive plan-check decisions evidence-check idea-check idea-pdf features-pdf md-list-check changelog-check qa-check code-docrefs eval-check
+.PHONY: brief anon check links docs skills doc-metrics tools-check godocmd readme-gen readme-check readme-all audit-projects list hooks pre-check terms abbr change-check change-archive plan-check decisions evidence-check idea-check idea-pdf features-pdf md-list-check changelog-check qa-check code-docrefs eval-check pilot pilot-init pilot-eval pilot-status
 
 gates: check
 	@echo "gates: ok (ai-rnd)"
@@ -25,6 +25,7 @@ check: links skills docs terms abbr anon pre-check md-list-check changelog-check
 	          templates/IDEA.md templates/scripts/build-docs.sh \
           IDEA.md IDEA.pdf tools/idea_check.py tools/eval_check.py \
           eval/TASKS.tsv eval/README.md eval/SCORING.md \
+          tools/eval_pilot.py \
           playbooks/G-eval-effectiveness.md templates/eval-task.md \
           templates/eval-eval.md templates/eval-report.md \
 	          tools/doc-metrics.py tools/txt2md.py tools/md2txt.py \
@@ -112,6 +113,23 @@ idea-check: ## гейт: IDEA↔SPEC (структура, карта, отпеч
 
 eval-check: ## реестр eval: задачи, карточки, оценки, реестр
 	@python3 tools/eval_check.py --check --root .
+
+TASK ?= T-001
+MODE ?= treatment
+RUN_ID ?= pilot1
+STAGES ?= all
+
+pilot: ## тестовый проект: make pilot TASK=T-001 [MODE=treatment] [RUN_ID=pilot1]
+	@python3 tools/eval_pilot.py run --task $(TASK) --mode $(MODE) --run-id $(RUN_ID) --stages $(STAGES)
+
+pilot-init: ## только создать игнорируемое рабочее место tests/pilot/<TASK>/<RUN_ID>
+	@python3 tools/eval_pilot.py init --task $(TASK) --mode $(MODE) --run-id $(RUN_ID)
+
+pilot-eval: ## независимая оценка прогона: STAGES=eval
+	@python3 tools/eval_pilot.py run --task $(TASK) --mode $(MODE) --run-id $(RUN_ID) --stages eval
+
+pilot-status: ## статус прогонов tests/pilot
+	@python3 tools/eval_pilot.py status --task $(TASK)
 
 idea-pdf: md-list-check ## IDEA.md -> IDEA.pdf (производный артефакт)
 	@python3 tools/build_features.py --profile idea --src IDEA.md --out IDEA.pdf

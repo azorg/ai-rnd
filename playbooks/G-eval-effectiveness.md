@@ -45,6 +45,11 @@
 
 ## G2. Подготовка чистого рабочего места
 
+Одна команда (рабочее место в игнорируемом `tests/pilot/`):
+`make pilot TASK=T-001` (`MODE=treatment|baseline`, `RUN_ID=pilot1`,
+`STAGES=spec,owner,impl,accept`; `make pilot-eval TASK=T-001` — оценка).
+Альтернатива: `python3 tools/eval_pilot.py run --task T-001`.
+
 1. Создать новый пустой git-репозиторий задачи (вне репозитория ai-rnd
    или в отдельном каталоге запуска); развернуть каркас по playbook C
    (только шаблоны ai-rnd, без готовых IDEA/SPEC).

@@ -98,6 +98,9 @@ def main(argv):
     playbook = os.path.join(root, "playbooks", "G-eval-effectiveness.md")
     if not os.path.isfile(playbook):
         findings.append("EVAL-08 playbook G-eval-effectiveness.md missing")
+    gi = os.path.join(root, ".gitignore")
+    if not os.path.isfile(gi) or "/tests/pilot/" not in read(gi):
+        findings.append("EVAL-09 .gitignore must ignore /tests/pilot/")
     for f in findings:
         print(f)
     print(f"eval-check: tasks={len(rows)}, findings={len(findings)}")

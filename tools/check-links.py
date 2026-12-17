@@ -11,6 +11,9 @@ checked = 0
 
 for dirpath, dirnames, filenames in os.walk(ROOT):
     dirnames[:] = [d for d in dirnames if d not in {".git", "dist", "bin", "build", ".cache", "testdata"}]
+    if os.path.relpath(dirpath, ROOT).replace(os.sep, "/") == "tests/pilot":
+        dirnames[:] = []
+        continue
     for name in filenames:
         if not name.endswith(".md"):
             continue

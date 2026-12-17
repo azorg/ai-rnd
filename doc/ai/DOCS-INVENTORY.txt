@@ -191,3 +191,4 @@ NORM | templates/eval-task.md | действует | владелец | make eva
 NORM | templates/eval-eval.md | действует | владелец | make eval-check
 NORM | templates/eval-report.md | действует | владелец | ревью
 DERIVED | tools/eval_check.py | действует | владелец | make eval-check
+DERIVED | tools/eval_pilot.py | действует | владелец | make check

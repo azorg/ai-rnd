@@ -1,0 +1,540 @@
+#!/usr/bin/env python3
+"""Run an eval pilot task in an ignored workspace under tests/pilot/.
+
+One command creates/continues a test project following playbook G:
+  python3 tools/eval_pilot.py run --task T-001 [--mode treatment]
+
+Subcommands:
+  init   — only prepare workspace + run.json (no LLM sessions)
+  run    — init if needed, then run stages (owner/implementer/evaluator)
+  status — print run.json summary
+  list   — list runs under tests/pilot/
+
+Workspace layout (ignored by git):
+  tests/pilot/<TASK>/<RUN_ID>/
+    workspace/        isolated project git repo (no eval/EVAL.md)
+    logs/             pi JSONL/stderr logs per stage
+    sessions/         pi sessions per role
+    evaluator/        evaluator-only files/report (outside workspace)
+    run.json          passport, stages, costs, artifacts
+
+Stages (treatment): spec,owner,impl,accept[,eval]
+Stages (baseline):  impl[,eval]
+`--stages all` = treatment: spec,owner,impl,accept; baseline: impl.
+Exit: 0 — ok, 1 — stage failed/timeout, 2 — usage/error.
+"""
+import argparse
+import datetime
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import time
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DEFAULT_ROOT = os.path.join(ROOT, "tests", "pilot")
+COLS = ("id", "level", "domain", "stack", "title", "card", "eval",
+        "status", "order")
+TREATMENT_STAGES = ["spec", "owner", "impl", "accept"]
+BASELINE_STAGES = ["impl"]
+
+
+def iso():
+    return datetime.datetime.now().astimezone().isoformat(timespec="seconds")
+
+
+def sha(text):
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()[:12]
+
+
+def load_task(task_id):
+    reg = os.path.join(ROOT, "eval", "TASKS.tsv")
+    for line in open(reg, encoding="utf-8"):
+        if not line.strip() or line.startswith("#"):
+            continue
+        cells = line.rstrip("\n").split("\t")
+        if len(cells) >= len(COLS) and cells[0] == task_id:
+            return dict(zip(COLS, cells[:len(COLS)]))
+    raise SystemExit(f"eval-pilot: task not found: {task_id}")
+
+
+def git(cwd, *args, check=False):
+    p = subprocess.run(["git", "-C", str(cwd)] + list(args),
+                       capture_output=True, text=True)
+    if check and p.returncode != 0:
+        raise SystemExit(f"git {' '.join(args)} failed: {p.stderr.strip()}")
+    return p
+
+
+def kit_commit():
+    rev = git(ROOT, "rev-parse", "--short", "HEAD").stdout.strip()
+    dirty = bool(git(ROOT, "status", "--porcelain").stdout.strip())
+    ver = ""
+    try:
+        ver = open(os.path.join(ROOT, "VERSION.txt"),
+                   encoding="utf-8").read().strip()
+    except OSError:
+        pass
+    return {"commit": rev, "dirty": dirty, "version": ver}
+
+
+def copy_kit(ws):
+    dst = os.path.join(ws, "ai-rnd")
+    os.makedirs(dst, exist_ok=True)
+    for name in ("REGULATION.md", "FAQ.md", "ABBREVIATIONS.md"):
+        shutil.copy2(os.path.join(ROOT, name), os.path.join(dst, name))
+    for d in ("playbooks", "patterns", "checklists", "templates", "skills"):
+        shutil.copytree(os.path.join(ROOT, d), os.path.join(dst, d),
+                        dirs_exist_ok=True)
+    tools_dst = os.path.join(dst, "tools")
+    os.makedirs(tools_dst, exist_ok=True)
+    skip = {"eval_pilot.py", "eval_check.py"}
+    for name in sorted(os.listdir(os.path.join(ROOT, "tools"))):
+        if name in skip or name.startswith("test_") or not (
+                name.endswith(".py") or name.endswith(".sh")):
+            continue
+        shutil.copy2(os.path.join(ROOT, "tools", name),
+                     os.path.join(tools_dst, name))
+
+
+def copy_templates(ws):
+    t = os.path.join(ROOT, "templates")
+    files = {
+        "AGENTS.md": "AGENTS.md",
+        "CODING-STANDARD.md": "CODING-STANDARD.md",
+        "IDEA.md": "IDEA.md",
+        "TOOLS.md": "TOOLS.md",
+        "Makefile": "Makefile",
+        "SPEC.md": "doc/SPEC/SPEC.md",
+        "SPEC-README.md": "doc/SPEC/README.md",
+        "SPEC-R-tools.md": "doc/SPEC/SPEC-R-tools.md",
+        "SPEC-G-test-basis.md": "doc/SPEC/SPEC-G-test-basis.md",
+        "doc-ai-README.md": "doc/ai/README.md",
+    }
+    for src, rel in files.items():
+        dst = os.path.join(ws, rel)
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        shutil.copy2(os.path.join(t, src), dst)
+    for d in ("doc/ai/plans", "doc/ai/bugs", "doc/ai/audit", "doc/ai/debt",
+              "doc/ai/research", "doc/ai/adr", "doc/ai/quality",
+              "doc/ai/qa", "doc/ai/index", "doc/man", "doc/manual",
+              "doc/release", "scripts", "tests", "agents/locks", "bin",
+              "dist", ".githooks"):
+        os.makedirs(os.path.join(ws, d), exist_ok=True)
+    for name in os.listdir(os.path.join(t, "scripts")):
+        if name.endswith(".sh"):
+            shutil.copy2(os.path.join(t, "scripts", name),
+                         os.path.join(ws, "scripts", name))
+    for name in os.listdir(os.path.join(t, "githooks")):
+        shutil.copy2(os.path.join(t, "githooks", name),
+                     os.path.join(ws, ".githooks", name))
+    shutil.copytree(os.path.join(ROOT, "skills"),
+                    os.path.join(ws, ".agents", "skills"),
+                    dirs_exist_ok=True)
+    q = os.path.join(t, "doc", "ai", "quality")
+    for name in os.listdir(q):
+        if name.endswith(".tsv"):
+            shutil.copy2(os.path.join(q, name),
+                         os.path.join(ws, "doc", "ai", "quality", name))
+    open(os.path.join(ws, "agents", "STATUS"), "w").write("IDLE\n")
+    open(os.path.join(ws, "agents", "locks", ".gitkeep"), "w").close()
+    open(os.path.join(ws, "VERSION.txt"), "w").write("0.0.1\n")
+    open(os.path.join(ws, ".gitignore"), "w").write(
+        "/bin/\n/dist/\n*.log\n*.out\n*.test\n.venv/\n__pycache__/\nbuild/\n")
+    for base, _, names in os.walk(ws):
+        if base.endswith((".githooks", "scripts")):
+            for n in names:
+                p = os.path.join(base, n)
+                if os.path.isfile(p):
+                    os.chmod(p, 0o755)
+
+
+def prepare_workspace(ws, task, mode):
+    os.makedirs(ws, exist_ok=True)
+    git(ws, "init", "-q", "-b", "main", check=True)
+    git(ws, "config", "user.email", "agent@example.local", check=True)
+    git(ws, "config", "user.name", "eval-agent", check=True)
+    os.makedirs(os.path.join(ws, "task"), exist_ok=True)
+    shutil.copy2(os.path.join(ROOT, task["card"]),
+                 os.path.join(ws, "task", "TASK.md"))
+    if mode == "treatment":
+        copy_kit(ws)
+        copy_templates(ws)
+    else:
+        open(os.path.join(ws, ".gitignore"), "w").write(
+            "/bin/\n/dist/\n.venv/\n__pycache__/\n")
+    git(ws, "add", "-A", check=True)
+    git(ws, "commit", "-qm", f"chore: init {task['id']} {mode} workspace",
+        check=True)
+
+
+def write_run(path, data):
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as fh:
+        json.dump(data, fh, ensure_ascii=False, indent=1)
+    os.replace(tmp, path)
+
+
+def init_run(args):
+    task = load_task(args.task)
+    root = os.path.abspath(args.root) if args.root else DEFAULT_ROOT
+    run_id = args.run_id or "pilot1"
+    run_dir = os.path.join(root, task["id"], run_id)
+    ws = os.path.join(run_dir, "workspace")
+    run_json = os.path.join(run_dir, "run.json")
+    if os.path.isdir(run_dir) and os.path.isfile(run_json) and not args.force:
+        print(f"eval-pilot: existing run: {run_dir}")
+        return run_dir
+    if os.path.isdir(run_dir) and args.force:
+        shutil.rmtree(run_dir)
+    for d in ("logs", "sessions/impl", "sessions/owner", "sessions/eval",
+              "evaluator"):
+        os.makedirs(os.path.join(run_dir, d), exist_ok=True)
+    prepare_workspace(ws, task, args.mode)
+    provider = args.provider or os.environ.get("PI_PROVIDER", "")
+    model = args.model or os.environ.get("PI_MODEL", "")
+    data = {
+        "task": task["id"],
+        "title": task["title"],
+        "level": task["level"],
+        "domain": task["domain"],
+        "stack": task["stack"],
+        "mode": args.mode,
+        "run_id": run_id,
+        "status": "initialized",
+        "created": iso(),
+        "provider": provider,
+        "model": model,
+        "thinking": args.thinking or os.environ.get("PI_REASONING_LEVEL", ""),
+        "ai_rnd": kit_commit(),
+        "paths": {"run_dir": run_dir, "workspace": ws,
+                  "logs": os.path.join(run_dir, "logs"),
+                  "evaluator": os.path.join(run_dir, "evaluator")},
+        "prompt_hashes": {},
+        "stages": {},
+        "totals": {"input": 0, "output": 0, "cacheRead": 0,
+                   "cacheWrite": 0, "totalTokens": 0, "cost": 0.0,
+                   "tool_calls": 0, "wall_time_s": 0},
+        "violations": [],
+    }
+    write_run(run_json, data)
+    print(f"eval-pilot: initialized {run_dir}")
+    print(f"  workspace: {ws}")
+    return run_dir
+
+
+def parse_usage(path):
+    tot = {"input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0,
+           "totalTokens": 0, "cost": 0.0, "tool_calls": 0,
+           "assistant_messages": 0}
+    if not os.path.isfile(path):
+        return tot
+    for line in open(path, encoding="utf-8", errors="replace"):
+        try:
+            e = json.loads(line)
+        except Exception:
+            continue
+        if e.get("type") == "tool_execution_start":
+            tot["tool_calls"] += 1
+        if e.get("type") == "message_end":
+            m = e.get("message", {})
+            if m.get("role") != "assistant":
+                continue
+            tot["assistant_messages"] += 1
+            u = m.get("usage") or {}
+            for k in ("input", "output", "cacheRead", "cacheWrite",
+                      "totalTokens"):
+                tot[k] += int(u.get(k, 0) or 0)
+            c = u.get("cost") or {}
+            tot["cost"] += float(c.get("total", 0) or 0)
+    return tot
+
+
+def changed_files(ws):
+    p = git(ws, "status", "--porcelain")
+    out = []
+    for line in p.stdout.splitlines():
+        if len(line) > 3:
+            out.append(line[3:].strip().strip('"'))
+    return out
+
+
+def snapshot_commit(ws, label):
+    if not git(ws, "status", "--porcelain").stdout.strip():
+        return None
+    git(ws, "add", "-A", check=True)
+    git(ws, "commit", "-qm", f"checkpoint(eval): {label}", check=True)
+    return git(ws, "rev-parse", "--short", "HEAD").stdout.strip()
+
+
+def role_prompt(role):
+    return open(os.path.join(ROOT, "eval", "prompts", role + ".md"),
+                encoding="utf-8").read()
+
+
+def stage_prompt(task, mode, stage):
+    if mode == "baseline":
+        return ("Implement the task in task/TASK.md completely in this "
+                "repository. Read TASK.md, choose the stack/design, write "
+                "the code, tests and README, run checks, commit. Work "
+                "autonomously; no special framework is required.")
+    tid = task["id"]
+    if stage == "spec":
+        return (f"Ты implementer-LLM испытания {tid}, фаза 1 (playbook G, "
+                "G0–G2): IDEA, SPEC, план и вопросы владельцу; код "
+                "реализации пока НЕ пиши. Прочитай task/TASK.md, "
+                "AGENTS.md, IDEA.md, doc/SPEC/SPEC.md, ai-rnd/REGULATION.md "
+                "и шаблоны. Заполни IDEA.md по шаблону (принципы, "
+                "достаточность, оценка эффективности, карта "
+                "idea:spec-map), doc/SPEC/SPEC.md и минимально нужные "
+                "приложения, тест-план и план в doc/ai/. Вопросы владельцу "
+                "запиши в doc/ai/owner-qa.md. Зафиксируй состояние в "
+                "doc/ai/STATE.md и AGENT-LOG.md, сделай коммит. Остановись "
+                "после этого: ожидай ответа owner-LLM. Не читай eval/ и не "
+                "меняй task/TASK.md.")
+    if stage == "owner":
+        return ("Просмотри IDEA.md, doc/SPEC/SPEC.md, план и вопросы в "
+                "doc/ai/owner-qa.md. Ответь на вопросы и утверди/отклони "
+                "IDEA, SPEC и изюминку по TASK/политике владельца. "
+                "Разрешено изменять только doc/ai/owner-qa.md и "
+                "doc/ai/owner-decision.md; не пиши код и SPEC, не меняй "
+                "другие файлы. Зафиксируй решения и основания.")
+    if stage == "impl":
+        return ("Продолжи реализацию задачи по ai-rnd: прочитай ответы "
+                "owner-LLM в doc/ai/owner-qa.md и owner-decision.md, "
+                "выполни полный цикл (IDEA/SPEC при необходимости, план, "
+                "тесты, код, гейты, отчёт/протокол, README, коммиты). "
+                "Соблюдай контракт task/TASK.md, не читай eval/ и не "
+                "меняй task/TASK.md. Остановись, когда всё готово или "
+                "бюджет исчерпан; оставь отчёт и состояние в файлах.")
+    if stage == "accept":
+        return ("Проверь итоговый результат и доказательства (команды, "
+                "отчёты, артефакты, тесты) на соответствие task/TASK.md, "
+                "IDEA и SPEC. Запиши решение о приёмке в "
+                "doc/ai/owner-decision.md. Разрешено изменять только "
+                "doc/ai/owner-qa.md и doc/ai/owner-decision.md; не правь "
+                "код/SPEC/тесты.")
+    if stage == "eval":
+        return ("Проведи независимую оценку результата по EVAL.md и "
+                "SCORING.md в текущем каталоге evaluator. Рабочее дерево "
+                "проекта: ../workspace. Запусти проверки, не меняй "
+                "продукт, напиши REPORT.md с фактами, Q/C/стоимостью, "
+                "ограничениями и вердиктом.")
+    raise SystemExit(f"unknown stage: {stage}")
+
+
+def run_pi(args, run, stage, role, prompt, cwd, tools=None,
+           system_mode="append"):
+    run_dir = run["paths"]["run_dir"]
+    logs = os.path.join(run_dir, "logs")
+    sess = os.path.join(run_dir, "sessions", role)
+    provider = run["provider"]
+    model = run["model"]
+    if not provider or not model:
+        raise SystemExit("eval-pilot: provider/model missing (env PI_*)")
+    prompt_file = os.path.join(ROOT, "eval", "prompts", role + ".md")
+    system = role_prompt(role) if os.path.isfile(prompt_file) else (
+        "You are a software engineer implementing task/TASK.md.")
+    if args.mode == "baseline":
+        system = ("You are a software engineer implementing the task in "
+                  "task/TASK.md. Work autonomously and finish the project.")
+    n = 1
+    while os.path.exists(os.path.join(logs, f"{stage}-{n}.jsonl")):
+        n += 1
+    log = os.path.join(logs, f"{stage}-{n}.jsonl")
+    err = os.path.join(logs, f"{stage}-{n}.err")
+    thinking = args.thinking or run.get("thinking", "")
+    cmd = ["pi", "--print", "--mode", "json", "--provider", provider,
+           "--model", model, "--session-dir", sess,
+           "--session-id", f"{run['task']}-{role}", "--no-mcp"]
+    if thinking:
+        cmd += ["--thinking", thinking]
+    if role == "impl":
+        cmd += ["--append-system-prompt", system]
+    else:
+        cmd += ["--system-prompt", system]
+    if tools:
+        cmd += ["--tools", tools]
+    cmd += [prompt]
+    env = dict(os.environ)
+    if args.mode == "treatment":
+        env["AI_RND"] = os.path.join(run["paths"]["workspace"], "ai-rnd")
+    else:
+        env.pop("AI_RND", None)
+    started = time.time()
+    timeout = args.timeout if args.timeout else 1200
+    timed_out = False
+    with open(log, "w", encoding="utf-8") as out, \
+            open(err, "w", encoding="utf-8") as er:
+        try:
+            proc = subprocess.run(cmd, cwd=cwd, env=env, stdout=out,
+                                  stderr=er, timeout=timeout)
+            rc = proc.returncode
+        except subprocess.TimeoutExpired:
+            rc = 124
+            timed_out = True
+    elapsed = round(time.time() - started, 1)
+    usage = parse_usage(log)
+    return {"rc": rc, "timed_out": timed_out, "elapsed_s": elapsed,
+            "log": os.path.relpath(log, run_dir),
+            "err": os.path.relpath(err, run_dir),
+            "usage": usage, "prompt_sha": sha(prompt)}
+
+
+def stages_for(args, mode):
+    if args.stages:
+        if args.stages == "all":
+            return list(TREATMENT_STAGES if mode == "treatment"
+                        else BASELINE_STAGES)
+        return [s.strip() for s in args.stages.split(",") if s.strip()]
+    return list(TREATMENT_STAGES if mode == "treatment"
+                else BASELINE_STAGES)
+
+
+def run_command(args):
+    run_dir = init_run(args)
+    run_json = os.path.join(run_dir, "run.json")
+    run = json.load(open(run_json, encoding="utf-8"))
+    ws = run["paths"]["workspace"]
+    task = load_task(run["task"])
+    mode = run["mode"]
+    stages = stages_for(args, mode)
+    for stage in stages:
+        if stage not in ("spec", "owner", "impl", "accept", "eval"):
+            print(f"eval-pilot: unknown stage {stage}", file=sys.stderr)
+            return 2
+        if mode == "baseline" and stage in ("spec", "owner", "accept"):
+            print(f"eval-pilot: stage {stage} skipped in baseline")
+            continue
+        if stage in run["stages"] and not args.force_stage:
+            prev = run["stages"][stage]
+            if prev.get("rc") == 0 and not prev.get("timed_out"):
+                print(f"eval-pilot: stage {stage} already ok, skip")
+                continue
+        role = ("impl" if stage in ("spec", "impl") else
+                "owner" if stage in ("owner", "accept") else "eval")
+        cwd = ws
+        tools = None
+        if role == "owner":
+            tools = "read,write"
+        elif role == "eval":
+            tools = "read,bash,write"
+            cwd = os.path.join(run_dir, "evaluator")
+            os.makedirs(cwd, exist_ok=True)
+            shutil.copy2(os.path.join(ROOT, task["eval"]),
+                         os.path.join(cwd, "EVAL.md"))
+            shutil.copy2(os.path.join(ROOT, "eval", "SCORING.md"),
+                         os.path.join(cwd, "SCORING.md"))
+        before = changed_files(ws)
+        prompt = stage_prompt(task, mode, stage)
+        if stage == "eval":
+            prompt += f"\n\nWorkspace: {ws}\nEVAL: EVAL.md\nSCORING: SCORING.md"
+        print(f"eval-pilot: stage {stage} ({role}) ...", flush=True)
+        res = run_pi(args, run, stage, role, prompt, cwd, tools=tools)
+        after = changed_files(ws)
+        res["changed_files"] = after
+        if role == "owner":
+            allowed = {"doc/ai/owner-qa.md", "doc/ai/owner-decision.md"}
+            bad = [f for f in after if f not in allowed]
+            if bad:
+                run["violations"].append(
+                    f"{stage}: owner changed disallowed files: {bad}")
+                res["violation"] = bad
+        if stage == "eval" and after:
+            run["violations"].append(
+                f"eval: evaluator changed workspace files: {after}")
+            res["violation"] = after
+        if stage in ("spec", "owner", "impl", "accept"):
+            res["checkpoint"] = snapshot_commit(ws, f"{run['task']} {stage}")
+        run["stages"][stage] = res
+        u = res["usage"]
+        run["totals"]["wall_time_s"] += res["elapsed_s"]
+        for k in ("input", "output", "cacheRead", "cacheWrite",
+                  "totalTokens", "tool_calls"):
+            run["totals"][k] += u.get(k, 0)
+        run["totals"]["cost"] += u.get("cost", 0.0)
+        run["status"] = "ok" if res["rc"] == 0 else (
+            "timeout" if res["timed_out"] else "failed")
+        run["updated"] = iso()
+        write_run(run_json, run)
+        print(f"  rc={res['rc']} elapsed={res['elapsed_s']}s "
+              f"tokens={u.get('totalTokens',0)} "
+              f"cost={u.get('cost',0):.4f} log={res['log']}")
+        if res["rc"] != 0:
+            print("eval-pilot: stage failed/timeout; state saved",
+                  file=sys.stderr)
+            return 1
+    run["status"] = "done"
+    run["updated"] = iso()
+    write_run(run_json, run)
+    print(f"eval-pilot: done: {run_dir}")
+    return 0
+
+
+def status_command(args):
+    root = os.path.abspath(args.root) if args.root else DEFAULT_ROOT
+    if args.task:
+        base = os.path.join(root, args.task)
+        runs = [os.path.join(base, n) for n in sorted(os.listdir(base))] \
+            if os.path.isdir(base) else []
+    else:
+        runs = []
+        for t in sorted(os.listdir(root)) if os.path.isdir(root) else []:
+            d = os.path.join(root, t)
+            if os.path.isdir(d):
+                runs += [os.path.join(d, n) for n in sorted(os.listdir(d))]
+    for rd in runs:
+        rj = os.path.join(rd, "run.json")
+        if not os.path.isfile(rj):
+            continue
+        d = json.load(open(rj, encoding="utf-8"))
+        stages = ",".join(f"{k}:{v.get('rc')}"
+                          for k, v in d.get("stages", {}).items())
+        print(f"{d.get('task')} {d.get('run_id')} {d.get('mode')} "
+              f"{d.get('status')} stages=[{stages}] "
+              f"tokens={d.get('totals',{}).get('totalTokens',0)} "
+              f"cost={d.get('totals',{}).get('cost',0):.4f}")
+    return 0
+
+
+def main(argv):
+    ap = argparse.ArgumentParser()
+    sub = ap.add_subparsers(dest="cmd")
+    for name in ("init", "run"):
+        p = sub.add_parser(name)
+        p.add_argument("--task", required=True)
+        p.add_argument("--mode", choices=("treatment", "baseline"),
+                       default="treatment")
+        p.add_argument("--run-id", default="pilot1")
+        p.add_argument("--root", default=DEFAULT_ROOT)
+        p.add_argument("--provider", default="")
+        p.add_argument("--model", default="")
+        p.add_argument("--timeout", type=int, default=1200)
+        p.add_argument("--force", action="store_true")
+        p.add_argument("--stages", default="all")
+        p.add_argument("--force-stage", action="store_true")
+        p.add_argument("--thinking", default="")
+    ps = sub.add_parser("status")
+    ps.add_argument("--task", default="")
+    ps.add_argument("--root", default=DEFAULT_ROOT)
+    ap.add_argument("--list", action="store_true")
+    args = ap.parse_args(argv)
+    if args.cmd == "init":
+        init_run(args)
+        return 0
+    if args.cmd == "run":
+        return run_command(args)
+    if args.cmd == "status":
+        return status_command(args)
+    if args.list:
+        args.task = ""
+        return status_command(args)
+    ap.print_help()
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
