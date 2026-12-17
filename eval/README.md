@@ -164,6 +164,16 @@ implementer/owner-LLM по этапам `spec → owner → impl → accept` и
 Если есть `eval/checks/<ID>/check.py`, харнесс запускает его до и
 после `impl`/`fix`, пишет `logs/check-<n>.txt` и `workspace/CHECK.txt`.
 
+## Микро-оркестратор (слабые модели)
+
+`eval_pilot.py micro --task <ID> --run-id <id> --provider P --model M
+[--max-steps 12] [--timeout 600]` — регламент «один шаг за сессию»
+для слабых моделей: цикл шагов, где промпт шага формируется по
+фактическому состоянию workspace и выводу дет-чекера (`CHECK.txt`):
+1) создать go.mod → 2) каркас logscale.go → 3) итерации «исправь
+FAIL» → PASS. Каждый шаг — отдельная сессия pi (sid `...-micro-N`),
+таймаут на шаг; результат пишется в `run.json` (stages stepNN).
+
 ## Эталоны
 
 `eval/etalons/` — артефакты-эталоны для сравнения (reference-

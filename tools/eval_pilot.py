@@ -428,7 +428,7 @@ def stage_prompt(task, mode, stage, profile=""):
 
 
 def run_pi(args, run, stage, role, prompt, cwd, tools=None,
-           system_mode="append"):
+           system_mode="append", sid_override=None):
     run_dir = run["paths"]["run_dir"]
     logs = os.path.join(run_dir, "logs")
     sess = os.path.join(run_dir, "sessions", role)
@@ -450,8 +450,8 @@ def run_pi(args, run, stage, role, prompt, cwd, tools=None,
     log = os.path.join(logs, f"{stage}-{n}.jsonl")
     err = os.path.join(logs, f"{stage}-{n}.err")
     thinking = args.thinking or run.get("thinking", "")
-    sid = f"{run['task']}-{role}"
-    if role == "eval":
+    sid = sid_override or f"{run['task']}-{role}"
+    if role == "eval" and not sid_override:
         sid = f"{run['task']}-eval-{n}"
     cmd = ["pi", "--print", "--mode", "json", "--provider", provider,
            "--model", model, "--session-dir", sess,
@@ -488,6 +488,96 @@ def run_pi(args, run, stage, role, prompt, cwd, tools=None,
             "log": os.path.relpath(log, run_dir),
             "err": os.path.relpath(err, run_dir),
             "usage": usage, "prompt_sha": sha(prompt)}
+
+
+def micro_prompt(task, ws, step, check_out):
+    """Промпт одного шага для слабой модели (без подсказок алгоритма)."""
+    gomod = os.path.join(ws, "go.mod")
+    has_mod = os.path.isfile(gomod) and os.path.getsize(gomod) > 0
+    go_files = [n for n in sorted(os.listdir(ws))
+                if n.endswith(".go") and not n.endswith("_test.go")]
+    if not has_mod:
+        return ("Вызови инструмент write и создай файл go.mod с текстом:\n"
+                "module logscale\n\ngo 1.22\n"
+                "Затем ответь одним словом: DONE.")
+    if not go_files:
+        return ("Вызови инструмент write и создай файл logscale.go с "
+                "текстом:\n\npackage logscale\n\n"
+                "// Encode сжимает значение в код.\n"
+                "func Encode(value int) uint8 { return 0 }\n\n"
+                "// Decode восстанавливает значение.\n"
+                "func Decode(code uint8) int { return 0 }\n\n"
+                "Ответь одним словом: DONE.")
+    if check_out and check_out.strip():
+        return ("Автоматическая проверка сообщает:\n" +
+                check_out.strip() +
+                "\nПрочитай task/TASK.md (read), затем исправляй "
+                "нарушения (строки FAIL) в logscale.go инструментом "
+                "write. Не меняй task/TASK.md. В конце ответь: DONE.")
+    if check_out and check_out.strip():
+        return ("Автоматическая проверка сообщает:\n" +
+                check_out.strip() +
+                "\nИсправь нарушения (строки FAIL): инструмент write по "
+                "файлам go.mod / logscale.go / logscale_test.go. "
+                "Не меняй task/TASK.md. После исправления запусти "
+                "bash: go test ./... . В конце ответь: DONE.")
+    return None
+
+
+def micro_command(args):
+    run_dir = init_run(args)
+    run_json = os.path.join(run_dir, "run.json")
+    run = json.load(open(run_json, encoding="utf-8"))
+    ws = run["paths"]["workspace"]
+    task = load_task(run["task"])
+    max_steps = args.max_steps or 12
+    passed = False
+    for step in range(1, max_steps + 1):
+        det = run_det_check(task, ws, run_dir, step)
+        check_out = ""
+        if det:
+            check_out = open(det["log"], encoding="utf-8").read()
+            if det["rc"] == 0:
+                passed = True
+                print(f"eval-pilot: micro PASS (шаг {step-1}): "
+                      f"{det['summary']}", flush=True)
+                break
+        prompt = micro_prompt(task, ws, step, check_out)
+        if prompt is None:
+            print("eval-pilot: micro: нет промпта шага (пустое состояние)",
+                  flush=True)
+            break
+        stage = f"step{step:02d}"
+        print(f"eval-pilot: micro {stage} ...", flush=True)
+        res = run_pi(args, run, stage, "impl", prompt, ws,
+                     sid_override=f"{task['id']}-micro-{step}")
+        res["changed_files"] = changed_files(ws)
+        if stage in run["stages"]:
+            pass
+        run["stages"][stage] = res
+        u = res.get("usage") or {}
+        run["totals"]["wall_time_s"] += res.get("elapsed_s", 0)
+        for k in ("input", "output", "cacheRead", "cacheWrite",
+                  "totalTokens", "tool_calls"):
+            run["totals"][k] += u.get(k, 0)
+        run["totals"]["cost"] += u.get("cost", 0.0)
+        run["updated"] = iso()
+        write_run(run_json, run)
+        print(f"  rc={res['rc']} elapsed={res['elapsed_s']}s "
+              f"tokens={u.get('totalTokens', 0)}", flush=True)
+    # финальный дет-чек и коммит-снимок
+    det = run_det_check(task, ws, run_dir, max_steps + 1)
+    if det and det["rc"] == 0:
+        passed = True
+        print(f"eval-pilot: micro итог PASS: {det['summary']}",
+              flush=True)
+    else:
+        print(f"eval-pilot: micro итог FAIL: "
+              f"{det['summary'] if det else 'нет чекера'}", flush=True)
+    run["status"] = "ok" if passed else "failed"
+    write_run(run_json, run)
+    print(f"eval-pilot: done: {run_dir}", flush=True)
+    return 0 if passed else 1
 
 
 def stages_for(args, mode):
@@ -687,6 +777,19 @@ def main(argv):
         p.add_argument("--thinking", default="")
         p.add_argument("--profile", default="",
                        help="prompt profile: eval/prompts/profile-<name>/")
+    pm = sub.add_parser("micro")
+    pm.add_argument("--task", required=True)
+    pm.add_argument("--mode", choices=("treatment", "baseline"),
+                    default="baseline")
+    pm.add_argument("--run-id", default="micro1")
+    pm.add_argument("--root", default=None)
+    pm.add_argument("--provider", default="")
+    pm.add_argument("--model", default="")
+    pm.add_argument("--timeout", type=int, default=600)
+    pm.add_argument("--force", action="store_true")
+    pm.add_argument("--thinking", default="")
+    pm.add_argument("--max-steps", type=int, default=12)
+    pm.add_argument("--profile", default="")
     ps = sub.add_parser("status")
     ps.add_argument("--task", default="")
     ps.add_argument("--root", default=None)
@@ -697,6 +800,8 @@ def main(argv):
         return 0
     if args.cmd == "run":
         return run_command(args)
+    if args.cmd == "micro":
+        return micro_command(args)
     if args.cmd == "status":
         return status_command(args)
     if args.list:
