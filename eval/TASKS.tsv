@@ -1,5 +1,5 @@
 # id	level	domain	stack	title	card	eval	status	order
-T-001	S	CLI/данные	Python	csvfix: очистка CSV	eval/tasks/T001-csvfix/TASK.md	eval/tasks/T001-csvfix/EVAL.md	draft	1
+T-001	S	CLI/данные	Python	csvfix: очистка CSV	eval/tasks/T001-csvfix/TASK.md	eval/tasks/T001-csvfix/EVAL.md	ready	1
 T-002	M	GUI/игра	Go+Fyne	Тетрис с изюминкой	eval/tasks/T002-fyne-tetris/TASK.md	eval/tasks/T002-fyne-tetris/EVAL.md	draft	2
 T-003	M	IoT/железо	C/ESP-IDF	Датчик ESP32	eval/tasks/T003-esp32-node/TASK.md	eval/tasks/T003-esp32-node/EVAL.md	draft	3
 T-004	L	Web/AI	TypeScript	Шахматы с ИИ	eval/tasks/T004-chess-ai/TASK.md	eval/tasks/T004-chess-ai/EVAL.md	draft	4

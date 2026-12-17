@@ -1,5 +1,21 @@
 ## 2026-12-17 [Чт] (модель DeepSeek 4.1 flash, pi) <AI/pi>
 
+ * Пилот T-001 (csvfix) pilot1 continuation: волны `fix` (b032e30,
+   6a49f1e/78f9824), повторные `accept` (D-09/D-10 → **D-11 приёмка
+   подписана**), `eval` раунд 2 (REPORT.md; раунд 1 сохранён как
+   REPORT-1.md): скрытые проверки 66/66 PASS, Q=92.0, C=87.0,
+   Value=90.0; итог прогона 64,9 млн токенов, $0.4460, 7165.7 с,
+   579 tool_calls, 0 вмешательств человека, 0 critical-блокеров.
+ * Оформлено: `0002.protocol-eval-T-001.md` §10 (append);
+   `eval/NOTES.md` N-T001-12..15 + статусы 07/09 → RESOLVED
+   (итог: 8 RESOLVED / 7 OPEN, все minor); `TASKS.tsv` T-001 →
+   ready; D-47 (итеративный цикл, манифест артефактов для owner,
+   учёт стоимости по логам); STATE обновлён.
+ * ПРОВЕРЕНО: `make check` — PASS; рабочее дерево ai-rnd без
+   пилотных артефактов (`tests/pilot/` игнорируется).
+
+## 2026-12-17 [Чт] (модель DeepSeek 4.1 flash, pi) <AI/pi>
+
  * ПРОВЕДЁН пилот T-001 (csvfix) по playbook G: `make pilot`/`pilot-eval`
    в `tests/pilot/T-001/pilot1`; этапы spec, owner, impl, accept, eval —
    все rc=0, human_interventions=0; критичных блокеров нет, замечания
