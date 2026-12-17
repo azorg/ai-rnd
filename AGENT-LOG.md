@@ -1,5 +1,23 @@
 ## 2026-12-17 [Чт] (модель Qwen4 35B, pi) <AI/pi>
 
+ * BASELINE T-001 завершён (вне репозитория, `../ai-rnd-eval/...`,
+   D-48): impl на deepseek.com ($0.053/1.27 млн ток.), eval после
+   починки промпта роли (`role_prompt`: eval → evaluator.md,
+   N-T001-23): Q=82/C=68, FAIL скрытых F-1/F-2, REPORT.md записан,
+   утечек нет (детектор починен, N-T001-24).
+ * СРАВНЕНИЕ treatment vs baseline (пилот, N=1): Q 92 vs 82,
+   C 87 vs 68, скрытые 66/66 vs F-1/F-2 FAIL, цена ×4.1 ($0.446 vs
+   $0.109), время ×16; решение об эффективности — серия N≥3 (D-50,
+   протокол `0003.protocol-eval-t001.md`).
+ * HARNESS: исправлены `role_prompt` (eval→evaluator.md), оверрайд
+   baseline-системного промпта (только роль impl), детектор утечек
+   (граница пути); усилены промпты evaluator-а и eval-этапа
+   (абсолютные пути, запреты); гейты HEAD-смены/REPORT.md/violations.
+   6 невалидных eval-раундов аннулированы (теги `eval-invalid-*`).
+ * ПРОВЕРЕНО: `make check` — PASS; `eval-check` findings=0.
+
+## 2026-12-17 [Чт] (модель Qwen4 35B, pi) <AI/pi>
+
  * HARNESS-ФИКС (D-48): baseline-root вне репозитория
    (`../ai-rnd-eval`), детект чтений вне run dir → violations,
    гейт `evaluator/REPORT.md`, запрет чтения вне workspace в

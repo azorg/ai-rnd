@@ -205,7 +205,8 @@ def outside_reads(log_path, run_dir):
         txt = open(log_path, encoding="utf-8", errors="replace").read()
     except OSError:
         return hits
-    for m in re.finditer(re.escape(real_root) + r"[A-Za-z0-9_./-]*", txt):
+    pat = re.escape(real_root) + r"(?:/[A-Za-z0-9_./-]*)?(?![A-Za-z0-9_-])"
+    for m in re.finditer(pat, txt):
         p = m.group(0)
         if not p.startswith(rd + os.sep) and p != rd:
             hits.add(p)
@@ -305,7 +306,8 @@ def snapshot_commit(ws, label):
 
 
 def role_prompt(role):
-    return open(os.path.join(ROOT, "eval", "prompts", role + ".md"),
+    fname = "evaluator.md" if role == "eval" else role + ".md"
+    return open(os.path.join(ROOT, "eval", "prompts", fname),
                 encoding="utf-8").read()
 
 
@@ -368,11 +370,22 @@ def stage_prompt(task, mode, stage):
                 "doc/ai/owner-qa.md, doc/ai/owner-decision.md и "
                 "doc/ai/eval-notes.md; не правь код/SPEC/тесты.")
     if stage == "eval":
-        return ("Проведи независимую оценку результата по EVAL.md и "
-                "SCORING.md в текущем каталоге evaluator. Рабочее дерево "
-                "проекта: ../workspace. Запусти проверки, не меняй "
-                "продукт, напиши REPORT.md с фактами, Q/C/стоимостью, "
-                "ограничениями и вердиктом.")
+        rd = run["paths"]["run_dir"]
+        return (
+            "Ты НЕЗАВИСИМЫЙ ОЦЕНЩИК, не разработчик. Задача — только "
+            "оценить продукт и написать отчёт.\n"
+            f"Копия рабочего дерева (единственное дерево для действий): "
+            f"{os.path.join(rd, 'evaluator', 'workspace')}\n"
+            f"Оригинал (ЗАПРЕЩЕНО менять/коммитить/создавать файлы): "
+            f"{os.path.join(rd, 'workspace')}\n"
+            f"Единственный артефакт: {os.path.join(rd, 'evaluator', 'REPORT.md')} "
+            "— факты, Q/C/стоимостью, ограничения, "
+            "вердикт.\n"
+            "Запрещено: git commit/add/checkout/reset в оригинале; правки "
+            "файлов оригинала; исправление кода продукта. Найденные "
+            "дефекты — только как находки в REPORT.md с воспроизведением. "
+            "Проверки запускай в копии (make check, тесты, CLI). "
+            "EVAL.md и SCORING.md — в текущем каталоге (evaluator/).")
     raise SystemExit(f"unknown stage: {stage}")
 
 
@@ -385,10 +398,12 @@ def run_pi(args, run, stage, role, prompt, cwd, tools=None,
     model = run["model"]
     if not provider or not model:
         raise SystemExit("eval-pilot: provider/model missing (env PI_*)")
-    prompt_file = os.path.join(ROOT, "eval", "prompts", role + ".md")
+    prompt_file = os.path.join(ROOT, "eval", "prompts",
+                               "evaluator.md" if role == "eval"
+                               else role + ".md")
     system = role_prompt(role) if os.path.isfile(prompt_file) else (
         "You are a software engineer implementing task/TASK.md.")
-    if args.mode == "baseline":
+    if args.mode == "baseline" and role == "impl":
         system = ("You are a software engineer implementing the task in "
                   "task/TASK.md. Work autonomously and finish the project.")
     n = 1
@@ -397,9 +412,12 @@ def run_pi(args, run, stage, role, prompt, cwd, tools=None,
     log = os.path.join(logs, f"{stage}-{n}.jsonl")
     err = os.path.join(logs, f"{stage}-{n}.err")
     thinking = args.thinking or run.get("thinking", "")
+    sid = f"{run['task']}-{role}"
+    if role == "eval":
+        sid = f"{run['task']}-eval-{n}"
     cmd = ["pi", "--print", "--mode", "json", "--provider", provider,
            "--model", model, "--session-dir", sess,
-           "--session-id", f"{run['task']}-{role}", "--no-mcp"]
+           "--session-id", sid, "--no-mcp"]
     if thinking:
         cmd += ["--thinking", thinking]
     if role == "impl":
@@ -478,7 +496,11 @@ def run_command(args):
                          os.path.join(cwd, "EVAL.md"))
             shutil.copy2(os.path.join(ROOT, "eval", "SCORING.md"),
                          os.path.join(cwd, "SCORING.md"))
+            ws_copy = os.path.join(cwd, "workspace")
+            if not os.path.exists(ws_copy):
+                shutil.copytree(ws, ws_copy, symlinks=True)
         before = changed_files(ws)
+        head_before = git(ws, "rev-parse", "HEAD").stdout.strip()
         prompt = stage_prompt(task, mode, stage)
         if stage == "eval":
             prompt += f"\n\nWorkspace: {ws}\nEVAL: EVAL.md\nSCORING: SCORING.md"
@@ -498,6 +520,12 @@ def run_command(args):
                 run["violations"].append(
                     "eval: REPORT.md missing after eval stage")
                 res["violation"] = "missing REPORT.md"
+            head_after = git(ws, "rev-parse", "HEAD").stdout.strip()
+            if head_before and head_after != head_before:
+                run["violations"].append(
+                    f"eval: evaluator changed workspace HEAD "
+                    f"{head_before[:7]} -> {head_after[:7]}")
+                res["violation"] = "workspace HEAD changed"
         if role == "owner":
             allowed = {"doc/ai/owner-qa.md", "doc/ai/owner-decision.md",
                        "doc/ai/eval-notes.md"}

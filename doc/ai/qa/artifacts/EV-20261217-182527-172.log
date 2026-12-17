@@ -1,0 +1,5 @@
+$ make fmt vet arch api-check trace-check check-external sast-gate docs-check idea-check code-docrefs
+exit=2 duration=0.003s
+--- stdout ---
+--- stderr ---
+make: *** Нет правила для сборки цели «fmt».  Останов.

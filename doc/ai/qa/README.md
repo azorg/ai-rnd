@@ -39,3 +39,4 @@
 |---|---|---|---|
 | 0001 | docs-render | 2026-12-14 | PASS |
 | [0002](0002.protocol-eval-T-001.md) | eval T-001 | 2026-12-17 | FAIL/НЕ ПРИНЯТО |
+| [0003](0003.protocol-eval-t001.md) | eval T-001 baseline | 2026-12-17 | ПРОВЕДЁН |
