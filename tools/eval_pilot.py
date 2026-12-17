@@ -244,6 +244,7 @@ def init_run(args):
         "provider": provider,
         "model": model,
         "thinking": args.thinking or os.environ.get("PI_REASONING_LEVEL", ""),
+        "profile": args.profile,
         "ai_rnd": kit_commit(),
         "paths": {"run_dir": run_dir, "workspace": ws,
                   "logs": os.path.join(run_dir, "logs"),
@@ -311,7 +312,12 @@ def role_prompt(role):
                 encoding="utf-8").read()
 
 
-def stage_prompt(task, mode, stage):
+def stage_prompt(task, mode, stage, profile=""):
+    if profile:
+        pf = os.path.join(ROOT, "eval", "prompts",
+                          f"profile-{profile}", stage + ".md")
+        if os.path.isfile(pf):
+            return open(pf, encoding="utf-8").read()
     if mode == "baseline":
         return ("Implement the task in task/TASK.md completely in this "
                 "repository. Read TASK.md, choose the stack/design, write "
@@ -501,7 +507,7 @@ def run_command(args):
                 shutil.copytree(ws, ws_copy, symlinks=True)
         before = changed_files(ws)
         head_before = git(ws, "rev-parse", "HEAD").stdout.strip()
-        prompt = stage_prompt(task, mode, stage)
+        prompt = stage_prompt(task, mode, stage, args.profile)
         if stage == "eval":
             prompt += f"\n\nWorkspace: {ws}\nEVAL: EVAL.md\nSCORING: SCORING.md"
         print(f"eval-pilot: stage {stage} ({role}) ...", flush=True)
@@ -638,6 +644,8 @@ def main(argv):
         p.add_argument("--stages", default="all")
         p.add_argument("--force-stage", action="store_true")
         p.add_argument("--thinking", default="")
+        p.add_argument("--profile", default="",
+                       help="prompt profile: eval/prompts/profile-<name>/")
     ps = sub.add_parser("status")
     ps.add_argument("--task", default="")
     ps.add_argument("--root", default=None)
