@@ -60,6 +60,7 @@ GNU date, soffice, пути).
 | libreoffice/soffice | ODT → PDF | optional | `soffice --version` | PDF: FAIL (strict) / SKIP |
 | weasyprint | HTML → PDF (fallback) | optional | `weasyprint --version` | SKIP |
 | xelatex | PDF напрямую (fallback) | optional | `xelatex --version` | SKIP |
+| pdftotext | отпечаток PDF IDEA | optional | `pdftotext -v` | SKIP (CI обязан) |
 | sha256sum | контрольные суммы | да | `sha256sum --version` | FAIL |
 
 Правило: TXT собирается всегда (pandoc или встроенный python-конвертер).

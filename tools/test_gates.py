@@ -4,6 +4,7 @@
 Каждый тест помечен `# spec: AC-SELF-N`; критерии — `doc/SPEC/SPEC.md` §4.
 Запуск: `python3 tools/test_gates.py` (входит в `make tools-check`).
 """
+import hashlib
 import os
 import re
 import shutil
@@ -580,6 +581,99 @@ def test_terminology_unified():
         assert t.lower() in faq.lower(), ("FAQ", t)
     for a in ("`INV`", "`PIT`", "`PITFALLS`", "`CHG`"):
         assert a in abbr, ("ABBREVIATIONS", a)
+
+
+def _min_pdf(path, marker):
+    """Minimal ASCII PDF with one text line (for pdftotext tests)."""
+    stream = f"BT /F1 10 Tf 20 700 Td ({marker}) Tj ET\n"
+    pdf = f"""%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length {len(stream)} >>
+stream
+{stream}endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+trailer
+<< /Root 1 0 R >>
+%%EOF
+"""
+    with open(path, "w", encoding="latin1") as fh:
+        fh.write(pdf)
+
+
+# spec: AC-DOC-8
+def test_idea_spec_gate():
+    """IDEA↔SPEC: структура, карта принципов, отпечаток PDF."""
+    with tempfile.TemporaryDirectory() as tmp:
+        write(os.path.join(tmp, "doc/SPEC/SPEC.md"),
+              "# SPEC\n\nСсылка на IDEA.md.\n\n"
+              "- REQ-A-001 (MUST) Первое требование.\n")
+        idea = """# IDEA
+
+| Поле | Значение |
+|---|---|
+| Статус | ИНФОРМАТИВНЫЙ; PDF — производный |
+
+## 2. Принципы и обязательные подходы
+
+<!-- idea:principles -->
+
+- `I-01` **Первый принцип.** Следствие.
+- `I-02` **Второй принцип.** Следствие.
+<!-- /idea:principles -->
+
+## 4. Оценка эффективности и доказательная база
+
+Текст оценки.
+
+## 9. Связь со SPEC
+
+<!-- idea:spec-map -->
+
+- `I-01` → `REQ-A-001`
+- `I-02` → `REQ-A-001`
+<!-- /idea:spec-map -->
+"""
+        idea_path = os.path.join(tmp, "doc/SPEC/IDEA.md")
+        write(idea_path, idea)
+        marker = "IDEA-SHA256:" + hashlib.sha256(idea.encode("utf-8")).hexdigest()
+        pdf_path = os.path.join(tmp, "doc/SPEC/IDEA.pdf")
+        _min_pdf(pdf_path, marker)
+        res = run("idea_check.py", "--check", "--root", tmp)
+        assert res.returncode == 0, res.stdout + res.stderr
+
+        # Principle without mapping -> IDEA-G03.
+        write(idea_path, idea.replace("- `I-02` → `REQ-A-001`\n", ""))
+        res = run("idea_check.py", "--check", "--root", tmp)
+        assert res.returncode == 1 and "IDEA-G03" in res.stdout, res.stdout
+
+        # Mapping to a missing SPEC requirement -> IDEA-G04.
+        write(idea_path, idea.replace("`I-02` → `REQ-A-001`",
+                                      "`I-02` → `REQ-A-999`"))
+        res = run("idea_check.py", "--check", "--root", tmp)
+        assert res.returncode == 1 and "IDEA-G04" in res.stdout, res.stdout
+
+        # Stale PDF fingerprint -> IDEA-G06 (when pdftotext is available).
+        write(idea_path, idea + "\nДополнение.\n")
+        res = run("idea_check.py", "--check", "--root", tmp)
+        if shutil.which("pdftotext"):
+            assert res.returncode == 1 and "IDEA-G06" in res.stdout, res.stdout
+
+        # Normative keyword in IDEA -> IDEA-G07.
+        write(idea_path, idea + "\nMUST менять поведение.\n")
+        res = run("idea_check.py", "--check", "--root", tmp)
+        assert res.returncode == 1 and "IDEA-G07" in res.stdout, res.stdout
 
 
 def main():

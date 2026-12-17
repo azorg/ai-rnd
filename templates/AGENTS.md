@@ -107,6 +107,8 @@
 ```bash
 make            # сборка
 make check      # L0+L1 (обязательно перед коммитом)
+make idea-check # IDEA↔SPEC: принципы, карта, отпечаток PDF
+make idea-pdf   # IDEA.md -> doc/SPEC/IDEA.pdf (производный)
 make lint       # golangci-lint (если установлен; CI обязателен)
 make gates      # L0–L2 (+race/fuzz — если есть)
 make test       # unit

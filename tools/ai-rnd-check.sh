@@ -141,6 +141,19 @@ add "$quality" 1 "AGENTS: команды и запреты" "$quality/1"
 idea_pts=0
 if any_file SPEC/IDEA.txt SPEC/IDEA.md doc/SPEC/IDEA.md doc/SPEC/IDEA.md IDEA.md IDEA.txt; then
     idea_pts=1
+    idea_file=""
+    for c in doc/SPEC/IDEA.md SPEC/IDEA.md SPEC/IDEA.txt IDEA.md IDEA.txt; do
+        [ -f "$c" ] && { idea_file=$c; break; }
+    done
+    if [ -n "$idea_file" ]; then
+        grep -q 'idea:spec-map' "$idea_file" || \
+            p2 "IDEA-03|IDEA без карты idea:spec-map/принципов — артефакт не проверяем (make idea-check)"
+        if [ "${idea_file##*.}" = "md" ]; then
+            idea_pdf="$(dirname "$idea_file")/IDEA.pdf"
+            [ -s "$idea_pdf" ] || \
+                p2 "IDEA-04|нет IDEA.pdf рядом с IDEA.md — производный артефакт не собран (make idea-pdf)"
+        fi
+    fi
 else
     # идея подпроекта не заменяет идею проекта, но отмечаем
     if [ "$(find . -maxdepth 3 -name 'IDEA.*' -not -path './.git/*' 2>/dev/null | wc -l)" -gt 0 ]; then

@@ -1,3 +1,31 @@
+## 2026-12-17 [Чт] (модель DeepSeek 4.1 flash, pi) <AI/pi>
+
+ * IDEA доработана как замысел-спецификация на спецификацию и живой
+   артефакт: 36 принципов (`I-01..I-36`), достаточность для производной
+   SPEC, оценка эффективности на фактах (RSCH-0001/0006/0009/0011/0012,
+   пилоты, QA-0001, TD-001/TD-008), честные ограничения и карта
+   `idea:spec-map` → `REQ/INV/AC`/`REGULATION`.
+ * ДОБАВЛЕНЫ артефакты и гейт: `doc/SPEC/IDEA.pdf` (производный,
+   `python3 tools/build_features.py --profile idea`), `tools/idea_check.py`
+   (`IDEA-G01..G08`: структура, карта принципов, MUST, отпечаток
+   `IDEA-SHA256`), цели `idea-check`/`idea-pdf` в `Makefile`; `idea-check`
+   входит в `make check`; `doc/SPEC/SPEC.md` — `REQ-SELF-017`, `AC-DOC-8`;
+   тест `tools/test_gates.py` (`25/25`), тест-план `self.md`.
+ * ПЕРЕДАНО В ПРОЕКТЫ шаблонами: `templates/IDEA.md` (структура и
+   маркеры `idea:principles`/`idea:spec-map`), `templates/SPEC.md`
+   (§9.12 `REQ-DOC-014`), `templates/SPEC-N-doc-tree.md` (дерево, 4.10,
+   `REQ-DOC-014`), `templates/Makefile` (`idea-check` в `check`,
+   `idea-pdf`), `templates/AGENTS.md`, `templates/SPEC-README.md`,
+   `templates/SPEC-R-tools.md` (`pdftotext`), плейбуки A/B/C,
+   `checklists/documentation.md`, `checklists/spec-review.md`;
+   `REGULATION.md` §2.2 (IDEA — артефакт, PDF, гейт).
+ * ОБНОВЛЕНЫ: `doc/SPEC/README.md`, `README.md`, `doc/ai/STATE.md`,
+   `doc/ai/DOCS-INVENTORY.txt`, `tools/check-docs.py`,
+   `patterns/documentation-sync.md`; решение `D-42`.
+ * ПРОВЕРЕНО: `make check` — PASS; `make idea-check` — PASS (принципов
+   36, сопоставлено 36); `tools/ai-rnd-check.sh .` — 29/30, P2 —
+   существующие (`ANON-01` в `tools/test_gates.py`, `GIT-03` до коммита).
+
 ## 2026-12-17 [Чт] (модель Qwen4 35B A3B, pi-debt) <AI/pi-debt>
 
  * ЗАКРЫТО (план 0008, E3+E4): E3 — самопроверка QA-01 (`make

@@ -32,6 +32,8 @@
 | doc/ai/ | WORK | планы/баги/долг/решения |
 | doc/history/ | HIST | архив |
 | VERSION.txt | NORM | версия проекта |
+| doc/SPEC/IDEA.md | INFORMATIVE* | живой артефакт замысла + карта SPEC |
+| doc/SPEC/IDEA.pdf | DERIVED | PDF из IDEA.md (не править) |
 
 ## 2a. Требования к рабочим документам
 
@@ -172,6 +174,18 @@
   Проверка: `make anon` (детектор `ANON-02`), история — `--history`.
   Требование адресовано комплекту; проекты-потребители принимают своё
   правило (`REGULATION` §0.5).
+- REQ-SELF-017 (MUST) **IDEA — живой артефакт и PDF.** `doc/SPEC/IDEA.md`
+  содержит принципы и обязательные подходы, достаточность для построения
+  подобной `SPEC` и оценку эффективности с фактами/ограничениями; каждый
+  принцип сопоставлен с существующим `REQ/INV/AC` (или разделом
+  `REGULATION` для метапроекта) в блоке `idea:spec-map`. Markdown —
+  источник; `doc/SPEC/IDEA.pdf` — производный артефакт из него, руками
+  не правится. Гейт `make idea-check` (структура, карта, отпечаток PDF)
+  входит в `make check`; требования, шаблоны и инструменты передаются
+  проектам (`REGULATION` §2.2, `templates/IDEA.md`, `templates/SPEC.md`,
+  `templates/SPEC-N-doc-tree.md`, `templates/Makefile`, playbooks A/B/C,
+  `checklists/documentation.md`). Verification: GATE `make idea-check`;
+  PROC — ревью IDEA владельцем.
 
 ## 4. Приёмка
 
@@ -229,6 +243,11 @@
   внешний контракт без записки Когда запускается аудит Тогда `HAND-01`
   / `CONS-01` (P2); Дано чистые файлы Тогда находки нет. Проверка:
   `tools/test_gates.py`.
+- AC-DOC-8 Дано IDEA с принципом без сопоставления в `idea:spec-map`
+  Когда запускается `make idea-check` Тогда находка `IDEA-G03`; Дано
+  IDEA-MD и PDF от другой ревизии Когда запускается `make idea-check`
+  Тогда `IDEA-G06`; Дано корректные IDEA/SPEC/PDF Тогда PASS.
+  Проверка: `tools/test_gates.py`.
 - `make check` PASS; `tools/ai-rnd-check.sh .` — без P0.
 - `make doc-metrics` PASS; сборка печатает `версия+<githash>`.
 - Все обязательные документы в `DOCS-INVENTORY`; ссылки живые.

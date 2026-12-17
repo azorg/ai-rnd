@@ -349,3 +349,16 @@
   `patterns/idea-exchange.md` (передача идей проект → комплект, триада
   «правило + заготовка + проверка»); ссылки: REGULATION §2.2,
   patterns/README, skills/README. Проверка: `make check`.
+
+- D-42 ПРИНЯТО (2026-12-17, решение владельца): **IDEA — живой артефакт
+  и PDF; соответствие IDEA ↔ SPEC в гейте.** `doc/SPEC/IDEA.md` содержит
+  принципы (`I-NN`), достаточность для производной SPEC и оценку
+  эффективности на доказуемых фактах; `doc/SPEC/IDEA.pdf` — производный
+  артефакт из Markdown. Гейт `make idea-check` (структура, карта
+  `idea:spec-map` → существующие `REQ/INV/AC`/нормы, отпечаток
+  `IDEA-SHA256`) входит в `make check`; инструмент — `tools/idea_check.py`,
+  сборка — `tools/build_features.py --profile idea` / `make idea-pdf`.
+  Требования переданы в проекты шаблонами `templates/IDEA.md`,
+  `templates/SPEC.md` (§9.12), `templates/SPEC-N-doc-tree.md`,
+  `templates/Makefile` (`idea-check`), `templates/AGENTS.md`, плейбуками
+  A/B/C и чек-листами; проверка тестов — `AC-DOC-8`.

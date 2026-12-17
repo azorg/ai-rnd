@@ -5,7 +5,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
 need = [
  'README.md','FEATURES.md','FEATURES.pdf','AGENTS.md','REGULATION.md','COMPARISON.md','TODO.md','PLAN.md',
- 'VERSION.txt','AGENT-LOG.md','doc/SPEC/SPEC.md','doc/SPEC/IDEA.md','doc/SPEC/README.md',
+ 'VERSION.txt','AGENT-LOG.md','doc/SPEC/SPEC.md','doc/SPEC/IDEA.md','doc/SPEC/IDEA.pdf','doc/SPEC/README.md',
  'doc/ai/README.md','doc/ai/STATE.md','doc/ai/DOCS-INVENTORY.txt','doc/ai/plans/0005.plan-analog-adoption.md','doc/ai/plans/0005.findings.md','doc/ai/changes/README.md','doc/ai/quality/DECISION-QUEUE.tsv','doc/ai/quality/EVIDENCE.tsv',
  'doc/ai/plans/README.md','doc/ai/plans/0001.plan-dogfooding.md',
  'doc/ai/plans/0002.plan-txt-to-md.md','doc/ai/adr/README.md',

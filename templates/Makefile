@@ -19,7 +19,7 @@ LDFLAGS   := -X $(MODULE)/version.Version=$(VERSION) \
 AI_RND    ?= $(HOME)/work/ai-rnd
 
 PHONY_OK=1
-.PHONY: help brief check gates gates-fast gates-full gates-night test build fmt-check fmt simplify vet lint test-race index index-check docs hooks clean readme readme-check check-external arch-check itest sast-gate sast-update contracts contracts-check metrics checksums code-docrefs
+.PHONY: help brief check gates gates-fast gates-full gates-night test build fmt-check fmt simplify vet lint test-race index index-check docs hooks clean readme readme-check check-external arch-check itest sast-gate sast-update contracts contracts-check metrics checksums code-docrefs idea-check idea-pdf
 
 help: ## эта справка
 	@grep -E '^[a-z0-9_-]+:.*##' $(MAKEFILE_LIST) | sed 's/:.*##/\t/' | column -t -s "$$(printf '\t')"
@@ -27,7 +27,7 @@ help: ## эта справка
 brief: ## справка: TODO, долг, планы, аудиты, ADR (§5.1)
 	@bash scripts/brief.sh .
 
-check: fmt-check vet lint test index-check readme-check plan-check change-check evidence-check code-docrefs ## L0+L1, без записи
+check: fmt-check vet lint test index-check readme-check plan-check change-check evidence-check idea-check code-docrefs ## L0+L1, без записи
 	@echo "check: ok ($(PROJECT) $(VERSION))"
 
 plan-check: ## DoR, волны и findings планов (если есть каталог)
@@ -63,6 +63,19 @@ qa-check: ## протоколы qa/: обязательные поля (QA-01)
 	@if [ -d doc/ai/qa ] && [ -f "$(AI_RND)/tools/protocol_check.py" ]; then \
 		python3 "$(AI_RND)/tools/protocol_check.py" --check --root .; \
 	else echo "qa-check: SKIP"; fi
+
+idea-check: ## IDEA↔SPEC: принципы, карта, отпечаток PDF
+	@if [ -f doc/SPEC/IDEA.md ]; then \
+		if [ -f "$(AI_RND)/tools/idea_check.py" ]; then \
+			python3 "$(AI_RND)/tools/idea_check.py" --check --root .; \
+		else echo "idea-check: FAIL: нет $(AI_RND)/tools/idea_check.py"; exit 1; fi; \
+	else echo "idea-check: SKIP (no doc/SPEC/IDEA.md)"; fi
+
+idea-pdf: ## IDEA.md -> IDEA.pdf (производный артефакт)
+	@if [ -f doc/SPEC/IDEA.md ]; then \
+		python3 "$(AI_RND)/tools/build_features.py" --profile idea \
+			--src doc/SPEC/IDEA.md --out doc/SPEC/IDEA.pdf; \
+	else echo "idea-pdf: SKIP (no doc/SPEC/IDEA.md)"; fi
 
 gates: check ## полный локальный гейт (быстрый; см. gates-full/night)
 	@echo "gates: ok"

@@ -1,14 +1,18 @@
 #!/usr/bin/env python3
-"""Build FEATURES.pdf from FEATURES.md (pandoc + WeasyPrint).
+"""Build presentation/IDEA PDF from Markdown (pandoc + WeasyPrint/LibreOffice).
 
 Usage:
-  python3 tools/build_features.py [--src FEATURES.md] [--out FEATURES.pdf]
+  python3 tools/build_features.py [--profile features|idea]
+      [--src FEATURES.md] [--out FEATURES.pdf]
       [--weasyprint /path/to/weasyprint]
 
-Requires pandoc and WeasyPrint (CLI or `python3 -m weasyprint`).
+Profiles: `features` (default, FEATURES.md) and `idea` (doc/SPEC/IDEA.md,
+embeds an IDEA-SHA256 fingerprint for the freshness gate).
+Requires pandoc and WeasyPrint or LibreOffice.
 The Markdown source stays the source of truth; the PDF is derived.
 """
 import argparse
+import hashlib
 import html
 import os
 import shutil
@@ -81,10 +85,17 @@ def run(cmd, **kw):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--src", default="FEATURES.md")
-    ap.add_argument("--out", default="FEATURES.pdf")
+    ap.add_argument("--profile", choices=("features", "idea"), default="features")
+    ap.add_argument("--src", default=None)
+    ap.add_argument("--out", default=None)
     ap.add_argument("--weasyprint", default=os.environ.get("WEASYPRINT", "weasyprint"))
     args = ap.parse_args()
+    if args.profile == "idea":
+        args.src = args.src or "doc/SPEC/IDEA.md"
+        args.out = args.out or "doc/SPEC/IDEA.pdf"
+    else:
+        args.src = args.src or "FEATURES.md"
+        args.out = args.out or "FEATURES.pdf"
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     src = os.path.join(root, args.src)
     out = os.path.join(root, args.out)
@@ -98,12 +109,36 @@ def main():
     mdate = re.search(r"^\|\s*Дата\s*\|\s*([0-9]{4}-[0-9]{2}-[0-9]{2})\s*\|", text, re.M)
     doc_date = mdate.group(1) if mdate else ""
     css = CSS.replace("__VERSION__", version)
+    idea_profile = args.profile == "idea"
+    marker = ""
+    if idea_profile:
+        digest = hashlib.sha256(text.encode("utf-8")).hexdigest()
+        marker = f"IDEA-SHA256:{digest}"
+        css = css.replace("ai-rnd · возможности и доказательства",
+                          "ai-rnd · замысел (IDEA)")
+        css += ("\n.cover .stamp { position: absolute; bottom: 9mm;"
+                " left: 24mm; right: 24mm; font-size: 6pt; color: #cfe6ef;"
+                " word-break: break-all; }\n")
     lines = text.splitlines()
     title = "ai-rnd"
     if lines and lines[0].startswith("# "):
         title = lines[0][2:].strip()
         lines = lines[1:]
     body_md = "\n".join(lines).lstrip("\n")
+    base = "idea" if idea_profile else "features"
+    page_title = (f"{html.escape(title)} — замысел" if idea_profile
+                  else f"{html.escape(title)} — возможности и доказательства")
+    kicker = (f"AI-RND · IDEA · {version} DRAFT" if idea_profile
+              else f"AI-RND · {version} DRAFT")
+    subtitle = ("Замысел-спецификация на спецификацию" if idea_profile
+                else "Возможности, доказательства и границы")
+    lead = ("Принципы, обязательные подходы, оценка эффективности и границы"
+            " каркаса ИИ-разработки." if idea_profile else
+            "Спецификация, процесс и доказательства для совместной\n"
+            "  работы человека и ИИ-агента: что делаем, чем подтверждаем,"
+            " где границы.")
+    stamp = (f'\n  <div class="stamp">{html.escape(marker)}</div>'
+             if marker else "")
     with tempfile.TemporaryDirectory() as tmp:
         md = os.path.join(tmp, "body.md")
         open(md, "w", encoding="utf-8").write(body_md)
@@ -117,22 +152,21 @@ def main():
         m = re.search(r"<body>(.*)</body>", full, re.S)
         body = m.group(1) if m else full
         doc = f"""<!doctype html><html lang="ru"><head><meta charset="utf-8">
-<title>{html.escape(title)} — возможности и доказательства</title>
+<title>{page_title}</title>
 <style>{css}</style></head><body>
 <section class="cover">
-  <div class="kicker">AI-RND · {version} DRAFT</div>
+  <div class="kicker">{kicker}</div>
   <h1>{html.escape(title)}</h1>
-  <div class="sub">Возможности, доказательства и границы</div>
+  <div class="sub">{subtitle}</div>
   <div class="line"></div>
-  <div class="lead">Спецификация, процесс и доказательства для совместной
-  работы человека и ИИ-агента: что делаем, чем подтверждаем, где границы.</div>
+  <div class="lead">{lead}</div>
   <div class="meta"><div><b>Версия</b><br>{version} (DRAFT)</div>
   <div><b>Дата</b><br>{doc_date}</div><div><b>Лицензия</b><br>MIT</div>
-  <div><b>Среда</b><br>Linux · bash · git</div></div>
+  <div><b>Среда</b><br>Linux · bash · git</div></div>{stamp}
 </section>
 {body}
 </body></html>"""
-        html_path = os.path.join(tmp, "features.html")
+        html_path = os.path.join(tmp, base + ".html")
         open(html_path, "w", encoding="utf-8").write(doc)
         wp = args.weasyprint
         if os.path.isfile(wp) or shutil.which(wp):
@@ -148,11 +182,12 @@ def main():
                     raise SystemExit("need weasyprint or libreoffice")
                 run([soffice, "--headless", "--convert-to", "pdf",
                      "--outdir", tmp, html_path])
-                produced = os.path.join(tmp, "features.pdf")
+                produced = os.path.join(tmp, base + ".pdf")
                 shutil.copyfile(produced, out)
     if not os.path.isfile(out) or os.path.getsize(out) == 0:
         raise SystemExit("PDF not created")
-    print(f"features-pdf: {args.out} ({os.path.getsize(out)} bytes)")
+    label = "idea-pdf" if idea_profile else "features-pdf"
+    print(f"{label}: {args.out} ({os.path.getsize(out)} bytes)")
 
 
 if __name__ == "__main__":
