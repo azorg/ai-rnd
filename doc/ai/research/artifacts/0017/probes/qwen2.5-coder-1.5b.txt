@@ -1,0 +1,23 @@
+```go
+package logscale
+
+import (
+	"math"
+)
+
+// Encode сжимает величины 0..2^24 в байт 0..255 логарифмически
+func Encode(value int) uint8 {
+	if value < 0 || value > 16777215 {
+		panic("value out of range")
+	}
+	return uint8(math.Log2(float64(value)) * 255)
+}
+
+// Decode обратно
+func Decode(code uint8) int {
+	if code < 0 || code > 255 {
+		panic("code out of range")
+	}
+	return int(math.Pow(2, float64(code)/255))
+}
+```
