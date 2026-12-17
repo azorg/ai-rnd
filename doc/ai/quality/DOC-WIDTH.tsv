@@ -5,10 +5,11 @@
 ./NORMS.md	47	42
 ./PLAN.md	0	0
 ./README.md	41	29
-./REGULATION.md	161	111
+./REGULATION.md	161	115
 ./TODO.md	0	3
 ./VERSION.txt	0	0
-./templates/AGENTS.md	5	1
+./templates/AGENTS.md	7	1
+./templates/load-report.md	1	0
 ./templates/CLI-HELP.md	0	0
 ./templates/CODING-STANDARD.md	3	0
 ./templates/DOCS-INVENTORY.txt	0	1
@@ -108,6 +109,7 @@
 ./doc/ai/plans/0001.plan-dogfooding.md	0	0
 ./doc/ai/plans/0002.plan-txt-to-md.md	16	6
 ./doc/ai/plans/0003.plan-godocmd.md	0	0
+./doc/ai/plans/0008.plan-test-protocols.md	10	8
 ./doc/ai/plans/README.md	1	0
 ./doc/ai/bugs/0001.readme-spec-link.md	0	0
 ./doc/ai/bugs/0002.rfc-notes-md-migration.md	0	0
