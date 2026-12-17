@@ -1,5 +1,15 @@
 ## 2026-12-17 [Чт] (модель DeepSeek 4.1 flash, pi) <AI/pi>
 
+ * УСТАНОВЛЕН WeasyPrint 70.0 в пользовательское окружение
+   (`uv tool install weasyprint`, исполняемый файл
+   `~/.local/bin/weasyprint`). `doc/SPEC/IDEA.pdf` пересобран
+   `tools/build_features.py --profile idea` движком WeasyPrint:
+   12 страниц, 85 КБ, обложка/содержание с номерами страниц/таблицы
+   и типографика корректны; отпечаток `IDEA-SHA256` проверен.
+ * ПРОВЕРЕНО: `make idea-check` — PASS; `make check` — PASS.
+
+## 2026-12-17 [Чт] (модель DeepSeek 4.1 flash, pi) <AI/pi>
+
  * ИСПРАВЛЕНО качество `doc/SPEC/IDEA.pdf`: причина — отсутствие
    WeasyPrint, fallback на LibreOffice игнорировал CSS обложки
    (градиент/абсолютное позиционирование), белый текст стал невидим на
