@@ -475,3 +475,16 @@
   (content='') — итог `go test` не проходит (go.mod пуст).
   Вывод: R2 даёт прогресс (инструменты), но без внешней проверки
   и итеративного fix-цикла слабая модель не доводит результат.
+- N-T000-19 (2026-12-17, minor, resolved): детерминированный
+  чекер T-000 (`eval/checks/T000-logscale/check.py`) реализован:
+  F-01..F-08, F-09 (FP в телах Encode/Decode), F-10, F-14, F-15
+  на копии workspace. Валидация: эталон PASS, deepseek PASS,
+  qwen3:1.7b FAIL. Харнесс запускает его до/после impl/fix
+  (logs/check-*.txt, workspace/CHECK.txt).
+- N-T000-20 (2026-12-17, minor, resolved): попытка fix-цикла
+  qwen3:1.7b с CHECK.txt (профиль lite3): модель создала go.mod и
+  совершенно не тот пакет (JSON-сериализация Data вместо
+  logscale: Encode(Data) []byte); требования task/TASK.md не
+  удерживает. Вывод: 1.7b непригодна (ни one-shot, ни цикл);
+  минимальный следующий кандидат — qwen3:4b (2.5 GB, GGUF
+  качается).

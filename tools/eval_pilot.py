@@ -312,6 +312,38 @@ def role_prompt(role):
                 encoding="utf-8").read()
 
 
+def check_script(task):
+    tid = task["id"] if isinstance(task, dict) else task
+    cands = [os.path.join(ROOT, "eval", "checks", tid, "check.py")]
+    if isinstance(task, dict):
+        card = task.get("card") or ""
+        d = os.path.dirname(card)
+        if d:
+            cands.append(os.path.join(ROOT, "eval", "checks",
+                                      os.path.basename(d), "check.py"))
+    for p in cands:
+        if os.path.isfile(p):
+            return p
+    return None
+
+
+def run_det_check(task, ws, run_dir, n):
+    """Детерминированные проверки задачи (если есть check.py)."""
+    script = check_script(task)
+    if not script:
+        return None
+    r = subprocess.run([sys.executable, script, ws],
+                       capture_output=True, text=True, timeout=900)
+    out = (r.stdout or "") + (r.stderr or "")
+    logp = os.path.join(run_dir, "logs", f"check-{n}.txt")
+    with open(logp, "w", encoding="utf-8") as fh:
+        fh.write(out)
+    with open(os.path.join(ws, "CHECK.txt"), "w", encoding="utf-8") as fh:
+        fh.write(out)
+    return {"rc": r.returncode, "log": logp,
+            "summary": out.strip().splitlines()[-1] if out.strip() else ""}
+
+
 def stage_prompt(task, mode, stage, profile=""):
     if profile:
         pf = os.path.join(ROOT, "eval", "prompts",
@@ -510,8 +542,17 @@ def run_command(args):
         prompt = stage_prompt(task, mode, stage, args.profile)
         if stage == "eval":
             prompt += f"\n\nWorkspace: {ws}\nEVAL: EVAL.md\nSCORING: SCORING.md"
+        if stage in ("impl", "fix") and check_script(task):
+            run_det_check(task, ws, run_dir,
+                          len(run["stages"]) + 1)
         print(f"eval-pilot: stage {stage} ({role}) ...", flush=True)
         res = run_pi(args, run, stage, role, prompt, cwd, tools=tools)
+        if stage in ("impl", "fix") and check_script(task):
+            det = run_det_check(task, ws, run_dir,
+                                len(run["stages"]) + 1)
+            res["det_check"] = det
+            print(f"eval-pilot: det-check rc={det['rc']} "
+                  f"{det['summary']}", flush=True)
         after = changed_files(ws)
         res["changed_files"] = after
         leaks = sorted(outside_reads(os.path.join(run_dir, res["log"]),

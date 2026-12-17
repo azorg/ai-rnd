@@ -156,6 +156,14 @@ implementer/owner-LLM по этапам `spec → owner → impl → accept` и
 5. Не превращать TASK в готовый SPEC: SPEC, IDEA, планы и тесты
    строит implementer; задача даёт только замысел и ограничения.
 
+## Профили промптов и дет-чекер
+
+`eval_pilot.py run --profile <name>` подменяет промпты этапов
+файлами `eval/prompts/profile-<name>/<stage>.md` (короткие
+пошаговые регламенты для слабых моделей; `lite`, `lite2`, `lite3`).
+Если есть `eval/checks/<ID>/check.py`, харнесс запускает его до и
+после `impl`/`fix`, пишет `logs/check-<n>.txt` и `workspace/CHECK.txt`.
+
 ## Эталоны
 
 `eval/etalons/` — артефакты-эталоны для сравнения (reference-
