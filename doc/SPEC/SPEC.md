@@ -32,8 +32,8 @@
 | doc/ai/ | WORK | планы/баги/долг/решения |
 | doc/history/ | HIST | архив |
 | VERSION.txt | NORM | версия проекта |
-| doc/SPEC/IDEA.md | INFORMATIVE* | живой артефакт замысла + карта SPEC |
-| doc/SPEC/IDEA.pdf | DERIVED | PDF из IDEA.md (не править) |
+| IDEA.md | INFORMATIVE* | живой артефакт замысла + карта |
+| IDEA.pdf | DERIVED | PDF из IDEA.md (не править) |
 
 ## 2a. Требования к рабочим документам
 
@@ -174,12 +174,12 @@
   Проверка: `make anon` (детектор `ANON-02`), история — `--history`.
   Требование адресовано комплекту; проекты-потребители принимают своё
   правило (`REGULATION` §0.5).
-- REQ-SELF-017 (MUST) **IDEA — живой артефакт и PDF.** `doc/SPEC/IDEA.md`
+- REQ-SELF-017 (MUST) **IDEA — живой артефакт и PDF.** `IDEA.md`
   содержит принципы и обязательные подходы, достаточность для построения
   подобной `SPEC` и оценку эффективности с фактами/ограничениями; каждый
   принцип сопоставлен с существующим `REQ/INV/AC` (или разделом
-  `REGULATION` для метапроекта) в блоке `idea:spec-map`. Markdown —
-  источник; `doc/SPEC/IDEA.pdf` — производный артефакт из него, руками
+  `REGULATION` для метапроекта) в блоке `idea:spec-map`. `IDEA.md` и `IDEA.pdf` — в корне
+  проекта; Markdown — источник, PDF — производный артефакт, руками
   не правится. Гейт `make idea-check` (структура, карта, отпечаток PDF)
   входит в `make check`; требования, шаблоны и инструменты передаются
   проектам (`REGULATION` §2.2, `templates/IDEA.md`, `templates/SPEC.md`,

@@ -165,7 +165,7 @@ mkdir -p doc/{SPEC,ai,release,man,manual} scripts tests agents bin dist
 
 cp <ai-rnd>/templates/AGENTS.md          AGENTS.md
 cp <ai-rnd>/templates/CODING-STANDARD.md CODING-STANDARD.md
-cp <ai-rnd>/templates/IDEA.md           doc/SPEC/IDEA.md
+cp <ai-rnd>/templates/IDEA.md           IDEA.md
 cp <ai-rnd>/templates/SPEC.md           doc/SPEC/SPEC.md
 cp <ai-rnd>/templates/SPEC-README.md    doc/SPEC/README.md
 cp <ai-rnd>/templates/SPEC-*.md         doc/SPEC/   # приложения A–U

@@ -7,7 +7,7 @@ Usage:
       [--weasyprint /path/to/weasyprint]
       [--chromium /path/to/chromium]
 
-Profiles: `features` (default, FEATURES.md) and `idea` (doc/SPEC/IDEA.md,
+Profiles: `features` (default, FEATURES.md) and `idea` (IDEA.md,
 embeds an IDEA-SHA256 fingerprint for the freshness gate).
 Requires pandoc and one of: WeasyPrint, Chromium, LibreOffice.
 The Markdown source stays the source of truth; the PDF is derived.
@@ -93,8 +93,8 @@ def main():
     ap.add_argument("--chromium", default=os.environ.get("CHROMIUM", ""))
     args = ap.parse_args()
     if args.profile == "idea":
-        args.src = args.src or "doc/SPEC/IDEA.md"
-        args.out = args.out or "doc/SPEC/IDEA.pdf"
+        args.src = args.src or "IDEA.md"
+        args.out = args.out or "IDEA.pdf"
     else:
         args.src = args.src or "FEATURES.md"
         args.out = args.out or "FEATURES.pdf"

@@ -176,7 +176,7 @@
 | Статус | информативный; живой артефакт замысла |
 | Автор | человек + агент (черновик) |
 | Аудитория | человек: зачем, границы, принципы |
-| Место | `doc/SPEC/IDEA.md` + `IDEA.pdf` |
+| Место | корень проекта: `IDEA.md` + `IDEA.pdf` |
 | Изменение | без CR; PDF пересобирается |
 | Связь со SPEC | идея → `REQ/AC`; прав SPEC |
 | Содержание | проблема, пользователи, ценность |
@@ -205,8 +205,13 @@ IDEA — живой артефакт: `IDEA.md` — источник (Markdown),
 [`templates/SPEC-N-doc-tree.md`](templates/SPEC-N-doc-tree.md),
 [`templates/Makefile`](templates/Makefile), плейбуками A/B/C и
 [`checklists/documentation.md`](checklists/documentation.md): проект с
-`doc/SPEC/IDEA.md` обязан иметь карту принципов, PDF и гейт
+`IDEA.md` (корень проекта) обязан иметь карту принципов, PDF и гейт
 `idea-check`; без IDEA/SPEC гейт даёт `SKIP`.
+
+Историческое место `doc/SPEC/IDEA.md` — legacy: при миграции проекта
+выполнить `git mv doc/SPEC/IDEA.md IDEA.md` (и `IDEA.pdf`), обновить
+ссылки/карту и пересобрать PDF; в пилотах перенос выполняется по плану
+проекта (плейбуки A/B/C).
 
 Передача идеи проекта в комплект (правило/шаблон/скил) — через CR по
 [`patterns/idea-exchange.md`](patterns/idea-exchange.md): IDEA проекта
@@ -279,7 +284,8 @@ IDEA — живой артефакт: `IDEA.md` — источник (Markdown),
   (`templates/CONTRADICTIONS.md`, в проекте `doc/SPEC/CONTRADICTIONS.md`)
   с решением владельца; пересказ только кода/тестов без этого — дефект
   миграции.
-* Канонический layout: `doc/SPEC/` (ядро, IDEA, приложения, снимок).
+* Канонический layout: `IDEA.md`/`IDEA.pdf` — в корне проекта;
+  `doc/SPEC/` — ядро, приложения, снимок (без IDEA).
   Корневой `SPEC.txt`/`SPEC-*.txt` — **legacy**: допустим только как
   переходное состояние с зафиксированным TD и датой переезда; новые
   проекты создают `doc/SPEC/` сразу. Перенос не меняет смысл и ID;
@@ -2558,8 +2564,8 @@ RACI по активностям:
 ├── VERSION.txt                # единственный источник версии
 ├── Makefile                   # check/test/gates/docs/release
 ├── README.md                  # обзор для человека
-├── IDEA.md|txt                # замысел (информативный)
-├── doc/SPEC/                  # ядро, IDEA, приложения A–U
+├── IDEA.md|pdf                # замысел (информативный) + PDF
+├── doc/SPEC/                  # ядро, приложения A–U
 │   ├── SPEC.md|txt            # нормативное ядро (INV/REQ/AC)
 │   ├── README.md              # индекс, статусы, правила
 │   ├── A.architecture.*       # приложения (обязательный минимум A–U)

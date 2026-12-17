@@ -65,17 +65,17 @@ qa-check: ## протоколы qa/: обязательные поля (QA-01)
 	else echo "qa-check: SKIP"; fi
 
 idea-check: ## IDEA↔SPEC: принципы, карта, отпечаток PDF
-	@if [ -f doc/SPEC/IDEA.md ]; then \
+	@if [ -f IDEA.md ]; then \
 		if [ -f "$(AI_RND)/tools/idea_check.py" ]; then \
 			python3 "$(AI_RND)/tools/idea_check.py" --check --root .; \
 		else echo "idea-check: FAIL: нет $(AI_RND)/tools/idea_check.py"; exit 1; fi; \
-	else echo "idea-check: SKIP (no doc/SPEC/IDEA.md)"; fi
+	else echo "idea-check: SKIP (no root IDEA.md)"; fi
 
 idea-pdf: ## IDEA.md -> IDEA.pdf (производный артефакт)
-	@if [ -f doc/SPEC/IDEA.md ]; then \
+	@if [ -f IDEA.md ]; then \
 		python3 "$(AI_RND)/tools/build_features.py" --profile idea \
-			--src doc/SPEC/IDEA.md --out doc/SPEC/IDEA.pdf; \
-	else echo "idea-pdf: SKIP (no doc/SPEC/IDEA.md)"; fi
+			--src IDEA.md --out IDEA.pdf; \
+	else echo "idea-pdf: SKIP (no root IDEA.md)"; fi
 
 gates: check ## полный локальный гейт (быстрый; см. gates-full/night)
 	@echo "gates: ok"

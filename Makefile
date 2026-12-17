@@ -23,7 +23,7 @@ check: links skills docs terms abbr anon pre-check md-list-check changelog-check
 	          checklists/audit.md \
 	          templates/AGENTS.md templates/CODING-STANDARD.md templates/SPEC.md \
 	          templates/IDEA.md templates/scripts/build-docs.sh \
-          doc/SPEC/IDEA.md doc/SPEC/IDEA.pdf tools/idea_check.py \
+          IDEA.md IDEA.pdf tools/idea_check.py \
 	          tools/doc-metrics.py tools/txt2md.py tools/md2txt.py \
 	          tools/journal2md.py tools/trace.py \
 	          templates/tracker-export.md templates/loop-prompt.md templates/qa-report.md \
@@ -96,7 +96,7 @@ evidence-check: ## пакет доказательств: отпечатки и 
 	@python3 tools/evidence.py check
 
 md-list-check: ## список после абзаца без пустой строки (MD-01)
-	@python3 tools/check-md-lists.py --check FEATURES.md doc/SPEC/IDEA.md
+	@python3 tools/check-md-lists.py --check FEATURES.md IDEA.md
 
 changelog-check: ## CHANGELOG.md: новые записи сверху (CL-01)
 	@python3 tools/check_changelog_order.py --check CHANGELOG.md
@@ -108,7 +108,7 @@ idea-check: ## гейт: IDEA↔SPEC (структура, карта, отпеч
 	@python3 tools/idea_check.py --check --root .
 
 idea-pdf: md-list-check ## IDEA.md -> IDEA.pdf (производный артефакт)
-	@python3 tools/build_features.py --profile idea --src doc/SPEC/IDEA.md --out doc/SPEC/IDEA.pdf
+	@python3 tools/build_features.py --profile idea --src IDEA.md --out IDEA.pdf
 
 features-pdf: md-list-check ## презентация: FEATURES.md -> FEATURES.pdf
 	@python3 tools/build_features.py

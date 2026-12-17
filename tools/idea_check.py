@@ -9,7 +9,7 @@ Checks:
     meta-project with an external normative core, to an existing
     `REGULATION` section;
   - SPEC references IDEA; IDEA does not use normative keywords (`MUST`);
-  - IDEA.pdf exists and carries `IDEA-SHA256:<sha256 of IDEA.md>`; if
+  - IDEA.pdf in the project root exists and carries `IDEA-SHA256:<sha256 of IDEA.md>`; if
     `pdftotext` is missing the fingerprint check is reported as SKIP.
 
 Usage:
@@ -72,14 +72,19 @@ def main(argv):
     if not os.path.isdir(root):
         print(f"idea-check: no directory: {root}", file=sys.stderr)
         return 2
-    idea = os.path.join(root, "doc", "SPEC", "IDEA.md")
+    idea = os.path.join(root, "IDEA.md")
     specs = spec_files(root)
+    legacy = os.path.join(root, "doc", "SPEC", "IDEA.md")
     if not os.path.isfile(idea):
-        if not specs:
-            print("idea-check: SKIP (no doc/SPEC/IDEA.md and no SPEC)")
+        if not specs and not os.path.isfile(legacy):
+            print("idea-check: SKIP (no IDEA.md and no SPEC)")
             return 0
         print("idea-check: FAIL")
-        print("IDEA-G01 missing doc/SPEC/IDEA.md while SPEC exists")
+        if os.path.isfile(legacy):
+            print("IDEA-G01 legacy location doc/SPEC/IDEA.md: "
+                  "move to root IDEA.md")
+        else:
+            print("IDEA-G01 missing root IDEA.md while SPEC exists")
         return 1
     text = read(idea)
     findings = []
@@ -163,9 +168,9 @@ def main(argv):
         add("IDEA-G07", "IDEA.md contains normative keyword MUST")
 
     # PDF artifact and source fingerprint.
-    pdf = os.path.join(root, "doc", "SPEC", "IDEA.pdf")
+    pdf = os.path.join(root, "IDEA.pdf")
     if not os.path.isfile(pdf) or os.path.getsize(pdf) == 0:
-        add("IDEA-G05", "doc/SPEC/IDEA.pdf is missing or empty")
+        add("IDEA-G05", "IDEA.pdf is missing or empty")
     else:
         digest = hashlib.sha256(text.encode("utf-8")).hexdigest()
         marker = f"IDEA-SHA256:{digest}"

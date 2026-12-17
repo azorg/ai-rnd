@@ -362,3 +362,18 @@
   `templates/SPEC.md` (§9.12), `templates/SPEC-N-doc-tree.md`,
   `templates/Makefile` (`idea-check`), `templates/AGENTS.md`, плейбуками
   A/B/C и чек-листами; проверка тестов — `AC-DOC-8`.
+
+- D-43 ПРИНЯТО (2026-12-17, решение владельца): **IDEA.md и IDEA.pdf —
+  в корне проекта.** Замысел — первый документ и живой артефакт, ему
+  место рядом с `README.md`/`AGENTS.md`, а не в `doc/SPEC/`. Канон:
+  `IDEA.md` (Markdown-источник) и `IDEA.pdf` (производный, не правится
+  руками); `doc/SPEC/` — ядро, приложения и снимок. Гейт
+  `make idea-check`, шаблоны `templates/IDEA.md`, `templates/SPEC*.md`,
+  `templates/Makefile`, плейбуки A/B/C и чек-листы обновлены. Старое
+  место `doc/SPEC/IDEA.md` — legacy: в пилотах перенести
+  `git mv doc/SPEC/IDEA.md IDEA.md` (и `IDEA.pdf`), обновить ссылки,
+  пересобрать PDF и выполнить `make idea-check`. Проверка:
+  `tools/check-docs.py` (старое место — находка), `tools/idea_check.py`,
+  `make check`; `FEATURES.pdf` пересобран через WeasyPrint (битый
+  LibreOffice-рендер заменён).
+

@@ -62,7 +62,7 @@ HIST | doc/history/README.md | действует | владелец | docs-chec
 # Инвентарь документов ai-rnd (тип|путь|статус)
 NORM | REGULATION.md | действует | владелец | CR/CCB
 NORM | doc/SPEC/SPEC.md | DRAFT | владелец | приёмка 1.0
-NORM | doc/SPEC/IDEA.md | информативный артефакт | владелец | make idea-check
+NORM | IDEA.md | информативный артефакт | владелец | make idea-check
 NORM | COMPARISON.md | действует | владелец | квартал
 NORM | NORMS.md | действует | владелец | год (сверка редакций)
 NORM | AGENTS.md | действует | владелец | CR
@@ -179,4 +179,4 @@ WORK | doc/ai/bugs/0010.qa-protocols-missing.md | ИСПРАВЛЕН | влад�
 DERIVED | tools/protocol_check.py | действует | владелец | make qa-check
 DERIVED | tools/check_changelog_order.py | действует | владелец | make changelog-check
 WORK | pilot/2026-12-15-ai-rnd-0007-migration.md | ВЫПОЛНЕНО | владелец | сессия
-DERIVED | doc/SPEC/IDEA.pdf | действует | владелец | make idea-pdf
+DERIVED | IDEA.pdf | действует | владелец | make idea-pdf

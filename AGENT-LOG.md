@@ -1,5 +1,20 @@
 ## 2026-12-17 [Чт] (модель DeepSeek 4.1 flash, pi) <AI/pi>
 
+ * ПЕРЕНОС IDEA В КОРЕНЬ (D-43): `doc/SPEC/IDEA.md` → `IDEA.md`,
+   `doc/SPEC/IDEA.pdf` → `IDEA.pdf`; ссылки в IDEA, SPEC, README,
+   templates (IDEA/SPEC/SPEC-README/SPEC-N/AGENTS/Makefile/README),
+   playbooks A/B/C, checklists, REGULATION §2.2/§2.3/приложение A,
+   `tools/idea_check.py` (корень, legacy-подсказка), `build_features.py`,
+   `Makefile`, `check-docs.py`, `ai-rnd-check.sh` (IDEA-05 для старого
+   места), тесты, инвентарь. В пилотах предусмотрен перенос
+   `git mv doc/SPEC/IDEA.md IDEA.md` (плейбуки A/B/C).
+ * ПЕРЕСОБРАНЫ PDF через WeasyPrint 70.0: `FEATURES.pdf` (10 стр.,
+   70 КБ; прежний LibreOffice-рендер был битым/неконсистентным) и
+   `IDEA.pdf` (12 стр., 86 КБ, отпечаток `IDEA-SHA256` обновлён).
+ * ПРОВЕРЕНО: `make check` — PASS; `make idea-check` — PASS.
+
+## 2026-12-17 [Чт] (модель DeepSeek 4.1 flash, pi) <AI/pi>
+
  * УСТАНОВЛЕН WeasyPrint 70.0 в пользовательское окружение
    (`uv tool install weasyprint`, исполняемый файл
    `~/.local/bin/weasyprint`). `doc/SPEC/IDEA.pdf` пересобран

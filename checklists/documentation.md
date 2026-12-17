@@ -16,7 +16,7 @@
       фактами и ограничениями.
 - [ ] Каждый принцип IDEA сопоставлен в `idea:spec-map` с существующим
       `REQ/INV/AC` (или разделом `REGULATION` для метапроекта).
-- [ ] `doc/SPEC/IDEA.pdf` собран из Markdown (`make idea-pdf`), руками
+- [ ] `IDEA.md` и `IDEA.pdf` — в корне проекта; PDF собран из Markdown (`make idea-pdf`), руками
       не правится; отпечаток PDF соответствует IDEA.md.
 - [ ] `make idea-check` входит в `make check`; IDEA не содержит
       нормативных ключевых слов (`MUST`).

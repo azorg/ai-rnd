@@ -56,7 +56,7 @@ mkdir -p doc/SPEC doc/ai/{plans,bugs,audit,debt,research,adr,quality,qa,index} \
 printf '0.0.1\n' > VERSION.txt
 cp /path/to/ai-rnd/templates/AGENTS.md            AGENTS.md
 cp /path/to/ai-rnd/templates/CODING-STANDARD.md   CODING-STANDARD.md
-cp /path/to/ai-rnd/templates/IDEA.md             doc/SPEC/IDEA.md
+cp /path/to/ai-rnd/templates/IDEA.md             IDEA.md
 cp /path/to/ai-rnd/templates/SPEC.md             doc/SPEC/SPEC.md
 cp /path/to/ai-rnd/templates/SPEC-README.md      doc/SPEC/README.md
 cp /path/to/ai-rnd/templates/SPEC-R-tools.md     doc/SPEC/R.tools.txt
@@ -134,7 +134,7 @@ clean:
   производной SPEC, оценка эффективности с фактами/ограничениями;
 * карта `idea:spec-map` на требования/инварианты SPEC (после C3).
 
-Производный артефакт: `make idea-pdf` собирает `IDEA.pdf` из `IDEA.md`;
+IDEA.md и IDEA.pdf — в корне проекта: `make idea-pdf` собирает `IDEA.pdf`;
 `make idea-check` (входит в `make check`) проверяет структуру, карту и
 отпечаток PDF. Требование приходит шаблонами `templates/IDEA.md`,
 `templates/SPEC.md`, `templates/Makefile`.

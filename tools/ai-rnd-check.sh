@@ -139,12 +139,15 @@ add "$quality" 1 "AGENTS: команды и запреты" "$quality/1"
 
 # 2. IDEA -------------------------------------------------------------------
 idea_pts=0
-if any_file SPEC/IDEA.txt SPEC/IDEA.md doc/SPEC/IDEA.md doc/SPEC/IDEA.md IDEA.md IDEA.txt; then
+if any_file IDEA.md IDEA.txt SPEC/IDEA.txt SPEC/IDEA.md doc/SPEC/IDEA.md; then
     idea_pts=1
     idea_file=""
-    for c in doc/SPEC/IDEA.md SPEC/IDEA.md SPEC/IDEA.txt IDEA.md IDEA.txt; do
+    for c in IDEA.md IDEA.txt SPEC/IDEA.md SPEC/IDEA.txt doc/SPEC/IDEA.md; do
         [ -f "$c" ] && { idea_file=$c; break; }
     done
+    case "$idea_file" in
+        doc/SPEC/IDEA.md) p2 "IDEA-05|IDEA в старом месте doc/SPEC/IDEA.md — перенести в корень IDEA.md (плейбуки A/B/C)" ;;
+    esac
     if [ -n "$idea_file" ]; then
         grep -q 'idea:spec-map' "$idea_file" || \
             p2 "IDEA-03|IDEA без карты idea:spec-map/принципов — артефакт не проверяем (make idea-check)"

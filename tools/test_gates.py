@@ -645,10 +645,10 @@ def test_idea_spec_gate():
 - `I-02` → `REQ-A-001`
 <!-- /idea:spec-map -->
 """
-        idea_path = os.path.join(tmp, "doc/SPEC/IDEA.md")
+        idea_path = os.path.join(tmp, "IDEA.md")
         write(idea_path, idea)
         marker = "IDEA-SHA256:" + hashlib.sha256(idea.encode("utf-8")).hexdigest()
-        pdf_path = os.path.join(tmp, "doc/SPEC/IDEA.pdf")
+        pdf_path = os.path.join(tmp, "IDEA.pdf")
         _min_pdf(pdf_path, marker)
         res = run("idea_check.py", "--check", "--root", tmp)
         assert res.returncode == 0, res.stdout + res.stderr

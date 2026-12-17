@@ -57,7 +57,8 @@
 
 | Путь | Назначение |
 |---|---|
-| `doc/SPEC/` | ядро + IDEA + приложения A–U, `README` (индекс/правила) |
+| `doc/SPEC/` | ядро + приложения A–U, `README` (индекс/правила) |
+| `IDEA.md`, `IDEA.pdf` | замысел (информативный) и PDF |
 | `doc/ai/plans/` | планы крупных задач (`NNNN.plan-<тема>.txt`) |
 | `doc/ai/bugs/` | воспроизведённые дефекты (`NNNN.<тема>.txt`) |
 | `doc/ai/audit/` | находки без воспроизведения |
@@ -108,7 +109,7 @@
 make            # сборка
 make check      # L0+L1 (обязательно перед коммитом)
 make idea-check # IDEA↔SPEC: принципы, карта, отпечаток PDF
-make idea-pdf   # IDEA.md -> doc/SPEC/IDEA.pdf (производный)
+make idea-pdf   # IDEA.md -> IDEA.pdf (производный)
 make lint       # golangci-lint (если установлен; CI обязателен)
 make gates      # L0–L2 (+race/fuzz — если есть)
 make test       # unit
