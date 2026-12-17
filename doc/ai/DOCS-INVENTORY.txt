@@ -201,3 +201,4 @@ WORK | eval/tasks/T000-logscale/EVAL.md | действует | владелец 
 WORK | eval/etalons/README.md | действует | владелец | eval-check
 WORK | eval/etalons/T000-logscale/ | действует | владелец | eval-check
 WORK | doc/ai/research/0017.logscale-one-prompt.md | действует | владелец | research-check
+WORK | doc/ai/qa/0004.protocol-eval-T-000.md | действует | владелец | protocol-check
