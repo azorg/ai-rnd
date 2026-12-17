@@ -39,6 +39,7 @@ DEFAULT_ROOT = os.path.join(ROOT, "tests", "pilot")
 COLS = ("id", "level", "domain", "stack", "title", "card", "eval",
         "status", "order")
 TREATMENT_STAGES = ["spec", "owner", "impl", "accept"]
+ALL_STAGES = {"spec", "owner", "impl", "accept", "fix", "eval"}
 BASELINE_STAGES = ["impl"]
 
 
@@ -318,6 +319,21 @@ def stage_prompt(task, mode, stage):
                 "Соблюдай контракт task/TASK.md, не читай eval/ и не "
                 "меняй task/TASK.md. Остановись, когда всё готово или "
                 "бюджет исчерпан; оставь отчёт и состояние в файлах.")
+    if stage == "fix":
+        return ("Продолжи T-001 после FAIL приёмки: прочитай "
+                "doc/ai/owner-decision.md (D-07/D-08, BUG-001..006). "
+                "Заведи дефекты в doc/ai/bugs/ с воспроизведением и "
+                "регресс-тесты `# origin:` (падает до/проходит после); "
+                "исправь BUG-001/003/005 и процессные BUG-002/004/006; "
+                "перенеси D-07/D-08 в DECISIONS.md и SPEC (редакция "
+                "0.3); приведи spec:-маркеры к существующим AC, закрой "
+                "чек-лист тест-плана; сохрани артефакт вывода гейтов; "
+                "выполни независимые замеры 100 МБ на «грязном» входе и "
+                "--dedupe с уникальными строками (N>=3); оформи протокол "
+                "в workspace (не переписывая 0001); make check, тесты, "
+                "idea-check, sast-gate, build, qa-check; коммит. Не читай "
+                "eval/ и не меняй task/TASK.md. Остановись после "
+                "исправлений и отчёта.")
     if stage == "accept":
         return ("Проверь итоговый результат и доказательства (команды, "
                 "отчёты, артефакты, тесты) на соответствие task/TASK.md, "
@@ -411,7 +427,7 @@ def run_command(args):
     mode = run["mode"]
     stages = stages_for(args, mode)
     for stage in stages:
-        if stage not in ("spec", "owner", "impl", "accept", "eval"):
+        if stage not in ALL_STAGES:
             print(f"eval-pilot: unknown stage {stage}", file=sys.stderr)
             return 2
         if mode == "baseline" and stage in ("spec", "owner", "accept"):
@@ -422,7 +438,7 @@ def run_command(args):
             if prev.get("rc") == 0 and not prev.get("timed_out"):
                 print(f"eval-pilot: stage {stage} already ok, skip")
                 continue
-        role = ("impl" if stage in ("spec", "impl") else
+        role = ("impl" if stage in ("spec", "impl", "fix") else
                 "owner" if stage in ("owner", "accept") else "eval")
         cwd = ws
         tools = None
@@ -480,7 +496,7 @@ def run_command(args):
                 print(f"eval-pilot: PAUSED: critical blocker(s): "
                       f"{', '.join(critical)}", file=sys.stderr)
                 return 1
-        if stage in ("spec", "owner", "impl", "accept"):
+        if stage in ("spec", "owner", "impl", "accept", "fix"):
             res["checkpoint"] = snapshot_commit(ws, f"{run['task']} {stage}")
         run["stages"][stage] = res
         u = res["usage"]
