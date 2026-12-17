@@ -1,5 +1,22 @@
 ## 2026-12-17 [Чт] (модель DeepSeek 4.1 flash, pi) <AI/pi>
 
+ * ПРОВЕДЁН пилот T-001 (csvfix) по playbook G: `make pilot`/`pilot-eval`
+   в `tests/pilot/T-001/pilot1`; этапы spec, owner, impl, accept, eval —
+   все rc=0, human_interventions=0; критичных блокеров нет, замечания
+   фиксировались по D-46 (`doc/ai/eval-notes.md` → `eval/NOTES.md`).
+ * РЕЗУЛЬТАТ: FAIL/НЕ ПРИНЯТО (owner-LLM D-07 + независимый evaluator):
+   Q=79.0, C=70.0, Value=75.4; 69 скрытых проверок (67 PASS, 2 FAIL);
+   P1: BUG-001 (inspect --suspects column), BUG-003 (память на «грязном»
+   входе); P2/P3: BUG-002/004/005/006; стоимость 22,83 млн токенов
+   (cacheRead 21,81 млн), $0.3500, 3085,9 с, 235 tool calls.
+ * ОФОРМЛЕНО: `doc/ai/qa/0002.protocol-eval-T-001.md` (QA-01),
+   `eval/NOTES.md` (11 записей N-T001-01..11, статусы), `TASKS.tsv`
+   T-001 → ready; R не оценён (N=1), baseline/серия — следующий шаг.
+ * ПРОВЕРЕНО: `make check` — PASS; рабочее дерево ai-rnd без пилотных
+   артефактов (`tests/pilot/` в .gitignore).
+
+## 2026-12-17 [Чт] (модель DeepSeek 4.1 flash, pi) <AI/pi>
+
  * ДОБАВЛЕНЫ правила заметок/блокеров по ходу испытаний (D-46):
    `eval/NOTES.md`, `templates/eval-note.md`, `doc/ai/eval-notes.md`
    как рабочий журнал; critical → `PAUSED/BLOCKED` (приостановка),

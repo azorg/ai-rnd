@@ -194,3 +194,4 @@ DERIVED | tools/eval_check.py | действует | владелец | make eva
 DERIVED | tools/eval_pilot.py | действует | владелец | make check
 WORK | eval/NOTES.md | действует | владелец | make eval-check
 NORM | templates/eval-note.md | действует | владелец | make check
+WORK | doc/ai/qa/0002.protocol-eval-T-001.md | действует | владелец | make qa-check

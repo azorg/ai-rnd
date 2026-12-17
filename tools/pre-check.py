@@ -24,7 +24,7 @@ import re
 import sys
 
 SKIP_DIRS = {".git", "vendor", "node_modules", "dist", "build", "target",
-             "bin", ".venv", "__pycache__", "doc/history"}
+             "bin", ".venv", "__pycache__", "doc/history", "tests/pilot"}
 AC_RE = re.compile(r"\bAC-[A-Z0-9]+-[0-9]+\b")
 REQ_RE = re.compile(r"\b(?:REQ|INV)-[A-Z0-9]+-[0-9]+\b")
 TC_RE = re.compile(r"\bTC-[A-Z0-9]+-[0-9]{2,}\b")
@@ -44,7 +44,8 @@ def walk(root, pred):
     for base, dirs, files in os.walk(root):
         rel = os.path.relpath(base, root)
         dirs[:] = [d for d in sorted(dirs) if d not in SKIP_DIRS
-                   and not rel.startswith(("doc/history", "tools/research"))]
+                   and not os.path.join(rel, d).replace(os.sep, "/").startswith(
+                       ("doc/history", "tools/research", "tests/pilot"))]
         for f in sorted(files):
             p = os.path.join(base, f)
             if pred(p, f):
