@@ -25,6 +25,15 @@
 | [`multi-agent`](multi-agent/SKILL.md) | >1 агента в дереве | координатор |
 | [`legacy-adoption`](legacy-adoption/SKILL.md) | перевод старого проекта | техлид |
 | [`jira-confluence`](jira-confluence/SKILL.md) | Jira/Confluence: задачи, страницы | любой агент |
+| [`lang-go`](lang-go/SKILL.md) | правка Go (практики, fuzz) | разработчик |
+| [`lang-python`](lang-python/SKILL.md) | правка .py (Ruff, типы, pytest) | разработчик |
+| [`lang-c`](lang-c/SKILL.md) | правка .c (память, UB, sanitizers) | разработчик |
+| [`lang-cpp`](lang-cpp/SKILL.md) | правка .cpp (RAII, Core Guidelines) | разработчик |
+| [`lang-typescript`](lang-typescript/SKILL.md) | правка .ts (strict, ESLint) | разработчик |
+| [`lang-rust`](lang-rust/SKILL.md) | правка .rs (clippy, audit, miri) | разработчик |
+| [`lang-lua`](lang-lua/SKILL.md) | правка .lua (luacheck, busted) | разработчик |
+| [`lang-bash`](lang-bash/SKILL.md) | правка .sh (ShellCheck, bats) | разработчик |
+| [`lang-make`](lang-make/SKILL.md) | правка Makefile (checkmake, -j) | разработчик |
 
 ## Правила
 
@@ -47,6 +56,8 @@
    инструменты/доступы, роли; шаги нумеруются для ссылок.
 10. Нештатные случаи (FAIL/SKIP/BLOCKED) описаны: куда записать и что
     не делать; процедура выполнима без устного контекста.
+11. Языковые скилы `lang-*` — лучшие практики и инструменты языка;
+    при расхождении приоритет у SPEC/AGENTS и `CODING-STANDARD` проекта.
 
 ## Как подключить
 

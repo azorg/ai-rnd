@@ -41,6 +41,15 @@ HOSTS_OK = {
     "www.iso.org", "www.joelsoftware.com", "www.joelonsoftware.com",
     "www.sonarsource.com", "www.truefoundry.com", "127.0.0.1",
     "localhost", "host", "example.com", "example.org",
+    "golangci-lint.run", "google.github.io", "peps.python.org",
+    "docs.astral.sh", "docs.pytest.org", "mypy-lang.org",
+    "bandit.readthedocs.io", "cmu-sei.github.io", "clang.llvm.org",
+    "cppcheck.sourceforge.io", "isocpp.github.io", "cmake.org",
+    "www.typescriptlang.org", "typescript-eslint.io", "eslint.org",
+    "prettier.io", "vitest.dev", "doc.rust-lang.org",
+    "rust-lang.github.io", "luals.github.io", "lunarmodules.github.io",
+    "www.lua.org", "www.shellcheck.net", "mywiki.wooledge.org",
+    "bats-core.readthedocs.io", "www.gnu.org",
 }
 PATH_RE = re.compile(r"(?:~|\$HOME|\$\(HOME\)|HOME)[/\\](?:work|prj)[/\\]([A-Za-z0-9._-]+)")
 URL_RE = re.compile(r"https?://([A-Za-z0-9.-]+)")

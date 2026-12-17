@@ -29,6 +29,7 @@
 - `CAS` — compare-and-swap — атомарная операция сравнения с обменом
 - `CCB` — Change Control Board — коллегиальный орган решений по изменениям
 - `CEM` — Common Evaluation Methodology — методика оценки (Common Criteria)
+- `CERT` — CERT C Coding Standard — стандарт безопасного кодирования SEI
 - `CGO` — cgo — механизм вызова C из Go
 - `CHANGELOG` — журнал выпусков/для потребителя
 - `CI / CD` — continuous integration / delivery — конвейер сборки и поставки
@@ -59,7 +60,9 @@
 - `EOF` — end of file — признак конца файла
 - `EOL` — end of line — признак конца строки
 - `ERC` — electrical rule check — проверка электрических цепей (PCB)
+- `ESM` — ECMAScript modules — модули ECMAScript
 - `FAQ` — Frequently Asked Questions — частые вопросы
+- `FFI` — Foreign Function Interface — интерфейс внешних функций
 - `FIPS` — Federal Information Processing Standards — стандарты США
 - `FMEA` — Failure Mode and Effects Analysis — анализ видов и последствий отказов
 - `FTS5` — full-text search 5 — полнотекстовый поиск SQLite
@@ -78,6 +81,7 @@
 - `IEC` — International Electrotechnical Commission — электротехническая комиссия
 - `IEEE` — Institute of Electrical and Electronics Engineers — институт инженеров
 - `INV` — invariant — инвариант
+- `IPC` — inter-process communication — межпроцессное взаимодействие
 - `ISO` — International Organization for Standardization — организация стандартизации
 - `ISO / IEC / IEEE` — международные организации стандартизации
 - `ISTQB` — International Software Testing Qualifications Board
@@ -86,7 +90,9 @@
 - `JVM` — Java Virtual Machine — виртуальная машина Java
 - `KPI` — key performance indicator — ключевой показатель эффективности
 - `L0–L6` — уровни проверок (fmt/lint → приёмка/аудит), §6.2
+- `LF` — line feed — перевод строки
 - `LLM` — large language model — большая языковая модель
+- `LSP` — Language Server Protocol — протокол языковых серверов
 - `MAST` — Multi-Agent System failure Taxonomy — таксономия отказов MAS (RSCH-0003)
 - `MCP` — Model Context Protocol — протокол контекста моделей
 - `MD` — Markdown — язык разметки
@@ -98,6 +104,8 @@
 - `MISRA` — Motor Industry Software Reliability Association — стандарт C
 - `MIT` — лицензия MIT
 - `MR` — merge request — запрос на слияние
+- `MSRV` — Minimum Supported Rust Version — минимальная версия Rust
+- `MSVC` — Microsoft Visual C++ — компилятор C/C++
 - `MTTR` — mean time to repair — среднее время восстановления
 - `N/A, N/R` — не применимо / не выполнено (с причиной)
 - `NFR` — non-functional requirement — нефункциональное требование
@@ -120,6 +128,7 @@
 - `QA / QC` — Quality Assurance / Control — обеспечение/контроль качества
 - `QC` — Quality Control — контроль качества
 - `RACI` — Responsible, Accountable, Consulted, Informed — матрица ролей
+- `RAII` — Resource Acquisition Is Initialization — владение через объект
 - `RAG` — retrieval-augmented generation — генерация с поиском
 - `RAM` — random access memory — оперативная память
 - `RAMS` — Reliability, Availability, Maintainability, Safety — свойства надёжности
@@ -161,6 +170,7 @@
 - `SQAP` — Software Quality Assurance Plan — план обеспечения качества
 - `SRE` — site reliability engineering — инженерия надёжности
 - `SSDF` — Secure Software Development Framework — основы безопасной разработки
+- `TOCTOU` — time-of-check to time-of-use — гонка проверки и использования
 - `ST1003` — код проверки staticcheck: инициализмы в именах заглавными
 - `STATE` — снимок состояния для человека и агента
 - `STRIDE` — Spoofing, Tampering, Repudiation, Information disclosure, Denial, Elevation — модель
@@ -174,6 +184,7 @@
 - `TTY` — teletype — терминал
 - `TUI` — text user interface — текстовый интерфейс
 - `TXT` — текстовый файл
+- `UB` — undefined behavior — неопределённое поведение
 - `UAT` — User Acceptance Testing — приёмочное тестирование пользователем
 - `UI` — user interface — пользовательский интерфейс
 - `UML` — Unified Modeling Language — язык моделирования
