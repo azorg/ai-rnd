@@ -488,3 +488,35 @@
   удерживает. Вывод: 1.7b непригодна (ни one-shot, ни цикл);
   минимальный следующий кандидат — qwen3:4b (2.5 GB, GGUF
   качается).
+- N-T000-21 (2026-12-18, minor, resolved): qwen4-35b-a3b (bigpc-q4)
+  проверена повторно: (а) maxTokens 65536 (вместо 16384) — на
+  рабочем задании упирается в потолок (65 536 токенов thinking,
+  149 405 символов, 2 tool calls, 223.5 s, без артефактов);
+  (б) simple smoke «Ответь OK» с `--thinking off` — отвечает OK;
+  (в) baseline T-000 с `--thinking off` — снова thinking-цикл
+  (65 536 токенов, 150 849 символов, 2 tool calls: read TASK.md,
+  bash ls; 234.5 s, FAIL F-01). Итог: отказ модели/эндпоинта на
+  агентской задаче, не лимит maxTokens и не конкуренция;
+  maxTokens в models.json возвращён 16384.
+- N-T000-22 (2026-12-18, minor, resolved): qwen3:4b получена
+  (GGUF Q4_K_M из HF, 2.5 GB, Modelfile с TEMPLATE qwen3);
+  tool_calls работают. Стандартный treatment
+  (`cyc-qwen3-4b`): spec — создала 6 документов (idea/state/
+  plan/owner-qa/spec/agent-log, содержание поверхностное),
+  owner — текст без tool calls («нет доступа к файлам»),
+  impl — прочитала owner-qa/owner-decision (нет файла) и
+  остановилась; цепочка застряла.
+- N-T000-23 (2026-12-18, minor, resolved): qwen3:4b по профилям:
+  `lite` — spec: read TASK.md, затем текст-рассуждения (без
+  записи); impl: 0 tool calls; `lite2` — создала go.mod (24 B),
+  прочитала его и остановилась; `lite3` (fix с CHECK.txt) —
+  только read CHECK.txt. Вывод: 4b выполняет ОДИН шаг и
+  останавливается; для слабой модели нужен микро-регламент с
+  внешним оркестратором шагов (повторные сессии «сделай
+  следующий шаг» + CHECK.txt) либо модель крупнее (qwen3:8b).
+- N-T000-24 (2026-12-18, minor, resolved): минимальная модель
+  ollama CPU с работающим tool-calling в pi: qwen3:0.6b (самая
+  малая), но ни 0.6b, ни 1.7b, ни 4b не доводят T-000 до
+  результата; qwen2.5-coder:1.5b/3b не выдают tool_calls в
+  ollama. Кандидаты дальше: qwen3:8b (5.2 GB) или микро-шаговый
+  оркестратор.
