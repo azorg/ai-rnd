@@ -438,3 +438,7 @@
   держит ни baseline-, ни treatment-промпт pi; для агентского
   цикла кандидат — qwen3:1.7b (tools + thinking, 1.4 GB, pull в
   фоне), затем qwen3:4b.
+- N-T000-13 (2026-12-17, minor, resolved): midipc-q4/qwen4-35b-a3b
+  (другой эндпоинт): smoke-запрос с tool read — зависание
+  (таймаут 120 s, без вывода). Все три эндпоинта qwen4-35b-a3b
+  в pi непригодны; остаётся ollama CPU.
