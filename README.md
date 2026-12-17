@@ -93,6 +93,10 @@ GitHub topics: `ai-rnd`, `spec-driven-development`, `sdd`,
 | [`pilot/2026-12-12-cdialog.md`](pilot/2026-12-12-cdialog.md) | пилот на Go-проекте: паритет, гейты, уроки |
 | [`pilot/2026-12-13-txt-migration.md`](pilot/2026-12-13-txt-migration.md) | инвентарь TXT-документов на 5 проектах и план миграции на Markdown (очередь, объём, риски) |
 
+Стенд оценки эффективности — [`eval/`](eval/README.md): реестр идей,
+карточки задач, методика Q/C/цены, промпты ролей; процедура —
+[`playbooks/G-eval-effectiveness.md`](playbooks/G-eval-effectiveness.md).
+
 Текущее состояние (0.0.3): план [`0007`](doc/ai/plans/0007.plan-harness-borrowings.md)
 выполнен — практики RSCH-0016 (`PR-53..PR-62`) и единая терминология;
 6 пилотных проектов мигрированы на этот каркас (отчёт
@@ -155,6 +159,10 @@ P0/P1/P2 и следующий шаг. По находкам — соответ�
 | дерево документов живёт в TXT, а документы правятся часто | **D** — [`playbooks/D-txt-to-md.md`](playbooks/D-txt-to-md.md) |
 | журналы ведутся стихийно (несколько `ChangeLog*`, `ChangeLog.ai`, смешаны роли) | **E** — [`playbooks/E-changelog-migration.md`](playbooks/E-changelog-migration.md) |
 | аудит и перенос практик | **F** — [`playbooks/F-audit-and-harvest.md`](playbooks/F-audit-and-harvest.md) |
+
+Проверка эффективности методов на тестовой задаче без человека —
+сценарий **G**:
+[`playbooks/G-eval-effectiveness.md`](playbooks/G-eval-effectiveness.md).
 
 ### 2.4. Развернуть каркас в новом проекте
 

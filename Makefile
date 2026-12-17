@@ -1,5 +1,5 @@
 # ai-rnd — проверки комплекта (Linux: bash, python3, make).
-.PHONY: brief anon check links docs skills doc-metrics tools-check godocmd readme-gen readme-check readme-all audit-projects list hooks pre-check terms abbr change-check change-archive plan-check decisions evidence-check idea-check idea-pdf features-pdf md-list-check changelog-check qa-check code-docrefs
+.PHONY: brief anon check links docs skills doc-metrics tools-check godocmd readme-gen readme-check readme-all audit-projects list hooks pre-check terms abbr change-check change-archive plan-check decisions evidence-check idea-check idea-pdf features-pdf md-list-check changelog-check qa-check code-docrefs eval-check
 
 gates: check
 	@echo "gates: ok (ai-rnd)"
@@ -13,7 +13,7 @@ hooks: ## git-хуки комплекта: commit-msg (§5.12.1) и размер
 	@git config core.hooksPath templates/githooks
 	@echo "hooks: core.hooksPath=templates/githooks"
 
-check: links skills docs terms abbr anon pre-check md-list-check changelog-check qa-check change-check plan-check decisions evidence-check idea-check doc-metrics trace-check tools-check readme-check code-docrefs ## синтаксис скриптов + файлы + ссылки + скилы + документы + термины + README
+check: links skills docs terms abbr anon pre-check md-list-check changelog-check qa-check change-check plan-check decisions evidence-check idea-check doc-metrics trace-check tools-check readme-check code-docrefs eval-check ## синтаксис скриптов + файлы + ссылки + скилы + документы + термины + README
 	@for f in tools/*.sh templates/scripts/*.sh templates/githooks/*; do bash -n "$$f" && echo "ok: $$f"; done
 	@for f in README.md FEATURES.md FEATURES.pdf AGENTS.md REGULATION.md COMPARISON.md \
 	          playbooks/A-legacy-to-ai.md playbooks/B-improve-existing.md playbooks/C-greenfield.md \
@@ -23,7 +23,10 @@ check: links skills docs terms abbr anon pre-check md-list-check changelog-check
 	          checklists/audit.md \
 	          templates/AGENTS.md templates/CODING-STANDARD.md templates/SPEC.md \
 	          templates/IDEA.md templates/scripts/build-docs.sh \
-          IDEA.md IDEA.pdf tools/idea_check.py \
+          IDEA.md IDEA.pdf tools/idea_check.py tools/eval_check.py \
+          eval/TASKS.tsv eval/README.md eval/SCORING.md \
+          playbooks/G-eval-effectiveness.md templates/eval-task.md \
+          templates/eval-eval.md templates/eval-report.md \
 	          tools/doc-metrics.py tools/txt2md.py tools/md2txt.py \
 	          tools/journal2md.py tools/trace.py \
 	          templates/tracker-export.md templates/loop-prompt.md templates/qa-report.md \
@@ -106,6 +109,9 @@ qa-check: ## протоколы qa/: обязательные поля (QA-01)
 
 idea-check: ## гейт: IDEA↔SPEC (структура, карта, отпечаток PDF)
 	@python3 tools/idea_check.py --check --root .
+
+eval-check: ## реестр eval: задачи, карточки, оценки, реестр
+	@python3 tools/eval_check.py --check --root .
 
 idea-pdf: md-list-check ## IDEA.md -> IDEA.pdf (производный артефакт)
 	@python3 tools/build_features.py --profile idea --src IDEA.md --out IDEA.pdf

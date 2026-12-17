@@ -1,5 +1,20 @@
 ## 2026-12-17 [Чт] (модель DeepSeek 4.1 flash, pi) <AI/pi>
 
+ * ДОБАВЛЕН стенд оценки эффективности `eval/` (D-44) и playbook G
+   (`playbooks/G-eval-effectiveness.md`): реестр `eval/TASKS.tsv` с
+   задачами T-001..T-005 (S/M/L/XL, CLI/Python, GUI/Fyne/Go,
+   IoT/ESP32/C, Web+AI/TypeScript, форум/Go), карточки TASK/EVAL,
+   методика Q/C/стоимость/R (`eval/SCORING.md`), промпты
+   owner/implementer/evaluator, шаблоны eval-task/eval-eval/eval-report.
+   Процедура: выбор/создание идеи → проект без человека → оценка →
+   протокол → повтор с уточнённым регламентом → решение `D-*`.
+ * ИНТЕГРАЦИЯ: REGULATION §9.4 + сценарий G, SPEC артефакты/eval,
+   README/AGENTS (playbook G), `tools/eval_check.py` + `make eval-check`
+   в `make check`, инвентарь, чек-листы/ссылки/шаблоны.
+ * ПРОВЕРЕНО: `make eval-check`, `make check` — PASS.
+
+## 2026-12-17 [Чт] (модель DeepSeek 4.1 flash, pi) <AI/pi>
+
  * ПЕРЕНОС IDEA В КОРЕНЬ (D-43): `doc/SPEC/IDEA.md` → `IDEA.md`,
    `doc/SPEC/IDEA.pdf` → `IDEA.pdf`; ссылки в IDEA, SPEC, README,
    templates (IDEA/SPEC/SPEC-README/SPEC-N/AGENTS/Makefile/README),

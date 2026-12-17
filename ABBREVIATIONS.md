@@ -61,6 +61,7 @@
 - `EOL` — end of line — признак конца строки
 - `ERC` — electrical rule check — проверка электрических цепей (PCB)
 - `ESM` — ECMAScript modules — модули ECMAScript
+- `EVAL` — evaluation — стенд оценки эффективности
 - `FAQ` — Frequently Asked Questions — частые вопросы
 - `FFI` — Foreign Function Interface — интерфейс внешних функций
 - `FIPS` — Federal Information Processing Standards — стандарты США
@@ -87,6 +88,7 @@
 - `ISTQB` — International Software Testing Qualifications Board
 - `JS` — JavaScript — язык программирования (нотация документации: JSDoc)
 - `JSON` — JavaScript Object Notation — формат обмена данными
+- `JSONL` — JSON Lines — построчный JSON (логи прогонов)
 - `JVM` — Java Virtual Machine — виртуальная машина Java
 - `KPI` — key performance indicator — ключевой показатель эффективности
 - `L0–L6` — уровни проверок (fmt/lint → приёмка/аудит), §6.2
@@ -183,6 +185,7 @@
 - `TTL` — time to live — время жизни
 - `TTY` — teletype — терминал
 - `TUI` — text user interface — текстовый интерфейс
+- `TASK` — карточка тестовой задачи (замысел для eval)
 - `TXT` — текстовый файл
 - `UB` — undefined behavior — неопределённое поведение
 - `UAT` — User Acceptance Testing — приёмочное тестирование пользователем
@@ -237,3 +240,4 @@
 - `SRS` — software requirements specification — спецификация требований
 - `PIT` — pitfall — ловушка измерения/диагностики
 - `PITFALLS` — реестр ловушек (файл)
+- `S / M / L / XL` — уровни размера тестовой задачи (eval)

@@ -180,3 +180,14 @@ DERIVED | tools/protocol_check.py | действует | владелец | make
 DERIVED | tools/check_changelog_order.py | действует | владелец | make changelog-check
 WORK | pilot/2026-12-15-ai-rnd-0007-migration.md | ВЫПОЛНЕНО | владелец | сессия
 DERIVED | IDEA.pdf | действует | владелец | make idea-pdf
+WORK | eval/ | действует | владелец | make eval-check
+WORK | eval/TASKS.tsv | действует | владелец | make eval-check
+WORK | eval/README.md | действует | владелец | ревью
+WORK | eval/SCORING.md | действует | владелец | ревью
+WORK | eval/tasks/ | действует | владелец | make eval-check
+WORK | eval/prompts/ | действует | владелец | ревью
+NORM | playbooks/G-eval-effectiveness.md | действует | владелец | ревью
+NORM | templates/eval-task.md | действует | владелец | make eval-check
+NORM | templates/eval-eval.md | действует | владелец | make eval-check
+NORM | templates/eval-report.md | действует | владелец | ревью
+DERIVED | tools/eval_check.py | действует | владелец | make eval-check

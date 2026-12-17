@@ -377,3 +377,15 @@
   `make check`; `FEATURES.pdf` пересобран через WeasyPrint (битый
   LibreOffice-рендер заменён).
 
+- D-44 ПРИНЯТО (2026-12-17, решение владельца): **стенд оценки и playbook
+  G.** Идеи тестовых проектов хранятся в ai-rnd (`eval/TASKS.tsv`,
+  `eval/tasks/<ID>/`), проверяются `make eval-check`; процедура —
+  `playbooks/G-eval-effectiveness.md`: выбрать или создать идею,
+  выполнить проект без человека (owner-LLM/implementer-LLM/evaluator),
+  оценить качество/соответствие/стоимость (`eval/SCORING.md`),
+  протоколировать и при повторе с уточнёнными параметрами регламента
+  принять решение `D-*` об эффективности методов. Первый пилот —
+  `T-001` (S), затем `T-002..T-005`; результаты — в
+  `doc/ai/qa/NNNN.protocol-eval-*.md`. Templates: `eval-task.md`,
+  `eval-eval.md`, `eval-report.md`; промпты — `eval/prompts/`.
+
