@@ -207,3 +207,50 @@
   §10; следующий шаг — baseline и серия N≥3 для решения об
   эффективности методов (D-44).
 - Статус: RESOLVED (итог прогона зафиксирован).
+
+### N-T001-16
+
+- Тип: blocker; критичность: **critical**.
+- Этап/роль: baseline / harness (изоляция).
+- Факт: прогон `T-001/baseline1` (tests/pilot) скомпрометирован:
+  baseline-implementer читал `/home/user/work/ai-rnd/templates/...`
+  и скопировал каркас (IDEA.md, PLAN.md, doc/, Makefile, AGENT-LOG.md)
+  в «baseline»-workspace — 28 вызовов bash во внешний каталог
+  (logs/impl-1.jsonl). Причина: workspace лежит ВНУТРИ репозитория
+  ai-rnd (`tests/pilot/`), изолироваться от него невозможно.
+  Сравнение treatment/baseline недействительно; испытание
+  приостановлено (D-46: critical → PAUSED/BLOCKED).
+- Действие: harness исправлен (D-48): baseline-root по умолчанию
+  ВНЕ репозитория (`../ai-rnd-eval`); добавлена проверка «reads
+  outside run dir» → `violations`; eval-проверка наличия REPORT.md.
+  Старый прогон переименован в `baseline1-INVALID` (evidence);
+  повторный baseline — новый RUN_ID.
+- Статус: RESOLVED (harness исправлен; старый прогон аннулирован).
+
+### N-T001-17
+
+- Тип: finding; критичность: minor.
+- Этап/роль: baseline / eval.
+- Факт: eval-сессия baseline1 не создала `REPORT.md` (только
+  текстовый итог; 55 с, 175k токенов) — отчёт оценки отсутствует.
+- Действие: harness теперь помечает violation при отсутствии
+  `evaluator/REPORT.md` после этапа eval.
+- Статус: RESOLVED (гейт добавлен).
+
+### N-T001-18
+
+- Тип: blocker; критичность: **critical** (сравнение недействительно).
+- Этап/роль: baseline / окружение.
+- Факт: прогон `baseline1` (../ai-rnd-eval) создан с моделью из
+  текущих env `PI_PROVIDER/PI_MODEL`, которые к середине сессии
+  сменились на `bigpc-q4/qwen4-35b-a3b`, тогда как treatment pilot1
+  шёл на `opencode-go/deepseek-v4.1-flash`. Сравнение режимов
+  требует одинаковой модели (SCORING §сравнение). Дополнительно:
+  qwen4-35b-a3b через bigpc-q4 зациклился в thinking (64K знаков,
+  output=16384, ноль tool-вызовов, обрыв сессии) — 4 попытки.
+- Действие: прогон помечен `invalid-wrong-model`, переименован в
+  `baseline1-WRONGMODEL` (evidence сохранён); повторный baseline —
+  с явными `--provider opencode-go --model deepseek-v4.1-flash`;
+  в harness — записывать модель в run.json и предупреждать при
+  расхождении с treatment (требование к следующему изменению).
+- Статус: RESOLVED (повторный прогон с явной моделью запущен).

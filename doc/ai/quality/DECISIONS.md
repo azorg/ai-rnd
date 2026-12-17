@@ -424,3 +424,18 @@
   суммой этапов (N-T001-12) — считать стоимость по логам этапов.
   Основание: `doc/ai/qa/0002.protocol-eval-T-001.md` §10;
   `eval/NOTES.md` N-T001-12/14/15; `tests/pilot/T-001/pilot1/`.
+
+- D-48 ПРИНЯТО (2026-12-17, по блокерам N-T001-16/17/18): **изоляция
+  прогонов**: baseline-root по умолчанию ВНЕ репозитория
+  (`../ai-rnd-eval`, `BASELINE_ROOT` в `tools/eval_pilot.py`), т.к.
+  workspace внутри ai-rnd позволял implementer-сессии прочитать
+  каркас и скомпрометировать сравнение (28 bash-вызовов в
+  `ai-rnd/templates/`, прогон `baseline1-INVALID` аннулирован).
+  Добавлены: проверка «reads outside run dir» → `violations`
+  (`outside_reads` по логам этапа); гейт наличия
+  `evaluator/REPORT.md` после этапа eval; явные `--provider/--model`
+  для baseline (env `PI_*` дрейфовал между прогонами — N-T001-18);
+  baseline-промпт содержит запрет чтения вне workspace. Ограничение:
+  filesystem-изоляция без песочницы не гарантируется — детект
+  постфактум по логам. Основание: `eval/NOTES.md` N-T001-16/17/18;
+  `playbooks/G` (сравнение при одинаковых модели/окружении).

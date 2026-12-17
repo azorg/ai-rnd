@@ -1,3 +1,19 @@
+## 2026-12-17 [Чт] (модель Qwen4 35B, pi) <AI/pi>
+
+ * HARNESS-ФИКС (D-48): baseline-root вне репозитория
+   (`../ai-rnd-eval`), детект чтений вне run dir → violations,
+   гейт `evaluator/REPORT.md`, запрет чтения вне workspace в
+   baseline-промпте; прогон `tests/pilot/T-001/baseline1-INVALID`
+   аннулирован (implementer читал `ai-rnd/templates/`, 28 вызовов);
+   `../ai-rnd-eval/T-001/baseline1-WRONGMODEL` аннулирован (дрейф
+   env PI_PROVIDER/PI_MODEL на qwen4-35b-a3b, зацикливание thinking).
+ * BASELINE T-001 (opencode-go/deepseek-v4.1-flash): этап impl
+   прерван таймаутом 2400 с (провайдер медленный, auto_retry),
+   работа продолжена в сессии (checkpoint `5de1778`, пакет csvfix
+   создан); продолжение отложено по указанию владельца (пауза).
+ * ПРОВЕРЕНО: `python3 -m py_compile tools/eval_pilot.py`;
+   `eval/NOTES.md` N-T001-16/17/18; D-48.
+
 ## 2026-12-17 [Чт] (модель DeepSeek 4.1 flash, pi) <AI/pi>
 
  * Пилот T-001 (csvfix) pilot1 continuation: волны `fix` (b032e30,

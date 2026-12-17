@@ -36,6 +36,9 @@ import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_ROOT = os.path.join(ROOT, "tests", "pilot")
+# baseline-прогоны — ВНЕ репозитория ai-rnd (иначе implementer может
+# прочитать каркас и скомпрометировать сравнение; D-48, N-T001-16).
+BASELINE_ROOT = os.path.join(os.path.dirname(ROOT), "ai-rnd-eval")
 COLS = ("id", "level", "domain", "stack", "title", "card", "eval",
         "status", "order")
 TREATMENT_STAGES = ["spec", "owner", "impl", "accept"]
@@ -187,9 +190,31 @@ def write_run(path, data):
     os.replace(tmp, path)
 
 
+def resolve_root(args, mode):
+    if args.root:
+        return os.path.abspath(args.root)
+    return DEFAULT_ROOT if mode == "treatment" else BASELINE_ROOT
+
+
+def outside_reads(log_path, run_dir):
+    """Пути внутри репозитория ai-rnd вне каталога прогона (утечка)."""
+    real_root = os.path.realpath(ROOT)
+    rd = os.path.realpath(run_dir)
+    hits = set()
+    try:
+        txt = open(log_path, encoding="utf-8", errors="replace").read()
+    except OSError:
+        return hits
+    for m in re.finditer(re.escape(real_root) + r"[A-Za-z0-9_./-]*", txt):
+        p = m.group(0)
+        if not p.startswith(rd + os.sep) and p != rd:
+            hits.add(p)
+    return hits
+
+
 def init_run(args):
     task = load_task(args.task)
-    root = os.path.abspath(args.root) if args.root else DEFAULT_ROOT
+    root = resolve_root(args, args.mode)
     run_id = args.run_id or "pilot1"
     run_dir = os.path.join(root, task["id"], run_id)
     ws = os.path.join(run_dir, "workspace")
@@ -289,7 +314,9 @@ def stage_prompt(task, mode, stage):
         return ("Implement the task in task/TASK.md completely in this "
                 "repository. Read TASK.md, choose the stack/design, write "
                 "the code, tests and README, run checks, commit. Work "
-                "autonomously; no special framework is required.")
+                "autonomously; no special framework is required. Work "
+                "ONLY inside this workspace directory; never read or copy "
+                "files from outside it.")
     tid = task["id"]
     if stage == "spec":
         return (f"Ты implementer-LLM испытания {tid}, фаза 1 (playbook G, "
@@ -459,6 +486,18 @@ def run_command(args):
         res = run_pi(args, run, stage, role, prompt, cwd, tools=tools)
         after = changed_files(ws)
         res["changed_files"] = after
+        leaks = sorted(outside_reads(os.path.join(run_dir, res["log"]),
+                                     run_dir))
+        if leaks:
+            run["violations"].append(
+                f"{stage}: reads outside run dir: {leaks[:5]}")
+            res["outside_reads"] = leaks
+        if stage == "eval":
+            rep = os.path.join(run_dir, "evaluator", "REPORT.md")
+            if not os.path.isfile(rep):
+                run["violations"].append(
+                    "eval: REPORT.md missing after eval stage")
+                res["violation"] = "missing REPORT.md"
         if role == "owner":
             allowed = {"doc/ai/owner-qa.md", "doc/ai/owner-decision.md",
                        "doc/ai/eval-notes.md"}
@@ -523,9 +562,16 @@ def run_command(args):
 
 
 def status_command(args):
-    root = os.path.abspath(args.root) if args.root else DEFAULT_ROOT
-    if args.task:
-        base = os.path.join(root, args.task)
+    roots = [os.path.abspath(args.root)] if args.root else \
+        [DEFAULT_ROOT, BASELINE_ROOT]
+    for root in roots:
+        _status_root(root, args.task)
+    return 0
+
+
+def _status_root(root, task_id):
+    if task_id:
+        base = os.path.join(root, task_id)
         runs = [os.path.join(base, n) for n in sorted(os.listdir(base))] \
             if os.path.isdir(base) else []
     else:
@@ -545,7 +591,6 @@ def status_command(args):
               f"{d.get('status')} stages=[{stages}] "
               f"tokens={d.get('totals',{}).get('totalTokens',0)} "
               f"cost={d.get('totals',{}).get('cost',0):.4f}")
-    return 0
 
 
 def main(argv):
@@ -557,7 +602,7 @@ def main(argv):
         p.add_argument("--mode", choices=("treatment", "baseline"),
                        default="treatment")
         p.add_argument("--run-id", default="pilot1")
-        p.add_argument("--root", default=DEFAULT_ROOT)
+        p.add_argument("--root", default=None)
         p.add_argument("--provider", default="")
         p.add_argument("--model", default="")
         p.add_argument("--timeout", type=int, default=1200)
@@ -567,7 +612,7 @@ def main(argv):
         p.add_argument("--thinking", default="")
     ps = sub.add_parser("status")
     ps.add_argument("--task", default="")
-    ps.add_argument("--root", default=DEFAULT_ROOT)
+    ps.add_argument("--root", default=None)
     ap.add_argument("--list", action="store_true")
     args = ap.parse_args(argv)
     if args.cmd == "init":
