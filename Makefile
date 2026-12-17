@@ -118,15 +118,16 @@ TASK ?= T-001
 MODE ?= treatment
 RUN_ID ?= pilot1
 STAGES ?= all
+THINKING ?=
 
 pilot: ## тестовый проект: make pilot TASK=T-001 [MODE=treatment] [RUN_ID=pilot1]
-	@python3 tools/eval_pilot.py run --task $(TASK) --mode $(MODE) --run-id $(RUN_ID) --stages $(STAGES)
+	@python3 tools/eval_pilot.py run --task $(TASK) --mode $(MODE) --run-id $(RUN_ID) --stages $(STAGES) $(if $(THINKING),--thinking $(THINKING),)
 
 pilot-init: ## только создать игнорируемое рабочее место tests/pilot/<TASK>/<RUN_ID>
-	@python3 tools/eval_pilot.py init --task $(TASK) --mode $(MODE) --run-id $(RUN_ID)
+	@python3 tools/eval_pilot.py init --task $(TASK) --mode $(MODE) --run-id $(RUN_ID) $(if $(THINKING),--thinking $(THINKING),)
 
 pilot-eval: ## независимая оценка прогона: STAGES=eval
-	@python3 tools/eval_pilot.py run --task $(TASK) --mode $(MODE) --run-id $(RUN_ID) --stages eval
+	@python3 tools/eval_pilot.py run --task $(TASK) --mode $(MODE) --run-id $(RUN_ID) --stages eval $(if $(THINKING),--thinking $(THINKING),)
 
 pilot-status: ## статус прогонов tests/pilot
 	@python3 tools/eval_pilot.py status --task $(TASK)
