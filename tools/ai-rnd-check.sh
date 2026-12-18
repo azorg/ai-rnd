@@ -373,6 +373,12 @@ done
 # 11. Долг/решения ---------------------------------------------------------
 dd_pts=0
 if [ -d doc/ai/debt ] || [ -d doc/ai/dept ] || any_file doc/ai/TECH-DEBT.txt doc/ai/debt/TECH-DEBT.txt; then dd_pts=$((dd_pts + 1)); else p1 "DD-01|нет реестра техдолга"; fi
+if [ -f doc/ai/debt/TECH-DEBT.md ] && [ -f "$SELF_DIR/debt_check.py" ]; then
+    dd_out=$(python3 "$SELF_DIR/debt_check.py" --check --root "$PWD" 2>&1 || true)
+    if [ -n "$dd_out" ] && printf '%s' "$dd_out" | grep -qE '^(DB-[0-9]{2}:)'; then
+        p1 "DD-03|реестр техдолга не проходит debt-check: $(printf '%s' "$dd_out" | grep -E '^(DB-[0-9]{2}:)' | head -n2 | tr '\n' '; ')"
+    fi
+fi
 if any_file doc/ai/quality/DECISIONS.md doc/ai/quality/DECISIONS.md doc/ai/DECISIONS.md doc/ai/DECISIONS.md; then dd_pts=$((dd_pts + 1)); else p1 "DD-02|нет реестра решений (D-*)"; fi
 add "$dd_pts" 2 "Долг/решения" "$dd_pts/2"
 

@@ -1,5 +1,5 @@
 # ai-rnd — проверки комплекта (Linux: bash, python3, make).
-.PHONY: brief anon check links docs skills doc-metrics tools-check godocmd readme-gen readme-check readme-all audit-projects list hooks pre-check terms abbr change-check change-archive plan-check decisions evidence-check idea-check idea-pdf features-pdf md-list-check changelog-check qa-check code-docrefs eval-check pilot pilot-init pilot-eval pilot-status
+.PHONY: brief anon check links docs skills doc-metrics tools-check godocmd readme-gen readme-check readme-all audit-projects list hooks pre-check terms abbr change-check change-archive plan-check decisions evidence-check debt-check idea-check idea-pdf features-pdf md-list-check changelog-check qa-check code-docrefs eval-check pilot pilot-init pilot-eval pilot-status
 
 gates: check
 	@echo "gates: ok (ai-rnd)"
@@ -13,7 +13,7 @@ hooks: ## git-хуки комплекта: commit-msg (§5.12.1) и размер
 	@git config core.hooksPath templates/githooks
 	@echo "hooks: core.hooksPath=templates/githooks"
 
-check: links skills docs terms abbr anon pre-check md-list-check changelog-check qa-check change-check plan-check decisions evidence-check idea-check doc-metrics trace-check tools-check readme-check code-docrefs eval-check ## синтаксис скриптов + файлы + ссылки + скилы + документы + термины + README
+check: links skills docs terms abbr anon pre-check md-list-check changelog-check qa-check change-check plan-check decisions evidence-check debt-check idea-check doc-metrics trace-check tools-check readme-check code-docrefs eval-check ## синтаксис скриптов + файлы + ссылки + скилы + документы + термины + README
 	@for f in tools/*.sh templates/scripts/*.sh templates/githooks/*; do bash -n "$$f" && echo "ok: $$f"; done
 	@for f in README.md FEATURES.md FEATURES.pdf AGENTS.md REGULATION.md COMPARISON.md \
 	          playbooks/A-legacy-to-ai.md playbooks/B-improve-existing.md playbooks/C-greenfield.md \
@@ -30,7 +30,7 @@ check: links skills docs terms abbr anon pre-check md-list-check changelog-check
           templates/eval-eval.md templates/eval-report.md templates/eval-note.md \
 	          tools/doc-metrics.py tools/txt2md.py tools/md2txt.py \
 	          tools/journal2md.py tools/trace.py \
-	          templates/tracker-export.md templates/loop-prompt.md templates/qa-report.md \
+	          templates/tracker-export.md templates/loop-prompt.md templates/qa-report.md templates/debt.md tools/debt_check.py \
 	          patterns/agent-loop.md patterns/adoption.md \
 	          agents/coord.sh templates/agents/README.md \
 	          templates/scripts/gates.sh templates/scripts/arch-check.sh \
@@ -98,6 +98,9 @@ decisions: ## открытые решения класса B по влиянию
 
 evidence-check: ## пакет доказательств: отпечатки и STALE
 	@python3 tools/evidence.py check
+
+debt-check: ## реестр техдолга: поля, статусы, сводка, красный флаг (§5.7)
+	@python3 tools/debt_check.py --check --root .
 
 md-list-check: ## список после абзаца без пустой строки (MD-01)
 	@python3 tools/check-md-lists.py --check FEATURES.md IDEA.md

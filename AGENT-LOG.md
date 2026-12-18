@@ -1,3 +1,26 @@
+## 2026-12-18 [Пт] (модель DeepSeek 4.1, pi) <AI/pi-debt>
+
+ * ТЕХДОЛГ: переосмыслено управление техническим долгом (перенос опыта
+   пилота в регламент). `REGULATION.md` §5.7 переписан: единый реестр
+   `doc/ai/debt/TECH-DEBT.md`, канонические записи `### TD-NNN` с полями
+   по статусу, статусы `ОТКРЫТ/В РАБОТЕ/ЗАБЛОКИРОВАН/ПРИНЯТ/ПЕРЕДАНО/
+   ЗАКРЫТ/ОТМЕНЁН`, очередь возврата FIFO внутри приоритета, красные
+   флаги (стоп новой разработки: блокер/активный долг >3/без движения
+   >30 дней/просрочен пересмотр/расхождение сводки), передача только с
+   подтверждением получателя, генерируемая сводка.
+ * ДОБАВЛЕНО: `tools/debt_check.py` (DB-01..DB-05: формат, поля, статусы,
+   сводка, красный флаг; `--update`, `--brief`), цель `make debt-check`
+   в `check`; шаблон `templates/debt.md`; `doc/ai/debt/README.md`;
+   обновлены `patterns/planning.md`, `checklists/session.md`,
+   `checklists/documentation.md`, `templates/Makefile`,
+   `templates/scripts/brief.sh`, `tools/ai-rnd-check.sh` (DD-03),
+   `doc/SPEC/SPEC.md` (REQ-DOC-004, AC-DOC-9), тест-план
+   (`TC-DOC-18/19`), реестр и `DOCS-INVENTORY`.
+ * ПРОВЕРЕНО: `tools/test_gates.py` — 26/26 (AC-DOC-9: сводка/поля/
+   передача/красные флаги); `make debt-check` — 0 находок;
+   `make check`, `make tools-check` — PASS; обновлены `DOC-WIDTH.tsv`
+   (новый формат реестра + долг прошлой ревизии) и `TRACE.txt`.
+
 ## 2026-12-17 [Чт] (модель Qwen4 35B, pi) <AI/pi>
 
  * T-000 «one prompt» (deepseek-flash, режим baseline): прогон и

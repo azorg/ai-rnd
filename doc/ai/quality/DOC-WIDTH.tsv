@@ -5,7 +5,7 @@
 ./NORMS.md	47	42
 ./PLAN.md	0	0
 ./README.md	41	29
-./REGULATION.md	161	115
+./REGULATION.md	155	117
 ./TODO.md	0	3
 ./VERSION.txt	0	0
 ./templates/AGENTS.md	7	1
@@ -125,3 +125,5 @@
 ./doc/SPEC/SPEC.md	0	0
 ./tools/research/0001-rfc-vs-md/README.md	9	1
 ./tools/godocmd/testdata/sample.md	0	0
+./templates/external-audit.md	1	0
+./templates/external-audit-report.md	2	0

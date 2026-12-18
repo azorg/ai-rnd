@@ -24,7 +24,21 @@ if [ -f TODO.md ]; then
 fi
 todo=${todo:-0}
 
-debt=0; debt_ids=""
+debt=0; debt_ids=""; debt_brief=""; debt_flag=""
+for tool in "$ROOT/tools/debt_check.py" "${AI_RND:-$HOME/work/ai-rnd}/tools/debt_check.py" \
+            "$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." 2>/dev/null && pwd)/tools/debt_check.py"; do
+	if [ -f "$tool" ] && command -v python3 >/dev/null 2>&1; then
+		line=$(python3 "$tool" --brief --root "$ROOT" 2>/dev/null || true)
+		if [ -n "$line" ]; then
+			debt_brief=$(printf '%s' "$line" | sed 's/^долг: //; s/ | красный флаг:.*//')
+			debt_flag=$(printf '%s' "$line" | sed -n 's/.*красный флаг: //p')
+			debt=$(printf '%s' "$debt_brief" | grep -oE '^[0-9]+' || true)
+			debt_ids=$(printf '%s' "$debt_brief" | grep -oE 'TD-[0-9]+' | tr '\n' ' ')
+			break
+		fi
+	fi
+done
+if [ -z "$debt_brief" ]; then
 for f in doc/ai/debt/TECH-DEBT.md doc/ai/debt/TECH-DEBT.txt doc/ai/debt/*.md; do
 	[ -f "$f" ] || continue
 	ids=$(grep -oE 'TD-[0-9]+' "$f" 2>/dev/null | sort -u | tr '\n' ' ')
@@ -45,6 +59,7 @@ for f in doc/ai/debt/TECH-DEBT.md doc/ai/debt/TECH-DEBT.txt doc/ai/debt/*.md; do
 	done
 	break
 done
+fi
 
 plans=0; plans_ids=""; drafts=0
 for f in doc/ai/plans/*.md; do
@@ -84,10 +99,15 @@ for f in doc/ai/adr/*.md; do
 	fi
 done
 
-echo "[BRIEF] TODO: $todo${todo_top:+ (${todo_top% })} | долг: $debt${debt_ids:+ [${debt_ids% }]}"
+debt=${debt:-0}
+[ -n "$debt_ids" ] && debt_ids=$(printf '%s' "$debt_ids" | xargs || true)
+echo "[BRIEF] TODO: $todo${todo_top:+ (${todo_top% })} | долг: $debt${debt_ids:+ [$debt_ids]}${debt_flag:+ | красный флаг: $debt_flag}"
 echo "Планы: $plans${plans_ids:+ [${plans_ids% }]}${drafts:+ +${drafts} черновик} | аудиты: $audits | ADR: $adr${adr_ids:+ [${adr_ids% }]}"
 if [ "$todo" -gt 6 ]; then
 	echo "Внимание: открытых пунктов больше 6 — §5.14a (список стал хранилищем)"
+fi
+if [ "$debt_flag" = "ДА" ]; then
+	echo "КРАСНЫЙ ФЛАГ ДОЛГА: новые функции не брать до решения владельца (§5.7.5)."
 fi
 echo "Порядок: класс I (без решений) → II (§5.14b): TODO, долг, аудит, планы, остатки."
 # EOF: "brief.sh"

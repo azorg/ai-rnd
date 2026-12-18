@@ -202,3 +202,6 @@ WORK | eval/etalons/README.md | действует | владелец | eval-che
 WORK | eval/etalons/T000-logscale/ | действует | владелец | eval-check
 WORK | doc/ai/research/0017.logscale-one-prompt.md | действует | владелец | research-check
 WORK | doc/ai/qa/0004.protocol-eval-T-000.md | действует | владелец | protocol-check
+NORM | doc/ai/debt/README.md | действует | владелец | ревью
+NORM | tools/debt_check.py | действует | владелец | ревью
+NORM | templates/debt.md | действует | владелец | ревью
