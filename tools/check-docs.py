@@ -60,6 +60,12 @@ if 'Инвентарь ВСЕХ артефактов репозитория' not
     bad.append('playbook A: missing all-artifacts inventory step')
 if 'инвентарь ВСЕХ артефактов репозитория' not in reg:
     bad.append('REGULATION: missing all-artifacts inventory rule')
+if 'Остаток» в любом документе' not in open('REGULATION.md', encoding='utf-8').read():
+    bad.append('REGULATION: missing residual-only-unattainable rule')
+if 'Остаток допустим ТОЛЬКО' not in open('templates/bug.md', encoding='utf-8').read():
+    bad.append('templates/bug.md: missing residual-only-unattainable rule')
+if 'Остаток допустим только' not in open('templates/external-audit-report.md', encoding='utf-8').read():
+    bad.append('templates/external-audit-report.md: missing residual-only-unattainable rule')
 if 'Doxygen' not in pa or 'rustdoc' not in pa or 'docstrings' not in pa or 'JSDoc' not in pa:
     bad.append('playbook A: missing language doc notations table')
 for kw in ('Расширения стандартов (RFC+)', 'Граница research/SPEC', 'TODO.md вместо last-plan'):
