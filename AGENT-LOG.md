@@ -1,5 +1,20 @@
 ## 2026-12-18 [Пт] (модель DeepSeek 4.1, pi) <AI/pi>
 
+ * ОБОБЩЕНИЕ исследования 0017 и продолжение: §6 research 0017 —
+   классы моделей (API top deepseek PASS N=1; Qwen4-35B bigpc:
+   ручной PASS, автономный one-prompt FAIL, micro FAIL/петля;
+   малые квантованные CPU 0.6–9B — 0 PASS, не «принципиально
+   неспособны»), поправки методики (единая карточка, assisted,
+   N>=3, настройки в паспорте, негативные фикстуры, guardrails
+   цикла). Новый прогон `micro-q4-bigpc`: step03 600 с, 24.8 млн
+   токенов, 240 dbg-тестов, FAIL (N-T000-35). Исправлен `check.py`:
+   ложный PASS F-14/F-15 при отрицательных/NaN (N-T000-36),
+   регресс `test_eval_check_rejects_zero_impl` (29/29); отмечен
+   false-positive `outside_reads` evaluator-а (N-T000-34).
+   Проверки: `make check` — PASS.
+
+## 2026-12-18 [Пт] (модель DeepSeek 4.1, pi) <AI/pi>
+
  * ПОВТОР исследования 0017 (T-000 logscale, Qwen4-35B bigpc):
    после исправления настроек bigpc-q4 (thinking off/chat-template/
    maxTokens 65536) выполнен автономный one-prompt в харнессе

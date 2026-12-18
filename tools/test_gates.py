@@ -816,6 +816,23 @@ def test_idx_template_security():
 
 
 # spec: AC-DOC-9
+def test_eval_check_rejects_zero_impl():
+    """Чекер T-000: нулевая реализация — FAIL F-14/F-15 (не PASS/NaN)."""
+    with tempfile.TemporaryDirectory() as tmp:
+        ws = os.path.join(tmp, "ws")
+        write(os.path.join(ws, "go.mod"), "module logscale\n\ngo 1.22\n")
+        write(os.path.join(ws, "logscale.go"),
+              "package logscale\n\nfunc Encode(v int) uint8 { return 0 }\n"
+              "func Decode(c uint8) int { return 0 }\n")
+        res = subprocess.run(
+            [PY, os.path.join(ROOT, "eval/checks/T000-logscale/check.py"), ws],
+            capture_output=True, text=True, timeout=180)
+        assert res.returncode == 1, res.stdout + res.stderr
+        assert "F-14 FAIL" in res.stdout, res.stdout
+        assert "F-15 FAIL" in res.stdout, res.stdout
+
+
+# spec: AC-DOC-9
 def test_eval_check_module_path():
     """Чекер T-000: модуль с многосегментным путём (github.com/...) — PASS."""
     with tempfile.TemporaryDirectory() as tmp:

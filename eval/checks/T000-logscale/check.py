@@ -112,6 +112,9 @@ func TestF14F15Precision(t *testing.T) {
 	var maxUp, sumUp float64
 	for v := 1; v <= maxV; v++ {
 		d := Decode(Encode(v))
+		if d < v {
+			t.Fatalf("F-14 FAIL: v=%d Decode(Encode(v))=%d < v", v, d)
+		}
 		e := float64(d-v) / float64(v)
 		sumUp += e
 		if e > maxUp {
@@ -120,10 +123,10 @@ func TestF14F15Precision(t *testing.T) {
 	}
 	meanUp := sumUp / float64(maxV)
 	t.Logf("F-14 PASS: eps_up max=%.4f%% mean=%.4f%%", maxUp*100, meanUp*100)
-	if maxUp > 0.065 {
+	if !(maxUp >= 0 && maxUp <= 0.065) {
 		t.Fatalf("F-14 FAIL: eps_up max=%.4f%% > 6.5%%", maxUp*100)
 	}
-	if meanUp > 0.035 {
+	if !(meanUp >= 0 && meanUp <= 0.035) {
 		t.Fatalf("F-14 FAIL: eps_up mean=%.4f%% > 3.5%%", meanUp*100)
 	}
 	var maxGrid, sumGrid float64
@@ -133,6 +136,9 @@ func TestF14F15Precision(t *testing.T) {
 		if p < 1024 {
 			continue
 		}
+		if n <= p {
+			t.Fatalf("F-15 FAIL: Decode(%d)=%d <= Decode(%d)=%d", c, n, c-1, p)
+		}
 		e := float64(n-p) / float64(p)
 		sumGrid += e
 		cnt++
@@ -140,12 +146,15 @@ func TestF14F15Precision(t *testing.T) {
 			maxGrid = e
 		}
 	}
+	if cnt == 0 {
+		t.Fatalf("F-15 FAIL: нет кодов Decode(c-1) >= 1024")
+	}
 	meanGrid := sumGrid / float64(cnt)
 	t.Logf("F-15 PASS: eps_grid max=%.4f%% mean=%.4f%%", maxGrid*100, meanGrid*100)
-	if maxGrid > 0.065 {
+	if !(maxGrid >= 0 && maxGrid <= 0.065) {
 		t.Fatalf("F-15 FAIL: eps_grid max=%.4f%% > 6.5%%", maxGrid*100)
 	}
-	if meanGrid > 0.065 {
+	if !(meanGrid >= 0 && meanGrid <= 0.065) {
 		t.Fatalf("F-15 FAIL: eps_grid mean=%.4f%% > 6.5%%", meanGrid*100)
 	}
 }
