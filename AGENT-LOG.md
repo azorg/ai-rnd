@@ -1,5 +1,16 @@
 ## 2026-12-18 [Пт] (модель DeepSeek 4.1, pi) <AI/pi>
 
+ * Скил `jira-confluence` переработан (CR по запросу владельца):
+   description с триггером; убраны неточности Jira/Confluence API
+   (create/update version, XSRF/fetch, многострочный `{code}`,
+   проверка версии/автора, статусы/переходы/вложения); добавлены
+   чтение, переходы, вложения, 400/429/5xx, лимиты и проверка
+   результата; ссылки на `REGULATION.md`/`templates/protocol.md`
+   сохранены и проверены.
+ * ПРОВЕРКИ: `make check` — PASS.
+
+## 2026-12-18 [Пт] (модель DeepSeek 4.1, pi) <AI/pi>
+
  * Исследование 0017: серия H1 и цикл H2.
    - DeepSeek V4.1 Flash one-prompt N=3 (`oneprompt-dsv4/5/6`):
      3/3 PASS, Q 100/100/98.5, C 92/100/92; H1 подтверждена
