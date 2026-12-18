@@ -27,9 +27,12 @@ import json
 import math
 import os
 import re
+import shlex
 import sqlite3
+import stat
 import subprocess
 import sys
+import tempfile
 import time
 
 SKIP_DIRS = {
@@ -95,11 +98,24 @@ def git_commit(root: str) -> str:
 
 
 def walk(root: str, exclude: set[str]):
+    root_real = os.path.realpath(root)
     for dirpath, dirnames, filenames in os.walk(root):
-        dirnames[:] = sorted(d for d in dirnames if d not in SKIP_DIRS
-                             and d not in exclude and not d.startswith(".cache"))
+        # Симлинки-каталоги не обходим и за пределы корня не выходим.
+        dirnames[:] = sorted(
+            d for d in dirnames
+            if d not in SKIP_DIRS and d not in exclude
+            and not d.startswith(".cache")
+            and not os.path.islink(os.path.join(dirpath, d)))
         for name in sorted(filenames):
             path = os.path.join(dirpath, name)
+            if os.path.islink(path):
+                continue
+            real = os.path.realpath(path)
+            try:
+                if os.path.commonpath([root_real, real]) != root_real:
+                    continue
+            except ValueError:
+                continue
             rel = os.path.relpath(path, root)
             ext = os.path.splitext(name)[1].lower()
             if ext in SKIP_EXT:
@@ -156,31 +172,75 @@ CREATE TABLE vectors(chunk_id INTEGER PRIMARY KEY, dim INTEGER, vec BLOB);
 """
 
 
+def read_regular_file(path: str, max_bytes: int) -> bytes | None:
+    """Читает обычный файл через O_NOFOLLOW, не более max_bytes."""
+    flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0)
+    try:
+        fd = os.open(path, flags)
+    except OSError:
+        return None
+    try:
+        st = os.fstat(fd)
+        if not stat.S_ISREG(st.st_mode) or st.st_size > max_bytes or st.st_size == 0:
+            return None
+        chunks_out = []
+        left = max_bytes + 1
+        while left > 0:
+            chunk = os.read(fd, min(left, 1 << 20))
+            if not chunk:
+                break
+            chunks_out.append(chunk)
+            left -= len(chunk)
+        data = b"".join(chunks_out)
+        if len(data) > max_bytes:
+            return None
+        return data
+    finally:
+        os.close(fd)
+
+
 def cmd_index(args) -> int:
     root = os.path.abspath(args.root)
     db = args.db
-    tmp = db + ".tmp"
-    for suffix in ("", "-wal", "-shm"):
+    if os.path.islink(db):
+        print(f"index: refusing symlink db path: {db}", file=sys.stderr)
+        return 2
+    db_dir = os.path.dirname(os.path.abspath(db))
+    os.makedirs(db_dir, mode=0o700, exist_ok=True)
+    # Уникальный временный файл 0600: нет предсказуемого пути и гонки
+    # (аналог исправлений локального индексатора).
+    fd, tmp = tempfile.mkstemp(prefix=".idx-", suffix=".tmp", dir=db_dir)
+    os.close(fd)
+    os.chmod(tmp, 0o600)
+    for suffix in ("", "-wal", "-shm", "-journal"):
         try:
             os.remove(db + suffix)
         except FileNotFoundError:
             pass
+    try:
+        con = connect(tmp, create=True)
+    except Exception as exc:
         try:
-            os.remove(tmp + suffix)
-        except FileNotFoundError:
+            os.remove(tmp)
+        except OSError:
             pass
-    con = connect(tmp, create=True)
+        print(f"index: open temp db: {exc}", file=sys.stderr)
+        return 2
     con.executescript(SCHEMA)
-    max_bytes = args.max_file_kb * 1024
+    max_kb = max(1, min(int(args.max_file_kb), 10240))
+    max_bytes = max_kb * 1024
     files = chunks_n = symbols_n = skipped = vectors_n = 0
     emb = Embedder(args.embed_cmd) if args.embed_cmd else None
     for path, rel in walk(root, set(args.exclude or [])):
         try:
-            st = os.stat(path)
-            if st.st_size > max_bytes or st.st_size == 0:
+            st = os.lstat(path)
+            if not stat.S_ISREG(st.st_mode) or st.st_size > max_bytes or st.st_size == 0:
                 skipped += 1
                 continue
-            data = open(path, "rb").read()
+            data = read_regular_file(path, max_bytes)
+            if data is None:
+                skipped += 1
+                continue
         except OSError:
             skipped += 1
             continue
@@ -195,7 +255,7 @@ def cmd_index(args) -> int:
         text = redact(text)
         lines = text.splitlines()
         con.execute("INSERT INTO files VALUES(?,?,?,?,?)",
-                    (rel, kind_of(rel), st.st_size, len(lines), st.st_mtime))
+                    (rel, kind_of(rel), len(data), len(lines), st.st_mtime))
         files += 1
         for start, end, chunk in chunks(lines):
             body = "\n".join(chunk)
@@ -228,6 +288,7 @@ def cmd_index(args) -> int:
     con.executemany("INSERT INTO meta VALUES(?,?)", meta.items())
     con.commit()
     con.close()
+    os.chmod(tmp, 0o600)
     os.replace(tmp, db)
     os.chmod(db, 0o600)
     print(f"indexed: {files} files, {chunks_n} chunks, {symbols_n} symbols, "
@@ -241,9 +302,12 @@ class Embedder:
 
     def embed(self, text: str):
         try:
-            out = subprocess.run(self.cmd, shell=True, input=text, text=True,
+            argv = shlex.split(self.cmd)
+            if not argv:
+                return None
+            out = subprocess.run(argv, shell=False, input=text, text=True,
                                  capture_output=True, timeout=60)
-            if out.returncode != 0:
+            if out.returncode != 0 or len(out.stdout) > 4 << 20:
                 return None
             raw = out.stdout.strip()
             data = json.loads(raw)
@@ -271,13 +335,13 @@ def cmd_search(args) -> int:
             " bm25(chunks_fts,1.0,3.0,6.0) AS rank "
             "FROM chunks_fts JOIN chunks c ON c.id=chunks_fts.rowid "
             "WHERE chunks_fts MATCH ? ORDER BY rank LIMIT ?",
-            (fts_query(args.query), args.n)).fetchall()
+            (fts_query(args.query), clamp_n(args.n))).fetchall()
     except sqlite3.OperationalError:
         like = f"%{args.query}%"
         rows = con.execute(
             "SELECT path,start,end,kind,symbol,substr(text,1,160) AS snip,0 AS rank "
             "FROM chunks WHERE text LIKE ? OR path LIKE ? LIMIT ?",
-            (like, like, args.n)).fetchall()
+            (like, like, clamp_n(args.n))).fetchall()
     return emit(rows, args)
 
 
@@ -320,7 +384,7 @@ def cmd_sym(args) -> int:
     rows = con.execute(
         "SELECT path,start,end,kind,symbol,substr(text,1,160) AS snip,0 AS rank "
         "FROM chunks WHERE symbol = ? OR symbol LIKE ? LIMIT ?",
-        (args.name, args.name + "%", args.n)).fetchall()
+        (args.name, args.name + "%", clamp_n(args.n))).fetchall()
     return emit(rows, args)
 
 
@@ -329,7 +393,7 @@ def cmd_refs(args) -> int:
     rows = con.execute(
         "SELECT path,start,end,kind,symbol,substr(text,1,160) AS snip,0 AS rank "
         "FROM chunks WHERE text LIKE ? LIMIT ?",
-        (f"%{args.name}%", args.n)).fetchall()
+        (f"%{args.name}%", clamp_n(args.n))).fetchall()
     return emit(rows, args)
 
 
@@ -338,7 +402,7 @@ def cmd_file(args) -> int:
     rows = con.execute(
         "SELECT path,start,end,kind,symbol,substr(text,1,200) AS snip,0 AS rank "
         "FROM chunks WHERE path LIKE ? ORDER BY start LIMIT ?",
-        (f"%{args.path}%", args.n)).fetchall()
+        (f"%{args.path}%", clamp_n(args.n))).fetchall()
     return emit(rows, args)
 
 
@@ -391,6 +455,16 @@ def cmd_check(args) -> int:
         return 1
     print(f"index ok: {built}")
     return 0
+
+
+def clamp_n(v: int, default: int = 10) -> int:
+    try:
+        n = int(v)
+    except (TypeError, ValueError):
+        return default
+    if n <= 0:
+        return default
+    return min(n, 100000)
 
 
 def emit(rows, args) -> int:

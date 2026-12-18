@@ -784,6 +784,36 @@ def test_debt_gate():
         assert res.returncode == 1 and "DB-01" in res.stdout, res.stdout
 
 
+# spec: AC-DOC-9
+def test_idx_template_security():
+    """Заготовка индексатора: tmp/права 0600, симлинки вне корня, лимиты."""
+    import stat as statmod
+    with tempfile.TemporaryDirectory() as tmp:
+        root = os.path.join(tmp, "repo")
+        write(os.path.join(root, "ok.md"), "# ok\n\nтекст\n")
+        outside = os.path.join(tmp, "outside.txt")
+        write(outside, "SECRET-OUTSIDE")
+        os.symlink(outside, os.path.join(root, "link.txt"))
+        db = os.path.join(root, ".cache/idx/index.db")
+        res = run("idx_template", "--root", root, "--db", db, "index") if False else subprocess.run(
+            [PY, os.path.join(ROOT, "templates/tools/idx/idx.py"),
+             "--root", root, "--db", db, "index"],
+            capture_output=True, text=True)
+        assert res.returncode == 0, res.stdout + res.stderr
+        assert os.path.isfile(db), res.stdout
+        assert statmod.S_IMODE(os.stat(db).st_mode) == 0o600, oct(os.stat(db).st_mode)
+        con = __import__("sqlite3").connect(db)
+        paths = [r[0] for r in con.execute("SELECT path FROM files")]
+        con.close()
+        assert "ok.md" in paths, paths
+        assert "link.txt" not in paths, paths
+        res = subprocess.run(
+            [PY, os.path.join(ROOT, "templates/tools/idx/idx.py"),
+             "--root", root, "--db", db, "search", "текст", "-n", "999999999999999999999"],
+            capture_output=True, text=True)
+        assert res.returncode == 0, res.stdout + res.stderr
+
+
 def main():
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     failed = 0
