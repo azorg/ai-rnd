@@ -41,6 +41,7 @@
 - `CMP` — compare — операция сравнения
 - `CPU` — central processing unit — процессор
 - `CR` — Change Request — запрос на изменение
+- `CSI` — Control Sequence Introducer — ввод управляющей последовательности
 - `CSPRNG` — Cryptographically Secure Pseudo-Random Number Generator —
 криптографически стойкий генератор псевдослучайных чисел (`crypto/rand`)
 - `CT` — continuous testing — непрерывное тестирование
@@ -139,6 +140,7 @@
 - `README` — обзор/использование (производный)
 - `RED` — Rate, Errors, Duration — метрики сервиса
 - `RELEASE-NOTES` — что изменилось для пользователя
+- `REP` — Repeat — повтор символа (escape-последовательность)
 - `REQ` — requirement — требование
 - `REST` — Representational State Transfer — архитектурный стиль API
 - `RFC` — Request for Comments — документ стандарта
@@ -172,6 +174,7 @@
 - `SPEC` — specification — нормативная спецификация, источник истины
 - `SQAP` — Software Quality Assurance Plan — план обеспечения качества
 - `SRE` — site reliability engineering — инженерия надёжности
+- `SSH` — Secure Shell — протокол защищённого доступа
 - `SSDF` — Secure Software Development Framework — основы безопасной разработки
 - `TOCTOU` — time-of-check to time-of-use — гонка проверки и использования
 - `ST1003` — код проверки staticcheck: инициализмы в именах заглавными
