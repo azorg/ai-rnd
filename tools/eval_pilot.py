@@ -509,11 +509,26 @@ def micro_prompt(task, ws, step, check_out):
                 "func Decode(code uint8) int { return 0 }\n\n"
                 "Ответь одним словом: DONE.")
     if check_out and check_out.strip():
-        return ("Автоматическая проверка сообщает:\n" +
-                check_out.strip() +
-                "\nПрочитай task/TASK.md (read), затем исправляй "
-                "нарушения (строки FAIL) в logscale.go инструментом "
-                "write. Не меняй task/TASK.md. В конце ответь: DONE.")
+        lines = []
+        for ln in check_out.splitlines():
+            ln = ln.strip()
+            if not ln:
+                continue
+            if ln.startswith("ИТОГ"):
+                continue
+            ln = re.sub(r"^check_test\.go:\d+:\s*", "", ln)
+            ln = re.sub(r"^\S+\.go:\d+:\s*", "", ln)
+            lines.append(ln)
+        brief = "\n".join(lines)
+        return ("Проверка контракта (F-строки; файл check_test.go — "
+                "внутренний, его нет в каталоге, не ищи его):\n" +
+                brief +
+                "\nИсправляй нарушения (строки FAIL): перепиши файл "
+                "logscale.go ЦЕЛИКОМ инструментом write. НЕ создавай "
+                "новых файлов (в т.ч. *_test.go, dbg*_test.go), НЕ "
+                "запускай go test/свои проверки (харнесс проверит сам). "
+                "Требования — в task/TASK.md; при необходимости прочитай "
+                "его (read). Не меняй task/TASK.md. В конце ответь: DONE.")
     if check_out and check_out.strip():
         return ("Автоматическая проверка сообщает:\n" +
                 check_out.strip() +
@@ -548,10 +563,43 @@ def micro_command(args):
                   flush=True)
             break
         stage = f"step{step:02d}"
+        with open(os.path.join(run_dir, "logs", f"{stage}.prompt.txt"),
+                  "w", encoding="utf-8") as fh:
+            fh.write(prompt)
         print(f"eval-pilot: micro {stage} ...", flush=True)
         res = run_pi(args, run, stage, "impl", prompt, ws,
                      sid_override=f"{task['id']}-micro-{step}")
+        if res.get("timed_out") and run.get("provider") == "ollama":
+            subprocess.run(["sudo", "-n", "systemctl", "restart", "ollama"],
+                           capture_output=True, timeout=30)
+            time.sleep(3)
         res["changed_files"] = changed_files(ws)
+        # Guardrails: остановка отладочных петель и взрыва токенов.
+        allowed = {"go.mod", "logscale.go", "logscale_test.go",
+                   "README.md", "README.txt", ".gitignore", "CHECK.txt"}
+        bad_files = [f for f in res["changed_files"] if f not in allowed]
+        u = res.get("usage") or {}
+        guard = ""
+        if bad_files:
+            guard = "unexpected files: " + ", ".join(bad_files[:5])
+        elif u.get("totalTokens", 0) > 5000000:
+            guard = f"token budget: {u.get('totalTokens')} > 5000000"
+        elif u.get("tool_calls", 0) > 100:
+            guard = f"tool calls: {u.get('tool_calls')} > 100"
+        if guard:
+            res["guard"] = guard
+            run["status"] = "failed"
+            run["stages"][stage] = res
+            u = res.get("usage") or {}
+            run["totals"]["wall_time_s"] += res.get("elapsed_s", 0)
+            for k in ("input", "output", "cacheRead", "cacheWrite",
+                      "totalTokens", "tool_calls"):
+                run["totals"][k] += u.get(k, 0)
+            run["totals"]["cost"] += u.get("cost", 0.0)
+            run["updated"] = iso()
+            write_run(run_json, run)
+            print(f"eval-pilot: micro GUARD stop ({guard})", flush=True)
+            break
         if stage in run["stages"]:
             pass
         run["stages"][stage] = res
