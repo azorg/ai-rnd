@@ -814,6 +814,21 @@ def test_idx_template_security():
         assert res.returncode == 0, res.stdout + res.stderr
 
 
+
+# spec: AC-DOC-9
+def test_eval_check_module_path():
+    """Чекер T-000: модуль с многосегментным путём (github.com/...) — PASS."""
+    with tempfile.TemporaryDirectory() as tmp:
+        ws = os.path.join(tmp, "ws")
+        shutil.copytree(os.path.join(ROOT, "eval/etalons/T000-logscale"), ws)
+        gomod = os.path.join(ws, "go.mod")
+        write(gomod, "module github.com/example/logscale\n\ngo 1.22\n")
+        res = subprocess.run(
+            [PY, os.path.join(ROOT, "eval/checks/T000-logscale/check.py"), ws],
+            capture_output=True, text=True, timeout=180)
+        assert res.returncode == 0, res.stdout + res.stderr
+        assert "F-02 PASS" in res.stdout, res.stdout
+
 def main():
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     failed = 0
@@ -830,6 +845,4 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
-
-
 

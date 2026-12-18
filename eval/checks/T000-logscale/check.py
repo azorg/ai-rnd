@@ -258,11 +258,18 @@ def check(ws):
         with open(os.path.join(chk, "go.mod"), "w", encoding="utf-8") as fh:
             fh.write(f"module check\n\ngo 1.22\n\nrequire {module} v0.0.0\n\n"
                      f"replace {module} => {wscopy}\n")
+        # Пакет решения может иметь любой путь модуля (например,
+        # github.com/example/logscale); импортируем его с явным
+        # алиасом, а не подставляем путь модуля как идентификатор.
+        pkgname = "ls"
         with open(os.path.join(chk, "check_test.go"), "w", encoding="utf-8") as fh:
-            fh.write(CHECK_GO.replace("Encode(", f"{module}.Encode(")
-                     .replace("Decode(", f"{module}.Decode(")
-                     .replace("import (\n\t\"testing\"\n)",
-                              f"import (\n\t\"testing\"\n\n\t\"{module}\"\n)"))
+            body = CHECK_GO.replace("Encode(", f"{pkgname}.Encode(")
+            body = body.replace("Decode(", f"{pkgname}.Decode(")
+            body = body.replace(
+                'import (\n\t"testing"\n)',
+                'import (\n\t"testing"\n\n\t' +
+                f'{pkgname} "{module}"\n)')
+            fh.write(body)
         r = run(["go", "test", "-v", "-run", "TestF", "-timeout", "300s",
                  "./..."], chk, timeout=420)
         out = r.stdout + "\n" + r.stderr
