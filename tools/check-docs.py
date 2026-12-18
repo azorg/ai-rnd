@@ -66,6 +66,14 @@ if 'Остаток допустим ТОЛЬКО' not in open('templates/bug.md'
     bad.append('templates/bug.md: missing residual-only-unattainable rule')
 if 'Остаток допустим только' not in open('templates/external-audit-report.md', encoding='utf-8').read():
     bad.append('templates/external-audit-report.md: missing residual-only-unattainable rule')
+if 'Внутренний аудит всех ошибок' not in open('REGULATION.md', encoding='utf-8').read():
+    bad.append('REGULATION: missing internal-audit-all-errors rule')
+if 'Внутренний аудит всех найденных ошибок' not in open('templates/SPEC-F-security.md', encoding='utf-8').read():
+    bad.append('templates/SPEC-F: missing internal audit section')
+if 'Мера предотвращения класса' not in open('templates/bug.md', encoding='utf-8').read():
+    bad.append('templates/bug.md: missing error-class prevention field')
+if not os.path.isfile('checklists/secure-development.md'):
+    bad.append('missing checklists/secure-development.md')
 if 'Doxygen' not in pa or 'rustdoc' not in pa or 'docstrings' not in pa or 'JSDoc' not in pa:
     bad.append('playbook A: missing language doc notations table')
 for kw in ('Расширения стандартов (RFC+)', 'Граница research/SPEC', 'TODO.md вместо last-plan'):

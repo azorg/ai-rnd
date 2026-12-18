@@ -42,7 +42,7 @@ check: links skills docs terms abbr anon pre-check md-list-check changelog-check
 	          templates/load-report.md \
 	          templates/doc/ai/quality/SAST-EXCEPTIONS.tsv \
 	          templates/TOOLS.md templates/GLOSSARY.md \
-	          checklists/agent-loop.md \
+	          checklists/agent-loop.md checklists/secure-development.md \
 	          templates/githooks/commit-msg \
 	          doc/ai/quality/DOC-WIDTH.tsv; do \
 		[ -s "$$f" ] || { echo "missing: $$f" >&2; exit 1; }; done; echo "ok: files"

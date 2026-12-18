@@ -247,3 +247,7 @@
 - `MIXED` — смешанная первопричина (UPSTREAM + CORE)
 - `UPSTREAM` — исходный код апстрима (первопричина дефекта)
 - `CWE` — Common Weakness Enumeration — классификатор слабостей
+- `DLL` — dynamic link library — динамическая библиотека
+- `NUL` — нулевой байт/символ (0x00)
+- `SFTP` — SSH File Transfer Protocol — протокол передачи файлов
+- `UKM` — user keying material — пользовательский ключевой материал VKO
