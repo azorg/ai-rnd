@@ -546,8 +546,14 @@ def micro_command(args):
     ws = run["paths"]["workspace"]
     task = load_task(run["task"])
     max_steps = args.max_steps or 12
+    start_step = 1
+    if getattr(args, "resume", False) and run.get("stages"):
+        nums = [int(k[4:]) for k in run["stages"]
+                if k.startswith("step") and k[4:].isdigit()]
+        if nums:
+            start_step = max(nums) + 1
     passed = False
-    for step in range(1, max_steps + 1):
+    for step in range(start_step, start_step + max_steps):
         det = run_det_check(task, ws, run_dir, step)
         check_out = ""
         if det:
@@ -837,6 +843,8 @@ def main(argv):
     pm.add_argument("--force", action="store_true")
     pm.add_argument("--thinking", default="")
     pm.add_argument("--max-steps", type=int, default=12)
+    pm.add_argument("--resume", action="store_true",
+                    help="продолжить существующий micro-run с нового шага")
     pm.add_argument("--profile", default="")
     ps = sub.add_parser("status")
     ps.add_argument("--task", default="")

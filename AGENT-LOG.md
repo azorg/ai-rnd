@@ -1,5 +1,19 @@
 ## 2026-12-18 [Пт] (модель DeepSeek 4.1, pi) <AI/pi>
 
+ * Исследование 0017: серия H1 и цикл H2.
+   - DeepSeek V4.1 Flash one-prompt N=3 (`oneprompt-dsv4/5/6`):
+     3/3 PASS, Q 100/100/98.5, C 92/100/92; H1 подтверждена
+     (один домен); протокол 0006.
+   - Qwen4-35B микро-цикл с guardrails (`micro-q4-guard2`):
+     PASS на step07 после timeout step06 и `--resume`; 7 шагов,
+     1025 с, 5.59 млн токенов, 120 tool calls, точность как
+     эталон, 195 строк; H2 поддержана (N=1 цикла); протокол 0007.
+   - Стенд: F-14/F-15 раздельные, `--resume` в micro, регресс
+     29/29; research 0017 ВЫПОЛНЕНО (пилот), N-T000-38..40;
+     `make check` — PASS.
+
+## 2026-12-18 [Пт] (модель DeepSeek 4.1, pi) <AI/pi>
+
  * Микро-цикл Qwen4-35B с guardrails (`micro-q4-guard`): step01/02
    OK, step03 — 180 с таймаут на 1-м ответе, далее сервер bigpc-q4
    занят (Connect Timeout) — FAIL; причина — малый таймаут/занятость

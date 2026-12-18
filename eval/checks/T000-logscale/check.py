@@ -108,7 +108,7 @@ func TestF08Bounds(t *testing.T) {
 	t.Log("F-08 PASS: границы/клампинг")
 }
 
-func TestF14F15Precision(t *testing.T) {
+func TestF14Precision(t *testing.T) {
 	var maxUp, sumUp float64
 	for v := 1; v <= maxV; v++ {
 		d := Decode(Encode(v))
@@ -129,6 +129,9 @@ func TestF14F15Precision(t *testing.T) {
 	if !(meanUp >= 0 && meanUp <= 0.035) {
 		t.Fatalf("F-14 FAIL: eps_up mean=%.4f%% > 3.5%%", meanUp*100)
 	}
+}
+
+func TestF15Precision(t *testing.T) {
 	var maxGrid, sumGrid float64
 	var cnt int
 	for c := 1; c <= 255; c++ {

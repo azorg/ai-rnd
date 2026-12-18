@@ -830,6 +830,8 @@ def test_eval_check_rejects_zero_impl():
         assert res.returncode == 1, res.stdout + res.stderr
         assert "F-14 FAIL" in res.stdout, res.stdout
         assert "F-15 FAIL" in res.stdout, res.stdout
+        # F-14 и F-15 раздельные: провал F-14 не скрывает F-15.
+        assert "TestF15Precision" in res.stdout or "F-15 FAIL" in res.stdout, res.stdout
 
 
 # spec: AC-DOC-9
