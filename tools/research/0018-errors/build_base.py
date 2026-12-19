@@ -29,6 +29,13 @@ TAG_CLASS = {
     "resources": "C-12", "test": "T-01", "doc": "P-01",
 }
 CLASSES = [f"C-{i:02d}" for i in range(1, 13)] + ["F-01", "T-01", "P-01", "B-01"]
+STATUS_OK = {"CLASSIFIED", "CLASSIFIED_FALLBACK", "NEEDS_ANALYSIS", "NOISE"}
+REG_OK = {"REPEAT_AFTER_FIX", "FIX_CAUSED_NEW"}
+AUTO_OK = set(CLASSES) | {"N-01", "U-01"}
+
+
+def clean_auto(s):
+    return ",".join(x for x in (s or "").split(",") if x in AUTO_OK)
 SEV_OK = {"critical": "critical", "критическ": "critical",
           "high": "high", "высок": "high", "medium": "medium",
           "средн": "medium", "low": "low", "низк": "low"}
@@ -76,6 +83,11 @@ def clean_date(s):
 
 def classes_of(row):
     out = set()
+    for c in (row.get("class_auto") or "").split(","):
+        if c.strip() in CLASSES:
+            out.add(c.strip())
+    if out:
+        return out
     for p in (row.get("class_hint") or "").split(","):
         if p.strip() in CLASSES:
             out.add(p.strip())
@@ -111,7 +123,9 @@ def main():
     os.makedirs(os.path.dirname(os.path.abspath(args.raw_out)), exist_ok=True)
     with open(args.raw_out, "w", encoding="utf-8") as fh:
         fh.write("record_id\tpilot\tsource_kind\tdate\tstatus\tseverity\t"
-                 "class_hint\ttags\tdup_rank\tdup_group\tcontent_hash\n")
+                 "class_hint\ttags\tclass_auto\tclass_status\t"
+                 "regression_type\tregression_rule\tdup_rank\t"
+                 "dup_group\tcontent_hash\n")
         for r in rows:
             rid = r["record_id"]
             fh.write("\t".join((rid, r.get("pilot", ""), r.get("source_kind", ""),
@@ -120,6 +134,14 @@ def main():
                                 clean_severity(r.get("severity", "")),
                                 clean_class_hint(r.get("class_hint", "")),
                                 clean_tags(r.get("tags", "")),
+                                clean_auto(r.get("class_auto", "")),
+                                (r.get("class_status", "")
+                                 if r.get("class_status", "") in STATUS_OK
+                                 else ""),
+                                ",".join(x for x in
+                                         (r.get("regression_type", "") or "").split(",")
+                                         if x in REG_OK),
+                                r.get("regression_rule", ""),
                                 str(dup_rank[rid]), str(dup_group[rid]),
                                 content_hash[rid])) + "\n")
 

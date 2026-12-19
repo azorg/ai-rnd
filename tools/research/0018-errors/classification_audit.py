@@ -43,6 +43,10 @@ def main():
             cwe_map[w].add(c["class_id"])
 
     def mapped(r):
+        out = {x.strip() for x in (r.get("class_auto") or "").split(",")
+               if re.fullmatch(r"C-(?:0[1-9]|1[0-2])", x.strip())}
+        if out:
+            return out
         out = set()
         for p in (r.get("class_hint") or "").split(","):
             p = p.strip()
@@ -59,9 +63,19 @@ def main():
     for r in raw:
         k = r.get("source_kind", "other")
         cs = mapped(r)
+        status = r.get("class_status") or ""
         stats[k]["total"] += 1
         stats["ALL"]["total"] += 1
-        if cs:
+        if status == "NOISE" or (not cs and set(
+                (r.get("class_auto") or "").split(",")) == {"N-01"}):
+            stats[k]["noise"] += 1
+            stats["ALL"]["noise"] += 1
+        elif status == "CLASSIFIED_FALLBACK":
+            stats[k]["fallback"] += 1
+            stats["ALL"]["fallback"] += 1
+            stats[k]["classified"] += 1
+            stats["ALL"]["classified"] += 1
+        elif cs or status == "CLASSIFIED":
             stats[k]["classified"] += 1
             stats["ALL"]["classified"] += 1
         else:
@@ -71,20 +85,21 @@ def main():
             stats[k]["multi"] += 1
             stats["ALL"]["multi"] += 1
     with open(args.out, "w", encoding="utf-8") as fh:
-        fh.write("source_kind\ttotal\tclassified\tunclassified\tmulti\t"
-                 "unclassified_pct\tstatus\n")
+        fh.write("source_kind\ttotal\tclassified\tfallback\tnoise\t"
+                 "unclassified\tmulti\tunclassified_pct\tstatus\n")
         for k in ("ALL",) + KINDS:
             c = stats.get(k)
             if not c or not c["total"]:
                 continue
             pct = 100.0 * c["unclassified"] / c["total"]
             status = "PASS" if c["unclassified"] == 0 else "NEEDS_S2_VERIFY"
-            fh.write(f"{k}\t{c['total']}\t{c['classified']}\t"
-                     f"{c['unclassified']}\t{c['multi']}\t{pct:.1f}\t{status}\n")
+            fh.write(f"{k}\t{c['total']}\t{c['classified']}\t{c['fallback']}\t"
+                     f"{c['noise']}\t{c['unclassified']}\t{c['multi']}\t"
+                     f"{pct:.1f}\t{status}\n")
     allc = stats["ALL"]
     print(f"classification-audit: classified={allc['classified']}/"
-          f"{allc['total']} unclassified={allc['unclassified']} "
-          f"({100*allc['unclassified']/allc['total']:.1f}%)")
+          f"{allc['total']} fallback={allc['fallback']} noise={allc['noise']} "
+          f"unclassified={allc['unclassified']}")
     return 0
 
 

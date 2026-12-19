@@ -269,6 +269,20 @@
   unclassified, multi) и обновление `classes.tsv`/`processed-base.tsv`.
   Verification: `tools/research/0018-errors/classification_audit.py`,
   `make docs`, `checklists/secure-development.md`, скил security-audit.
+- REQ-SELF-024 (MUST) **Повтор после исправления и регрессия от
+  исправления.** Каждый случай фиксируется в сырой базе и разбирается
+  отдельно: RG-01 `REPEAT_AFTER_FIX` — дефект найден и исправлен (тесты
+  зелёные), но позже воспроизведён снова или исправление оказалось
+  неполным; RG-02 `FIX_CAUSED_NEW` — исправление/правка/миграция/
+  автофикс создали новый дефект. Для RG-01: разбор, почему тест/гейт не
+  поймал повтор, переоткрытие, class-sweep, регресс ДО/ПОСЛЕ, мера
+  класса. Для RG-02: оценка blast radius, откат/безопасная альтернатива,
+  регресс побочного эффекта, анализ влияния перед правкой. Совокупность
+  таких случаев классифицируется отдельно (`regression_type`,
+  `regressions-summary.tsv`), входит во внутренний аудит и приоритет
+  разбора; без разбора и меры не закрывается. Verification:
+  `tools/research/0018-errors/detect_regressions.py`,
+  `artifacts/0018/regressions.tsv`, `checklists/secure-development.md`.
 ## 4. Приёмка
 
 Критерии с машинной проверкой имеют `AC`; остальные — пункт `DoD`

@@ -230,3 +230,9 @@ DERIVED | tools/research/0018-errors/build_base.py | действует | вла
 DERIVED | tools/research/0018-errors/processed_base.py | действует | владелец | сессия
 WORK | doc/ai/research/artifacts/0018/classification-audit.tsv | ИДЁТ | владелец | research
 DERIVED | tools/research/0018-errors/classification_audit.py | действует | владелец | сессия
+WORK | doc/ai/research/artifacts/0018/regressions.tsv | ИДЁТ | владелец | research
+WORK | doc/ai/research/artifacts/0018/regressions-summary.tsv | ИДЁТ | владелец | research
+WORK | doc/ai/research/artifacts/0018/regression-types.tsv | действует | владелец | research
+WORK | doc/ai/research/artifacts/0018/classify-stats.tsv | ИДЁТ | владелец | research
+DERIVED | tools/research/0018-errors/classify.py | действует | владелец | сессия
+DERIVED | tools/research/0018-errors/detect_regressions.py | действует | владелец | сессия

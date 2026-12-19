@@ -23,6 +23,10 @@
 | `inventory-pilots.tsv` | S1: метка пилота × вид источника × число |
 | `s1-verification.tsv` | S1: покрытие, дубли, заполненность полей |
 | `classification-audit.tsv` | S2a: покрытие классов, unclassified |
+| `classify-stats.tsv` | S2a: авто-классы и статусы записей |
+| `regressions.tsv` | S2a: случаи RG-01/RG-02 (ID, метка, класс) |
+| `regressions-summary.tsv` | S2a: RG-* × класс × источник |
+| `regression-types.tsv` | определения RG-01/RG-02 и меры |
 | `classes.tsv` | S2 (черновик): класс, CWE, ось, повторяемость |
 | `recurrence.tsv` | S2 (эвристика): класс × группа × источник |
 | `recurrence-by-pilot.tsv` | S2 (эвристика): класс × метка пилота |
@@ -45,7 +49,10 @@ audit), нормы, практики и детекторы; статус `DRAFT`
 `verify.py` (S1-верификация и дедуп), `recurrence.py` (S2-агрегат),
 `build_base.py` (обезличенная raw-проекция + by-pilot), 
 `processed_base.py` (сборка `processed-base.tsv`), `classification_audit.py`
-(S2a: контрольный проход классификации до `unclassified=0`).
+(S2a: контрольный проход до `unclassified=0`), `classify.py`
+(авто-классификация сырья), `detect_regressions.py` (RG-01/RG-02).
+В `raw-errors.tsv` добавлены `class_auto`, `class_status`,
+`regression_type`, `regression_rule` (только коды, без текста).
 S1-верификация: 4831 кандидат, 4709 уникальных по содержанию, 122
 повтора; все 978 структурированных bug+finding файлов покрыты (100 %).
 

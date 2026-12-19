@@ -91,7 +91,7 @@ if 'Doxygen' not in reg:
 # req/validation/security/skills/base (research 0018)
 spec = open('doc/SPEC/SPEC.md', encoding='utf-8').read()
 for req in ('REQ-SELF-018', 'REQ-SELF-019', 'REQ-SELF-020',
-            'REQ-SELF-021', 'REQ-SELF-022', 'REQ-SELF-023', 'AC-SELF-7'):
+            'REQ-SELF-021', 'REQ-SELF-022', 'REQ-SELF-023', 'REQ-SELF-024', 'AC-SELF-7'):
     if req not in spec:
         bad.append(f'SPEC: missing {req}')
 sf = open('templates/SPEC-F-security.md', encoding='utf-8').read()
@@ -124,6 +124,10 @@ for f in ('skills/safe-go/SKILL.md', 'skills/security-audit/SKILL.md',
           'doc/ai/research/artifacts/0018/root-causes.tsv',
           'doc/ai/research/artifacts/0018/raw-errors.tsv',
           'doc/ai/research/artifacts/0018/classification-audit.tsv',
+          'doc/ai/research/artifacts/0018/classify-stats.tsv',
+          'doc/ai/research/artifacts/0018/regressions.tsv',
+          'doc/ai/research/artifacts/0018/regressions-summary.tsv',
+          'doc/ai/research/artifacts/0018/regression-types.tsv',
           'doc/ai/research/artifacts/0018/detectors.tsv'):
     if not os.path.isfile(f):
         bad.append(f'missing research/skill artifact: {f}')

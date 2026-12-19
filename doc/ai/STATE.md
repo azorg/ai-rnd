@@ -132,3 +132,18 @@
   unclassified 1823 (37.7 %) — `NEEDS_S2_VERIFY`; это вход S2a.
 - Исправлен регресс-тест AC-SELF-7 (перенесён до main, теперь
   реально исполняется); чек-лист и скил security-audit дополнены.
+
+
+## 2026-12-19: research 0018 — RG-01/RG-02 и S2a-контроль
+
+- S1: 4850 кандидатов (уник. 4728, повторов 122); покрытие
+  bug+finding 978/978; сырьё verified — вне git.
+- S2a: авто-классификация + контрольный проход: 4731/4850
+  классифицировано (97.5 %), fallback 98 (2.0 %), noise 119 (2.5 %),
+  unclassified 0 — PASS; `classification-audit.tsv`.
+- RG-01/RG-02: в сырой базе размечены `regression_type` 33 записи
+  (23 REPEAT_AFTER_FIX, 10 FIX_CAUSED_NEW); отдельная классификация —
+  `regressions.tsv`, `regressions-summary.tsv`, `regression-types.tsv`;
+  REQ-SELF-024, чек-лист и скилы дополнены.
+- Осталось: ручное подтверждение fallback 98 и дедупликация кейсов
+  RG, проверка детекторов на пилоте, S6.

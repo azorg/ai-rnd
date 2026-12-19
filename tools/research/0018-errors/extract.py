@@ -36,6 +36,18 @@ ERR_WORDS = re.compile(
 STRONG_ERR = re.compile(
     r"(?i)(?:дефект|баг|ошибк|находк|уязвим|исправ|починен|устран|"
     r"сбой|паник|утечк|обход|fail|bug|fix|error|defect|finding)")
+REG_CASE = re.compile(
+    r"(?i)(?:регресси\w*\s*:|регрессия\s+[А-ЯA-Z]|"
+    r"неполн\w*\s+(?:закрыт|исправлен|фикс)|исправлен\w*\s+неполно|"
+    r"(?:повторно|снова|вновь)\s+(?:открыт|проявил|возник|воспроизв|найден)|"
+    r"переоткрыт\w*\s+(?:ранее|закрыт|баг|дефект)|"
+    r"ранее\s+(?:исправлен|закрыт|найден)\w*[^.\n]{0,80}"
+    r"(?:снова|вновь|повторно)|"
+    r"(?:сломал\w*)\s+(?:сборк|тест|гейт|регресс|машинн|справк|работу)|"
+    r"(?:миграц|эксперимент|исправ|правк|доработк|изменен|автофикс|"
+    r"фильтр|сделал)[^.\n]{0,100}сломал\w*)")
+TEMPLATE_REG = re.compile(r"(?i)(?:неполное\s+исправление\s+прошлого\s+аудита|"
+                          r"исправление\s+и\s+регресс-тест\s+внесены)")
 
 # Источник -> шаблоны путей относительно корня пилота.
 SOURCES = [
@@ -163,6 +175,16 @@ def extract_items(text):
                 continue
             if STRONG_ERR.search(line):
                 items.append(norm(line, 400))
+    # Дополнительный проход: строки-признаки регрессий/повторов,
+    # даже если это обычный абзац (для S2a/RG-01, RG-02).
+    for line in text.splitlines():
+        s = line.strip()
+        if not s or s.startswith("```") or s.startswith("|"):
+            continue
+        if TEMPLATE_REG.search(s) or "регресс-тест" in s.lower():
+            continue
+        if REG_CASE.search(s):
+            items.append(norm(s, 400))
     # Дедуп внутри документа
     seen, out = set(), []
     for it in items:
@@ -174,7 +196,7 @@ def extract_items(text):
 
 
 def extract_lines(text):
-    """Кандидаты из журналов/CHANGELOG: маркеры и заголовки."""
+    """Кандидаты из журналов/CHANGELOG: маркеры, заголовки, регрессии."""
     items = []
     in_fence = False
     for line in text.splitlines():
@@ -184,10 +206,13 @@ def extract_lines(text):
         if in_fence or not line.strip():
             continue
         s = line.strip()
-        if not (re.match(r"^\s*(?:[-*+]|\d+[.)])\s+", line)
-                or re.match(r"^\s*#{1,4}\s+", line) or s.startswith("|")):
+        is_marker = (re.match(r"^\s*(?:[-*+]|\d+[.)])\s+", line)
+                     or re.match(r"^\s*#{1,4}\s+", line) or s.startswith("|"))
+        if not is_marker and not REG_CASE.search(line):
             continue
-        if STRONG_ERR.search(line) or CLASS_RE.search(line):
+        if TEMPLATE_REG.search(line):
+            continue
+        if STRONG_ERR.search(line) or CLASS_RE.search(line) or REG_CASE.search(line):
             items.append(norm(line, 400))
     seen, out = set(), []
     for it in items:

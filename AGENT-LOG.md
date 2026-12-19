@@ -1961,3 +1961,19 @@
    реально исполняется (раньше была после sys.exit); добавлена проверка
    REQ-SELF-023 и всех артефактов/скриптов.
  * ПРОВЕРЕНО: `make check` — PASS; обезличивание — 0 находок.
+
+## 2026-12-19 [Пт] (модель AI-ассистент, pi) <AI/pi>
+
+ * RESEARCH 0018: S1 пересобран с добором строк-регрессий/повторов —
+   4850 кандидатов (уник. 4728, повторов 122); покрытие bug+finding
+   978/978; `raw-errors.tsv` дополнен class_auto/class_status,
+   regression_type/regression_rule (без текста).
+ * S2a: `classify.py` (авто-классификация) + `classification_audit.py`:
+   классифицировано 4731/4850 (97.5 %), fallback 98 (2.0 %), noise 119
+   (2.5 %), unclassified 0 — PASS.
+ * RG-01/RG-02: особая отметка двух случаев — повтор после исправления
+   (REPEAT_AFTER_FIX) и новый дефект от исправления (FIX_CAUSED_NEW);
+   `detect_regressions.py`, `regressions.tsv` (33 записи: 23 RG-01,
+   10 RG-02), `regressions-summary.tsv`, `regression-types.tsv`;
+   REQ-SELF-024, чек-лист и скилы safe-go/security-audit дополнены.
+ * ПРОВЕРЕНО: `make check` — PASS; обезличивание — 0 находок.

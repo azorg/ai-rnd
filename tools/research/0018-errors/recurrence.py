@@ -28,7 +28,10 @@ CAT = {"bug": "structured", "finding": "structured", "audit": "audit",
 
 
 def classes_of(r):
-    out = set()
+    out = {x.strip() for x in (r.get("class_auto") or "").split(",")
+           if x.strip() in CLASSES}
+    if out:
+        return out
     for part in (r.get("class_hint") or "").split(","):
         part = part.strip()
         if part in CLASSES:

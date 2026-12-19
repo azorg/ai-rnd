@@ -1,13 +1,13 @@
-source_kind	total	classified	unclassified	multi	unclassified_pct	status
-ALL	4831	3008	1823	1590	37.7	NEEDS_S2_VERIFY
-bug	776	692	84	371	10.8	NEEDS_S2_VERIFY
-finding	202	151	51	75	25.2	NEEDS_S2_VERIFY
-audit	1090	684	406	371	37.2	NEEDS_S2_VERIFY
-qa	188	69	119	23	63.3	NEEDS_S2_VERIFY
-plan	770	396	374	189	48.6	NEEDS_S2_VERIFY
-agent_log	1122	672	450	376	40.1	NEEDS_S2_VERIFY
-changelog	235	77	158	29	67.2	NEEDS_S2_VERIFY
-quality	156	103	53	71	34.0	NEEDS_S2_VERIFY
-notes	130	68	62	32	47.7	NEEDS_S2_VERIFY
-debt	152	88	64	50	42.1	NEEDS_S2_VERIFY
-bugs_md	10	8	2	3	20.0	NEEDS_S2_VERIFY
+source_kind	total	classified	fallback	noise	unclassified	multi	unclassified_pct	status
+ALL	4850	4731	98	119	0	2015	0.0	PASS
+bug	776	776	0	0	0	655	0.0	PASS
+finding	202	202	0	0	0	184	0.0	PASS
+audit	1098	1047	45	51	0	422	0.0	PASS
+qa	188	173	3	15	0	33	0.0	PASS
+plan	776	752	28	24	0	208	0.0	PASS
+agent_log	1122	1113	14	9	0	297	0.0	PASS
+changelog	237	237	3	0	0	43	0.0	PASS
+quality	156	150	0	6	0	67	0.0	PASS
+notes	130	122	3	8	0	35	0.0	PASS
+debt	155	149	2	6	0	65	0.0	PASS
+bugs_md	10	10	0	0	0	6	0.0	PASS

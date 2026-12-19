@@ -865,16 +865,22 @@ def test_research_security_validation():
                 "doc/ai/research/artifacts/0018/raw-errors.tsv",
                 "doc/ai/research/artifacts/0018/detectors.tsv",
                 "doc/ai/research/artifacts/0018/classification-audit.tsv",
+                "doc/ai/research/artifacts/0018/classify-stats.tsv",
+                "doc/ai/research/artifacts/0018/regressions.tsv",
+                "doc/ai/research/artifacts/0018/regressions-summary.tsv",
+                "doc/ai/research/artifacts/0018/regression-types.tsv",
                 "tools/research/0018-errors/extract.py",
                 "tools/research/0018-errors/verify.py",
                 "tools/research/0018-errors/recurrence.py",
                 "tools/research/0018-errors/build_base.py",
                 "tools/research/0018-errors/processed_base.py",
-                "tools/research/0018-errors/classification_audit.py"):
+                "tools/research/0018-errors/classification_audit.py",
+                "tools/research/0018-errors/classify.py",
+                "tools/research/0018-errors/detect_regressions.py"):
         assert os.path.isfile(os.path.join(ROOT, rel)), rel
     spec = open(os.path.join(ROOT, "doc/SPEC/SPEC.md"), encoding="utf-8").read()
     for req in ("REQ-SELF-018", "REQ-SELF-019", "REQ-SELF-020",
-                "REQ-SELF-021", "REQ-SELF-022", "REQ-SELF-023"):
+                "REQ-SELF-021", "REQ-SELF-022", "REQ-SELF-023", "REQ-SELF-024"):
         assert req in spec, req
     sf = open(os.path.join(ROOT, "templates/SPEC-F-security.md"),
               encoding="utf-8").read()
