@@ -227,3 +227,13 @@
   запрещён). 10 детекторов PROVEN; D-011/D-018 остаются PROPOSED.
 - Коммиты и push во все remote пилотов выполнены; план 0009 —
   ВЫПОЛНЕНО (остатки: D-011/D-018 и снижение baseline-снимков).
+
+## 2026-12-19: пилот `we`, дрейф ссылок в скиле
+
+- Дефект 0008 пилота `we`: проектный `SKILL` ссылался на устаревший
+  диапазон `REQ-TUI-004..010` при актуальном `REQ-TUI-001..018`.
+- Возвращено в комплекс: `tools/check-skills.py` проверяет `REQ-*` и
+  диапазоны против `doc/SPEC/` (корни `skills/` и `.agents/skills/`),
+  добавлен `--self-test`; правило 12 в `skills/README.md` и `REGULATION`
+  §7.11; отчёт `pilot/2026-12-19-we-skill-drift.md`.
+- Проверки: `make check` PASS; `check-skills.py --self-test` PASS.

@@ -1,3 +1,12 @@
+## 2026-12-19 [Сб] (модель AI-ассистент, pi) <AI/pi>
+
+ * УРОК ПИЛОТА `we` (дефект 0008): проектный SKILL `we-tui-testing` устарел
+   после добавления `REQ-TUI-011..018`; `make check` не проверял ссылки
+   скила на `REQ`. Возвращено в `ai-rnd`: `tools/check-skills.py` сверяет
+   `REQ-*`/диапазоны с `doc/SPEC/` проекта (включая `.agents/skills`),
+   `--self-test`; правило 12 в `skills/README.md` и `REGULATION` §7.11;
+   отчёт `pilot/2026-12-19-we-skill-drift.md`. ПРОВЕРЕНО: `make check` — PASS.
+
 ## 2026-12-19 [Сб] (модель DeepSeek 4.1, pi) <AI/pi>
 
  * В research 0017 добавлен единый раздел §7 «Итоговые выводы

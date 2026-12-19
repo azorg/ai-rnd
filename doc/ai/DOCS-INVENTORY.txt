@@ -247,3 +247,4 @@ WORK | doc/ai/research/0018.final-report.md | ВЫПОЛНЕНО | владел�
 WORK | doc/ai/research/0018.final-report.pdf | ВЫПОЛНЕНО | владелец | research
 WORK | doc/ai/plans/0009.plan-secure-go-rollout.md | ЧЕРНОВИК | владелец | plan-check
 WORK | doc/ai/plans/0009.findings.md | действует | владелец | plan-check
+WORK | pilot/2026-12-19-we-skill-drift.md | ВЫПОЛНЕНО | владелец | сессия

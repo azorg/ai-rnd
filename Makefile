@@ -53,8 +53,9 @@ check: links skills docs terms abbr anon pre-check md-list-check changelog-check
 docs: ## проверить учтённость/актуальность документов
 	@python3 tools/check-docs.py
 
-skills: ## проверить frontmatter/размер скилов
+skills: ## проверить frontmatter/размер/ссылки REQ в скилах
 	@python3 tools/check-skills.py skills
+	@python3 tools/check-skills.py --self-test
 
 doc-export: ## экспорт рабочих документов в трекер (FILE=..., STYLE=jira|rfc|plain)
 	@python3 tools/md2txt.py --style=$(or $(STYLE),jira) --verify --outdir=dist/tracker $(FILE)
