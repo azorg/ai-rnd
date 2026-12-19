@@ -22,6 +22,7 @@
 | `raw-errors.tsv` | S1 (обезличено): 4831 запись, только метаданные |
 | `inventory-pilots.tsv` | S1: метка пилота × вид источника × число |
 | `s1-verification.tsv` | S1: покрытие, дубли, заполненность полей |
+| `classification-audit.tsv` | S2a: покрытие классов, unclassified |
 | `classes.tsv` | S2 (черновик): класс, CWE, ось, повторяемость |
 | `recurrence.tsv` | S2 (эвристика): класс × группа × источник |
 | `recurrence-by-pilot.tsv` | S2 (эвристика): класс × метка пилота |
@@ -43,7 +44,8 @@ audit), нормы, практики и детекторы; статус `DRAFT`
 Скрипты: `tools/research/0018-errors/extract.py` (S1 сырьё),
 `verify.py` (S1-верификация и дедуп), `recurrence.py` (S2-агрегат),
 `build_base.py` (обезличенная raw-проекция + by-pilot), 
-`processed_base.py` (сборка `processed-base.tsv`).
+`processed_base.py` (сборка `processed-base.tsv`), `classification_audit.py`
+(S2a: контрольный проход классификации до `unclassified=0`).
 S1-верификация: 4831 кандидат, 4709 уникальных по содержанию, 122
 повтора; все 978 структурированных bug+finding файлов покрыты (100 %).
 

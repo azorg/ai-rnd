@@ -848,6 +848,42 @@ def test_eval_check_module_path():
         assert res.returncode == 0, res.stdout + res.stderr
         assert "F-02 PASS" in res.stdout, res.stdout
 
+
+# spec: AC-SELF-7
+def test_research_security_validation():
+    """Класс/норма/скилы/база: полный комплект и валидация присутствуют."""
+    for rel in ("skills/safe-go/SKILL.md", "skills/security-audit/SKILL.md",
+                "doc/ai/research/0018.secure-go.md",
+                "doc/ai/research/artifacts/0018/classes.tsv",
+                "doc/ai/research/artifacts/0018/practices.tsv",
+                "doc/ai/research/artifacts/0018/inventory-pilots.tsv",
+                "doc/ai/research/artifacts/0018/s1-verification.tsv",
+                "doc/ai/research/artifacts/0018/recurrence.tsv",
+                "doc/ai/research/artifacts/0018/recurrence-by-pilot.tsv",
+                "doc/ai/research/artifacts/0018/processed-base.tsv",
+                "doc/ai/research/artifacts/0018/root-causes.tsv",
+                "doc/ai/research/artifacts/0018/raw-errors.tsv",
+                "doc/ai/research/artifacts/0018/detectors.tsv",
+                "doc/ai/research/artifacts/0018/classification-audit.tsv",
+                "tools/research/0018-errors/extract.py",
+                "tools/research/0018-errors/verify.py",
+                "tools/research/0018-errors/recurrence.py",
+                "tools/research/0018-errors/build_base.py",
+                "tools/research/0018-errors/processed_base.py",
+                "tools/research/0018-errors/classification_audit.py"):
+        assert os.path.isfile(os.path.join(ROOT, rel)), rel
+    spec = open(os.path.join(ROOT, "doc/SPEC/SPEC.md"), encoding="utf-8").read()
+    for req in ("REQ-SELF-018", "REQ-SELF-019", "REQ-SELF-020",
+                "REQ-SELF-021", "REQ-SELF-022", "REQ-SELF-023"):
+        assert req in spec, req
+    sf = open(os.path.join(ROOT, "templates/SPEC-F-security.md"),
+              encoding="utf-8").read()
+    for kw in ("Safety, security", "Go-профиль", "class-sweep", "Валидация"):
+        assert kw in sf, kw
+    reg = open(os.path.join(ROOT, "REGULATION.md"), encoding="utf-8").read()
+    assert "| safety |" in reg and "| security |" in reg
+    print("ok   research 0018: требования, скилы, база и safety/security")
+
 def main():
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     failed = 0
@@ -864,32 +900,4 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
-
-# spec: AC-SELF-7
-def test_research_security_validation():
-    """Класс/норма/скилы/база: полный комплект и валидация присутствуют."""
-    for rel in ("skills/safe-go/SKILL.md", "skills/security-audit/SKILL.md",
-                "doc/ai/research/0018.secure-go.md",
-                "doc/ai/research/artifacts/0018/classes.tsv",
-                "doc/ai/research/artifacts/0018/practices.tsv",
-                "doc/ai/research/artifacts/0018/inventory-pilots.tsv",
-                "doc/ai/research/artifacts/0018/s1-verification.tsv",
-                "doc/ai/research/artifacts/0018/recurrence.tsv",
-                "doc/ai/research/artifacts/0018/recurrence-by-pilot.tsv",
-                "doc/ai/research/artifacts/0018/processed-base.tsv",
-                "doc/ai/research/artifacts/0018/root-causes.tsv",
-                "doc/ai/research/artifacts/0018/raw-errors.tsv",
-                "doc/ai/research/artifacts/0018/detectors.tsv"):
-        assert os.path.isfile(os.path.join(ROOT, rel)), rel
-    spec = open(os.path.join(ROOT, "doc/SPEC/SPEC.md"), encoding="utf-8").read()
-    for req in ("REQ-SELF-018", "REQ-SELF-019", "REQ-SELF-020",
-                "REQ-SELF-021", "REQ-SELF-022"):
-        assert req in spec, req
-    sf = open(os.path.join(ROOT, "templates/SPEC-F-security.md"),
-              encoding="utf-8").read()
-    for kw in ("Safety, security", "Go-профиль", "class-sweep", "Валидация"):
-        assert kw in sf, kw
-    reg = open(os.path.join(ROOT, "REGULATION.md"), encoding="utf-8").read()
-    assert "| safety |" in reg and "| security |" in reg
-    print("ok   research 0018: требования, скилы, база и safety/security")
 

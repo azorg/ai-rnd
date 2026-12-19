@@ -228,3 +228,5 @@ WORK | doc/ai/research/artifacts/0018/processed-base.tsv | ЧЕРНОВИК | в
 WORK | doc/ai/research/artifacts/0018/root-causes.tsv | ИДЁТ | владелец | research
 DERIVED | tools/research/0018-errors/build_base.py | действует | владелец | сессия
 DERIVED | tools/research/0018-errors/processed_base.py | действует | владелец | сессия
+WORK | doc/ai/research/artifacts/0018/classification-audit.tsv | ИДЁТ | владелец | research
+DERIVED | tools/research/0018-errors/classification_audit.py | действует | владелец | сессия
