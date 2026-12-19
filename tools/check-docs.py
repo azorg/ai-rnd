@@ -127,6 +127,8 @@ for f in ('skills/safe-go/SKILL.md', 'skills/security-audit/SKILL.md',
           'doc/ai/research/artifacts/0018/classify-stats.tsv',
           'doc/ai/research/artifacts/0018/regressions.tsv',
           'doc/ai/research/artifacts/0018/regressions-summary.tsv',
+          'doc/ai/research/artifacts/0018/regression-cases.tsv',
+          'doc/ai/research/artifacts/0018/regression-cluster-map.tsv',
           'doc/ai/research/artifacts/0018/regression-types.tsv',
           'doc/ai/research/artifacts/0018/detectors.tsv'):
     if not os.path.isfile(f):
@@ -134,6 +136,17 @@ for f in ('skills/safe-go/SKILL.md', 'skills/security-audit/SKILL.md',
 if 'class-sweep' not in open('templates/bug.md', encoding='utf-8').read() \
         and 'Sweep класса' not in open('templates/bug.md', encoding='utf-8').read():
     bad.append('templates/bug.md: missing class sweep field')
+# Имя файла в шапке research/README совпадает с файлом на диске.
+import glob
+for rf in sorted(glob.glob('doc/ai/research/*.md') +
+                 glob.glob('doc/ai/research/artifacts/*/README.md')):
+    rt = open(rf, encoding='utf-8').read()
+    mh = re.search(r'^\|\s*Файл\s*\|\s*`?([^|`]+?)`?\s*\|', rt, re.M)
+    if not mh:
+        continue
+    val = mh.group(1).strip()
+    if val.endswith('.md') and os.path.basename(val) != os.path.basename(rf):
+        bad.append(f'{rf}: header Файл={val!r} != {os.path.basename(rf)!r}')
 for line in bad:
     print(line, file=sys.stderr)
 print(f'docs: checked={len(need)}, bad={len(bad)}, version={version}')

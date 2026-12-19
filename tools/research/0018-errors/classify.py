@@ -25,7 +25,8 @@ RULES = [
           r"путь|пути|path|архив|распаков|suid|sgid|родительск\w* каталог|"
           r"filepath|hardlink|жёстк\w* ссылк|last-error|файл\w* с пут|"
           r"путь\w* файл|resolvewritetarget|atomicwrite|systemmount|mountpoint|"
-          r"системн\w* каталог|backup|резервн"),
+          r"системн\w* каталог|backup|резервн|память|буфер|кольц|"
+          r"setmaxlines|errorid|rmdir|слайс|slice|uds"),
  ("C-02", r"переполн|overflow|out of range|index out|oob|паник|panic|"
           r"границ|утечк\w* памят|утечк\w* память|oom|malloc|slices?\b|"
           r"make\(|выделен\w* памят|nil|нулев\w* указател|unmarshal|"
@@ -38,7 +39,8 @@ RULES = [
  ("C-04", r"крипт|crypto|шифр|cipher|gost|гост|hmac|cmac|aead|nonce|"
           r"\biv\b|\bmac\b|seed|rekey|vko|kem|подгрупп|кривая|curve|"
           r"enckey|decrypt|encrypt|pkcs|openssl|libcrypto|magma|kuznyechik|"
-          r"streebog|соля|salt|случайн|rand\b|уязвим|sealonce|encrypt|aad"),
+          r"streebog|соля|salt|случайн|rand\b|уязвим|sealonce|encrypt|aad|"
+          r"pam|acctmgmt|отказоустойчив"),
  ("C-05", r"\bffi\b|\bcgo\b|unsafe|abi\b|pkcs11|p11\b|keepalive|"
           r"finalizer|финализатор|xlib|x11|jni|uintptr|sizeof|offsetof|"
           r"указател|pointer|буфер\w* c\b|нативн\w* (контекст|памят|библиотек)|"
@@ -46,13 +48,14 @@ RULES = [
  ("C-06", r"гонк|race\b|deadlock|взаимоблок|мьютекс|mutex|lock\b|"
           r"блокиров|поток\w*|thread|горутин|goroutine|асинхрон|async|"
           r"главн\w* поток|ui-поток|waitgroup|канал|channel|контекст|context|"
-          r"failover|reconnect|застреван|блокиров"),
+          r"failover|reconnect|застреван|блокиров|duplicate|дубл\w* (?:add|usb|событ)"),
  ("C-07", r"escape|инъекц|inject|санитайз|sanitize|shell\b|sh -c|"
           r"command|команд\w*|osc\b|csi\b|bidi|вставк|paste|ссылк|url|uri|"
           r"схем\w*|http|html|template|нормализац|cr/lf|\\r|\\n|кавычк|"
           r"glob|дефис|fail-closed|fail open|rfc 1928|socks|gssapi"),
  ("C-08", r"секрет|secret|пароль|password|pin\b|redact|маск|"
-          r"лог\b|логи|журнал|буфер обмена|clipboard|экспорт|утечк\w* (секрет|ключ|парол)|"
+          r"лог\w*|журнал|буфер обмена|clipboard|экспорт|"
+          r"утечк\w* (секрет|ключ|парол)|info|warn|error/crit|"
           r"arg[v]?\b|argv|env\b|ключ\w* (в|из) лог"),
  ("C-09", r"windows\b|android|wayland|x11|xlib|aurora|astra\b|armv7|"
           r"mips|платформ|platform|keystore|jni|жизненн\w* цикл|lifecycle|"
@@ -62,28 +65,38 @@ RULES = [
           r"sha-?256|бинарник|binary|релиз|release|тег\b|версия|"
           r"docker|образ|image|@latest|allow_failure|подпис\w* пакет|"
           r"распаков\w* архив|makefile|скрипт\w* сборк|sast|проверено:|"
-          r"g\d+ fail|findings=|worker|backoff"),
+          r"g\d+ fail|findings=|worker|backoff|killmode|restart=|"
+          r"systemd"),
  ("C-11", r"конфиг|config|настройк|setting|флаг|flag|опци|option|"
           r"умолчан|default|\.env|env\b|переменн\w* окруж|fail-open|"
           r"fail open|fail-closed|игнор|проглот|не примен|отклонен|валидац|"
-          r"error-?ветк|proxy_modes|strings\.xml|state failed|--json|^''"
-          r"|cfg\(|параметр"),
+          r"error-?ветк|proxy_modes|strings\.xml|state failed|--json|cfg\(|"
+          r"параметр|getacle|setacle|clearacle|aclearr"),
  ("C-12", r"лимит|limit|очеред|queue|тайм-?аут|timeout|deadline|"
           r"нагрузк|load|ddos|dos\b|буфер|buffer|памят|memory|"
           r"\bcpu\b|повтор\w*|коалесц|backpressure|утечк\w* ресурс|"
           r"очистк|завис|hang|stall|backlog|rate.?limit|retry|"
-          r"утечк\w*|rtt |throughput|измерен|очеред|трафик|затор|поток"),
+          r"утечк\w*|rtt |throughput|измерен|очеред|трафик|затор|поток|"
+          r"\bhol\b|деградац|отказоустойчив"),
  ("T-01", r"тест\b|tests?\b|юнит|unit|флейк|flake|нестабильн|"
           r"стенд\b|проверк\w* покрыт|покрыт\w* тест|assert|"
           r"детерминизм|фикстур|regress|регресс|test_\w+|go test|"
           r"\bpass\b|\bfail\b|findings=|gates:|test_\w+|go test|ошибк|"
-          r"уязвим|логи|журнал"),
+          r"уязвим|логи|журнал|qa\b|gofmt|go vet|покрыт|error\s*\|"),
  ("B-01", r"сборк|build|ci\b|pipeline|gitlab|runner|образ|image|"
           r"docker|версия go|go\.mod|модул|зависимост|стенд|окружен|"
           r"виртуал|контейнер|armv7|mips|кросс-сборк|apex|ndk|sdk"),
  ("P-01", r"план|плана|планы|докум|readme|спецификац|spec\b|отчёт|"
           r"отчет|реестр|журнал|шаблон|правило|глоссари|термин|ссылк|"
-          r"ссылк|миграц|нумерац|инвентар|todo|план\b|находки\s*\|"),
+          r"миграц|нумерац|инвентар|todo|план\b|находки\s*\||"
+          r"aud-|аудит|findings|остаточн|принято|решён|сверено|"
+          r"описан|отмечен|заведено|подтверждено|найдено|наблюдаем|"
+          r"наблюден|риск|ограничен|отметка|происхожден|источник|"
+          r"канонизац|вопрос|сценарий|стенд|дата:|cwe:|"
+          r"licensing|vipnet|findings-register|открыт|вклад|"
+          r"структура файлов|документ|инструкц|mr\b|описание|"
+          r"текст|требовани|решение|рекомендац|процесс|"
+          r"методик|сверка|отклон|отлож|остаток"),
  ("F-01", r"функцион|ui\b|меню|menu|вкладк|tab|окн|window|кнопк|button|"
           r"фокус|focus|отображ|верст|шрифт|font|тем[аыу]|плитк|диалог|"
           r"курсор|cursor|палитр|скролл|scroll|сортировк|командн|"
@@ -95,7 +108,12 @@ RULES = [
           r"writegroup|migrate\(|partialsenderror|profil|rfc|ping|pong|"
           r"метод|интерфейс|api\b|reply|ответ|код\w* ошиб|строк|"
           r"статус|команда|меню|вкладк|окн|кнопк|фокус|таблиц|"
-          r"парсер|формат|размер|шрифт|тема|цвет|палитр"),
+          r"парсер|формат|размер|шрифт|тема|цвет|палитр|relaymsg|"
+          r"errorid|uuid|app store|ntefail|cryptgenkey|permd|"
+          r"ignore.?scan|scard|pc/sc|opensc|usb-родител|аудио|"
+          r"корреляц|корреляция|реализован|коды возврата|exit|"
+          r"type:|event|message|ack|bye|close|расхожден|"
+          r"trayicon|devman|hb\b"),
 ]
 N_RULE = re.compile(
  r"^\s*#{1,4}\s+|^\s*(?:находки|ошибки|дефекты|риски|итоги|выводы|"

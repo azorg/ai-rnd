@@ -31,6 +31,7 @@ AC-SELF-4 | tools/test_gates.py:test_todo_hygiene | -
 AC-SELF-5 | tools/test_gates.py:test_anon_sources | -
 AC-SELF-6 | tools/test_gates.py:test_changelog_order | -
 AC-SELF-6 | tools/test_gates.py:test_protocol_fields | -
+AC-SELF-7 | tools/test_gates.py:test_doc_header_filename | -
 AC-SELF-7 | tools/test_gates.py:test_research_security_validation | -
 REQ-SELF-008 | tools/test_journal2md.py:test_header_names_legacy | bugs/0003
 REQ-SELF-008 | tools/test_txt2md.py:test_machine_registry_tab_protected | bugs/0007

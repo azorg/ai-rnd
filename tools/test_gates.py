@@ -868,6 +868,8 @@ def test_research_security_validation():
                 "doc/ai/research/artifacts/0018/classify-stats.tsv",
                 "doc/ai/research/artifacts/0018/regressions.tsv",
                 "doc/ai/research/artifacts/0018/regressions-summary.tsv",
+                "doc/ai/research/artifacts/0018/regression-cases.tsv",
+                "doc/ai/research/artifacts/0018/regression-cluster-map.tsv",
                 "doc/ai/research/artifacts/0018/regression-types.tsv",
                 "tools/research/0018-errors/extract.py",
                 "tools/research/0018-errors/verify.py",
@@ -876,7 +878,8 @@ def test_research_security_validation():
                 "tools/research/0018-errors/processed_base.py",
                 "tools/research/0018-errors/classification_audit.py",
                 "tools/research/0018-errors/classify.py",
-                "tools/research/0018-errors/detect_regressions.py"):
+                "tools/research/0018-errors/detect_regressions.py",
+                "tools/research/0018-errors/cluster_regressions.py"):
         assert os.path.isfile(os.path.join(ROOT, rel)), rel
     spec = open(os.path.join(ROOT, "doc/SPEC/SPEC.md"), encoding="utf-8").read()
     for req in ("REQ-SELF-018", "REQ-SELF-019", "REQ-SELF-020",
@@ -889,6 +892,27 @@ def test_research_security_validation():
     reg = open(os.path.join(ROOT, "REGULATION.md"), encoding="utf-8").read()
     assert "| safety |" in reg and "| security |" in reg
     print("ok   research 0018: требования, скилы, база и safety/security")
+
+
+# spec: AC-SELF-7
+def test_doc_header_filename():
+    """Шапка | Файл | совпадает с именем файла (дефект 0016)."""
+    import glob
+    checked = 0
+    for rf in sorted(glob.glob(os.path.join(ROOT, "doc/ai/research/*.md")) +
+                     glob.glob(os.path.join(
+                         ROOT, "doc/ai/research/artifacts/*/README.md"))):
+        text = open(rf, encoding="utf-8").read()
+        m = re.search(r"^\|\s*Файл\s*\|\s*`?([^|`]+?)`?\s*\|", text, re.M)
+        if not m:
+            continue
+        val = m.group(1).strip()
+        if val.endswith(".md"):
+            checked += 1
+            assert os.path.basename(val) == os.path.basename(rf), (rf, val)
+    assert checked > 0
+
+
 
 def main():
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]

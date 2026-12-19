@@ -1977,3 +1977,16 @@
    10 RG-02), `regressions-summary.tsv`, `regression-types.tsv`;
    REQ-SELF-024, чек-лист и скилы safe-go/security-audit дополнены.
  * ПРОВЕРЕНО: `make check` — PASS; обезличивание — 0 находок.
+
+## 2026-12-19 [Пт] (модель AI-ассистент, pi) <AI/pi>
+
+ * RESEARCH 0018: S2a-классификация доведена: 4795/4850 (98.9 %),
+   fallback 0, noise 55 (1.1 %), unclassified 0; правила `classify.py`
+   уточнены (CWE-284/94, логи/ошибки/процесс), сырьё 4850.
+ * RG-01/RG-02: 33 записи → 15 кластеров-событий (10 RG-01, 5 RG-02)
+   скрипт `cluster_regressions.py`, артефакты `regression-cases.tsv`,
+   `regression-cluster-map.tsv`; REQ-SELF-024.
+ * ДЕФЕКТ 0016: шапка research 0018 не совпадала с именем файла;
+   исправлено, добавлен гейт `check-docs` и регресс-тест
+   `test_doc_header_filename`; в research 0018 — краткий журнал (§17).
+ * ПРОВЕРЕНО: `make check` — PASS; обезличивание — 0 находок.

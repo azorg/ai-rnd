@@ -27,6 +27,8 @@
 | `regressions.tsv` | S2a: случаи RG-01/RG-02 (ID, метка, класс) |
 | `regressions-summary.tsv` | S2a: RG-* × класс × источник |
 | `regression-types.tsv` | определения RG-01/RG-02 и меры |
+| `regression-cases.tsv` | RG-кейсы: 15 кластеров-событий |
+| `regression-cluster-map.tsv` | RG запись → cluster_id |
 | `classes.tsv` | S2 (черновик): класс, CWE, ось, повторяемость |
 | `recurrence.tsv` | S2 (эвристика): класс × группа × источник |
 | `recurrence-by-pilot.tsv` | S2 (эвристика): класс × метка пилота |
@@ -50,7 +52,8 @@ audit), нормы, практики и детекторы; статус `DRAFT`
 `build_base.py` (обезличенная raw-проекция + by-pilot), 
 `processed_base.py` (сборка `processed-base.tsv`), `classification_audit.py`
 (S2a: контрольный проход до `unclassified=0`), `classify.py`
-(авто-классификация сырья), `detect_regressions.py` (RG-01/RG-02).
+(авто-классификация сырья), `detect_regressions.py` (RG-01/RG-02),
+`cluster_regressions.py` (дедупликация RG в кластеры-события).
 В `raw-errors.tsv` добавлены `class_auto`, `class_status`,
 `regression_type`, `regression_rule` (только коды, без текста).
 S1-верификация: 4831 кандидат, 4709 уникальных по содержанию, 122
