@@ -134,6 +134,7 @@ for f in ('skills/safe-go/SKILL.md', 'skills/security-audit/SKILL.md',
           'doc/ai/research/artifacts/0018/regression-types.tsv',
           'doc/ai/research/artifacts/0018/detector-validation.tsv',
           'doc/ai/research/artifacts/0018/detector-validation-summary.tsv',
+          'doc/ai/research/artifacts/0018/safe-go-scan-validation.tsv',
           'doc/ai/research/artifacts/0018/detectors.tsv'):
     if not os.path.isfile(f):
         bad.append(f'missing research/skill artifact: {f}')

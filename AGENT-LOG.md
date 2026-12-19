@@ -2036,3 +2036,14 @@
    plan/evidence PASS, check-links pre-existing forked; P6 — process/
    docs-metrics PASS, полный check без dependency-check.
  * ПЛАН 0009 — В РАБОТЕ; волна 3 отмечена выполненной.
+
+## 2026-12-19 [Пт] (модель AI-ассистент, pi) <AI/pi>
+
+ * RESEARCH 0018 / план 0009: реализован `tools/safe_go_scan.py`
+   (правила D-001/004/006/008/010/012/014/020/022/024, self-test,
+   тест `test_safe_go_scan`, цель `make safe-go-scan`); 10 детекторов
+   переведены в PROVEN (D-011/D-018 — PROPOSED).
+ * ВАЛИДАЦИЯ 7 пилотов: `safe-go-scan-validation.tsv`; D-006 — P4:4,
+   D-008 — P4:9 и P6:1 (P1/P2 NO_HITS); волна 2 выполнена.
+ * Волна 1 — В РАБОТЕ (инструмент готов; интеграция в гейты пилотов
+   — следующий шаг). ПРОВЕРЕНО: `make check` — PASS.
