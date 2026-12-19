@@ -24,4 +24,4 @@
 | [0015](0015.old-docs-borrowings.md) | Старая школа → doc/ai | ВЫПОЛНЕНО | план 0006 |
 | [0016](0016.network-stack-harness.md) | Каркас сетевого стека | ВЫПОЛНЕНО | PR-53..PR-62 |
 | [0017](0017.logscale-one-prompt.md) | logscale? | ВЫПОЛНЕНО | H1 3/3; цикл PASS |
-| [0018](0018.secure-go.md) | Ошибки: safety+security, Go | ИДЁТ | S1 сырьё; S2/S3 |
+| [0018](0018.secure-go.md) | Ошибки: safety+security, Go | ВЫПОЛНЕНО | 4850; RG 15; skills |

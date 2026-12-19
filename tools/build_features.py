@@ -86,7 +86,8 @@ def run(cmd, **kw):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--profile", choices=("features", "idea"), default="features")
+    ap.add_argument("--profile", choices=("features", "idea", "report"),
+                    default="features")
     ap.add_argument("--src", default=None)
     ap.add_argument("--out", default=None)
     ap.add_argument("--weasyprint", default=os.environ.get("WEASYPRINT", "weasyprint"))
@@ -95,6 +96,9 @@ def main():
     if args.profile == "idea":
         args.src = args.src or "IDEA.md"
         args.out = args.out or "IDEA.pdf"
+    elif args.profile == "report":
+        args.src = args.src or "doc/ai/research/0018.final-report.md"
+        args.out = args.out or "doc/ai/research/0018.final-report.pdf"
     else:
         args.src = args.src or "FEATURES.md"
         args.out = args.out or "FEATURES.pdf"
@@ -112,12 +116,21 @@ def main():
     doc_date = mdate.group(1) if mdate else ""
     css = CSS.replace("__VERSION__", version)
     idea_profile = args.profile == "idea"
+    report_profile = args.profile == "report"
     marker = ""
     if idea_profile:
         digest = hashlib.sha256(text.encode("utf-8")).hexdigest()
         marker = f"IDEA-SHA256:{digest}"
         css = css.replace("ai-rnd · возможности и доказательства",
                           "ai-rnd · замысел (IDEA)")
+        css += ("\n.cover .stamp { position: absolute; bottom: 9mm;"
+                " left: 24mm; right: 24mm; font-size: 6pt; color: #cfe6ef;"
+                " word-break: break-all; }\n")
+    if report_profile:
+        digest = hashlib.sha256(text.encode("utf-8")).hexdigest()
+        marker = f"REPORT-SHA256:{digest}"
+        css = css.replace("ai-rnd · возможности и доказательства",
+                          "ai-rnd · отчёт исследования")
         css += ("\n.cover .stamp { position: absolute; bottom: 9mm;"
                 " left: 24mm; right: 24mm; font-size: 6pt; color: #cfe6ef;"
                 " word-break: break-all; }\n")
@@ -195,15 +208,20 @@ pre { background-color: #eef2f6; padding: 4mm 5mm; line-height: 1.35;
 .toc ul ul { padding-left: 7mm; }
 """
         css = css.replace("__VERSION__", version)
-    base = "idea" if idea_profile else "features"
-    page_title = (html.escape(title) if idea_profile
+    base = ("idea" if idea_profile else
+            "report" if report_profile else "features")
+    page_title = (html.escape(title) if (idea_profile or report_profile)
                   else f"{html.escape(title)} — возможности и доказательства")
-    kicker = (f"AI-RND · IDEA · {version} DRAFT" if idea_profile
-              else f"AI-RND · {version} DRAFT")
-    subtitle = ("Замысел-спецификация на спецификацию" if idea_profile
-                else "Возможности, доказательства и границы")
+    kicker = (f"AI-RND · IDEA · {version} DRAFT" if idea_profile else
+              f"AI-RND · ОТЧЁТ ИССЛЕДОВАНИЯ · {version} DRAFT"
+              if report_profile else f"AI-RND · {version} DRAFT")
+    subtitle = ("Замысел-спецификация на спецификацию" if idea_profile else
+                "Итоговый отчёт исследования 0018" if report_profile else
+                "Возможности, доказательства и границы")
     lead = ("Принципы, обязательные подходы, оценка эффективности и границы"
             " каркаса ИИ-разработки." if idea_profile else
+            "Корпус ошибок, классификация, RG-01/RG-02, методы и Go-скилы."
+            if report_profile else
             "Спецификация, процесс и доказательства для совместной\n"
             "  работы человека и ИИ-агента: что делаем, чем подтверждаем,"
             " где границы.")
@@ -260,7 +278,8 @@ pre { background-color: #eef2f6; padding: 4mm 5mm; line-height: 1.35;
             shutil.copyfile(produced, out)
     if not os.path.isfile(out) or os.path.getsize(out) == 0:
         raise SystemExit("PDF not created")
-    label = "idea-pdf" if idea_profile else "features-pdf"
+    label = ("idea-pdf" if idea_profile else
+             "report-pdf" if report_profile else "features-pdf")
     print(f"{label}: {args.out} ({os.path.getsize(out)} bytes)")
 
 

@@ -112,6 +112,8 @@ for kw in ('Safety, security', 'class-sweep', 'Go-профиль', 'валида
 for f in ('skills/safe-go/SKILL.md', 'skills/security-audit/SKILL.md',
           'doc/ai/research/0018.secure-go.md',
           'doc/ai/research/0018.external-sources.md',
+          'doc/ai/research/0018.final-report.md',
+          'doc/ai/research/0018.final-report.pdf',
           'doc/ai/research/artifacts/0018/README.md',
           'doc/ai/research/artifacts/0018/classes.tsv',
           'doc/ai/research/artifacts/0018/practices.tsv',
@@ -149,6 +151,20 @@ for rf in sorted(glob.glob('doc/ai/research/*.md') +
     val = mh.group(1).strip()
     if val.endswith('.md') and os.path.basename(val) != os.path.basename(rf):
         bad.append(f'{rf}: header Файл={val!r} != {os.path.basename(rf)!r}')
+# PDF итогового отчёта: отпечаток REPORT-SHA256 исходного MD.
+rf_md = 'doc/ai/research/0018.final-report.md'
+rf_pdf = 'doc/ai/research/0018.final-report.pdf'
+if os.path.isfile(rf_md) and os.path.isfile(rf_pdf):
+    import hashlib, shutil, subprocess
+    pt = shutil.which('pdftotext')
+    if pt:
+        pr = subprocess.run([pt, rf_pdf, '-'], capture_output=True, text=True)
+        if pr.returncode != 0:
+            bad.append('final-report.pdf: pdftotext failed')
+        else:
+            digest = hashlib.sha256(open(rf_md, 'rb').read()).hexdigest()
+            if f'REPORT-SHA256:{digest}' not in pr.stdout:
+                bad.append('final-report.pdf: REPORT-SHA256 != md (stale PDF)')
 for line in bad:
     print(line, file=sys.stderr)
 print(f'docs: checked={len(need)}, bad={len(bad)}, version={version}')

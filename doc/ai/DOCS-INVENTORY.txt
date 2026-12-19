@@ -243,3 +243,7 @@ DERIVED | tools/research/0018-errors/cluster_regressions.py | действует
 WORK | doc/ai/research/artifacts/0018/detector-validation.tsv | ИДЁТ | владелец | research
 WORK | doc/ai/research/artifacts/0018/detector-validation-summary.tsv | ИДЁТ | владелец | research
 DERIVED | tools/research/0018-errors/validate_detectors.py | действует | владелец | сессия
+WORK | doc/ai/research/0018.final-report.md | ВЫПОЛНЕНО | владелец | research
+WORK | doc/ai/research/0018.final-report.pdf | ВЫПОЛНЕНО | владелец | research
+WORK | doc/ai/plans/0009.plan-secure-go-rollout.md | ЧЕРНОВИК | владелец | plan-check
+WORK | doc/ai/plans/0009.findings.md | действует | владелец | plan-check

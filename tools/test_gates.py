@@ -854,6 +854,8 @@ def test_research_security_validation():
     """Класс/норма/скилы/база: полный комплект и валидация присутствуют."""
     for rel in ("skills/safe-go/SKILL.md", "skills/security-audit/SKILL.md",
                 "doc/ai/research/0018.secure-go.md",
+                "doc/ai/research/0018.final-report.md",
+                "doc/ai/research/0018.final-report.pdf",
                 "doc/ai/research/artifacts/0018/classes.tsv",
                 "doc/ai/research/artifacts/0018/practices.tsv",
                 "doc/ai/research/artifacts/0018/inventory-pilots.tsv",
@@ -912,6 +914,25 @@ def test_doc_header_filename():
             checked += 1
             assert os.path.basename(val) == os.path.basename(rf), (rf, val)
     assert checked > 0
+
+
+
+
+# spec: AC-SELF-7
+def test_research_final_report():
+    """Итоговый отчёт: MD+PDF и отпечаток REPORT-SHA256."""
+    import hashlib
+    import shutil
+    md = os.path.join(ROOT, "doc/ai/research/0018.final-report.md")
+    pdf = os.path.join(ROOT, "doc/ai/research/0018.final-report.pdf")
+    assert os.path.isfile(md) and os.path.getsize(md) > 0
+    assert os.path.isfile(pdf) and os.path.getsize(pdf) > 0
+    ext = shutil.which("pdftotext")
+    if ext:
+        txt = subprocess.run([ext, pdf, "-"], capture_output=True,
+                             text=True).stdout
+        digest = hashlib.sha256(open(md, "rb").read()).hexdigest()
+        assert f"REPORT-SHA256:{digest}" in txt, "PDF stale"
 
 
 
