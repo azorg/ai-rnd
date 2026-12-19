@@ -119,6 +119,10 @@ for f in ('skills/safe-go/SKILL.md', 'skills/security-audit/SKILL.md',
           'doc/ai/research/artifacts/0018/inventory-pilots.tsv',
           'doc/ai/research/artifacts/0018/s1-verification.tsv',
           'doc/ai/research/artifacts/0018/recurrence.tsv',
+          'doc/ai/research/artifacts/0018/recurrence-by-pilot.tsv',
+          'doc/ai/research/artifacts/0018/processed-base.tsv',
+          'doc/ai/research/artifacts/0018/root-causes.tsv',
+          'doc/ai/research/artifacts/0018/raw-errors.tsv',
           'doc/ai/research/artifacts/0018/detectors.tsv'):
     if not os.path.isfile(f):
         bad.append(f'missing research/skill artifact: {f}')

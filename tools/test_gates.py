@@ -875,6 +875,10 @@ def test_research_security_validation():
                 "doc/ai/research/artifacts/0018/inventory-pilots.tsv",
                 "doc/ai/research/artifacts/0018/s1-verification.tsv",
                 "doc/ai/research/artifacts/0018/recurrence.tsv",
+                "doc/ai/research/artifacts/0018/recurrence-by-pilot.tsv",
+                "doc/ai/research/artifacts/0018/processed-base.tsv",
+                "doc/ai/research/artifacts/0018/root-causes.tsv",
+                "doc/ai/research/artifacts/0018/raw-errors.tsv",
                 "doc/ai/research/artifacts/0018/detectors.tsv"):
         assert os.path.isfile(os.path.join(ROOT, rel)), rel
     spec = open(os.path.join(ROOT, "doc/SPEC/SPEC.md"), encoding="utf-8").read()

@@ -7,9 +7,10 @@
 ## Открытые пункты
 
 - research 0018 «ошибки пилотов, safety+security, Go» — ИДЁТ:
-  S1 верифицировано (4831/978 покрытие), S2/S3 обновлены (recurrence,
-  detectors); впереди ручная классификация S2, проверка детекторов на
-  пилоте и валидация S6 — `doc/ai/research/0018.secure-go.md`.
+  сырая и систематизированная база собрана (raw-errors, processed-base,
+  root-causes, recurrence-by-pilot, detectors); впереди ручная
+  классификация S2, проверка детекторов на пилоте и S6 —
+  `doc/ai/research/0018.secure-go.md`.
 
 (Ранее перенесено в реестры проектов: остаток e2e i18n на Android —
 `TODO.md` проекта-пилота D, 2026-12-15, окружение готово: AVD

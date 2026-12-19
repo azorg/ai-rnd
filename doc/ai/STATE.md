@@ -108,3 +108,15 @@
   (dev/test/audit: semgrep/gosec/golangci-lint/gitleaks/govulncheck,
   fuzz, -race, 32/64, CI-гейты, чек-листы, аудит соответствия).
 - Дальше: ручная верификация S2, проверка детекторов на пилоте, S6.
+
+
+## 2026-12-19: research 0018 — сырая и систематизированная база
+
+- В артефакт `doc/ai/research/artifacts/0018/` собраны: `raw-errors.tsv`
+  (обезличенная проекция 4831 записей: метка P1..P7, вид, дата,
+  статус, критичность, class_hint, теги, дубль, content_hash; без
+  текста/путей/имён), `recurrence-by-pilot.tsv`, `processed-base.tsv`
+  (16 классов → ось/CWE/частота → первопричина → dev/test/audit-меры
+  → нормы/практики/детекторы), `root-causes.tsv` (HP-1..HP-8).
+- Скрипты сборки: `build_base.py`, `processed_base.py`; проверка
+  обезличивания — вне git deny-список, 0 находок.

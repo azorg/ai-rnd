@@ -1,0 +1,9 @@
+cause_id	hypothesis	evidence	measure	norm_ref	status
+HP-1	нормы декларативны: нет шага в моменте	класс/CWE ~15% записей, мера ~8.5%; классы повторяются после появления норм	скилы safe-go/security-audit, чек-лист, шаблон бага; REQ-SELF-019	REQ-SELF-019; checklists/secure-development.md	PROPOSED
+HP-2	точечное закрытие вместо класса	повтор классов в 6 из 7 пилотов; регрессии прошлых аудитов	class-sweep, мера класса, регресс ДО/ПОСЛЕ; REQ-SELF-018	REQ-SELF-018; templates/bug.md	PROPOSED
+HP-3	урок не возвращается в контур	внешние аудиты находят те же классы; база классов не велась	обезличенная база 0018, обратная связь в SPEC-F/чек-лист/скил; REQ-SELF-022	REQ-SELF-022; artifacts/0018	PROPOSED
+HP-4	нет сквозного учёта повторяемости	разные форматы отчётов; класс появился поздно	единая база сырья и классов (raw-errors, classes, recurrence)	artifacts/0018; REPORTS/HAND-01	PROPOSED
+HP-5	контекст сессии/модели ограничен	длинные документы не удерживаются; ошибки в мелочах границ	короткие скилы + обязательный шаг + гейты; safe-go	skills/safe-go; REQ-SELF-019	PROPOSED
+HP-6	«учебное» поведение LLM: happy path, доверенный вход, 1 поток, 64 бит	внешние исследования LLM-кода; классы C-02/C-05/C-06/C-11/C-12	негативные тесты/fuzz/-race/32-64/границы в safe-go и SPEC-F	SPEC-F §7.3; skills/safe-go	PROVEN-part
+HP-7	проверка есть, но необязательна/SKIP/фиктивный PASS	фиктивный зелёный SAST найден внешним аудитом; allow_failure	SAST_REQUIRE=1, запрет SKIP без CI, валидация гейтов; REQ-SELF-019	SPEC-F §9.5, §11; checklists/secure-development.md	PROVEN-part
+HP-8	позднее обнаружение внешним аудитом	внешние сессии находят граничные классы; внутренний аудит появился поздно	внутренний аудит всех ошибок, матрица аудита соответствия, class-sweep	SPEC-F §12; skills/security-audit	PROPOSED
