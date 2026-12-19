@@ -182,3 +182,14 @@ FAIL» → PASS. Каждый шаг — отдельная сессия pi (sid
 Первый эталон: `T000-logscale` (человеческий алгоритм упаковки
 `0..2^24` в байт); постановка исследования «one prompt» —
 `doc/ai/research/0017.logscale-one-prompt.md`.
+
+## Текст-цикл для моделей без tool calling
+
+`tools/eval_textloop.py --task T-000 --run-id <id> --model <ollama-name>`
+— для CPU/локальных моделей без native tool_calls: каждый шаг — один
+`/api/chat`-запрос с `task/TASK.md`, текущим `logscale.go` и выводом
+дет-чекера (`CHECK.txt`); модель возвращает полный код в ```go,
+харнесс пишет файл и запускает `eval/checks/<task>/check.py` до PASS
+или `--max-steps`. Метрики/ответы — в run-каталоге
+`../ai-rnd-eval/<TASK>/<id>/` (вне git). Опорные точки: research 0017
+§6.7–6.8.

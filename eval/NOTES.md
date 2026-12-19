@@ -679,3 +679,23 @@
   300/480 с) и модель лезет в отладку. Для PASS нужны таймаут
   >=600 с/шаг и защита от отладочных петель; план — §6.7 research
   0017.
+- N-T000-44 (2026-12-19, minor, resolved): опорная точка CPU:
+  DeepSeek-Coder-V2-Lite-Instruct Q4_0 (15.7B MoE, 8.9 ГБ, ollama
+  `deepseek-coder-v2:16b-lite-instruct-q4_0`, 98% CPU/2% GPU,
+  Xeon E5-2697 v4 36 потоков, 125 ГиБ RAM) на T-000 через
+  текст-протокол `tools/eval_textloop.py` (native tool_calls у
+  модели нет: capabilities completion/insert). Два прогона по
+  5 шагов (T=0.2 и T=0.5): ~26–28 с/шаг, ~11 ток/с; модель выдаёт
+  наивный код (math.Pow/Log2 в первом; степень двойки во втором) и
+  со 2-го шага повторяет его; итог FAIL (F-02..F-05, F-07, F-08,
+  F-09, F-14, F-15). Вывод: сильнейшая доступная <=16B на CPU
+  T-000 не решает; узкое место — не скорость (28 с/шаг), а
+  алгоритм/использование CHECK. Артефакты:
+  `../ai-rnd-eval/T-000/textloop-ds-coder-v2-lite{,2}`.
+- N-T000-45 (2026-12-19, minor, resolved): добавлен инструмент
+  `tools/eval_textloop.py` — текст-цикл для моделей без native
+  tool_calls (полный код в ```go, харнесс пишет logscale.go и
+  запускает check.py, до max-steps; логи/ответы/метрики в run-dir).
+  План опорных точек CPU и GPU 8 ГБ зафиксирован в research 0017
+  §6.7–6.8; обе точки получены (CPU DeepSeek — FAIL; GPU 8 ГБ
+  Qwen4 — one-prompt/10 шагов FAIL, bigpc PASS за 7 шагов).
