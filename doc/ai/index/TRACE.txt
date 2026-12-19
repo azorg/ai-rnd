@@ -34,6 +34,7 @@ AC-SELF-6 | tools/test_gates.py:test_protocol_fields | -
 AC-SELF-7 | tools/test_gates.py:test_doc_header_filename | -
 AC-SELF-7 | tools/test_gates.py:test_research_final_report | -
 AC-SELF-7 | tools/test_gates.py:test_research_security_validation | -
+AC-SELF-7 | tools/test_gates.py:test_safe_go_scan | -
 REQ-SELF-008 | tools/test_journal2md.py:test_header_names_legacy | bugs/0003
 REQ-SELF-008 | tools/test_txt2md.py:test_machine_registry_tab_protected | bugs/0007
 REQ-SELF-008 | tools/test_txt2md.py:test_rfc_notes_protected | bugs/0002

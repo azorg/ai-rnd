@@ -37,6 +37,7 @@
 | `detectors.tsv` | S3: детекторы/гейты/тесты по классам |
 | `detector-validation.tsv` | S3: пробы детекторов на P1/P2 |
 | `detector-validation-summary.tsv` | S3: сводка проверки детекторов |
+| `safe-go-scan-validation.tsv` | S3: счётчики safe-go-scan по пилотам |
 | `practices.tsv` | S3 (черновик): класс, фаза, мера, статус |
 | `sources.tsv` | внешние источники: URL, дата, решение |
 | `corpus-scan.tsv` | агрегаты корпуса (поля/повторяемость) |
@@ -56,7 +57,8 @@ audit), нормы, практики и детекторы; статус `DRAFT`
 (S2a: контрольный проход до `unclassified=0`), `classify.py`
 (авто-классификация сырья), `detect_regressions.py` (RG-01/RG-02),
 `cluster_regressions.py` (дедупликация RG), `validate_detectors.py`
-(проверка проб детекторов/гейтов на пилотах, read-only).
+(проверка проб детекторов/гейтов), `tools/safe_go_scan.py`
+(реализованные правила D-001..D-024, self-test).
 В `raw-errors.tsv` добавлены `class_auto`, `class_status`,
 `regression_type`, `regression_rule` (только коды, без текста).
 S1-верификация: 4831 кандидат, 4709 уникальных по содержанию, 122

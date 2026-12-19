@@ -1,5 +1,5 @@
 # ai-rnd — проверки комплекта (Linux: bash, python3, make).
-.PHONY: brief anon check links docs skills doc-metrics tools-check godocmd readme-gen readme-check readme-all audit-projects list hooks pre-check terms abbr change-check change-archive plan-check decisions evidence-check debt-check idea-check idea-pdf features-pdf md-list-check changelog-check qa-check code-docrefs eval-check pilot pilot-init pilot-eval pilot-status
+.PHONY: brief anon safe-go-scan check links docs skills doc-metrics tools-check godocmd readme-gen readme-check readme-all audit-projects list hooks pre-check terms abbr change-check change-archive plan-check decisions evidence-check debt-check idea-check idea-pdf features-pdf md-list-check changelog-check qa-check code-docrefs eval-check pilot pilot-init pilot-eval pilot-status
 
 gates: check
 	@echo "gates: ok (ai-rnd)"
@@ -79,6 +79,9 @@ brief: ## справка для первой реплики: TODO, долг, п�
 
 anon: ## обезличивание комплекта: только открытые источники (ANON-02)
 	@python3 tools/check-anon.py .
+
+safe-go-scan: ## детекторы безопасной разработки Go (research 0018; --gate)
+	@python3 tools/safe_go_scan.py --root . --gate
 
 pre-check: ## предкодовый контроль: AC -> тест-план -> тест (§5.3 Э3)
 	@python3 tools/pre-check.py --check .

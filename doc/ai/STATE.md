@@ -205,3 +205,15 @@
   readme-check; P4 process gates PASS; P5 secdev/audit/plan/evidence
   PASS (check-links pre-existing forked); P6 process/docs-metrics PASS
   (полный check — нет dependency-check). План 0009 — В РАБОТЕ.
+
+
+## 2026-12-19: research 0018 — волны 1–2 плана 0009
+
+- Реализован `tools/safe_go_scan.py`: правила для D-001/004/006/008/
+  010/012/014/020/022/024, self-test, тест `test_safe_go_scan`,
+  цель `make safe-go-scan`; 10 детекторов → PROVEN (D-011/D-018 —
+  PROPOSED).
+- Валидация на 7 пилотах: `safe-go-scan-validation.tsv`; D-006
+  (error) — P4: 4; D-008 (error) — P4: 9, P6: 1; P1/P2 — NO_HITS.
+- План 0009: волна 1 — В РАБОТЕ (инструмент готов, в гейты пилотов
+  — следующий шаг), волна 2 — ВЫПОЛНЕНО.

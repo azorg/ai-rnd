@@ -936,6 +936,24 @@ def test_research_final_report():
 
 
 
+
+# spec: AC-SELF-7
+def test_safe_go_scan():
+    """Детекторы Go research 0018: self-test и --gate на фикстурах."""
+    script = os.path.join(ROOT, "tools/safe_go_scan.py")
+    res = subprocess.run([PY, script, "--self-test"],
+                         capture_output=True, text=True)
+    assert res.returncode == 0, res.stdout + res.stderr
+    with tempfile.TemporaryDirectory() as tmp:
+        write(os.path.join(tmp, "bad.go"),
+              "package p\nimport \"math/rand\"\nvar _ = rand.Int\n")
+        res = subprocess.run([PY, script, "--root", tmp, "--gate"],
+                             capture_output=True, text=True)
+        assert res.returncode == 1, res.stdout + res.stderr
+        assert "D-008" in res.stdout, res.stdout
+
+
+
 def main():
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     failed = 0
