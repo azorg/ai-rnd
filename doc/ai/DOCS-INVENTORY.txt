@@ -205,3 +205,5 @@ WORK | doc/ai/qa/0004.protocol-eval-T-000.md | действует | владел
 NORM | doc/ai/debt/README.md | действует | владелец | ревью
 NORM | tools/debt_check.py | действует | владелец | ревью
 NORM | templates/debt.md | действует | владелец | ревью
+WORK | doc/ai/research/0018.secure-go.md | ИДЁТ | владелец | сессия
+WORK | doc/ai/research/artifacts/0018/ | план | владелец | research
