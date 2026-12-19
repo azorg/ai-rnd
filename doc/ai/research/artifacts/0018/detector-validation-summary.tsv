@@ -1,0 +1,14 @@
+detector_id	class_id	pilots	total_files	total_hits	verdict	note
+D-001	C-01	P1,P2	294	72	PATTERN_ACTIVE	пилоты P1/P2; регулярная проба/гейт
+D-004	C-02	P1,P2	294	145	PATTERN_ACTIVE	пилоты P1/P2; регулярная проба/гейт
+D-006	C-03	P1,P2	294	0	NO_HITS	пилоты P1/P2; регулярная проба/гейт
+D-008	C-04	P1,P2	294	0	NO_HITS	пилоты P1/P2; регулярная проба/гейт
+D-010	C-05	P1,P2	294	199	PATTERN_ACTIVE	пилоты P1/P2; регулярная проба/гейт
+D-012	C-06	P1,P2	294	243	PATTERN_ACTIVE	пилоты P1/P2; регулярная проба/гейт
+D-014	C-07	P1,P2	294	429	PATTERN_ACTIVE	пилоты P1/P2; регулярная проба/гейт
+D-016	C-08	P1,P2	520	0	GITLEAKS_OK	пилоты P1/P2; регулярная проба/гейт
+D-020	C-10	P1,P2	109	27	PATTERN_ACTIVE	пилоты P1/P2; регулярная проба/гейт
+D-022	C-11	P1,P2	294	73	PATTERN_ACTIVE	пилоты P1/P2; регулярная проба/гейт
+D-024	C-12	P1,P2	294	474	PATTERN_ACTIVE	пилоты P1/P2; регулярная проба/гейт
+D-026	all	P1,P2	109	2	GATE_PRESENT	пилоты P1/P2; регулярная проба/гейт
+D-028	all	P1,P2	226	226	GATE_PRESENT	пилоты P1/P2; регулярная проба/гейт

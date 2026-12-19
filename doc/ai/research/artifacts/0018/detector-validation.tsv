@@ -1,0 +1,27 @@
+detector_id	class_id	pilot	scope	files_scanned	files_hit	matches	verdict	note
+D-001	C-01	P1	go	68	3	3	PATTERN_ACTIVE	регулярная проба; нужен SAST/ручной разбор
+D-004	C-02	P1	go	68	3	5	PATTERN_ACTIVE	регулярная проба; нужен SAST/ручной разбор
+D-006	C-03	P1	go	68	0	0	NO_HITS	регулярная проба; нужен SAST/ручной разбор
+D-008	C-04	P1	go	68	0	0	NO_HITS	регулярная проба; нужен SAST/ручной разбор
+D-010	C-05	P1	go	68	5	10	PATTERN_ACTIVE	регулярная проба; нужен SAST/ручной разбор
+D-012	C-06	P1	go	68	20	158	PATTERN_ACTIVE	регулярная проба; нужен SAST/ручной разбор
+D-014	C-07	P1	go	68	0	0	NO_HITS	регулярная проба; нужен SAST/ручной разбор
+D-020	C-10	P1	ci	20	2	2	PATTERN_ACTIVE	регулярная проба; нужен SAST/ручной разбор
+D-022	C-11	P1	go	68	8	9	PATTERN_ACTIVE	регулярная проба; нужен SAST/ручной разбор
+D-024	C-12	P1	go	68	15	56	PATTERN_ACTIVE	регулярная проба; нужен SAST/ручной разбор
+D-016	C-08	P1	go+ci	91	0	0	GITLEAKS	rc=0; findings=0
+D-026	all	P1	ci	20	1	1	GATE_PRESENT	make sast-gate/SAST_REQUIRE
+D-028	all	P1	tests	23	23	23	TESTS_PRESENT	go test ./... и регресс-тесты
+D-001	C-01	P2	go	226	31	69	PATTERN_ACTIVE	регулярная проба; нужен SAST/ручной разбор
+D-004	C-02	P2	go	226	36	140	PATTERN_ACTIVE	регулярная проба; нужен SAST/ручной разбор
+D-006	C-03	P2	go	226	0	0	NO_HITS	регулярная проба; нужен SAST/ручной разбор
+D-008	C-04	P2	go	226	0	0	NO_HITS	регулярная проба; нужен SAST/ручной разбор
+D-010	C-05	P2	go	226	8	189	PATTERN_ACTIVE	регулярная проба; нужен SAST/ручной разбор
+D-012	C-06	P2	go	226	35	85	PATTERN_ACTIVE	регулярная проба; нужен SAST/ручной разбор
+D-014	C-07	P2	go	226	43	429	PATTERN_ACTIVE	регулярная проба; нужен SAST/ручной разбор
+D-020	C-10	P2	ci	89	22	25	PATTERN_ACTIVE	регулярная проба; нужен SAST/ручной разбор
+D-022	C-11	P2	go	226	38	64	PATTERN_ACTIVE	регулярная проба; нужен SAST/ручной разбор
+D-024	C-12	P2	go	226	80	418	PATTERN_ACTIVE	регулярная проба; нужен SAST/ручной разбор
+D-016	C-08	P2	go+ci	429	0	0	GITLEAKS	rc=0; findings=0
+D-026	all	P2	ci	89	1	1	GATE_PRESENT	make sast-gate/SAST_REQUIRE
+D-028	all	P2	tests	203	203	203	TESTS_PRESENT	go test ./... и регресс-тесты

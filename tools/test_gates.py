@@ -879,7 +879,8 @@ def test_research_security_validation():
                 "tools/research/0018-errors/classification_audit.py",
                 "tools/research/0018-errors/classify.py",
                 "tools/research/0018-errors/detect_regressions.py",
-                "tools/research/0018-errors/cluster_regressions.py"):
+                "tools/research/0018-errors/cluster_regressions.py",
+                "tools/research/0018-errors/validate_detectors.py"):
         assert os.path.isfile(os.path.join(ROOT, rel)), rel
     spec = open(os.path.join(ROOT, "doc/SPEC/SPEC.md"), encoding="utf-8").read()
     for req in ("REQ-SELF-018", "REQ-SELF-019", "REQ-SELF-020",

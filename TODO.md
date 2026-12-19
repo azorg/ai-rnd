@@ -7,9 +7,9 @@
 ## Открытые пункты
 
 - research 0018 «ошибки пилотов, safety+security, Go» — ИДЁТ:
-  S2a PASS (unclassified 0, fallback 0), RG-01/RG-02 размечены и
-  сгруппированы (33 записи → 15 кластеров); впереди проверка детекторов
-  на пилоте и S6 — `doc/ai/research/0018.secure-go.md`.
+  S2a PASS, RG 15 кластеров; S3 детекторы проверены на P1/P2
+  (13×2, gitleaks/gates/tests); впереди внедрение детекторов в гейт,
+  PROVEN и S6 — `doc/ai/research/0018.secure-go.md`.
 
 (Ранее перенесено в реестры проектов: остаток e2e i18n на Android —
 `TODO.md` проекта-пилота D, 2026-12-15, окружение готово: AVD

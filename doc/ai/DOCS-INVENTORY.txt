@@ -240,3 +240,6 @@ WORK | doc/ai/research/artifacts/0018/regression-cases.tsv | ИДЁТ | влад
 WORK | doc/ai/research/artifacts/0018/regression-cluster-map.tsv | ИДЁТ | владелец | research
 WORK | doc/ai/bugs/0016.doc-header-filename-mismatch.md | ИСПРАВЛЕН | владелец | ревью
 DERIVED | tools/research/0018-errors/cluster_regressions.py | действует | владелец | сессия
+WORK | doc/ai/research/artifacts/0018/detector-validation.tsv | ИДЁТ | владелец | research
+WORK | doc/ai/research/artifacts/0018/detector-validation-summary.tsv | ИДЁТ | владелец | research
+DERIVED | tools/research/0018-errors/validate_detectors.py | действует | владелец | сессия
