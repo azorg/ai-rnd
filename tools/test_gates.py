@@ -865,3 +865,24 @@ def main():
 if __name__ == "__main__":
     sys.exit(main())
 
+# spec: AC-SELF-7
+def test_research_security_validation():
+    """Класс/норма/скилы/база: полный комплект и валидация присутствуют."""
+    for rel in ("skills/safe-go/SKILL.md", "skills/security-audit/SKILL.md",
+                "doc/ai/research/0018.secure-go.md",
+                "doc/ai/research/artifacts/0018/classes.tsv",
+                "doc/ai/research/artifacts/0018/practices.tsv",
+                "doc/ai/research/artifacts/0018/inventory-pilots.tsv"):
+        assert os.path.isfile(os.path.join(ROOT, rel)), rel
+    spec = open(os.path.join(ROOT, "doc/SPEC/SPEC.md"), encoding="utf-8").read()
+    for req in ("REQ-SELF-018", "REQ-SELF-019", "REQ-SELF-020",
+                "REQ-SELF-021", "REQ-SELF-022"):
+        assert req in spec, req
+    sf = open(os.path.join(ROOT, "templates/SPEC-F-security.md"),
+              encoding="utf-8").read()
+    for kw in ("Safety, security", "Go-профиль", "class-sweep", "Валидация"):
+        assert kw in sf, kw
+    reg = open(os.path.join(ROOT, "REGULATION.md"), encoding="utf-8").read()
+    assert "| safety |" in reg and "| security |" in reg
+    print("ok   research 0018: требования, скилы, база и safety/security")
+

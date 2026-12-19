@@ -82,7 +82,8 @@ description: Практики Go: ошибки, конкурентность, AP
 
 ## Ссылки
 
-- `../go-lint/SKILL.md`, `../go-coding-standard/SKILL.md`.
+- `../go-lint/SKILL.md`, `../safe-go/SKILL.md`, `../security-audit/SKILL.md`,
+  `../go-coding-standard/SKILL.md`.
 - `../../REGULATION.md` §6.2, §6.4, §6.13.
 - `../../templates/CODING-STANDARD.md` §11.
 - [Effective Go](https://go.dev/doc/effective_go),

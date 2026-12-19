@@ -88,6 +88,40 @@ if '`TODO.md` (корень и подпроекты)' not in tpl:
     bad.append('templates/SPEC-N: missing TODO.md root/subproject row')
 if 'Doxygen' not in reg:
     bad.append('REGULATION: missing language doc notations rule')
+# req/validation/security/skills/base (research 0018)
+spec = open('doc/SPEC/SPEC.md', encoding='utf-8').read()
+for req in ('REQ-SELF-018', 'REQ-SELF-019', 'REQ-SELF-020',
+            'REQ-SELF-021', 'REQ-SELF-022', 'AC-SELF-7'):
+    if req not in spec:
+        bad.append(f'SPEC: missing {req}')
+sf = open('templates/SPEC-F-security.md', encoding='utf-8').read()
+for kw in ('Safety, security', 'Go-профиль', 'class-sweep',
+           'Валидация требования', 'Аудит соответствия'):
+    if kw not in sf:
+        bad.append(f'SPEC-F: missing {kw!r}')
+if 'safety' not in reg or 'security' not in reg:
+    bad.append('REGULATION glossary: missing safety/security')
+faq = open('FAQ.md', encoding='utf-8').read()
+for kw in ('Safety', 'Security', 'Класс ошибки', 'Мера класса'):
+    if kw not in faq:
+        bad.append(f'FAQ: missing {kw!r}')
+cd = open('checklists/secure-development.md', encoding='utf-8').read()
+for kw in ('Safety, security', 'class-sweep', 'Go-профиль', 'валидация'):
+    if kw not in cd:
+        bad.append(f'checklists/secure-development: missing {kw!r}')
+for f in ('skills/safe-go/SKILL.md', 'skills/security-audit/SKILL.md',
+          'doc/ai/research/0018.secure-go.md',
+          'doc/ai/research/0018.external-sources.md',
+          'doc/ai/research/artifacts/0018/README.md',
+          'doc/ai/research/artifacts/0018/classes.tsv',
+          'doc/ai/research/artifacts/0018/practices.tsv',
+          'doc/ai/research/artifacts/0018/sources.tsv',
+          'doc/ai/research/artifacts/0018/inventory-pilots.tsv'):
+    if not os.path.isfile(f):
+        bad.append(f'missing research/skill artifact: {f}')
+if 'class-sweep' not in open('templates/bug.md', encoding='utf-8').read() \
+        and 'Sweep класса' not in open('templates/bug.md', encoding='utf-8').read():
+    bad.append('templates/bug.md: missing class sweep field')
 for line in bad:
     print(line, file=sys.stderr)
 print(f'docs: checked={len(need)}, bad={len(bad)}, version={version}')

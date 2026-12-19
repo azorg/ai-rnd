@@ -1,0 +1,7 @@
+metric	open_pilots	closed_pilots	total	note
+error_docs_bugs_findings	242	736	978	файлы bugs/*.md и audit/findings/*.md без README
+with_class_field	29	118	147	доля ~15%: большинство записей без поля класс/CWE (историческое ограничение)
+with_cwe_or_cnn	30	243	273	доля ~28%: класс назначен ретроспективно или в новых отчётах
+with_prevention_measure	29	54	83	доля ~8.5%: мера предотвращения класса указывается редко
+with_regress_mention	206	588	794	регресс упоминается часто, но не как обязательное поле класса
+repeat_pilots_summary	6 из 7			повтор хотя бы одного класса; в 2 закрытых — все 12

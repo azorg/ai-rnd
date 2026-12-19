@@ -207,3 +207,13 @@ NORM | tools/debt_check.py | действует | владелец | ревью
 NORM | templates/debt.md | действует | владелец | ревью
 WORK | doc/ai/research/0018.secure-go.md | ИДЁТ | владелец | сессия
 WORK | doc/ai/research/artifacts/0018/ | план | владелец | research
+WORK | doc/ai/research/0018.external-sources.md | ИДЁТ | владелец | research
+WORK | doc/ai/research/artifacts/0018/README.md | ИДЁТ | владелец | research
+WORK | doc/ai/research/artifacts/0018/inventory-pilots.tsv | ИДЁТ | владелец | research
+WORK | doc/ai/research/artifacts/0018/classes.tsv | ЧЕРНОВИК | владелец | research
+WORK | doc/ai/research/artifacts/0018/practices.tsv | ЧЕРНОВИК | владелец | research
+WORK | doc/ai/research/artifacts/0018/sources.tsv | ИДЁТ | владелец | research
+WORK | doc/ai/research/artifacts/0018/corpus-scan.tsv | ИДЁТ | владелец | research
+NORM | skills/safe-go/SKILL.md | действует | владелец | make skills
+NORM | skills/security-audit/SKILL.md | действует | владелец | make skills
+DERIVED | tools/research/0018-errors/extract.py | действует | владелец | сессия

@@ -1,0 +1,41 @@
+practice_id	class_id	phase	kind	practice	status	norm_ref	evidence
+P-001	C-01	dev	requirement	Проверка компонентов пути, O_NOFOLLOW+fstat, IsRegular+лимит, атомарная запись с владельцем и fsync каталога, приватные mktemp 0700/0600	PROVEN	SPEC-F §6.7–6.8; checklist	регресс-тесты пилотов, внешние аудиты
+P-002	C-01	audit	checklist	Искать родительские симлинки, TOCTOU, предсказуемые /tmp, права 0644/0755, архивы/SUID, код из /tmp	PROVEN	checklists/secure-development.md	внутренние и внешние аудиты
+P-003	C-01	test	regression	Негативные тесты: symlink-компонент, FIFO/устройство, symlink-lock, права/владелец после записи	PROVEN	SPEC-F §6.7–6.8; skill safe-go	регресс-тесты пилотов
+P-004	C-02	dev	requirement	Проверять count/len до make/среза/цикла; safe-unmarshal; лимиты кадров, массивов, итераций, вложений; проверка переполнения 32/64	PROVEN	SPEC-F §6.5, §7 C-02	аудиты и регресс-тесты
+P-005	C-02	test	regression	Fuzz парсеров/протоколов и негативные тесты на переполнение, nil, пустой ввод, OOM-лимит, обрезку UTF-8	PROVEN	SPEC-F §6.4; skill safe-go	fuzz/регресс-тесты пилотов
+P-006	C-02	audit	checklist	Проверить все len/срезы/индексы/выделения по недоверенным данным и границы до аллокации	PROVEN	checklists/secure-development.md	аудиты
+P-007	C-03	dev	requirement	Один источник пользователя/политики, fail-closed, запрет NUL/смены User, проверка цепочки/срока/KeyUsage/NameConstraints/@revoked/пинов	PROVEN	SPEC-F §4, §7 C-03	внешние аудиты, регресс-тесты
+P-008	C-03	test	regression	Негативные тесты: неверная подпись/роль/срок/чужой сертификат/обход пина/смена пользователя	PROVEN	SPEC-F §4, §6; skill safe-go	регресс-тесты пилотов
+P-009	C-03	audit	checklist	Сверять аутентификацию и авторизацию на всех входах, состояние после ошибки, повторные попытки и fail-closed	PROVEN	checklists/secure-development.md	внутренние и внешние аудиты
+P-010	C-04	dev	requirement	Явный алгоритм/ключ/кривая/подгруппа/UKM/IV/MAC; запрет самодельной криптографии; crypto/rand для секретов; fail-closed seed/rekey	PROVEN	SPEC-F §5, §7 C-04; skill safe-go	внешние аудиты, регресс-тесты
+P-011	C-04	audit	checklist	Проверять соответствие типа ключа и алгоритма, длины IV/MAC, подгруппы VKO, случайность и обработку ошибок провайдера	PROVEN	checklists/secure-development.md	внешние аудиты
+P-012	C-05	dev	requirement	KeepAlive/финализаторы, len(dst)>=len(src), точные IV, ABI/pack и DLL allowlist, машинно-зависимые типы 32/64	PROVEN	SPEC-F §6.6, §7 C-05; skill safe-go	внешние аудиты, регресс-тесты
+P-013	C-05	test	regression	Тесты размеров/смещений (32/64), UAF/GC, границ буферов FFI, загрузки библиотек только из allowlist	PROVEN	SPEC-F §6.6; skill safe-go	регресс-тесты пилотов
+P-014	C-06	dev	requirement	Владелец горутин/каналов, context первым аргументом, таймауты, запрет блокировок под mutex, UI через главный поток, нет init-горутин	PROVEN	SPEC-F §6.6, §7 C-06; skill safe-go	-race, аудиты
+P-015	C-06	test	regression	-race, тесты утечек горутин, отмены/таймаута, главного потока UI, порядка блокировок	PROVEN	SPEC-F §6.6; skill safe-go	регресс-тесты пилотов
+P-016	C-07	dev	requirement	Команды без shell/allowlist, санитайзинг C0/C1/CSI/OSC/Bidi, нормализация CR/LF/Unicode, paste/bracketed paste, allowlist URL	PROVEN	SPEC-F §7 C-07; skill safe-go	внешние аудиты, регресс-тесты
+P-017	C-07	audit	checklist	Искать обходы нормализации, ведущий дефис, glob/comment, escape-последовательности в именах/логах/UI, небезопасные схемы	PROVEN	checklists/secure-development.md	внешние аудиты
+P-018	C-08	dev	requirement	Секреты не в коде/argv/логах/отчётах/JSON; 0600/0700; redaction; очистка буферов; подтверждение буфера обмена/вставки	PROVEN	SPEC-F §5, §7 C-08; skill safe-go	аудиты и регресс-тесты
+P-019	C-08	test	regression	Тесты redaction/логов/секретных буферов/прав/экспорта/буфера обмена; скан секретов в tracked-файлах	PROVEN	SPEC-F §5.2, §11; skill safe-go	гейт sast-gate, тесты
+P-020	C-09	dev	requirement	Платформенные контракты: Windows ACL/StrictModes/X11, Android Keystore/backup/clipboard/JNI UTF-16/жизненный цикл; GUI temp 0700/0600	PROVEN	SPEC-F §7 C-09; skill safe-go	аудиты и платформенные тесты
+P-021	C-09	audit	checklist	Проверять платформенные допущения и сборки 32/64, внешние API, права, окружение, UI/FFI-поток	PROVEN	checklists/secure-development.md	внутренние и внешние аудиты
+P-022	C-10	dev	requirement	SHA-256/фиксация версий/пины/дайджесты образов; запрет master/latest; безопасная распаковка/installer; артефакты вне git	PROVEN	SPEC-F §9, §7 C-10; skill safe-go	внешние аудиты, CI
+P-023	C-10	audit	checklist	Проверять CI: allow_failure, фиктивный PASS/SKIP, SAST_REQUIRE=1, xargs, версии сканеров, бинарники/архивы в дереве, root-установку	PROVEN	checklists/secure-development.md	внешние аудиты
+P-024	C-11	dev	requirement	Каждая опция применяется или отклоняется; безопасные умолчания; ошибки не глотаются; дубликаты env/privsep отвергаются	PROVEN	SPEC-F §7 C-11; skill safe-go	регресс-тесты и аудиты
+P-025	C-11	test	regression	Тесты конфигурации/флагов/env: пустое значение, конфликт, дубликат, неизвестная опция, старое значение по умолчанию	PROVEN	SPEC-F §6.2, §7 C-11	регресс-тесты пилотов
+P-026	C-12	dev	requirement	Лимиты соединений/горутин/каналов/буферов/очередей; тайм-ауты/дедлайны; коалесцирование уведомлений; очистка по завершении/ошибке	PROVEN	SPEC-F §6.3, §6.5, §7 C-12; skill safe-go	нагрузочные тесты, аудиты
+P-027	C-12	test	regression	Нагрузочные/стресс-тесты, проверка лимитов/тайм-аутов/очередей/утечек ресурсов и горутин; воспроизводимые стенды	PROVEN	SPEC-F §6.3, §11; skill safe-go	нагрузочные тесты пилотов
+P-028	F-01	dev	requirement	Контракт в SPEC до кода; изменения через CR/D-*; границы и обратная совместимость; минимальный дифф	PROVEN	REGULATION §2–§6; templates/CODING-STANDARD.md	регресс-тесты и ревью
+P-029	T-01	test	requirement	Детерминизм, изоляция, фиксированные даты/локаль/seed, отсутствие sleep как синхронизации, запрет ослабления тестов ради зелёного	PROVEN	CODING-STANDARD §7; skill safe-go	флейк-прогоны и гейты
+P-030	P-01	process	checklist	Каждый дефект/находка: класс CWE/C-NN, первопричина, мера класса, регресс; повтор класса (2+) → требование + проверка + регресс	PROVEN	SPEC-F §7, §12; REGULATION §6.9; templates/bug.md	внутренний аудит всех ошибок
+P-031	B-01	dev	gate	Гейты необязательны только при наличии обязательного CI; SAST_REQUIRE=1; запрет фиктивного зелёного; отчёт об отсутствии инструмента	PROVEN	SPEC-F §9.5, §11; REGULATION §6.9	внешние аудиты, CI
+P-032	C-01..C-12	dev	skill	Скил безопасной разработки на Go: границы, ресурсы, ФС, FFI, крипто, секреты, гонки, сборка, тесты и class-sweep	PROPOSED	skills/safe-go/SKILL.md	требует валидации на пилоте
+P-033	C-01..C-12	audit	skill	Скил аудита кода/требований: матрица класс→REQ→код→тест→доказательство, проверка валидации требований, повторов, гейтов, находки	PROPOSED	skills/security-audit/SKILL.md	требует валидации на пилоте
+P-034	P-01	process	requirement	Норма без операционного шага (скил/чек-лист/шаблон) и проверки (гейт/детектор/тест/критерий ревью) не считается действующей	PROPOSED	SPEC REQ-SELF-019	пилотная валидация
+P-035	P-01	process	requirement	Класс ошибки закрывается классом: class-sweep по проекту/платформам, регресс ДО/ПОСЛЕ, запись меры класса; повтор без меры запрещён	PROPOSED	SPEC REQ-SELF-018	пилотная валидация
+P-036	P-01	process	requirement	Разделять safety и security в SPEC-F/классах/выводах; общие требования — доменно-нейтрально, язык-специфичные — в профиль Go	PROPOSED	SPEC REQ-SELF-020/021; glossary	пилотная валидация
+P-037	P-01	audit	requirement	При аудите проверять не только код, но и работоспособность требования: шаг в моменте + проверка + негативный регресс; фиксировать в матрице	PROPOSED	skills/security-audit; REQ-SELF-019	требует валидации
+P-038	C-02/C-06/C-12	test	regression	Fuzz, -race, лимиты и негативные сценарии как обязательные артефакты класса; без них класс не закрыт	PROVEN	SPEC-F §6.3–6.5, §7; checklists/testing.md	регресс-тесты пилотов
+P-039	P-01	process	requirement	Единая обезличенная база классов и практик (артефакт 0018) обновляется по каждому аудиту/инциденту; новые практики — PROPOSED до доказательства	PROPOSED	doc/ai/research/artifacts/0018/README.md	эта база
+P-040	P-01	process	gate	Проверка наличия/полноты новых требований и скилов в make docs/check; регресс при удалении раздела/поля	PROPOSED	tools/check-docs.py	эта валидация

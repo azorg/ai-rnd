@@ -20,6 +20,8 @@
 | [`git-flow`](git-flow/SKILL.md) | ветка, коммит, push, merge | любой агент |
 | [`android-quality`](android-quality/SKILL.md) | Android/mobile/UI | Android-разработчик |
 | [`security-review`](security-review/SKILL.md) | доверенные границы, PKI, секреты, СЗИ | безопасность, архитектор |
+| [safe-go](safe-go/SKILL.md) | Go: границы, ресурсы, ФС, FFI, крипто | Go-разработчик |
+| [security-audit](security-audit/) | аудит кода и требований | аудитор, техлид |
 | [`cli-help`](cli-help/SKILL.md) | новый/изменённый CLI, выпуск | разработчик |
 | [`context-index`](context-index/SKILL.md) | навигация/поиск по репозиторию | любой агент |
 | [`multi-agent`](multi-agent/SKILL.md) | >1 агента в дереве | координатор |
@@ -46,7 +48,8 @@
    `go-lint` — для правки Go-кода; `bugfix-regression` — для дефекта;
    `android-quality` — для Android/UI; `release` — для выпуска;
    `git-flow` — для любой ветки/коммита/push/merge; `security-review` —
-   при изменении границ.
+   при изменении границ; `safe-go` — разработка/ревью Go; `security-audit`
+   — аудит кода и требований безопасности.
 6. Проект может добавить свои скилы в `.agents/skills/`; правила
    проекта не должны существовать только в скиле.
 7. Изменение общего скила — через CR; проектная адаптация — с датой.

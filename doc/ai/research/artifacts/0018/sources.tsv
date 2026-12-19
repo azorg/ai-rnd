@@ -1,0 +1,16 @@
+source_id	title	url	date_checked	decision	what
+S-001	Go Security (официальная страница)	https://go.dev/security/	2026-12-19	ADOPTED	принципы безопасности Go, ссылки на vuln/telemetry
+S-002	Go Vulnerability Management	https://go.dev/security/vuln/	2026-12-19	ADOPTED	govulncheck и база Go-уязвимостей в гейт
+S-003	govulncheck (pkg.go.dev)	https://pkg.go.dev/golang.org/x/vuln/cmd/govulncheck	2026-12-19	ADOPTED	команда проверки зависимостей и достижимости
+S-004	CWE Top 25 Most Dangerous Software Weaknesses	https://cwe.mitre.org/top25/	2026-12-19	ADOPTED	маппинг классов C-01..C-12 на CWE; ориентир приоритетов
+S-005	NIST SP 800-218 SSDF v1.1	https://csrc.nist.gov/pubs/sp/800/218/final	2026-12-19	ADOPTED	8 практик SSDF в SPEC-J §4a; связь требования→доказательство
+S-006	OWASP ASVS	https://owasp.org/www-project-application-security-verification-standard/	2026-12-19	ADOPTED	7 тем ASVS в SPEC-J §4a; проверка требований
+S-007	OWASP Top 10	https://owasp.org/www-project-top-ten/	2026-12-19	INFORMATIVE	ориентир классов; детализация в ASVS/CWE
+S-008	OpenSSF	https://openssf.org/	2026-12-19	INFORMATIVE	цепочка поставки/Scorecard; не заменяет локальные гейты
+S-009	Perry et al. Do Users Write More Insecure Code with AI Assistants?	https://arxiv.org/abs/2211.03622	2026-12-19	ADOPTED	эмпирика «учебных» ошибок LLM; гипотеза H3, не приговор
+S-010	Pearce et al. Asleep at the Keyboard?	https://arxiv.org/abs/2108.09293	2026-12-19	ADOPTED	доля небезопасных подсказок LLM; необходимость негативных тестов/ревью
+S-011	Nguyen, Nadi. Security Weaknesses of Copilot-Generated Code	https://arxiv.org/abs/2310.02059	2026-12-19	INFORMATIVE	классы слабостей LLM-кода; сверка с нашими C-01..C-12
+S-012	IEC 61508 (functional safety)	https://www.iec.ch/functionalsafety	2026-12-19	INFORMATIVE	safety как предотвращение недопустимого риска (отказ/ошибка)
+S-013	ISO/IEC 27000 (information security)	https://www.iso.org/standard/73906.html	2026-12-19	INFORMATIVE	security как защита активов от нарушителя
+S-014	SLSA	https://slsa.dev/	2026-12-19	INFORMATIVE	уровни целостности сборки/поставки; использовано в SPEC-J
+S-015	ГОСТ Р 56939 (безопасная разработка)	(официальный текст не в сети в сессии)	2026-12-19	ADOPTED	основа процессов безопасной разработки в существующих шаблонах

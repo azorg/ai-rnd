@@ -1896,3 +1896,22 @@
  * ОБНОВЛЕНЫ: `doc/ai/research/README.md`, `DOCS-INVENTORY.txt`,
    `STATE.md`, `TODO.md`, `PLAN.md`. Правила/код не менялись.
  * ПРОВЕРОНО: `make check` (план — research, не plan-check).
+
+## 2026-12-19 [Пт] (модель AI-ассистент, pi) <AI/pi>
+
+ * RESEARCH 0018: порядок этапов — S1 сырьё → S2 классификация (база
+   второго рода) → S3 методы (детектирование/предотвращение: dev,
+   test, audit). S1: 4960 кандидатов из 7 пилотов по всем источникам
+   (bugs, findings, audit, qa, plans, quality, notes, debt, BUGS,
+   CHANGELOG, AGENT-LOG) скриптом `tools/research/0018-errors/extract.py`;
+   сырьё закрытых — вне git, в git `artifacts/0018/inventory-pilots.tsv`.
+ * БАЗА (обезличенная): `artifacts/0018/` — classes.tsv, practices.tsv,
+   sources.tsv, corpus-scan.tsv, README; внешние источники — web-обзор
+   (`0018.external-sources.md`, `sources.tsv`). S2/S3 — черновик до
+   ручной верификации S1.
+ * КАРКАС/РЕГЛАМЕНТ: safety/security в REGULATION §13.F/FAQ/глоссариях;
+   SPEC REQ-SELF-018..022 + AC-SELF-7; SPEC-F §0, §7.1–7.3, §12.4–12.5;
+   SPEC-J; CODING-STANDARD §14.4b; чек-лист; bug.md (sweep/валидация);
+   скилы `safe-go`, `security-audit` + README/links; check-docs
+   проверяет требования/скилы/базу; test-plan/TC + регресс-тест.
+ * ПРОВЕРЕНО: `make check` — PASS; обезличивание — без имён закрытых.
