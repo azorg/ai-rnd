@@ -872,7 +872,10 @@ def test_research_security_validation():
                 "doc/ai/research/0018.secure-go.md",
                 "doc/ai/research/artifacts/0018/classes.tsv",
                 "doc/ai/research/artifacts/0018/practices.tsv",
-                "doc/ai/research/artifacts/0018/inventory-pilots.tsv"):
+                "doc/ai/research/artifacts/0018/inventory-pilots.tsv",
+                "doc/ai/research/artifacts/0018/s1-verification.tsv",
+                "doc/ai/research/artifacts/0018/recurrence.tsv",
+                "doc/ai/research/artifacts/0018/detectors.tsv"):
         assert os.path.isfile(os.path.join(ROOT, rel)), rel
     spec = open(os.path.join(ROOT, "doc/SPEC/SPEC.md"), encoding="utf-8").read()
     for req in ("REQ-SELF-018", "REQ-SELF-019", "REQ-SELF-020",

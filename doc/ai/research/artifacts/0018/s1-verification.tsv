@@ -1,0 +1,23 @@
+section	key	value	note
+summary	total_records	4831	все кандидаты сырья
+summary	unique_content	4709	уникальные по содержанию
+summary	duplicate_extra	122	повторы содержания
+summary	structured_docs	978	bug+finding файлы
+summary	structured_paths	978	уник. файлов bug+finding
+summary	likely_noise	0	короткий заголовок и фрагмент
+coverage	field_date	4792	99.2%
+coverage	field_status	4504	93.2%
+coverage	field_severity	1737	36.0%
+coverage	field_class_hint	3081	63.8%
+coverage	field_tags	2737	56.7%
+kind	agent_log	1122	unique=1118
+kind	audit	1090	unique=1070
+kind	bug	776	unique=776
+kind	bugs_md	10	unique=10
+kind	changelog	235	unique=233
+kind	debt	152	unique=150
+kind	finding	202	unique=202
+kind	notes	130	unique=120
+kind	plan	770	unique=719
+kind	qa	188	unique=184
+kind	quality	156	unique=133

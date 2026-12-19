@@ -217,3 +217,8 @@ WORK | doc/ai/research/artifacts/0018/corpus-scan.tsv | ИДЁТ | владел�
 NORM | skills/safe-go/SKILL.md | действует | владелец | make skills
 NORM | skills/security-audit/SKILL.md | действует | владелец | make skills
 DERIVED | tools/research/0018-errors/extract.py | действует | владелец | сессия
+WORK | doc/ai/research/artifacts/0018/s1-verification.tsv | ИДЁТ | владелец | research
+WORK | doc/ai/research/artifacts/0018/recurrence.tsv | ЧЕРНОВИК | владелец | research
+WORK | doc/ai/research/artifacts/0018/detectors.tsv | ЧЕРНОВИК | владелец | research
+DERIVED | tools/research/0018-errors/verify.py | действует | владелец | сессия
+DERIVED | tools/research/0018-errors/recurrence.py | действует | владелец | сессия

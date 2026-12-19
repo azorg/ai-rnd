@@ -92,6 +92,16 @@ def first_heading(text, fallback):
     return fallback
 
 
+def doc_title(rel, text):
+    """Заголовок документа: stem файла + тема/заголовок (для дедупа)."""
+    stem = os.path.splitext(os.path.basename(rel))[0]
+    m = re.search(r"(?im)^\s*Тема:\s*(.+)$", text)
+    if m:
+        return norm(stem + " — " + m.group(1), 200)
+    h = first_heading(text, "")
+    return norm(stem + (" — " + h if h else ""), 200)
+
+
 def meta(text):
     d = DATE_RE.search(text[:3000])
     st = STATUS_RE.search(text[:3000])
@@ -133,7 +143,10 @@ def extract_items(text):
                 continue
             if not ERR_WORDS.search(low) and not CLASS_RE.search(low):
                 continue
-            if re.match(r"(?i)^(ID|№|Severity|Поле|Класс)\b", cells[0]):
+            if re.match(r"(?i)^(ID|№|Severity|Поле|Класс|Автор|Статус|"
+                        r"Дата|Файл|Основание|Задача|Ветка|Приоритет|"
+                        r"Объект|Триаж|Закрытие|Инвариант|Происхождение|"
+                        r"Повтор|Мера|Sweep)\b", cells[0]):
                 continue
             items.append(norm(" | ".join(cells), 400))
             continue
@@ -142,6 +155,12 @@ def extract_items(text):
                 items.append(norm(line, 400))
             continue
         if re.match(r"^\s*#{2,4}\s+", line):
+            clean = re.sub(r"^\s*#{2,4}\s*", "", line).strip()
+            if re.match(r"(?i)^(?:\d+[.)]?\s*)?"
+                        r"(?:находки|ошибки|дефекты|риски|проблемы|итоги|"
+                        r"результаты|проверки|причины|исправления|"
+                        r"регресс|выводы|остаток)\s*$", clean):
+                continue
             if STRONG_ERR.search(line):
                 items.append(norm(line, 400))
     # Дедуп внутри документа
@@ -253,7 +272,7 @@ def main():
                 for item in items:
                     # Для документов excerpt — шапка; для элементов — сам текст
                     excerpt = norm(item if mode != "document" else text[:500], 500)
-                    title = (first_heading(text, item) if mode == "document"
+                    title = (doc_title(rel, text) if mode == "document"
                              else line_title(item))
                     if not title:
                         title = os.path.basename(rel)

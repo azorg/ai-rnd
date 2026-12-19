@@ -1915,3 +1915,20 @@
    скилы `safe-go`, `security-audit` + README/links; check-docs
    проверяет требования/скилы/базу; test-plan/TC + регресс-тест.
  * ПРОВЕРЕНО: `make check` — PASS; обезличивание — без имён закрытых.
+
+## 2026-12-19 [Пт] (модель AI-ассистент, pi) <AI/pi>
+
+ * RESEARCH 0018 S1-верификация: 4831 кандидат из 7 пилотов, 4709
+   уникальных по содержанию, 122 повтора; покрыты все 978 файлов
+   bug+finding (100 %); date 99.2 %, status 93.2 %, severity 36 %,
+   class_hint 63.8 %, tags 56.7 %. Скрипты `extract.py`, `verify.py`,
+   `recurrence.py`; сырьё verified — вне git (обезличенный агрегат
+   `s1-verification.tsv` в git).
+ * S2: `recurrence.tsv` — эвристический агрегат класс × группа ×
+   источник (лидеры C-10 760, C-01 714, C-02 699, C-09 615); нужна
+   ручная классификация для снятия эвристики.
+ * S3: `detectors.tsv` — 28 методов детектирования/предотвращения
+   (dev/test/audit: semgrep/gosec/golangci-lint/gitleaks/govulncheck,
+   fuzz, -race, 32/64, CI-гейты, чек-листы, аудит соответствия).
+ * ПРОВЕРЕНО: `make check` — PASS; состав артефактов в check-docs
+   и регресс-тесте AC-SELF-7.

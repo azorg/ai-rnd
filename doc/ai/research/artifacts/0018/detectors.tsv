@@ -1,0 +1,29 @@
+detector_id	class_id	phase	kind	tool_or_check	pattern_or_rule	status	norm_ref
+D-001	C-01	dev	detector	semgrep/gosec	os.Create/OpenFile без O_NOFOLLOW; filepath.Join от недоверенного входа; MkdirTemp/ ioutil.TempDir вместо приватного mktemp; права 0755/0644 на секретах	PROPOSED	SPEC-F §6.7-6.8, §7.3.4; skill safe-go
+D-002	C-01	test	review/checklist	чек-лист + негативные тесты	symlink в родителе/цели, FIFO/устройство, сохранение владельца после записи, fsync каталога	PROVEN	checklists/secure-development.md
+D-003	C-01	audit	checklist	security-audit	class-sweep по всем путям/временным файлам; проверка root-процессов и архивов	PROPOSED	skills/security-audit
+D-004	C-02	dev	detector	golangci-lint/gosec/semgrep	make([]T, n) или срез [:n] по недоверенному n без проверки границ; int32/uint32 overflow; recover на границе; safe-unmarshal	PROPOSED	SPEC-F §6.5, §7.3.3
+D-005	C-02	test	gate	go test -fuzz	Fuzz-цели для всех парсеров; негативные тесты nil/пустой/максимальный/обрезанный вход; лимит памяти/итераций	PROVEN	SPEC-F §6.4; skill safe-go
+D-006	C-03	dev	detector	semgrep/gosec	InsecureSkipVerify; отсутствие VerifyHostname/Chain; сравнение субъекта строкой; NUL/смена User; отсутствие @revoked/пинов	PROPOSED	SPEC-F §4, §7 C-03
+D-007	C-03	test	review/checklist	негативные тесты	просроченный/чужой/подменённый сертификат, неверный пин, обход роли/пользователя, повторная попытка	PROVEN	checklists/secure-development.md
+D-008	C-04	dev	detector	semgrep/gosec	math/rand для ключей/nonce/IV/токенов; самодельные примитивы; отсутствие проверки длины IV/MAC/подгруппы; шифр по размеру ключа	PROPOSED	SPEC-F §5, §7.3.7
+D-009	C-04	test	review	негативные тесты	пустой MAC-тег, неверная длина IV, сбой seed/rekey, неверная кривая/подгруппа	PROVEN	checklists/secure-development.md
+D-010	C-05	dev	detector	gosec/semgrep	unsafe.Pointer без обоснования; отсутствие runtime.KeepAlive; финализатор не установлен; len(dst)<len(src); предположения 64-бит (int/uintptr)	PROPOSED	SPEC-F §6.6, §7.3.6
+D-011	C-05	test	gate	go test + build	сборка 32/64 бит; тесты Sizeof/Offsetof, UAF/GC, границ буферов FFI	PROPOSED	SPEC-F §7.3.6
+D-012	C-06	dev	detector	golangci-lint/semgrep	вызовы UI/Xlib вне главного потока; блокирующий вызов под Mutex; go func без владельца/контекста; отсутствие таймаута/отмены	PROPOSED	SPEC-F §6.6, §7.3.5
+D-013	C-06	test	gate	go test -race	-race для конкурентных пакетов; тесты утечек горутин/отмены; проверка порядка блокировок	PROVEN	SPEC-F §6.6; skill safe-go
+D-014	C-07	dev	detector	semgrep/gosec	exec.Command через sh -c; интерполяция в команду/URL; отсутствие санитайзинга C0/C1/CSI/OSC/Bidi; \n/\r в paste; схемы ссылок	PROPOSED	SPEC-F §7 C-07, §7.3.8
+D-015	C-07	test	review/fuzz	fuzz + негативы	обход нормализации CR/LF/C1/Unicode, выход из bracketed paste, ведущий дефис/glob/comment	PROVEN	checklists/secure-development.md
+D-016	C-08	dev	detector	gitleaks/semgrep	секреты в коде/argv/логах/JSON; log.Printf с PIN/паролем/ключом; права >0600; отсутствие redaction	PROVEN	SPEC-F §5.2, §7 C-08; sast-gate
+D-017	C-08	test	review/checklist	негативные тесты	redaction логов/экспорта, очистка буферов, права файлов, подтверждение буфера обмена/вставки	PROVEN	checklists/secure-development.md
+D-018	C-09	dev	detector	build tags + semgrep	платформенные допущения (Windows ACL, X11, Android Keystore/JNI UTF-16, жизненный цикл); смешение build tags	PROPOSED	SPEC-F §7 C-09, §7.3
+D-019	C-09	test	gate	кросс-сборка + стенд	матрица платформ 32/64, Windows/X11/Android, платформенные тесты и скриншоты/логи	PROVEN	SPEC-F §7 C-09, §11
+D-020	C-10	dev	detector	CI/gitleaks/scripts	@latest/master без фиксации; curl|bash; отсутствие SHA-256; allow_failure; бинарники/архивы в дереве; небезопасный xargs	PROVEN	SPEC-F §9.4-9.5, §9.5
+D-021	C-10	test	gate	CI + audit	SAST_REQUIRE=1; фиксация версий сканеров; проверка установщика/распаковки; артефакты вне git	PROVEN	SPEC-F §11; skill security-audit
+D-022	C-11	dev	detector	semgrep/ревью	игнорирование error (_ =), fail-open default, опция не применяется, дубликаты env/privsep, ошибка проглочена	PROPOSED	SPEC-F §7 C-11, §7.3.9
+D-023	C-11	test	review/checklist	тесты конфигурации	пустое значение, конфликт, дубликат, неизвестная опция, старое значение по умолчанию	PROVEN	checklists/secure-development.md
+D-024	C-12	dev	detector	semgrep/профиль	циклы/очереди без лимита и таймаута; горутины без ожидания; неограниченные буферы/повторы; отсутствие очистки	PROPOSED	SPEC-F §6.3, §6.5, §7 C-12
+D-025	C-12	test	gate	нагрузочные тесты + -race	лимиты соединений/горутин/каналов/буферов, таймауты, утечки, коалесцирование уведомлений	PROVEN	SPEC-F §6.5, §11
+D-026	all	dev	gate	make sast-gate + govulncheck	секреты/SAST/SCA и достижимые уязвимости; отсутствие сканера = FAIL при SAST_REQUIRE=1	PROVEN	SPEC-F §9.5, §11; templates/scripts/sast-gate.sh
+D-027	all	audit	process	check-docs/test_gates	норма без шага/проверки/регресса; class-sweep/повтор; «соответствует» без доказательства	PROVEN	REQ-SELF-018/019/022; skill security-audit
+D-028	all	test	gate	go test ./...	регресс ДО/ПОСЛЕ; запрет ослабления/удаления тестов ради зелёного	PROVEN	CODING-STANDARD §7; skill safe-go
