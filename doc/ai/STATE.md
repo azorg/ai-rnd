@@ -190,3 +190,18 @@
   `test_research_final_report`; research 0018 §18 — ссылка на отчёт.
 - План 0009 (ЧЕРНОВИК) — внедрение; PDF-профиль `report` в
   `tools/build_features.py`.
+
+
+## 2026-12-19: research 0018 — внедрение на всех пилотах (волна 3)
+
+- Во все 7 пилотов (P1..P7) внесены: safety/security, Go-профиль,
+  class-sweep/валидация, RG-01/RG-02, контрольный проход
+  классификации; обновлены локальные SPEC-F/O/V, чек-листы,
+  шаблоны бага; добавлены `.agents/skills/safe-go` и
+  `.agents/skills/security-audit`; журналы/STATE пилотов обновлены.
+- Коммиты и push во все remote каждого пилота выполнены; коды и
+  контракты пилотов не менялись.
+- Гейты: полный `make check` PASS у P1/P3/P7; у P2 pre-existing
+  readme-check; P4 process gates PASS; P5 secdev/audit/plan/evidence
+  PASS (check-links pre-existing forked); P6 process/docs-metrics PASS
+  (полный check — нет dependency-check). План 0009 — В РАБОТЕ.

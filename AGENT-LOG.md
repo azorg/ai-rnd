@@ -2020,3 +2020,19 @@
  * ПЛАН 0009 (ЧЕРНОВИК) + findings созданы; README планов, инвентарь,
    TODO/PLAN/STATE обновлены; check-docs/test_gates проверяют отчёт/PDF.
  * ПРОВЕРЕНО: `make check` — PASS; обезличивание — 0 находок.
+
+## 2026-12-19 [Пт] (модель AI-ассистент, pi) <AI/pi>
+
+ * РАЗВЁРТЫВАНИЕ research 0018 (волна 3 плана 0009) на всех 7 пилотах
+   (P1..P7): в локальные SPEC-F/O/V, чек-листы и шаблоны бага внесены
+   safety/security, Go-профиль, class-sweep/валидация, RG-01/RG-02 и
+   контрольный проход классификации; добавлены `.agents/skills/safe-go`
+   и `.agents/skills/security-audit`; журналы/STATE обновлены; коды и
+   контракты не менялись.
+ * КОММИТЫ и PUSH во все remote каждого пилота выполнены (ветки:
+   main/master/develop; devlock — docs/0038-barepc-stand).
+ * ГЕЙТЫ: полный check PASS у P1/P3/P7; P2 — pre-existing readme-check;
+   P4 — process gates PASS (полный gates >180 с); P5 — secdev/audit/
+   plan/evidence PASS, check-links pre-existing forked; P6 — process/
+   docs-metrics PASS, полный check без dependency-check.
+ * ПЛАН 0009 — В РАБОТЕ; волна 3 отмечена выполненной.
