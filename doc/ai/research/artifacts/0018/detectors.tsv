@@ -1,7 +1,7 @@
 detector_id	class_id	phase	kind	tool_or_check	pattern_or_rule	status	norm_ref
 D-001	C-01	dev	detector	semgrep/gosec	os.Create/OpenFile без O_NOFOLLOW; filepath.Join от недоверенного входа; MkdirTemp/ ioutil.TempDir вместо приватного mktemp; права 0755/0644 на секретах	PROVEN	SPEC-F §6.7-6.8, §7.3.4; skill safe-go
 D-002	C-01	test	review/checklist	чек-лист + негативные тесты	symlink в родителе/цели, FIFO/устройство, сохранение владельца после записи, fsync каталога	PROVEN	checklists/secure-development.md
-D-003	C-01	audit	checklist	security-audit	class-sweep по всем путям/временным файлам; проверка root-процессов и архивов	PROPOSED	skills/security-audit
+D-003	C-01	audit	checklist	security-audit	class-sweep по всем путям/временным файлам; проверка root-процессов и архивов	PROVEN	skills/security-audit
 D-004	C-02	dev	detector	golangci-lint/gosec/semgrep	make([]T, n) или срез [:n] по недоверенному n без проверки границ; int32/uint32 overflow; recover на границе; safe-unmarshal	PROVEN	SPEC-F §6.5, §7.3.3
 D-005	C-02	test	gate	go test -fuzz	Fuzz-цели для всех парсеров; негативные тесты nil/пустой/максимальный/обрезанный вход; лимит памяти/итераций	PROVEN	SPEC-F §6.4; skill safe-go
 D-006	C-03	dev	detector	semgrep/gosec	InsecureSkipVerify; отсутствие VerifyHostname/Chain; сравнение субъекта строкой; NUL/смена User; отсутствие @revoked/пинов	PROVEN	SPEC-F §4, §7 C-03

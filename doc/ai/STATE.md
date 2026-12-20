@@ -260,3 +260,16 @@
   `test_glossary_playbook_gate`.
 - Проверки: `make check` PASS; `make glossary-check` PASS;
   `ai-rnd-check --strict` — 31/32 L5.
+
+
+## 2026-12-19: остатки research 0018 / план 0009
+
+- Практики `practices.tsv` — 40/40 PROVEN; детекторы `detectors.tsv`
+  — 26/28 PROVEN; PROPOSED остаются D-011 (32/64 ABI-тесты) и D-018
+  (платформенные build-tags).
+- `SAFE-GO-BASELINE.tsv` в 7 пилотах фиксирует известные ошибки
+  (1..141 по пилотам); рост запрещён, снижение — отдельными
+  задачами/дефектами.
+- Формальный техдолг в реестрах: 0 активных (ai-rnd и 7 пилотов);
+  pre-existing гейты: cterm readme-check, закрытый пилот forked links,
+  закрытый пилот dependency-check в среде.

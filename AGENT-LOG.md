@@ -2114,3 +2114,13 @@
    по пилотам; рост запрещён); коммиты и push во все remote выполнены.
  * ПЛАН 0009 — ВЫПОЛНЕНО (волны 1–3); остатки: D-011/D-018 PROPOSED,
    снижение baseline-снимков. ПРОВЕРЕНО: `make check` — PASS.
+
+## 2026-12-19 [Пт] (модель AI-ассистент, pi) <AI/pi>
+
+ * RESEARCH 0018: статусы артефактов уточнены — practices 40/40 PROVEN,
+   detectors 26/28 PROVEN (PROPOSED: D-011 32/64 ABI, D-018 build-tags).
+ * Формальный техдолг: active=0; остатки — baseline-снимки
+   SAFE-GO-BASELINE (рост запрещён) и 2 PROPOSED-детектора; pre-existing
+   гейты пилотов зафиксированы в STATE.
+ * cterm: обновлён/закоммичен/запушен индекс `doc/ai/index`
+   (origin+cwi). ПРОВЕРЕНО: `make check` — PASS.
