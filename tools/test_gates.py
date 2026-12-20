@@ -1010,3 +1010,47 @@ def main():
 if __name__ == "__main__":
     sys.exit(main())
 
+
+
+# spec: AC-DOC-9
+def test_index_playbooks():
+    """Индекс кода/документации перенесён во все playbook'и с командами."""
+    need = {
+        "playbooks/A-legacy-to-ai.md": [
+            "templates/scripts/index.sh", "templates/tools/idx/",
+            "make index", "index-check", "context-index",
+        ],
+        "playbooks/B-improve-existing.md": [
+            "templates/scripts/index.sh", "templates/tools/idx/",
+            "make index", "index-check", "context-index",
+        ],
+        "playbooks/C-greenfield.md": [
+            "templates/scripts/index.sh", "templates/tools/idx",
+            "make index", "index-check", "context-index",
+        ],
+        "playbooks/D-txt-to-md.md": [
+            "make index", "make index-check", "context-index",
+        ],
+        "playbooks/E-changelog-migration.md": [
+            "make index", "index-check",
+        ],
+        "playbooks/F-audit-and-harvest.md": [
+            "scripts/index.sh check", "make index-check",
+            "doc/ai/index/", "context-index", "IDX-01",
+        ],
+        "playbooks/G-eval-effectiveness.md": [
+            "make index", "context-index",
+        ],
+        "REGULATION.md": ["обязателен в каркасе проекта", "IDX-01"],
+        "templates/AGENTS.md": [
+            "scripts/index.sh check", "make index", "context-index",
+        ],
+    }
+    bad = []
+    for rel, tokens in need.items():
+        text = open(os.path.join(ROOT, rel), encoding="utf-8").read()
+        for tok in tokens:
+            if tok not in text:
+                bad.append(f"{rel}: missing {tok!r}")
+    assert not bad, "\n".join(bad)
+    print("ok   test_index_playbooks: индекс перенесён в playbook'и")

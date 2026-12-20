@@ -52,7 +52,8 @@
 
 1. Создать новый пустой git-репозиторий задачи (вне репозитория ai-rnd
    или в отдельном каталоге запуска); развернуть каркас по playbook C
-   (только шаблоны ai-rnd, без готовых IDEA/SPEC).
+   (только шаблоны ai-rnd, без готовых IDEA/SPEC) вместе с индексом
+   (`make index`, `index-check`, скил `context-index`).
 2. Для `baseline` — не копировать шаблоны/гейты ai-rnd; только TASK и
    минимальные инструкции; тот же бюджет/модель/окружение.
 3. Положить `task/TASK.md`; `EVAL.md` не копировать; включить
@@ -147,6 +148,8 @@
 - [ ] В подконтрольном проекте (treatment) создан глоссарий RU/EN
       (`SPEC-P`) и `make glossary-check` PASS (`REQ-SELF-026`; для
       baseline не применимо).
+- [ ] В treatment-проекте индекс собран (`make index`, `check` PASS),
+      `doc/ai/index/` и `context-index` на месте (baseline: n/a).
 - [ ] `python3 tools/eval_check.py --check --root .` и `make check` PASS.
 
 ## Запреты

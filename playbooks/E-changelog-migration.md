@@ -156,6 +156,8 @@ git-хуках, `DOCS-INVENTORY`, ссылках отчётов. Историч�
 2. `make check` проекта: ссылки, документы, метрики — PASS.
 3. `rg 'ChangeLog\.ai'` — только исторические пометки.
 4. Выборочно: новый агент находит журнал корня и пакета по `AGENTS.md`.
+5. Индекс: `make index` после переименований; `make index-check` /
+   `scripts/index.sh check` — старые пути журналов не находятся.
 
 ---
 
@@ -181,6 +183,7 @@ git-хуках, `DOCS-INVENTORY`, ссылках отчётов. Историч�
 - [ ] Глоссарий RU/EN (`SPEC-P`) и `make glossary-check` в `make check`
       созданы/обновлены и зелёные (`REQ-SELF-026`, §0a).
 - [ ] `ai-rnd-check.sh` и `make check` — PASS.
+- [ ] Индекс пересобран (`make index`), `index-check`/`check` PASS.
 - [ ] Решение `D-*` записано; уроки — в отчёте.
 
 ---
