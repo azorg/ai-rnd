@@ -1,6 +1,6 @@
 ---
 name: lang-bash
-description: Практики Bash: ShellCheck, shfmt, bats, pipefail, portability; при правке .sh.
+description: 'Практики Bash: ShellCheck, shfmt, bats, pipefail, portability; при правке .sh.'
 ---
 
 # Bash: лучшие практики

@@ -1,6 +1,6 @@
 ---
 name: lang-python
-description: Практики Python: Ruff, типы, pytest, bandit, pip-audit, lockfile; при правке .py.
+description: 'Практики Python: Ruff, типы, pytest, bandit, pip-audit, lockfile; при правке .py.'
 ---
 
 # Python: лучшие практики

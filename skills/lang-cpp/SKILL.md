@@ -1,6 +1,6 @@
 ---
 name: lang-cpp
-description: Практики C++: Core Guidelines, RAII, clang-tidy, sanitizers, CMake; при правке C++.
+description: 'Практики C++: Core Guidelines, RAII, clang-tidy, sanitizers, CMake; при правке C++.'
 ---
 
 # C++: лучшие практики

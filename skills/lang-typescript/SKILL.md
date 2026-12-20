@@ -1,6 +1,6 @@
 ---
 name: lang-typescript
-description: Практики TypeScript: strict, typescript-eslint, Prettier, Vitest; при правке .ts.
+description: 'Практики TypeScript: strict, typescript-eslint, Prettier, Vitest; при правке .ts.'
 ---
 
 # TypeScript: лучшие практики

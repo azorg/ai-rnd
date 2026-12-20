@@ -1,6 +1,6 @@
 ---
 name: lang-lua
-description: Практики Lua: версия, luacheck, LSP, StyLua, busted, песочница; при правке .lua.
+description: 'Практики Lua: версия, luacheck, LSP, StyLua, busted, песочница; при правке .lua.'
 ---
 
 # Lua: лучшие практики

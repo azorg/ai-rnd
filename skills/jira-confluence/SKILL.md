@@ -1,6 +1,6 @@
 ---
 name: jira-confluence
-description: Jira/Confluence: задачи, комментарии, страницы; использовать при работе.
+description: 'Jira/Confluence: задачи, комментарии, страницы; использовать при работе.'
 ---
 
 # Jira и Confluence

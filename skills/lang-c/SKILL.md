@@ -1,6 +1,6 @@
 ---
 name: lang-c
-description: Практики C: CERT C, clang-tidy, cppcheck, ASan/UBSan/TSan; при правке .c/.h.
+description: 'Практики C: CERT C, clang-tidy, cppcheck, ASan/UBSan/TSan; при правке .c/.h.'
 ---
 
 # C: лучшие практики

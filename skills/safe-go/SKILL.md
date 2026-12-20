@@ -1,6 +1,6 @@
 ---
 name: safe-go
-description: Безопасная разработка на Go: safety, security, границы, ФС, FFI.
+description: 'Безопасная разработка на Go: safety, security, границы, ФС, FFI.'
 ---
 
 # Безопасная разработка на Go (safety + security)

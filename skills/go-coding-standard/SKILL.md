@@ -1,6 +1,6 @@
 ---
 name: go-coding-standard
-description: Бутстрап/аудит CODING-STANDARD Go-проекта по шаблону ai-rnd: слоты, гейты.
+description: 'Бутстрап/аудит CODING-STANDARD Go-проекта по шаблону ai-rnd: слоты, гейты.'
 ---
 
 # Стандарт кодирования Go

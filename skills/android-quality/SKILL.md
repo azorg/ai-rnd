@@ -1,6 +1,6 @@
 ---
 name: android-quality
-description: Качество Android/mobile/UI: SPEC-first, инвентарь элементов и чеки с ID, сборка скриптом (SDK/NDK), матрица API/ABI, эмулятор и протокол устройства; использовать при любой правке android/, mobile/, UI.
+description: 'Качество Android/mobile/UI: SPEC-first, инвентарь элементов и чеки с ID, сборка скриптом (SDK/NDK), матрица API/ABI, эмулятор и протокол устройства; использовать при любой правке android/, mobile/, UI.'
 ---
 
 # Android/mobile/UI

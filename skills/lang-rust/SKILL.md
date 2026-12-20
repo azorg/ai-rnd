@@ -1,6 +1,6 @@
 ---
 name: lang-rust
-description: Практики Rust: rustfmt, clippy, API guidelines, audit/deny, miri; при правке .rs.
+description: 'Практики Rust: rustfmt, clippy, API guidelines, audit/deny, miri; при правке .rs.'
 ---
 
 # Rust: лучшие практики

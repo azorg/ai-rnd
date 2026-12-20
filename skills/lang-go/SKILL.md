@@ -1,6 +1,6 @@
 ---
 name: lang-go
-description: Практики Go: ошибки, конкурентность, API, модули, fuzz, govulncheck; при правке .go.
+description: 'Практики Go: ошибки, конкурентность, API, модули, fuzz, govulncheck; при правке .go.'
 ---
 
 # Go: лучшие практики
