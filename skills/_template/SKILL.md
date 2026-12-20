@@ -1,5 +1,5 @@
 ---
-name: <skill-name>
+name: skill-name
 description: <что делает и когда применять; одной фразой для роутинга>
 ---
 
