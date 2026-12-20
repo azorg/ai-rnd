@@ -18,6 +18,9 @@
 | [0014](0014.doc-notation-languages-missing.md) | только go doc, без других нотаций | ИСПРАВЛЕН |
 | [0015](0015.spec-refinements-rfcplus-research.md) | нет норм NORM/RFC+/границы/TODO | ИСПРАВЛЕН |
 | [0016](0016.doc-header-filename-mismatch.md) | имя файла в шапке не совпадало | ИСПРАВЛЕН |
+| [0017](0017.skeleton-secdev.md) | плейбук C: secdev и индекс | ИСПРАВЛЕН |
+| [0018](0018.index-playbook-gap.md) | индекс не перенесён в playbook'и | ИСПРАВЛЕН |
+| [0019](0019.spec-readme-paths.md) | SPEC-README: пути `templates/SPEC-*` | ИСПРАВЛЕН |
 
 Дефект оформляется `NNNN.<тема>.md`: симптом, основание, ожидание/факт,
 объект/окружение, причина, происхождение, триаж владельца, исправление,

@@ -1054,3 +1054,23 @@ def test_index_playbooks():
                 bad.append(f"{rel}: missing {tok!r}")
     assert not bad, "\n".join(bad)
     print("ok   test_index_playbooks: индекс перенесён в playbook'и")
+
+
+# spec: AC-DOC-9
+def test_spec_readme_template_clean():
+    """Шаблон SPEC-README не содержит путей templates/SPEC-* и ссылок ai-rnd."""
+    tpl = open(os.path.join(ROOT, "templates/SPEC-README.md"),
+               encoding="utf-8").read()
+    bad = []
+    for tok in ("Шаблоны приложений", "templates/SPEC-", "`REGULATION.md`",
+                "`playbooks/"):
+        if tok in tpl:
+            bad.append(f"templates/SPEC-README.md: leftover {tok!r}")
+    c = open(os.path.join(ROOT, "playbooks/C-greenfield.md"),
+             encoding="utf-8").read()
+    for tok in ("`templates/SPEC-<буква>-<тема>.md`",
+                "таблицу шаблонов комплекта не копировать"):
+        if tok not in c:
+            bad.append(f"playbooks/C-greenfield.md: missing {tok!r}")
+    assert not bad, "\n".join(bad)
+    print("ok   test_spec_readme_template_clean: шаблон README без путей комплекта")

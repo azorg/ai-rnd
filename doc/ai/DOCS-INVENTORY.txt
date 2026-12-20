@@ -251,3 +251,6 @@ WORK | pilot/2026-12-19-we-skill-drift.md | ВЫПОЛНЕНО | владеле�
 NORM | templates/SPEC-P-glossary.md | действует | владелец | make glossary-check
 DERIVED | templates/scripts/check-glossary.py | действует | владелец | make glossary-check
 WORK | pilot/2026-12-20-we-glossary-lesson.md | ВЫПОЛНЕНО | владелец | сессия
+WORK | doc/ai/bugs/0017.skeleton-secdev.md | ИСПРАВЛЕН | владелец | ревью
+WORK | doc/ai/bugs/0018.index-playbook-gap.md | ИСПРАВЛЕН | владелец | ревью
+WORK | doc/ai/bugs/0019.spec-readme-paths.md | ИСПРАВЛЕН | владелец | ревью

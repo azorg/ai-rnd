@@ -2902,7 +2902,7 @@ RACI по активностям:
 | [`templates/CODING-STANDARD.md`](templates/CODING-STANDARD.md) | стандарт кода |
 | [`templates/IDEA.md`](templates/IDEA.md) | идея проекта/подпроекта |
 | [`templates/SPEC.md`](templates/SPEC.md) | ядро SPEC (ТЗ ГОСТ + ИИ) |
-| [`templates/SPEC-README.md`](templates/SPEC-README.md) | индекс, правила и шаблоны A–U |
+| [`templates/SPEC-README.md`](templates/SPEC-README.md) | индекс и правила SPEC |
 | [`templates/subproject-SPEC.md`](templates/subproject-SPEC.md) | SPEC подпроекта с наследованием |
 | [`templates/SPEC-R-tools.md`](templates/SPEC-R-tools.md) | приложение R: инструменты и утилиты |
 | [`templates/SPEC-S-certification.md`](templates/SPEC-S-certification.md) | приложение S: сертификация/СЗИ |
@@ -2945,7 +2945,7 @@ RACI по активностям:
 | [`templates/doc/release/release-docs.tsv`](templates/doc/release/release-docs.tsv) | манифест релизных документов |
 
 Шаблоны приложений A–U — `templates/SPEC-<буква>-<тема>.md`;
-перечень и назначение — `templates/SPEC-README.md` §2.
+перечень и назначение — REGULATION §2.4 и `templates/SPEC-README.md` §2.
 
 ### D. Чек-листы
 

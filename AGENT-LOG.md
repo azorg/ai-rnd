@@ -1,5 +1,21 @@
 ## 2026-12-20 [Вс] (модель DeepSeek 4.1, AI-ассистент) <AI/pi>
 
+ * ШАБЛОН SPEC-README И PLAYBOOK C (дефект 0019, урок пилота `we`):
+   из `templates/SPEC-README.md` удалена служебная таблица путей
+   `templates/SPEC-*` (при копировании в проект давала фантомные ссылки);
+   внешние ссылки помечены как `ai-rnd`, путь сборщика —
+   `scripts/build-docs.sh`. `playbooks/C-greenfield.md` (C4/C11) требует
+   создавать приложения по шаблонам комплекта и не копировать их таблицу
+   в `doc/SPEC/README.md`. `REGULATION.md` §2 уточнён.
+   `tools/test_gates.py` — регресс `test_spec_readme_template_clean`.
+ * Проверены `doc/SPEC/README*` всех пилотов: затронут только публичный
+   `we` (остальные — обезличенно); в `we` мусор удалён, заведён
+   `doc/ai/bugs/0009`.
+ * ПРОВЕРЕНО: `python3 tools/test_gates.py` — 34/34 PASS; `make check`
+   — PASS.
+
+## 2026-12-20 [Вс] (модель DeepSeek 4.1, AI-ассистент) <AI/pi>
+
  * ТРЕБОВАНИЯ ГЛОССАРИЯ В PLAYBOOK (REQ-SELF-026): `REGULATION.md` §4.7/
    §6.8/§9 — при проигрывании playbook, изменяющего подконтрольный
    проект (A/B/C/D/E; G — в создаваемом), глоссарий RU/EN и гейт
