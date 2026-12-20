@@ -283,6 +283,20 @@
   разбора; без разбора и меры не закрывается. Verification:
   `tools/research/0018-errors/detect_regressions.py`,
   `artifacts/0018/regressions.tsv`, `checklists/secure-development.md`.
+- REQ-SELF-025 (MUST) **Глоссарий RU/EN до первого среза и запрет
+  жаргонизмов.** В проекте до первого вертикального среза и до
+  утверждения поведения в SPEC оформляется `SPEC-P-glossary.md`
+  (`templates/SPEC-P-glossary.md`): пары терминов RU/EN, одно проверяемое
+  определение, допустимые синонимы, жаргонизм чата и машинный блок
+  `<!-- glossary:jargon -->`. Жаргонизмы (разговорные сокращения) в
+  нормативной и пользовательской документации запрещены, в чате и
+  рабочих заметках допустимы. Контроль — `scripts/check-glossary.py`
+  (`templates/scripts/check-glossary.py`) и цель `make glossary-check`
+  в `make check`: скан документации + негативный `--self-test`
+  (жаргонизм в тексте — FAIL, в коде/инлайне — PASS). Verification:
+  `make glossary-check`, ревью `checklists/spec-review.md`,
+  `playbooks/C-greenfield.md` (C3a), `pilot/2026-12-20-we-glossary-lesson.md`.
+
 ## 4. Приёмка
 
 Критерии с машинной проверкой имеют `AC`; остальные — пункт `DoD`

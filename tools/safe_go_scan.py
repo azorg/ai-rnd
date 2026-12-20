@@ -2,6 +2,7 @@
 """Детекторы безопасной разработки Go (research 0018, D-001..D-024).
 
   python3 tools/safe_go_scan.py --root . [--gate] [--json]
+  python3 tools/safe_go_scan.py --root . --baseline FILE [--update-baseline]
   python3 tools/safe_go_scan.py --self-test
 
 Сканирует Go-исходники и CI/скрипты регулярными правилами. Это
@@ -11,7 +12,7 @@
 bin/, tests/pilot/, *_test.go.
 """
 import argparse
-import fnmatch
+import collections
 import json
 import os
 import re
@@ -149,6 +150,8 @@ def main(argv=None):
     ap.add_argument("--root", default=".")
     ap.add_argument("--gate", action="store_true")
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--baseline", default="")
+    ap.add_argument("--update-baseline", action="store_true")
     ap.add_argument("--self-test", action="store_true")
     args = ap.parse_args(argv)
     if args.self_test:
@@ -158,17 +161,52 @@ def main(argv=None):
         print(f"safe-go-scan: no directory {args.root}", file=sys.stderr)
         return 2
     hits = scan(args.root)
+    errs_by_rule = collections.Counter(
+        x["rule"] for x in hits if x["severity"] == "error")
+    if args.update_baseline:
+        if not args.baseline:
+            print("safe-go-scan: --update-baseline needs --baseline",
+                  file=sys.stderr)
+            return 2
+        os.makedirs(os.path.dirname(os.path.abspath(args.baseline)),
+                    exist_ok=True)
+        with open(args.baseline, "w", encoding="utf-8") as fh:
+            fh.write("# rule_id\tcount — храповик safe-go-scan (errors)\n")
+            for r in sorted(errs_by_rule):
+                fh.write(f"{r}\t{errs_by_rule[r]}\n")
+        print(f"safe-go-scan: baseline written {args.baseline} "
+              f"rules={len(errs_by_rule)} errors={sum(errs_by_rule.values())}")
+        return 0
+    base = {}
+    if args.baseline and os.path.isfile(args.baseline):
+        for line in open(args.baseline, encoding="utf-8"):
+            line = line.strip()
+            if not line or line.startswith("#"):
+                continue
+            parts = line.split("\t")
+            if len(parts) >= 2 and parts[1].strip().isdigit():
+                base[parts[0].strip()] = int(parts[1].strip())
     if args.json:
         print(json.dumps(hits, ensure_ascii=False, indent=1))
     else:
         for x in hits:
             print(f"{x['file']}:{x['line']}: {x['rule']} "
                   f"[{x['class']}/{x['severity']}] {x['message']}")
-        errs = sum(1 for x in hits if x["severity"] == "error")
+        errs = sum(errs_by_rule.values())
         warns = len(hits) - errs
         print(f"safe-go-scan: findings={len(hits)} errors={errs} "
               f"warnings={warns}")
-    if args.gate and any(x["severity"] == "error" for x in hits):
+    grew = []
+    for r in sorted(set(errs_by_rule) | set(base)):
+        cur = errs_by_rule.get(r, 0)
+        lim = base.get(r, 0)
+        if cur > lim:
+            grew.append(f"{r}: {cur}>{lim}")
+    if grew:
+        print("safe-go-scan: ratchet FAIL: " + ", ".join(grew),
+              file=sys.stderr)
+    if args.gate and (grew if args.baseline else
+                      any(x["severity"] == "error" for x in hits)):
         return 1
     return 0
 

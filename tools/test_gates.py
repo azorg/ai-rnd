@@ -951,6 +951,21 @@ def test_safe_go_scan():
                              capture_output=True, text=True)
         assert res.returncode == 1, res.stdout + res.stderr
         assert "D-008" in res.stdout, res.stdout
+        base = os.path.join(tmp, "baseline.tsv")
+        res = subprocess.run([PY, script, "--root", tmp,
+                              "--baseline", base, "--update-baseline"],
+                             capture_output=True, text=True)
+        assert res.returncode == 0, res.stdout + res.stderr
+        res = subprocess.run([PY, script, "--root", tmp, "--gate",
+                              "--baseline", base],
+                             capture_output=True, text=True)
+        assert res.returncode == 0, res.stdout + res.stderr
+        write(os.path.join(tmp, "more.go"),
+              "package p\nimport \"math/rand\"\nvar _ = rand.Int\n")
+        res = subprocess.run([PY, script, "--root", tmp, "--gate",
+                              "--baseline", base],
+                             capture_output=True, text=True)
+        assert res.returncode == 1, res.stdout + res.stderr
 
 
 

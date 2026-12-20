@@ -237,3 +237,18 @@
   добавлен `--self-test`; правило 12 в `skills/README.md` и `REGULATION`
   §7.11; отчёт `pilot/2026-12-19-we-skill-drift.md`.
 - Проверки: `make check` PASS; `check-skills.py --self-test` PASS.
+
+## 2026-12-20: глоссарий RU/EN как обязательный этап проектирования
+
+- Урок пилота `we`: глоссарий RU/EN оформляется до первого вертикального
+  среза и до утверждения поведения в SPEC; жаргонизмы чата запрещены в
+  нормативной/пользовательской документации, но допустимы в заметках.
+- В комплект добавлены `P-19`, этап `Э1a`, `REQ-SELF-025`,
+  `templates/SPEC-P-glossary.md` (пары RU/EN, определения, синонимы,
+  жаргонизм чата, машинный блок), `templates/scripts/check-glossary.py`
+  (скан вне кода/команд, негативный `--self-test`, `--validate`) и цель
+  `glossary-check` в `templates/Makefile`; обновлены
+  `playbooks/C-greenfield.md` (C3a), чек-листы, шаблоны SPEC/GLOSSARY,
+  `FAQ.md` §10.15, `README.md`; отчёт
+  `pilot/2026-12-20-we-glossary-lesson.md`.
+- Проверки: `make check` PASS; `make glossary-check` PASS.

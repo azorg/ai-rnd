@@ -80,7 +80,7 @@ GitHub topics: `ai-rnd`, `spec-driven-development`, `sdd`,
 | [`playbooks/F-audit-and-harvest.md`](playbooks/F-audit-and-harvest.md) | сценарий **F**: аудит проекта и обратный перенос практик (отчёт, план, `PR-*`) |
 | [`templates/`](templates/) | заготовки: `AGENTS.md`, `CODING-STANDARD.md`, `IDEA.md`, `SPEC.md`, приложения J/R/S/U/G/N, отчёты (`qa-report`, `audit-report`, `CODE-INVARIANTS`, `pitfall`, `bench-log`, `drift-audit`, `notice`), решения, CR/ADR, риски/CAPA/baselines, `CLI-HELP.md`, `EXTERNAL.md`, `tracker-export.md`, `loop-prompt.md` |
 | [`patterns/`](patterns/) | процессные паттерны: архитектура, CR/CCB, ISO/ГОСТ, риски/CAPA, тестирование, TODO/PLAN, справка CLI, **цикл агента (loop)**, **git-поток**, **портфель практик `PR-NN`** |
-| [`templates/scripts/`](templates/scripts/) | гейты и артефакты: `gates.sh` (уровни fast/full/night), `arch-check.sh` (границы), `itest.sh` (наборы + известные падения), `sast-gate.sh` (секреты+SAST с базой), `quality-metrics.sh` (история метрик), `checksums.sh` (суммы/подпись), `build-docs.sh` (TXT/ODT/PDF) |
+| [`templates/scripts/`](templates/scripts/) | гейты и артефакты: `gates.sh` (уровни fast/full/night), `arch-check.sh` (границы), `itest.sh` (наборы + известные падения), `sast-gate.sh` (секреты+SAST с базой), `quality-metrics.sh` (история метрик), `checksums.sh` (суммы/подпись), `check-glossary.py` (глоссарий RU/EN: жаргонизмы + негативный self-test), `build-docs.sh` (TXT/ODT/PDF) |
 | [`templates/gitlab-ci.yml`](templates/gitlab-ci.yml) | CI теми же целями, что локально (§6.3) |
 | [`templates/scripts/index.sh`](templates/scripts/index.sh), [`templates/tools/idx/`](templates/tools/idx/) | поисковый/векторный индекс: SQLite FTS5 + опционально локальные эмбеддинги |
 | [`templates/agents/`](templates/agents/) | координация агентов: STATUS, locks, chat, sweep, watcher, HANDOFF |
@@ -180,6 +180,7 @@ cp <ai-rnd>/templates/SPEC-*.md         doc/SPEC/   # приложения A–U
 # переименовать по SPEC-README §2: SPEC-R-tools.md → R.tools.md
 cp <ai-rnd>/templates/doc-ai-README.md  doc/ai/README.md
 cp <ai-rnd>/templates/scripts/build-docs.sh scripts/
+cp <ai-rnd>/templates/scripts/check-glossary.py scripts/
 cp <ai-rnd>/templates/doc/release/release.conf doc/release/
 cp <ai-rnd>/templates/doc/release/release-docs.tsv doc/release/
 cp <ai-rnd>/templates/Makefile                   Makefile
@@ -190,7 +191,8 @@ cp <ai-rnd>/templates/scripts/index.sh           scripts/index.sh
 cp -r <ai-rnd>/templates/githooks                .githooks
 cp <ai-rnd>/templates/scripts/install-hooks.sh   scripts/install-hooks.sh
 cp -r <ai-rnd>/skills                            .agents/skills
-chmod +x scripts/build-docs.sh scripts/index.sh scripts/install-hooks.sh agents/*.sh .githooks/*
+chmod +x scripts/build-docs.sh scripts/check-glossary.py \
+  scripts/index.sh scripts/install-hooks.sh agents/*.sh .githooks/*
 scripts/install-hooks.sh
 printf '0.0.1\n' > VERSION.txt
 ```
@@ -243,7 +245,10 @@ PRODUCT="Мой продукт" ./scripts/build-docs.sh --formats txt,odt,pdf --
     записи и числа не переписываются, отзыв — статусом с причиной.
 11. **Приёмка и терминология:** на живом контуре — штамп исполняемого
     артефакта, чистота и точка раскатки; единая терминология и
-    глоссарий без дублей (§13.F, FAQ, ABBREVIATIONS).
+    глоссарий без дублей (§13.F, FAQ, ABBREVIATIONS); глоссарий RU/EN
+    (термины, синонимы, жаргонизмы чата, машинный блок) обязателен до
+    первого вертикального среза, контроль — `make glossary-check`
+    (`P-19`).
 
 ---
 

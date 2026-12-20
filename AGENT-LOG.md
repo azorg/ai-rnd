@@ -1,3 +1,17 @@
+## 2026-12-20 [Вс] (модель DeepSeek 4.1, AI-ассистент) <AI/pi>
+
+ * ГЛОССАРИЙ RU/EN (урок пилота `we`): глоссарий — обязательный этап
+   проектирования до первого вертикального среза; добавлены `P-19`,
+   `Э1a`, `REQ-SELF-025`, `templates/SPEC-P-glossary.md` (RU/EN-термины,
+   определения, синонимы, жаргонизмы чата, машинный блок),
+   `templates/scripts/check-glossary.py` (скан документации вне кода +
+   негативный `--self-test` + `--validate`), цель `glossary-check` в
+   `templates/Makefile`; обновлены `playbooks/C-greenfield.md` (этап
+   C3a), чек-листы, `templates/{SPEC,SPEC-README,GLOSSARY}.md`,
+   `FAQ.md` §10.15, `README.md`; отчёт
+   `pilot/2026-12-20-we-glossary-lesson.md`.
+ * ПРОВЕРЕНО: `make check` — PASS; `make glossary-check` — PASS.
+
 ## 2026-12-19 [Сб] (модель AI-ассистент, pi) <AI/pi>
 
  * УРОК ПИЛОТА `we` (дефект 0008): проектный SKILL `we-tui-testing` устарел

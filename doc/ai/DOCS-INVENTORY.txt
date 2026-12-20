@@ -248,3 +248,6 @@ WORK | doc/ai/research/0018.final-report.pdf | ВЫПОЛНЕНО | владел
 WORK | doc/ai/plans/0009.plan-secure-go-rollout.md | ЧЕРНОВИК | владелец | plan-check
 WORK | doc/ai/plans/0009.findings.md | действует | владелец | plan-check
 WORK | pilot/2026-12-19-we-skill-drift.md | ВЫПОЛНЕНО | владелец | сессия
+NORM | templates/SPEC-P-glossary.md | действует | владелец | make glossary-check
+DERIVED | templates/scripts/check-glossary.py | действует | владелец | make glossary-check
+WORK | pilot/2026-12-20-we-glossary-lesson.md | ВЫПОЛНЕНО | владелец | сессия

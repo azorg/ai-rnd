@@ -59,9 +59,10 @@ cp /path/to/ai-rnd/templates/CODING-STANDARD.md   CODING-STANDARD.md
 cp /path/to/ai-rnd/templates/IDEA.md             IDEA.md
 cp /path/to/ai-rnd/templates/SPEC.md             doc/SPEC/SPEC.md
 cp /path/to/ai-rnd/templates/SPEC-README.md      doc/SPEC/README.md
-cp /path/to/ai-rnd/templates/SPEC-R-tools.md     doc/SPEC/R.tools.txt
+cp /path/to/ai-rnd/templates/SPEC-P-glossary.md   doc/SPEC/SPEC-P-glossary.md
 cp /path/to/ai-rnd/templates/doc-ai-README.md    doc/ai/README.md
 cp /path/to/ai-rnd/templates/scripts/build-docs.sh scripts/
+cp /path/to/ai-rnd/templates/scripts/check-glossary.py scripts/
 cp /path/to/ai-rnd/templates/scripts/{gates,arch-check,itest}.sh scripts/
 cp /path/to/ai-rnd/templates/scripts/{sast-gate,quality-metrics,checksums}.sh scripts/
 cp /path/to/ai-rnd/templates/doc/ai/quality/*.tsv doc/ai/quality/
@@ -71,7 +72,7 @@ cp /path/to/ai-rnd/templates/agents/README.md agents/
 printf 'IDLE\n' > agents/STATUS && : > agents/locks/.gitkeep
 cp /path/to/ai-rnd/templates/doc/release/release.conf doc/release/
 cp /path/to/ai-rnd/templates/doc/release/release-docs.tsv doc/release/
-chmod +x scripts/build-docs.sh
+chmod +x scripts/build-docs.sh scripts/check-glossary.py
 ```
 
 `.gitignore` (минимум):
@@ -174,12 +175,33 @@ IDEA.md и IDEA.pdf — в корне проекта: `make idea-pdf` собир
 
 ---
 
+## C3a. Глоссарий RU/EN (0,5–1 день, обязательный этап)
+
+До первого вертикального среза оформить `doc/SPEC/SPEC-P-glossary.md` по
+шаблону [`../templates/SPEC-P-glossary.md`](../templates/SPEC-P-glossary.md):
+
+* пары терминов RU/EN; для каждого — одно проверяемое определение,
+  допустимые синонимы и жаргонизм чата;
+* жаргонизмы (разговорные сокращения, например для «исполняемого файла»
+  и «файла конфигурации») в нормативной и пользовательской
+  документации запрещены, в чате — допустимы;
+* машинный блок `<!-- glossary:jargon -->` — regex и нормативная замена;
+* скрипт `scripts/check-glossary.py` (из
+  `templates/scripts/check-glossary.py`) и цель `make glossary-check`
+  в `make check`: скан документации + негативный `--self-test`.
+
+**DoD C3a:** глоссарий заполнен (без пустых терминов), `make
+glossary-check` PASS (self-test + скан), новые термины внесены в P до
+кода; без этого C4/C7 не начинаются (`P-19`, `REGULATION` §4.7/§5.3).
+
+---
+
 ## C4. Приложения (2–5 дней, волнами)
 
 Стартовый минимум: A (архитектура), B (данные), C (правила), D
 (интерфейсы), E (NFR), F (безопасность), G (тесты), I (открытые), J
-(внешние нормы), N (дерево), R (инструменты), S (сертификация — кратко),
-U (каталог ссылок).
+(внешние нормы), N (дерево), P (глоссарий RU/EN), R (инструменты), S
+(сертификация — кратко), U (каталог ссылок).
 
 Каждое приложение — 1–3 страницы, без воды. Ссылки на код/тесты — по мере
 появления. Шаблоны приложений: `SPEC-R-tools.md`, `SPEC-S-certification.md`
