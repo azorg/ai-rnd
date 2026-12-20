@@ -51,7 +51,7 @@ git init -b main
 
 mkdir -p doc/SPEC doc/ai/{plans,bugs,audit,debt,research,adr,quality,qa,index} \
          doc/man doc/manual doc/release scripts tests agents \
-         cmd internal pkg bin dist
+         cmd internal pkg bin dist checklists templates .agents/skills tools
 
 printf '0.0.1\n' > VERSION.txt
 cp /path/to/ai-rnd/templates/AGENTS.md            AGENTS.md
@@ -63,8 +63,14 @@ cp /path/to/ai-rnd/templates/SPEC-P-glossary.md   doc/SPEC/SPEC-P-glossary.md
 cp /path/to/ai-rnd/templates/doc-ai-README.md    doc/ai/README.md
 cp /path/to/ai-rnd/templates/scripts/build-docs.sh scripts/
 cp /path/to/ai-rnd/templates/scripts/check-glossary.py scripts/
+cp /path/to/ai-rnd/templates/scripts/{index.sh,secdev-check.py,safe-go-scan.py} scripts/
 cp /path/to/ai-rnd/templates/scripts/{gates,arch-check,itest}.sh scripts/
 cp /path/to/ai-rnd/templates/scripts/{sast-gate,quality-metrics,checksums}.sh scripts/
+cp -r /path/to/ai-rnd/templates/tools/idx tools/idx
+cp /path/to/ai-rnd/checklists/secure-development.md checklists/
+cp /path/to/ai-rnd/templates/bug.md templates/bug.md
+cp -r /path/to/ai-rnd/skills/{safe-go,security-audit,context-index} \
+      .agents/skills/
 cp /path/to/ai-rnd/templates/doc/ai/quality/*.tsv doc/ai/quality/
 cp /path/to/ai-rnd/templates/gitlab-ci.yml .gitlab-ci.yml
 cp /path/to/ai-rnd/templates/agents/{coord.sh,wait-continue.sh,.gitignore} agents/
@@ -72,7 +78,8 @@ cp /path/to/ai-rnd/templates/agents/README.md agents/
 printf 'IDLE\n' > agents/STATUS && : > agents/locks/.gitkeep
 cp /path/to/ai-rnd/templates/doc/release/release.conf doc/release/
 cp /path/to/ai-rnd/templates/doc/release/release-docs.tsv doc/release/
-chmod +x scripts/build-docs.sh scripts/check-glossary.py
+chmod +x scripts/build-docs.sh scripts/check-glossary.py \
+         scripts/index.sh scripts/secdev-check.py scripts/safe-go-scan.py
 ```
 
 `.gitignore` (минимум):
@@ -204,8 +211,11 @@ glossary-check` PASS (self-test + скан), новые термины внес�
 (сертификация — кратко), U (каталог ссылок).
 
 Каждое приложение — 1–3 страницы, без воды. Ссылки на код/тесты — по мере
-появления. Шаблоны приложений: `SPEC-R-tools.md`, `SPEC-S-certification.md`
-и разделы в `doc/SPEC/SPEC.md`.
+появления. Шаблоны приложений: `SPEC-F-security.md`, `SPEC-R-tools.md`,
+`SPEC-S-certification.md` и разделы в `doc/SPEC/SPEC.md`. В F обязательны
+модель угроз, классы C-01..C-12, Go-профиль (§7.3) и внутренний аудит
+(§12); в J — §4a (минимальный чек-лист SSDF/ASVS) и §4b (классы, аудит,
+повторяемость).
 
 **DoD C4:** приложения не противоречат ядру; A/B/D/E/F прочитаны
 владельцем/архитектором.
@@ -238,9 +248,21 @@ glossary-check` PASS (self-test + скан), новые термины внес�
 3. Baseline (покрытие, время) — с датой/ревизией; храповик «не хуже».
 4. CI: те же команды; красный — блокирует merge; без `allow_failure`.
 5. Секреты: скан (grep/secret scanner), `.gitignore`, запрет в логах.
-6. Индекс: `doc/ai/index` или инструмент поиска; генерируется.
+6. Индекс кода и документации: `make index` (`scripts/index.sh` +
+   `tools/idx/idx.py` из `templates/` для Python-проектов или нативный
+   инструмент по образцу `tools/ctermidx` с командами
+   `check/search/sym/refs/file/map/stats`), кэш вне git 0600, карты
+   `doc/ai/index/`; `index-check` в `make check` (предупреждение, не
+   блокер); скил `context-index` в `.agents/skills/`.
+7. Безопасная разработка: скилы `.agents/skills/{safe-go,security-audit}`,
+   `checklists/secure-development.md`, `templates/bug.md` (блок
+   «0. Классификация ошибки»), требования `SPEC-F` §7/§7.3/§12 и
+   `SPEC-J` §4a/4b; гейты `make secdev-check` и `make safe-go-scan`
+   (база-храповик `doc/ai/quality/SAFE-GO-BASELINE.tsv`) в `make check`.
 
-**DoD C6:** `make gates` зелёный; CI повторяет; baseline зафиксирован.
+**DoD C6:** `make gates` зелёный; CI повторяет; baseline зафиксирован;
+`make index-check` и `make secdev-check`/`make safe-go-scan` входят в
+`make check`, скилы и чек-лист скопированы.
 
 ---
 
@@ -320,6 +342,9 @@ cp templates/AGENTS.md       <sub>/AGENTS.md   # локальный оверле
 - [ ] Релиз и документы собираются одной командой.
 - [ ] Подпроекты (если есть) с наследованием и матрицей.
 - [ ] Секреты/лицензии/регуляторика проверены.
+- [ ] Скилы `safe-go`/`security-audit`/`context-index`, чек-лист
+      `secure-development.md`, `templates/bug.md`, гейты
+      `secdev-check`/`safe-go-scan` и индекс (`make index`) на месте.
 - [ ] Роли и приёмка назначены.
 - [ ] Уроки первого месяца внесены в правила/гейты.
 
@@ -337,6 +362,7 @@ cp templates/AGENTS.md       <sub>/AGENTS.md   # локальный оверле
 | Подпроект «потом выделим» | хаос в SPEC | решить в C0/C8 |
 | Нет владельца/приёмки | SPEC не утверждён | RACI сразу |
 | Игнорировать сертификацию | переделка ФБ | прил. S с первого дня (если СЗИ) |
+| Нет скилов/гейтов/индекса | навигация/классы позже | C1/C6: копировать артефакты |
 
 ---
 

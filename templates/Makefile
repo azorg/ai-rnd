@@ -9,6 +9,9 @@ GO        ?= go
 PY        ?= python3
 IDX       ?= ./scripts/index.sh
 DOCS      ?= ./scripts/build-docs.sh
+SECDEV    ?= ./scripts/secdev-check.py
+SAFEGO    ?= ./scripts/safe-go-scan.py
+SAFEGO_BASE ?= doc/ai/quality/SAFE-GO-BASELINE.tsv
 MODULE    ?= example.com/<project>
 GIT_HASH  := $(shell git rev-parse --short=7 HEAD 2>/dev/null)
 DIRTY     := $(shell git diff --quiet 2>/dev/null || echo .dirty)
@@ -19,7 +22,7 @@ LDFLAGS   := -X $(MODULE)/version.Version=$(VERSION) \
 AI_RND    ?= $(HOME)/work/ai-rnd
 
 PHONY_OK=1
-.PHONY: help brief check gates gates-fast gates-full gates-night test build fmt-check fmt simplify vet lint test-race index index-check docs hooks clean readme readme-check check-external arch-check itest sast-gate sast-update contracts contracts-check metrics checksums code-docrefs idea-check idea-pdf debt-check glossary-check
+.PHONY: help brief check gates gates-fast gates-full gates-night test build fmt-check fmt simplify vet lint test-race index index-check docs hooks clean readme readme-check check-external arch-check itest sast-gate sast-update contracts contracts-check metrics checksums code-docrefs idea-check idea-pdf debt-check glossary-check secdev-check safe-go-scan
 
 help: ## эта справка
 	@grep -E '^[a-z0-9_-]+:.*##' $(MAKEFILE_LIST) | sed 's/:.*##/\t/' | column -t -s "$$(printf '\t')"
@@ -27,7 +30,7 @@ help: ## эта справка
 brief: ## справка: TODO, долг, планы, аудиты, ADR (§5.1)
 	@bash scripts/brief.sh .
 
-check: fmt-check vet lint test index-check readme-check plan-check change-check evidence-check debt-check idea-check code-docrefs glossary-check ## L0+L1, без записи
+check: fmt-check vet lint test index-check readme-check plan-check change-check evidence-check debt-check idea-check code-docrefs glossary-check secdev-check safe-go-scan ## L0+L1, без записи
 	@echo "check: ok ($(PROJECT) $(VERSION))"
 
 plan-check: ## DoR, волны и findings планов (если есть каталог)
@@ -88,6 +91,16 @@ glossary-check: ## глоссарий RU/EN: гейт жаргонизмов + �
 	elif [ -f doc/SPEC/SPEC-P-glossary.md ] || [ -f doc/SPEC/P.glossary.md ]; then \
 		echo "glossary-check: FAIL: нет scripts/check-glossary.py (взять templates/scripts/check-glossary.py)" >&2; exit 1; \
 	else echo "glossary-check: SKIP (глоссарий ещё не создан)"; fi
+
+secdev-check: ## требования безопасной разработки (SPEC-F/J, чек-лист, скилы)
+	@if [ -f "$(SECDEV)" ]; then $(PY) "$(SECDEV)" --root .; \
+	else echo "secdev-check: SKIP (no $(SECDEV))"; fi
+
+safe-go-scan: ## детекторы безопасного Go с базой-храповиком
+	@if [ -f "$(SAFEGO)" ]; then \
+		$(PY) "$(SAFEGO)" --self-test; \
+		$(PY) "$(SAFEGO)" --root . --gate --baseline="$(SAFEGO_BASE)"; \
+	else echo "safe-go-scan: SKIP (no $(SAFEGO))"; fi
 
 gates: check ## полный локальный гейт (быстрый; см. gates-full/night)
 	@echo "gates: ok"

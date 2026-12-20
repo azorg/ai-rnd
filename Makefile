@@ -43,6 +43,9 @@ check: links skills docs terms abbr anon pre-check md-list-check changelog-check
 	          templates/doc/ai/quality/SAST-EXCEPTIONS.tsv \
 	          templates/TOOLS.md templates/GLOSSARY.md \
 	          templates/SPEC-P-glossary.md templates/scripts/check-glossary.py \
+	          templates/scripts/index.sh templates/tools/idx/idx.py \
+	          templates/scripts/secdev-check.py templates/scripts/safe-go-scan.py \
+	          templates/doc/ai/quality/SAFE-GO-BASELINE.tsv \
 	          checklists/agent-loop.md checklists/secure-development.md \
 	          templates/githooks/commit-msg \
 	          doc/ai/quality/DOC-WIDTH.tsv; do \

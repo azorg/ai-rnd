@@ -1,0 +1,3 @@
+# rule_id	count - safe-go-scan ratchet (errors)
+# Initial baseline: run `python3 scripts/safe-go-scan.py --root . --baseline=doc/ai/quality/SAFE-GO-BASELINE.tsv --update-baseline`
+# after the project review; growth above the baseline is FAIL (never raise silently).
