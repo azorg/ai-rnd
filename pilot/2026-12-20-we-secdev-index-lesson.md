@@ -74,7 +74,8 @@ C4 не требовал §4a/4b и классов в F.
   `doc/ai/index/{PACKAGES,DOCS,README}.txt`; `AGENTS.md`, `SPEC-R`,
   `CODING-STANDARD` обновлены.
 - Проверки: `make secdev-check`, `make safe-go-scan`, `make index`,
-  `make index-test`, `make glossary-check`, `make check` — PASS
+  `make index-test`, `make glossary-check` и цели `make check`, не
+  затронутые параллельной работой /energy, — PASS
   (`we/doc/ai/qa/secdev-index.md`).
 
 ## 4. Урок
