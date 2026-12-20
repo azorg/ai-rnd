@@ -238,7 +238,7 @@
   §7.11; отчёт `pilot/2026-12-19-we-skill-drift.md`.
 - Проверки: `make check` PASS; `check-skills.py --self-test` PASS.
 
-## 2026-12-20: глоссарий RU/EN как обязательный этап проектирования
+## 2026-12-20: глоссарий RU/EN как обязательный этап проектирования и playbook
 
 - Урок пилота `we`: глоссарий RU/EN оформляется до первого вертикального
   среза и до утверждения поведения в SPEC; жаргонизмы чата запрещены в
@@ -251,4 +251,12 @@
   `playbooks/C-greenfield.md` (C3a), чек-листы, шаблоны SPEC/GLOSSARY,
   `FAQ.md` §10.15, `README.md`; отчёт
   `pilot/2026-12-20-we-glossary-lesson.md`.
-- Проверки: `make check` PASS; `make glossary-check` PASS.
+- Требования перенесены на playbook: `REQ-SELF-026` + `REGULATION` §9 —
+  любой playbook, изменяющий подконтрольный проект (A/B/C/D/E, G),
+  создаёт/обновляет глоссарий и гейт в самом проекте; read-only F
+  фиксирует `GLOSS-01` и план. Обновлены playbooks A/B/C/D/E/F/G и
+  чек-листы; `ai-rnd-check.sh` проверяет глоссарий/блок/скрипт/цель/
+  прохождение гейта (`GLOSS-01..05`) с весом 2 балла, тест
+  `test_glossary_playbook_gate`.
+- Проверки: `make check` PASS; `make glossary-check` PASS;
+  `ai-rnd-check --strict` — 31/32 L5.

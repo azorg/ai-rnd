@@ -897,6 +897,30 @@ def test_research_security_validation():
     print("ok   research 0018: требования, скилы, база и safety/security")
 
 
+# spec: AC-DOC-9
+def test_glossary_playbook_gate():
+    """Плейбук в подконтрольном проекте: без глоссария GLOSS-01, с гейтом — чисто."""
+    with tempfile.TemporaryDirectory() as tmp:
+        script = os.path.join(ROOT, "tools", "ai-rnd-check.sh")
+        res = subprocess.run(["bash", script, tmp], capture_output=True, text=True)
+        out = res.stdout + res.stderr
+        assert "GLOSS-01" in out, out
+        write(os.path.join(tmp, "doc", "SPEC", "SPEC-P-glossary.md"),
+              open(os.path.join(ROOT, "templates", "SPEC-P-glossary.md"),
+                   encoding="utf-8").read())
+        os.makedirs(os.path.join(tmp, "scripts"), exist_ok=True)
+        shutil.copyfile(os.path.join(ROOT, "templates", "scripts",
+                                     "check-glossary.py"),
+                        os.path.join(tmp, "scripts", "check-glossary.py"))
+        write(os.path.join(tmp, "Makefile"),
+              "check: glossary-check\n\t@true\n"
+              "glossary-check:\n\t@python3 scripts/check-glossary.py --root . --self-test\n")
+        res = subprocess.run(["bash", script, tmp], capture_output=True, text=True)
+        out = res.stdout + res.stderr
+        for code in ("GLOSS-01", "GLOSS-02", "GLOSS-03", "GLOSS-04", "GLOSS-05"):
+            assert code not in out, (code, out)
+
+
 # spec: AC-SELF-7
 def test_doc_header_filename():
     """Шапка | Файл | совпадает с именем файла (дефект 0016)."""

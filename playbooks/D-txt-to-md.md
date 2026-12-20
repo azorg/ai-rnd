@@ -129,6 +129,24 @@ RFC + признаки машинного реестра: табулирован
 `ai-rnd-check.sh` — находки `FMT-03` (RFC-стиль в `.md`) и `FMT-04`
 (машинный реестр в `.md`).
 
+## 2b. Глоссарий и терминология (обязательно, `REQ-SELF-026`)
+
+При миграции подконтрольного проекта глоссарий RU/EN создаётся или
+обновляется в самом проекте (`P-19`, `REQ-SELF-026`):
+
+1. Если нет `doc/SPEC/SPEC-P-glossary.md` — скопировать
+   `templates/SPEC-P-glossary.md`, заполнить пары терминов RU/EN,
+   определения, синонимы, жаргонизмы чата и машинный блок
+   `<!-- glossary:jargon -->` (термины взять из инвентаря §1 и
+   исходных документов).
+2. Если нет `scripts/check-glossary.py` — скопировать
+   `templates/scripts/check-glossary.py`; цель `glossary-check` должна
+   входить в `make check`.
+3. Проверить, что миграция не внесла жаргонизмы в нормативную и
+   пользовательскую документацию; историю и `doc/ai/**` не переписывать.
+4. `make glossary-check` (негативный self-test + скан) — PASS до
+   закрытия playbook; иначе конвертация не завершена.
+
 ## 3. Пофайловая конвертация (основная работа)
 
 Порядок неслучаен: сначала то, что читает агент и трассировка.
@@ -180,6 +198,7 @@ python3 tools/doc-metrics.py --check-width doc/SPEC/X.foo.md
 | Метрики/ширины | `make doc-metrics` | нет роста по baseline |
 | Эквивалентность | `python3 tools/txt2md.py --verify <старый> <новый>` | слова равны |
 | Трассировка | `make sdd-check` (если есть) | фантомных ID нет |
+| Терминология | `make glossary-check` (`REQ-SELF-026`) | PASS, 0 жаргонизмов |
 | Гейт-набор проекта | make gates/тесты | зелёный; иначе откат (§2a) |
 | Чтение агентом | 3–5 вопросов по документу до/после | не хуже |
 
@@ -199,6 +218,8 @@ python3 tools/doc-metrics.py --check-width doc/SPEC/X.foo.md
 4. Урок в `AGENT-LOG.md` и, если правило аудита менялось, — в
    `REGULATION.md` (режим 2: правило меняется отдельным изменением).
 5. Остатки — в `TODO` с ID и датой; «доделаем как-нибудь» запрещено.
+6. Глоссарий RU/EN (`SPEC-P`) и `make glossary-check` в `make check`
+   созданы/обновлены и зелёные (`REQ-SELF-026`, §2b).
 
 ## 7. Типичные ошибки
 
@@ -223,5 +244,8 @@ python3 tools/doc-metrics.py --check-width doc/SPEC/X.foo.md
 * [`../checklists/documentation.md`](../checklists/documentation.md),
   [`../checklists/spec-review.md`](../checklists/spec-review.md) — гейты
   согласованности и ревью SPEC.
+* [`../templates/SPEC-P-glossary.md`](../templates/SPEC-P-glossary.md),
+  [`../templates/scripts/check-glossary.py`](../templates/scripts/check-glossary.py)
+  — глоссарий RU/EN и гейт `glossary-check` (§2b, `REQ-SELF-026`).
 * [`../doc/ai/plans/0002.plan-txt-to-md.md`](../doc/ai/plans/0002.plan-txt-to-md.md)
   — план применения к самому ai-rnd.

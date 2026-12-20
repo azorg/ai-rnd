@@ -212,6 +212,69 @@ if [ "$hasS" -eq 0 ] && [ -n "$(scan_l 'СЗИ|ФСТЭК|сертификац' 
 fi
 add "$app_pts" 2 "Приложения SPEC" "$apps файл(ов)$([ "$hasR" -eq 1 ] && echo ", R есть")$([ "$hasS" -eq 1 ] && echo ", S есть")"
 
+# 4b. Глоссарий RU/EN и гейт жаргонизмов (P-19, REQ-SELF-025/026) --------
+# В подконтрольном проекте обязательны SPEC-P, машинный блок, скрипт и
+# цель glossary-check в make check; у самого комплекта допускаются шаблоны.
+is_kit_gloss=0
+[ -f REGULATION.md ] && [ -f templates/SPEC.md ] && is_kit_gloss=1
+GLOSS=""
+for c in doc/SPEC/SPEC-P-glossary.md doc/SPEC/P.glossary.md SPEC-P-glossary.md doc/ai/GLOSSARY.md; do
+    [ -f "$c" ] && { GLOSS=$c; break; }
+done
+if [ -z "$GLOSS" ] && [ "$is_kit_gloss" -eq 1 ] && [ -f templates/SPEC-P-glossary.md ]; then
+    GLOSS=templates/SPEC-P-glossary.md
+fi
+gloss_pts=0
+if [ -n "$GLOSS" ] && grep -qE '<!--[[:space:]]*glossary:jargon[[:space:]]*-->' "$GLOSS"; then
+    gloss_pts=$((gloss_pts + 1))
+elif [ -n "$GLOSS" ]; then
+    p1 "GLOSS-02|$GLOSS: нет машинного блока glossary:jargon (P-19, REQ-SELF-025)"
+else
+    p1 "GLOSS-01|нет глоссария RU/EN SPEC-P — создать по шаблону templates/SPEC-P-glossary.md (P-19, REQ-SELF-026)"
+fi
+GLOSS_SCRIPT=""
+if [ -f scripts/check-glossary.py ]; then
+    GLOSS_SCRIPT=scripts/check-glossary.py
+elif [ "$is_kit_gloss" -eq 1 ] && [ -f templates/scripts/check-glossary.py ]; then
+    GLOSS_SCRIPT=templates/scripts/check-glossary.py
+fi
+gl_ok=0
+gl_check_ok=0
+if [ -n "$GLOSS_SCRIPT" ]; then
+    if has_target glossary-check; then
+        if grep -qE '^check:.*(^|[[:space:]])glossary-check([[:space:]]|$)' Makefile; then
+            gl_ok=1
+        else
+            p1 "GLOSS-04|цель glossary-check не входит в make check — гейт не блокирует (P-19, REQ-SELF-026)"
+        fi
+    else
+        p1 "GLOSS-03|нет цели glossary-check в Makefile (P-19, REQ-SELF-026)"
+    fi
+    if [ -n "$GLOSS" ] && command -v python3 >/dev/null 2>&1; then
+        case "$GLOSS" in
+            templates/SPEC-P-glossary.md)
+                if python3 "$GLOSS_SCRIPT" --self-test >/dev/null 2>&1 \
+                    && python3 "$GLOSS_SCRIPT" --validate "$GLOSS" >/dev/null 2>&1; then
+                    gl_check_ok=1
+                else
+                    p1 "GLOSS-05|заготовка глоссария/скрипта не проходит self-test/validate"
+                fi ;;
+            *)
+                if python3 "$GLOSS_SCRIPT" --self-test >/dev/null 2>&1 \
+                    && python3 "$GLOSS_SCRIPT" --root . >/dev/null 2>&1; then
+                    gl_check_ok=1
+                else
+                    gl_out=$(python3 "$GLOSS_SCRIPT" --root . 2>&1 | head -n1 | tr '\n' ' ')
+                    p1 "GLOSS-05|гейт глоссария не проходит: ${gl_out:-self-test}"
+                fi ;;
+        esac
+    fi
+else
+    p1 "GLOSS-03|нет scripts/check-glossary.py — гейт жаргонизмов не установлен (P-19, REQ-SELF-026)"
+fi
+[ "$gl_ok" -eq 1 ] && [ "$gl_check_ok" -eq 1 ] && gloss_pts=$((gloss_pts + 1))
+add "$gloss_pts" 2 "Глоссарий RU/EN" "$([ -n "$GLOSS" ] && echo "$GLOSS" || echo "нет")$([ "$gl_ok" -eq 1 ] && echo ", gate ok")"
+
 # 4a. Процессные разделы SPEC (роли/изменения/дефекты/аудит) ---------------
 # Эвристика: ядро по ГОСТ 19.201/34.602 обязано содержать не только
 # требования, но и порядок работы. Ищем маркеры в SPEC и приложениях.

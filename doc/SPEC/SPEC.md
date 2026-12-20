@@ -296,6 +296,21 @@
   (жаргонизм в тексте — FAIL, в коде/инлайне — PASS). Verification:
   `make glossary-check`, ревью `checklists/spec-review.md`,
   `playbooks/C-greenfield.md` (C3a), `pilot/2026-12-20-we-glossary-lesson.md`.
+- REQ-SELF-026 (MUST) **Глоссарий при проигрывании playbook в
+  подконтрольном проекте.** При применении любого playbook, который
+  изменяет проект (A, B, C, D, E; G — в создаваемом/оцениваемом проекте),
+  в этом проекте MUST быть создан или обновлён глоссарий RU/EN
+  (`doc/SPEC/SPEC-P-glossary.md` по `templates/SPEC-P-glossary.md`):
+  пары терминов RU/EN, определения, синонимы, жаргонизмы чата, машинный
+  блок `<!-- glossary:jargon -->`; MUST быть установлен гейт
+  `scripts/check-glossary.py` (из `templates/scripts/check-glossary.py`)
+  и цель `glossary-check` в `make check`; нормативная и пользовательская
+  документация проекта очищается от запрещённых жаргонизмов. Read-only
+  аудит F фиксирует отсутствие как находку `GLOSS-01` и включает
+  создание в план; DoD playbook без глоссария и зелёного
+  `make glossary-check` не закрывается. Verification:
+  `tools/ai-rnd-check.sh` (`GLOSS-01..05`), `make glossary-check`,
+  DoD/чек-листы плейбуков A/B/C/D/E/F/G.
 
 ## 4. Приёмка
 

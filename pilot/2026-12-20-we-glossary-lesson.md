@@ -42,6 +42,26 @@
   и `templates/{SPEC.md,SPEC-README.md,GLOSSARY.md}`; `README.md`.
 - `FAQ.md` §10.15: что такое жаргонизм и глоссарий, чем не является.
 
+## 2a. Требования и playbook (перенос из `we`)
+
+- В `doc/SPEC/SPEC.md` добавлены `REQ-SELF-025` (глоссарий RU/EN до
+  первого среза, жаргонизмы, машинный блок, `glossary-check` с
+  негативным self-test) и `REQ-SELF-026` (при проигрывании playbook в
+  подконтрольном проекте глоссарий и гейт создаются/обновляются в самом
+  проекте; read-only F фиксирует `GLOSS-01` и план). Это перенос
+  требований `we` `REQ-DOC-031`/`REQ-PROC-006`/`AC-DOC-03` на уровень
+  каркаса.
+- `REGULATION.md`: §4.7/§6.8/§9 — обязательное создание глоссария в
+  подконтрольном проекте при проигрывании playbook; `P-19`, этап `Э1a`.
+- Playbooks: A (новый обязательный `A3a` до A4/A5), B (B0.1/B3/B4/DoD),
+  C (`C3a`, C8/C10), D (`2b` и гейт миграции), E (`0a`), F (аудит
+  `GLOSS-01..05` и план), G (C3a/DoD treatment).
+- `tools/ai-rnd-check.sh`: компонент «Глоссарий RU/EN» (2 балла) и
+  находки `GLOSS-01..05` (нет глоссария/блока/скрипта/цели/гейт
+  красный); `tools/test_gates.py` — регресс `test_glossary_playbook_gate`.
+- `checklists/audit.md`, `checklists/documentation.md`,
+  `templates/SPEC-P-glossary.md`, `templates/AGENTS.md` синхронизированы.
+
 ## 3. Результат в пилоте `we`
 
 - `doc/SPEC/SPEC-P-glossary.md`: термины RU/EN (включая «исполняемый

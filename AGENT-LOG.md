@@ -1,5 +1,24 @@
 ## 2026-12-20 [Вс] (модель DeepSeek 4.1, AI-ассистент) <AI/pi>
 
+ * ТРЕБОВАНИЯ ГЛОССАРИЯ В PLAYBOOK (REQ-SELF-026): `REGULATION.md` §4.7/
+   §6.8/§9 — при проигрывании playbook, изменяющего подконтрольный
+   проект (A/B/C/D/E; G — в создаваемом), глоссарий RU/EN и гейт
+   `glossary-check` создаются/обновляются в самом проекте; read-only F
+   фиксирует `GLOSS-01` и включает создание в план.
+ * Обновлены playbooks A (этап A3a до A4/A5), B (B0.1/B3/B4/DoD),
+   C (C3a/C8/C10), D (§2b и гейт миграции), E (§0a), F (аудит
+   GLOSS-01..05 + план), G (C3a/DoD); `checklists/audit.md`/
+   `documentation.md`, `templates/AGENTS.md`/`SPEC-P-glossary.md`,
+   `FAQ.md` §10.15, `README.md`; `pilot/...glossary-lesson.md`.
+ * `tools/ai-rnd-check.sh`: компонент «Глоссарий RU/EN» (2 балла) и
+   находки `GLOSS-01..05` (глоссарий, машинный блок, скрипт, цель
+   `glossary-check` в `make check`, passing self-test/validate/scan);
+   `tools/test_gates.py`: регресс `test_glossary_playbook_gate`.
+ * ПРОВЕРЕНО: `python3 tools/test_gates.py` — 34/34 PASS; `make check`
+   — PASS; `./tools/ai-rnd-check.sh --strict .` — 31/32 (96%) L5.
+
+## 2026-12-20 [Вс] (модель DeepSeek 4.1, AI-ассистент) <AI/pi>
+
  * ГЛОССАРИЙ RU/EN (урок пилота `we`): глоссарий — обязательный этап
    проектирования до первого вертикального среза; добавлены `P-19`,
    `Э1a`, `REQ-SELF-025`, `templates/SPEC-P-glossary.md` (RU/EN-термины,
