@@ -970,11 +970,12 @@ def test_safe_go_scan():
     assert res.returncode == 0, res.stdout + res.stderr
     with tempfile.TemporaryDirectory() as tmp:
         write(os.path.join(tmp, "bad.go"),
-              "package p\nimport \"math/rand\"\nvar _ = rand.Int\n")
+              "package p\nimport \"crypto/tls\"\n"
+              "var c = tls.Config{InsecureSkipVerify: true}\n")
         res = subprocess.run([PY, script, "--root", tmp, "--gate"],
                              capture_output=True, text=True)
         assert res.returncode == 1, res.stdout + res.stderr
-        assert "D-008" in res.stdout, res.stdout
+        assert "D-006" in res.stdout, res.stdout
         base = os.path.join(tmp, "baseline.tsv")
         res = subprocess.run([PY, script, "--root", tmp,
                               "--baseline", base, "--update-baseline"],
@@ -985,7 +986,7 @@ def test_safe_go_scan():
                              capture_output=True, text=True)
         assert res.returncode == 0, res.stdout + res.stderr
         write(os.path.join(tmp, "more.go"),
-              "package p\nimport \"math/rand\"\nvar _ = rand.Int\n")
+              "package p\nfunc f(err error) { _ = err }\n")
         res = subprocess.run([PY, script, "--root", tmp, "--gate",
                               "--baseline", base],
                              capture_output=True, text=True)
