@@ -7,7 +7,8 @@ Usage:
       [--weasyprint /path/to/weasyprint]
       [--chromium /path/to/chromium]
 
-Profiles: `features` (default, FEATURES.md) and `idea` (IDEA.md,
+Profiles: `features` (default, FEATURES.md, embeds a FEATURES-SHA256
+fingerprint and the version from VERSION.txt) and `idea` (IDEA.md,
 embeds an IDEA-SHA256 fingerprint for the freshness gate).
 Requires pandoc and one of: WeasyPrint, Chromium, LibreOffice.
 The Markdown source stays the source of truth; the PDF is derived.
@@ -117,7 +118,14 @@ def main():
     css = CSS.replace("__VERSION__", version)
     idea_profile = args.profile == "idea"
     report_profile = args.profile == "report"
+    features_profile = args.profile == "features"
     marker = ""
+    if features_profile:
+        digest = hashlib.sha256(text.encode("utf-8")).hexdigest()
+        marker = f"FEATURES-SHA256:{digest}"
+        css += ("\n.cover .stamp { position: absolute; bottom: 9mm;"
+                " left: 24mm; right: 24mm; font-size: 6pt; color: #cfe6ef;"
+                " word-break: break-all; }\n")
     if idea_profile:
         digest = hashlib.sha256(text.encode("utf-8")).hexdigest()
         marker = f"IDEA-SHA256:{digest}"

@@ -2225,3 +2225,16 @@
    «Навигация» в AGENTS, паттерн навигации, REGULATION §7.5.
  * ПРОВЕРЕНО: `make links skills docs md-list-check` — PASS;
    `tools/doc-metrics.py` — PASS.
+
+## 2026-12-21 [Пн] (AI-ассистент) <AI/pi>
+
+ * ПИЛОТ: обезличенные уроки седьмой сессии внешнего аудита безопасности
+   (`pilot/2026-12-21-audit7-lessons.md`): повторное закрытие finding'ов
+   поведенческими тестами вместо строковых, RG-01/RG-02, один дескриптор
+   на путь (O_NOFOLLOW/O_NONBLOCK/IsRegular/LimitReader), недоверенный
+   поток/вставка (коалесцирование, цикл маркеров, сырые C1/Cf/Bidi/теги),
+   fail-closed SAST/CI с пинами SHA/SHA-256, привилегированные скрипты
+   (экранирование аргументов, trap, проверка remdir), контракт UI-потока.
+ * Обновлён `doc/ai/quality/DOC-WIDTH.tsv` по новым документам пилотов
+   (ratchet ширин).
+ * ПРОВЕРЕНО: `make check` — PASS (gates 38/38).
