@@ -24,7 +24,8 @@ description: 'Безопасная разработка на Go: safety, securit
 ## Порядок
 
 1. **Граница и актив:** назвать недоверенный вход, актив, отказ и
-   нарушителя; определить классы C-01..C-12 и требования SPEC-F;
+   нарушителя; для агента/инструмента/MCP учесть prompt injection и
+   доверие (SPEC-F §8a); определить классы C-01..C-12 и требования SPEC-F;
    safety (отказ/ошибка) и security (злонамеренное воздействие) — явно.
 2. **Вход и границы:** проверить тип, длину, диапазон, формат на границе;
    `count`/`len` до `make`/среза/цикла; лимиты `io.LimitReader`, буферов,
@@ -115,4 +116,5 @@ description: 'Безопасная разработка на Go: safety, securit
 - `../../REGULATION.md` §6.9, §13.F; `../../FAQ.md`.
 - `../../templates/SPEC-F-security.md` §6.5–§9.5, §7, §12;
   `../../templates/SPEC-J-external-norms.md`; `../../templates/bug.md`.
-- `../../checklists/secure-development.md`, `checklists/audit.md`.
+- `../../checklists/secure-development.md`, `checklists/audit.md`,
+  `../../checklists/agent-development.md`.

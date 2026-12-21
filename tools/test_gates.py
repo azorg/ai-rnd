@@ -1074,6 +1074,30 @@ def test_deidentification_gate():
             assert tok in text, (rel, tok)
 
 
+# spec: AC-DOC-9
+def test_agent_adaptation_gate():
+    """Агентская адаптация: SPEC-F §8a, §7.13, чек-лист и записи."""
+    need = {
+        "templates/SPEC-F-security.md": ["8a.", "prompt injection",
+                                         "AGENT-REVIEW.md"],
+        "templates/SPEC-K-roles.md": ["7a.4", "AGENT-REVIEW.md"],
+        "REGULATION.md": ["7.13.", "prompt injection", "AGENT-REVIEW"],
+        "checklists/agent-development.md": ["prompt injection",
+                                            "Автор не утверждает"],
+        "templates/AGENT-REVIEW.md": ["Независимое ревью",
+                                      "свидетельства"],
+        "skills/multi-agent/SKILL.md": ["§7.13", "AGENT-REVIEW"],
+        "skills/security-audit/SKILL.md": ["§8a", "agent-development"],
+    }
+    bad = []
+    for rel, toks in need.items():
+        text = open(os.path.join(ROOT, rel), encoding="utf-8").read()
+        for tok in toks:
+            if tok not in text:
+                bad.append(f"{rel}: missing {tok!r}")
+    assert not bad, "\n".join(bad)
+
+
 def main():
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     failed = 0

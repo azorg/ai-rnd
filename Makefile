@@ -46,7 +46,8 @@ check: links skills docs terms abbr anon deid-check pre-check md-list-check chan
 	          templates/NORM-MAP.tsv templates/scripts/check-norm-map.py \
 	          templates/SECURITY-ADVISORY.md templates/scripts/sbom.py \
 	          templates/DEIDENTIFICATION.md checklists/deidentification.md \
-	          templates/DEID-RELEASES.tsv templates/scripts/index.sh templates/tools/idx/idx.py \
+	          templates/DEID-RELEASES.tsv templates/AGENT-REVIEW.md \
+	          checklists/agent-development.md templates/scripts/index.sh templates/tools/idx/idx.py \
 	          templates/scripts/secdev-check.py templates/scripts/safe-go-scan.py \
 	          templates/doc/ai/quality/SAFE-GO-BASELINE.tsv \
 	          checklists/agent-loop.md checklists/secure-development.md \

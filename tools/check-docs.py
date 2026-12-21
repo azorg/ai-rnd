@@ -25,6 +25,7 @@ need = [
  'templates/SECURITY-ADVISORY.md','templates/scripts/sbom.py',
  'templates/DEIDENTIFICATION.md','checklists/deidentification.md',
  'templates/DEID-RELEASES.tsv',
+ 'templates/AGENT-REVIEW.md','checklists/agent-development.md',
 ]
 bad=[]
 for f in need:

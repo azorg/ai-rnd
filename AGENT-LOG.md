@@ -2203,3 +2203,12 @@
    гейт `make deid-check` + тест `test_deidentification_gate`.
  * Пилоты/публикации — по отдельному указанию владельца.
  * ПРОВЕРЕНО: `make check` — PASS.
+
+## 2026-12-21 [Пн] (AI-ассистент) <agent>
+
+ * PLAN 0013 (каркас) ВЫПОЛНЕНО: агент как актор угроз (SPEC-F §8a),
+   записи/независимость (SPEC-K §7a.4, `templates/AGENT-REVIEW.md`),
+   REGULATION §7.13, `checklists/agent-development.md`, обновлены скилы
+   multi-agent/security-audit/safe-go, тест `test_agent_adaptation_gate`.
+ * Пилоты — по отдельному указанию владельца.
+ * ПРОВЕРЕНО: `make check` — PASS.
