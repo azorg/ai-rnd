@@ -1014,6 +1014,46 @@ def test_norm_map_gate():
         assert res.returncode == 1, res.stdout + res.stderr
 
 
+# spec: AC-DOC-9
+def test_secure_process_artifacts():
+    """Артефакты плана 0011: advisory, SBOM, роли/обучение, SLA."""
+    need = {
+        "templates/SECURITY-ADVISORY.md": ["CVSS", "SLA", "Регресс"],
+        "templates/SPEC-K-roles.md": ["Записи ролей", "onboarding"],
+        "templates/SPEC-F-security.md": ["Триггеры пересмотра", "10.5"],
+        "templates/SPEC-M-release-process.md": ["sbom.py", "EOL"],
+        "checklists/secure-development.md": ["SBOM", "CVE/БДУ"],
+        "checklists/release.md": ["SBOM", "advisory"],
+        "SECURITY.md": ["SLA", "Мониторинг CVE"],
+    }
+    bad = []
+    for rel, toks in need.items():
+        text = open(os.path.join(ROOT, rel), encoding="utf-8").read()
+        for tok in toks:
+            if tok not in text:
+                bad.append(f"{rel}: missing {tok!r}")
+    assert not bad, "\n".join(bad)
+    script = os.path.join(ROOT, "templates/scripts/sbom.py")
+    res = subprocess.run([PY, script, "--self-test"],
+                         capture_output=True, text=True)
+    assert res.returncode == 0, res.stdout + res.stderr
+    with tempfile.TemporaryDirectory() as tmp:
+        open(os.path.join(tmp, "go.mod"), "w").write(
+            "module example.com/x\nrequire github.com/a/b v1.2.3\n")
+        out = os.path.join(tmp, "sbom.json")
+        res = subprocess.run([PY, script, "--root", tmp, "--out", out],
+                             capture_output=True, text=True)
+        assert res.returncode == 0, res.stdout + res.stderr
+        res = subprocess.run([PY, script, "--root", tmp, "--out", out,
+                              "--check"], capture_output=True, text=True)
+        assert res.returncode == 0, res.stdout + res.stderr
+        open(os.path.join(tmp, "go.mod"), "a").write(
+            "require github.com/c/d v0.1.0\n")
+        res = subprocess.run([PY, script, "--root", tmp, "--out", out,
+                              "--check"], capture_output=True, text=True)
+        assert res.returncode == 1, res.stdout + res.stderr
+
+
 def main():
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     failed = 0

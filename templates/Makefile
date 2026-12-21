@@ -11,6 +11,7 @@ IDX       ?= ./scripts/index.sh
 DOCS      ?= ./scripts/build-docs.sh
 SECDEV    ?= ./scripts/secdev-check.py
 SAFEGO    ?= ./scripts/safe-go-scan.py
+SBOM      ?= ./scripts/sbom.py
 SAFEGO_BASE ?= doc/ai/quality/SAFE-GO-BASELINE.tsv
 MODULE    ?= example.com/<project>
 GIT_HASH  := $(shell git rev-parse --short=7 HEAD 2>/dev/null)
@@ -22,7 +23,7 @@ LDFLAGS   := -X $(MODULE)/version.Version=$(VERSION) \
 AI_RND    ?= $(HOME)/work/ai-rnd
 
 PHONY_OK=1
-.PHONY: help brief check gates gates-fast gates-full gates-night test build fmt-check fmt simplify vet lint test-race index index-check docs hooks clean readme readme-check check-external arch-check itest sast-gate sast-update contracts contracts-check metrics checksums code-docrefs idea-check idea-pdf debt-check glossary-check norm-map-check secdev-check safe-go-scan
+.PHONY: help brief check gates gates-fast gates-full gates-night test build fmt-check fmt simplify vet lint test-race index index-check docs hooks clean readme readme-check check-external arch-check itest sast-gate sast-update contracts contracts-check metrics checksums sbom sbom-check release-check code-docrefs idea-check idea-pdf debt-check glossary-check norm-map-check secdev-check safe-go-scan
 
 help: ## эта справка
 	@grep -E '^[a-z0-9_-]+:.*##' $(MAKEFILE_LIST) | sed 's/:.*##/\t/' | column -t -s "$$(printf '\t')"
@@ -108,7 +109,7 @@ safe-go-scan: ## детекторы безопасного Go с базой-хр
 		$(PY) "$(SAFEGO)" --root . --gate --baseline="$(SAFEGO_BASE)"; \
 	else echo "safe-go-scan: SKIP (no $(SAFEGO))"; fi
 
-gates: check ## полный локальный гейт (быстрый; см. gates-full/night)
+gates: check sbom-check ## полный локальный гейт (быстрый; см. gates-full/night)
 	@echo "gates: ok"
 
 # Уровни гейта (REGULATION §6.3): состав целей один, время разное.
@@ -175,6 +176,19 @@ metrics: ## дописать строку метрик в историю
 
 checksums: ## суммы и подпись артефактов dist/
 	@bash scripts/checksums.sh sign $(or $(DIST),dist)
+
+sbom: ## сформировать SBOM (CycloneDX-like JSON)
+	@if [ -f "$(SBOM)" ]; then $(PY) "$(SBOM)" --root . --out $(or $(SBOM_OUT),dist/sbom.json); \
+	else echo "sbom: SKIP (no $(SBOM))"; fi
+
+sbom-check: ## проверить актуальность SBOM
+	@if [ -f "$(SBOM)" ]; then $(PY) "$(SBOM)" --root . --out $(or $(SBOM_OUT),dist/sbom.json) --check; \
+	else echo "sbom-check: SKIP (no $(SBOM))"; fi
+
+release-check: check sbom-check ## предполётная проверка выпуска
+	@if [ -f scripts/checksums.sh ]; then \
+		CHECKSUMS=$(or $(DIST),dist)/CHECKSUMS.txt bash scripts/checksums.sh check $(or $(DIST),dist); \
+	else echo "release-check: SKIP (no checksums.sh)"; fi
 
 test: ## unit-тесты + гейт реестра внешних модулей
 	@$(GO) test ./...
