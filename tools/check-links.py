@@ -21,6 +21,9 @@ for dirpath, dirnames, filenames in os.walk(ROOT):
         text = open(path, encoding="utf-8").read()
         for target in LINK.findall(text):
             target = target.strip().split()[0]
+            # CommonMark angle-bracket destination: (<file.go#L1-L2>).
+            if target.startswith("<") and target.endswith(">"):
+                target = target[1:-1].strip()
             if target.startswith(("http://", "https://", "mailto:", "#")):
                 continue
             target = target.split("#", 1)[0].strip("<>")

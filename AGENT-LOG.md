@@ -2144,3 +2144,12 @@
  * СКИЛЫ: в `skills/_template/SKILL.md` имя приведено к валидному
    `skill-name`; описания с двоеточием взяты в кавычки (79f18da).
  * ПРОВЕРЕНО: `make check` — PASS; загрузчик pi: 28 скилов, 0 диагностик.
+
+## 2026-12-21 [Пн] (AI-ассистент) <agent>
+
+ * `tools/check-links.py`: поддержаны Markdown-цели ссылок в угловых
+   скобках (например, `(<file.go#L1-L2>)`, CommonMark) — цель очищается от
+   `<`/`>` перед проверкой. Причина: `tools/godocmd -links relative`
+   генерирует такие ссылки в README пакетов, и гейт ссылок в пилоте `we`
+   давал ложные «broken link -> <file.go». ПРОВЕРЕНО: `make check` PASS
+   (links/self-test), ссылки пилота `we` — 0 broken.
