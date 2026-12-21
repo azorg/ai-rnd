@@ -259,3 +259,6 @@
 - `SFTP` — SSH File Transfer Protocol — протокол передачи файлов
 - `UKM` — user keying material — пользовательский ключевой материал VKO
 - `ADVISORY` — security advisory — уведомление об уязвимости
+- `DP` — differential privacy — дифференциальная приватность
+- `DRB` — disclosure review board — комиссия по раскрытию данных
+- `DUA` — data use agreement — соглашение об использовании данных

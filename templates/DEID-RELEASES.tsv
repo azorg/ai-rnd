@@ -1,0 +1,2 @@
+id	dataset	purpose	risk	five_safes	author	reviewer	decision	date	min_cell
+DEID-000	example	демонстрация выпуска агрегатов	низкий; нет малых групп	project:yes;user:restricted;data:aggregated;environment:repo;results:reviewed	agent	owner	DEFER	2026-12-21	5

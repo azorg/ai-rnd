@@ -1,5 +1,5 @@
 # ai-rnd — проверки комплекта (Linux: bash, python3, make).
-.PHONY: brief anon safe-go-scan check links docs skills doc-metrics tools-check godocmd readme-gen readme-check readme-all audit-projects list hooks pre-check terms abbr change-check change-archive plan-check decisions evidence-check debt-check idea-check idea-pdf features-pdf md-list-check changelog-check qa-check code-docrefs eval-check pilot pilot-init pilot-eval pilot-status glossary-check norm-map-check
+.PHONY: brief anon deid-check safe-go-scan check links docs skills doc-metrics tools-check godocmd readme-gen readme-check readme-all audit-projects list hooks pre-check terms abbr change-check change-archive plan-check decisions evidence-check debt-check idea-check idea-pdf features-pdf md-list-check changelog-check qa-check code-docrefs eval-check pilot pilot-init pilot-eval pilot-status glossary-check norm-map-check
 
 gates: check
 	@echo "gates: ok (ai-rnd)"
@@ -13,7 +13,7 @@ hooks: ## git-хуки комплекта: commit-msg (§5.12.1) и размер
 	@git config core.hooksPath templates/githooks
 	@echo "hooks: core.hooksPath=templates/githooks"
 
-check: links skills docs terms abbr anon pre-check md-list-check changelog-check qa-check change-check plan-check decisions evidence-check debt-check idea-check doc-metrics trace-check tools-check glossary-check norm-map-check readme-check code-docrefs eval-check ## синтаксис скриптов + файлы + ссылки + скилы + документы + термины + README
+check: links skills docs terms abbr anon deid-check pre-check md-list-check changelog-check qa-check change-check plan-check decisions evidence-check debt-check idea-check doc-metrics trace-check tools-check glossary-check norm-map-check readme-check code-docrefs eval-check ## синтаксис скриптов + файлы + ссылки + скилы + документы + термины + README
 	@for f in tools/*.sh templates/scripts/*.sh templates/githooks/*; do bash -n "$$f" && echo "ok: $$f"; done
 	@for f in README.md FEATURES.md FEATURES.pdf AGENTS.md REGULATION.md COMPARISON.md \
 	          playbooks/A-legacy-to-ai.md playbooks/B-improve-existing.md playbooks/C-greenfield.md \
@@ -45,7 +45,8 @@ check: links skills docs terms abbr anon pre-check md-list-check changelog-check
 	          templates/SPEC-P-glossary.md templates/scripts/check-glossary.py \
 	          templates/NORM-MAP.tsv templates/scripts/check-norm-map.py \
 	          templates/SECURITY-ADVISORY.md templates/scripts/sbom.py \
-	          templates/scripts/index.sh templates/tools/idx/idx.py \
+	          templates/DEIDENTIFICATION.md checklists/deidentification.md \
+	          templates/DEID-RELEASES.tsv templates/scripts/index.sh templates/tools/idx/idx.py \
 	          templates/scripts/secdev-check.py templates/scripts/safe-go-scan.py \
 	          templates/doc/ai/quality/SAFE-GO-BASELINE.tsv \
 	          checklists/agent-loop.md checklists/secure-development.md \
@@ -86,6 +87,10 @@ brief: ## справка для первой реплики: TODO, долг, п�
 
 anon: ## обезличивание комплекта: только открытые источники (ANON-02)
 	@python3 tools/check-anon.py .
+
+deid-check: ## обезличивание данных: self-test, реестр выпусков, оценка
+	@python3 tools/check-anon.py --self-test
+	@python3 tools/check-anon.py --release
 
 safe-go-scan: ## детекторы безопасной разработки Go (research 0018; --gate)
 	@python3 tools/safe_go_scan.py --root . --gate

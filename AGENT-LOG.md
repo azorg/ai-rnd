@@ -2192,3 +2192,14 @@
  * W4 (пилоты) отложена до 2026-12-28: нужно отдельное указание
    владельца и чистое рабочее дерево пилотов.
  * ПРОВЕРЕНО: `make check` — PASS.
+
+## 2026-12-21 [Пн] (AI-ассистент) <agent>
+
+ * PLAN 0012 (каркас) ВЫПОЛНЕНО: шаблон `templates/DEIDENTIFICATION.md`,
+   чек-лист `checklists/deidentification.md`, реестр выпусков
+   `templates/DEID-RELEASES.tsv`, оценка артефактов 0018/0019
+   `doc/ai/research/DEID-ASSESSMENT.md`.
+ * `REGULATION §6.14`; `tools/check-anon.py --self-test/--release`;
+   гейт `make deid-check` + тест `test_deidentification_gate`.
+ * Пилоты/публикации — по отдельному указанию владельца.
+ * ПРОВЕРЕНО: `make check` — PASS.

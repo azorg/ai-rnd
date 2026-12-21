@@ -11,6 +11,7 @@ AC-DOC-6 | tools/test_gates.py:test_gate_artifacts_stamp | -
 AC-DOC-7 | tools/test_gates.py:test_handoff_notice_state | -
 AC-DOC-8 | tools/test_gates.py:test_idea_spec_gate | -
 AC-DOC-9 | tools/test_gates.py:test_debt_gate | -
+AC-DOC-9 | tools/test_gates.py:test_deidentification_gate | -
 AC-DOC-9 | tools/test_gates.py:test_eval_check_module_path | -
 AC-DOC-9 | tools/test_gates.py:test_eval_check_rejects_zero_impl | -
 AC-DOC-9 | tools/test_gates.py:test_glossary_playbook_gate | -

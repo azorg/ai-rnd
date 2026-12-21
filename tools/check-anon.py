@@ -14,6 +14,8 @@
 
   --tree     сканировать всё дерево (включая неотслеживаемое: build/, dist/)
   --history  сканировать историю git внешним списком запрещённых имён
+  --release  проверить реестр выпусков DEID-RELEASES.tsv и оценку
+  --self-test проверить детектор на временных фикстурах
 
 Без внешнего списка проверяются структурные признаки: пути с именами
 проектов вне разрешённых, адреса не из списка открытых хостов, приватные
@@ -115,8 +117,110 @@ def files(root):
             and not any(s in p.replace(os.sep, "/") for s in SKIP)]
 
 
+DEID_COLS = ("id", "dataset", "purpose", "risk", "five_safes",
+             "author", "reviewer", "decision", "date", "min_cell")
+DEID_DECISIONS = {"PASS", "REJECT", "DEFER", "PENDING"}
+FIVE = ("project", "user", "data", "environment", "results")
+
+
+def check_deid_release(path):
+    """Validate DEID release register (TSV) without project names."""
+    errs = []
+    if not os.path.isfile(path):
+        return errs
+    lines = [ln for ln in open(path, encoding="utf-8")
+             if ln.strip() and not ln.startswith("#")]
+    if not lines:
+        return [f"{path}: empty"]
+    header = tuple(lines[0].rstrip("\n").split("\t"))
+    if header != DEID_COLS:
+        return [f"{path}: header mismatch"]
+    seen = set()
+    for n, line in enumerate(lines[1:], 2):
+        cells = line.rstrip("\n").split("\t")
+        if len(cells) != len(DEID_COLS):
+            errs.append(f"{path}:{n}: column count")
+            continue
+        row = dict(zip(DEID_COLS, cells))
+        if not row["id"] or row["id"] in seen:
+            errs.append(f"{path}:{n}: bad/duplicate id")
+        seen.add(row["id"])
+        for k in ("dataset", "purpose", "risk", "five_safes",
+                  "author", "reviewer", "decision", "date"):
+            if not row[k].strip() or row[k].strip().lower() in (
+                    "tbd", "заполнить", "todo", "<...>"):
+                errs.append(f"{path}:{n}: bad {k}")
+        if row["decision"] not in DEID_DECISIONS:
+            errs.append(f"{path}:{n}: bad decision")
+        if row["decision"] == "PASS" and row["reviewer"] == row["author"]:
+            errs.append(f"{path}:{n}: PASS reviewer=author")
+        for tok in FIVE:
+            if tok + ":" not in row["five_safes"]:
+                errs.append(f"{path}:{n}: five_safes missing {tok}")
+        try:
+            if int(row["min_cell"]) < 1:
+                errs.append(f"{path}:{n}: min_cell < 1")
+        except ValueError:
+            errs.append(f"{path}:{n}: bad min_cell")
+    return errs
+
+
+def check_assessment(path):
+    errs = []
+    if not os.path.isfile(path):
+        return errs
+    text = open(path, encoding="utf-8").read()
+    for tok in ("Цели", "Риск", "Five Safes", "Малые группы",
+                "Проверка", "Мониторинг"):
+        if tok not in text:
+            errs.append(f"{path}: missing {tok!r}")
+    return errs
+
+
+def self_test():
+    import subprocess
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        os.makedirs(os.path.join(tmp, "templates"))
+        p = os.path.join(tmp, "templates", "x.md")
+        open(p, "w", encoding="utf-8").write(
+            "Проект ~/work/secret-proj и адрес 192.168.1.5.\n")
+        r = subprocess.run([sys.executable, __file__, tmp],
+                           capture_output=True, text=True)
+        if r.returncode != 1 or "secret-proj" not in r.stdout:
+            print("check-anon self-test: FAIL detect")
+            return 1
+        open(p, "w", encoding="utf-8").write("Проект ~/work/projB\n")
+        r = subprocess.run([sys.executable, __file__, tmp],
+                           capture_output=True, text=True)
+        if r.returncode != 0:
+            print("check-anon self-test: FAIL clean")
+            return 1
+        rel = os.path.join(tmp, "rel.tsv")
+        open(rel, "w", encoding="utf-8").write(
+            "\t".join(DEID_COLS) + "\n" +
+            "D-1\tds\tpurpose\tlow\t" +
+            "project:yes;user:x;data:y;environment:z;results:w\t" +
+            "agent\towner\tDEFER\t2026-12-21\t5\n")
+        if check_deid_release(rel):
+            print("check-anon self-test: FAIL release-valid")
+            return 1
+        open(rel, "w", encoding="utf-8").write(
+            "\t".join(DEID_COLS) + "\n" +
+            "D-1\tds\tpurpose\tlow\tproject:yes\t" +
+            "agent\towner\tPASS\t2026-12-21\t0\n")
+        if not check_deid_release(rel):
+            print("check-anon self-test: FAIL release-invalid")
+            return 1
+    print("check-anon self-test: ok")
+    return 0
+
+
 def main(argv):
     as_history = "--history" in argv
+    if "--self-test" in argv:
+        return self_test()
+    release = "--release" in argv
     args = [a for a in argv if not a.startswith("-")]
     if argv and argv[0] in ("-h", "--help"):
         print(__doc__.strip())
@@ -147,6 +251,14 @@ def main(argv):
             for tok in deny:
                 if tok in line.lower():
                     hits.append(f"{rel}:{i} запрещённое имя «{tok}»")
+
+    if release:
+        root_rel = os.path.join(root, "templates/DEID-RELEASES.tsv")
+        data_rel = os.path.join(root, "doc/ai/research/DEID-RELEASES.tsv")
+        assess = os.path.join(root, "doc/ai/research/DEID-ASSESSMENT.md")
+        hits.extend(check_deid_release(root_rel))
+        hits.extend(check_deid_release(data_rel))
+        hits.extend(check_assessment(assess))
 
     if as_history and deny:
         try:
