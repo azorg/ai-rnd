@@ -47,6 +47,9 @@ description: 'Аудит кода и требований безопасност
    - C-10 сборка/поставка/подписи/дайджесты/установщик/CI;
    - C-11 fail-open/конфигурация/дубликаты env/игнор ошибок;
    - C-12 ресурсы/DoS/очереди/тайм-ауты/очистка/нагрузка.
+   Агент/модель/инструменты/MCP/скилы — отдельный актор (SPEC-F §8a):
+   prompt injection, права/подтверждения, sandbox, секреты в контексте,
+   лимиты/стоимость, rug-pull, каскад субагентов.
    Смотри не только наличие функции, но и граничные условия, ошибки,
    платформенные допущения и тесты.
 4. **Проверка эксплуатации требования (валидация):** у каждого правила
@@ -125,4 +128,6 @@ description: 'Аудит кода и требований безопасност
 - `../../templates/SPEC-F-security.md` §7, §12;
   `../../templates/SPEC-J-external-norms.md` §4a/§4b/§4c;
   `../../templates/NORM-MAP.tsv`;
-  `../../checklists/secure-development.md`, `../../checklists/audit.md`.
+  `../../checklists/secure-development.md`, `../../checklists/audit.md`,
+  `../../checklists/agent-development.md`;
+  `../../templates/AGENT-REVIEW.md`.

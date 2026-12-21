@@ -282,3 +282,5 @@ NORM | templates/DEIDENTIFICATION.md | действует | владелец | m
 NORM | checklists/deidentification.md | действует | владелец | make deid-check
 NORM | templates/DEID-RELEASES.tsv | действует | владелец | make deid-check
 WORK | doc/ai/research/DEID-ASSESSMENT.md | ОЦЕНКА | владелец | make deid-check
+NORM | templates/AGENT-REVIEW.md | действует | владелец | make check
+NORM | checklists/agent-development.md | действует | владелец | make check
