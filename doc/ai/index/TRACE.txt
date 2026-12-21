@@ -16,6 +16,7 @@ AC-DOC-9 | tools/test_gates.py:test_eval_check_rejects_zero_impl | -
 AC-DOC-9 | tools/test_gates.py:test_glossary_playbook_gate | -
 AC-DOC-9 | tools/test_gates.py:test_idx_template_security | -
 AC-DOC-9 | tools/test_gates.py:test_index_playbooks | -
+AC-DOC-9 | tools/test_gates.py:test_norm_map_gate | -
 AC-DOC-9 | tools/test_gates.py:test_spec_readme_template_clean | -
 AC-SELF-1 | tools/test_gates.py:test_abbr_registry_complete | -
 AC-SELF-1 | tools/test_gates.py:test_term_detector | -

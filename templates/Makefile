@@ -22,7 +22,7 @@ LDFLAGS   := -X $(MODULE)/version.Version=$(VERSION) \
 AI_RND    ?= $(HOME)/work/ai-rnd
 
 PHONY_OK=1
-.PHONY: help brief check gates gates-fast gates-full gates-night test build fmt-check fmt simplify vet lint test-race index index-check docs hooks clean readme readme-check check-external arch-check itest sast-gate sast-update contracts contracts-check metrics checksums code-docrefs idea-check idea-pdf debt-check glossary-check secdev-check safe-go-scan
+.PHONY: help brief check gates gates-fast gates-full gates-night test build fmt-check fmt simplify vet lint test-race index index-check docs hooks clean readme readme-check check-external arch-check itest sast-gate sast-update contracts contracts-check metrics checksums code-docrefs idea-check idea-pdf debt-check glossary-check norm-map-check secdev-check safe-go-scan
 
 help: ## эта справка
 	@grep -E '^[a-z0-9_-]+:.*##' $(MAKEFILE_LIST) | sed 's/:.*##/\t/' | column -t -s "$$(printf '\t')"
@@ -30,7 +30,7 @@ help: ## эта справка
 brief: ## справка: TODO, долг, планы, аудиты, ADR (§5.1)
 	@bash scripts/brief.sh .
 
-check: fmt-check vet lint test index-check readme-check plan-check change-check evidence-check debt-check idea-check code-docrefs glossary-check secdev-check safe-go-scan ## L0+L1, без записи
+check: fmt-check vet lint test index-check readme-check plan-check change-check evidence-check debt-check idea-check code-docrefs glossary-check norm-map-check secdev-check safe-go-scan ## L0+L1, без записи
 	@echo "check: ok ($(PROJECT) $(VERSION))"
 
 plan-check: ## DoR, волны и findings планов (если есть каталог)
@@ -84,6 +84,12 @@ idea-pdf: ## IDEA.md -> IDEA.pdf (производный артефакт)
 		python3 "$(AI_RND)/tools/build_features.py" --profile idea \
 			--src IDEA.md --out IDEA.pdf; \
 	else echo "idea-pdf: SKIP (no root IDEA.md)"; fi
+
+norm-map-check: ## матрица применимости норм (SPEC-J, NORM-MAP.tsv)
+	@if [ -f scripts/check-norm-map.py ]; then \
+		$(PY) scripts/check-norm-map.py --self-test; \
+		$(PY) scripts/check-norm-map.py --root .; \
+	else echo "norm-map-check: SKIP (no scripts/check-norm-map.py)"; fi
 
 glossary-check: ## глоссарий RU/EN: гейт жаргонизмов + негативный самотест
 	@if [ -f scripts/check-glossary.py ] && { [ -f doc/SPEC/SPEC-P-glossary.md ] || [ -f doc/SPEC/P.glossary.md ]; }; then \

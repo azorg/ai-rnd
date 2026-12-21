@@ -128,6 +128,9 @@
 - `PM / DevOps` — project manager / operations — роли
 - `POSIX` — Portable Operating System Interface — стандарт интерфейса ОС
 - `PSF` — Python Software Foundation — фонд Python
+- `PS` — Protect the Software (SSDF) — защита ПО
+- `PW` — Produce Well-Secured Software (SSDF) — разработка защищённого ПО
+- `RV` — Respond to Vulnerabilities (SSDF) — реагирование на уязвимости
 - `PTY` — pseudo-terminal — псевдотерминал (терминальные тесты)
 - `QA` — Quality Assurance — обеспечение качества
 - `QA / QC` — Quality Assurance / Control — обеспечение/контроль качества

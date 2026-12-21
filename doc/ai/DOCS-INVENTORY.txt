@@ -273,3 +273,6 @@ WORK | doc/ai/plans/0012.plan-deid-governance.md | ЧЕРНОВИК | владе
 WORK | doc/ai/plans/0012.findings.md | действует | владелец | plan-check
 WORK | doc/ai/plans/0013.plan-agent-adaptation.md | ЧЕРНОВИК | владелец | plan-check
 WORK | doc/ai/plans/0013.findings.md | действует | владелец | plan-check
+NORM | templates/NORM-MAP.tsv | действует | владелец | make norm-map-check
+DERIVED | templates/scripts/check-norm-map.py | действует | владелец | make norm-map-check
+WORK | doc/SPEC/NORM-MAP.tsv | действует | владелец | make norm-map-check

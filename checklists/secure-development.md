@@ -116,5 +116,9 @@
 
 - [ ] `SPEC-J-external-norms.md` §4a заполнен; каждый отмеченный пункт
       имеет ссылку на REQ/тест/процедуру; `N/A` — с причиной.
+- [ ] Матрица `doc/SPEC/NORM-MAP.tsv` заполнена (шаблон — `templates/
+      NORM-MAP.tsv`); у `APPLIED` есть артефакт и доказательство,
+      у `NOT_APPLICABLE` — причина; гейт `make norm-map-check`.
 
-Проверка артефактов: `make secdev-check` (входит в `process-check`).
+Проверка артефактов: `make secdev-check`, `make norm-map-check` (входят в
+`process-check`/`check`).

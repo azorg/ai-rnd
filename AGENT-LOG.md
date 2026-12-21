@@ -2169,3 +2169,14 @@
    research/README, plans/README, STATE, PLAN, DOCS-INVENTORY.
  * ПРОВЕРЕНО: `make check` — PASS; имена/URL пилотов в новых открытых
    документах отсутствуют.
+
+## 2026-12-21 [Пн] (AI-ассистент) <agent>
+
+ * PLAN 0010 ВЫПОЛНЕНО: SPEC-U переведён на ГОСТ Р 56939—2024 (2016 —
+   DEPRECATED), добавлены NIST SP 800-188/SSDF v1.1; NORMS/SPEC-J/
+   SPEC-F/REGULATION §6.9 согласованы; исправлен статус плана 0009.
+ * ВВЕДЕНА матрица применимости (SPEC-J): `templates/NORM-MAP.tsv`,
+   `doc/SPEC/NORM-MAP.tsv`, `templates/scripts/check-norm-map.py`
+   (`make norm-map-check`, self-test + тест `test_norm_map_gate`);
+   обновлены SPEC-J §4a/§4c/§6, чек-лист, скил security-audit.
+ * ПРОВЕРЕНО: `make check` — PASS.
