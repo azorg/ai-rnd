@@ -10,3 +10,7 @@
 | [0006](0006.plan-old-school-adaptation.md) | ВЫПОЛНЕНО | Старая школа → doc/ai |
 | [0007](0007.plan-harness-borrowings.md) | ВЫПОЛНЕНО | Практики RSCH-0016 |
 | [0009](0009.plan-secure-go-rollout.md) | ЧЕРНОВИК | Внедрение research 0018 |
+| [0010](0010.plan-normative-baseline.md) | ЧЕРНОВИК | Нормативная база и заявления |
+| [0011](0011.plan-secure-process-gates.md) | ЧЕРНОВИК | Процессы, сборка, поставка |
+| [0012](0012.plan-deid-governance.md) | ЧЕРНОВИК | Обезличивание данных |
+| [0013](0013.plan-agent-adaptation.md) | ЧЕРНОВИК | Агентская адаптация норм |
