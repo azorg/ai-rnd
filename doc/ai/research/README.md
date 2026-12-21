@@ -25,3 +25,4 @@
 | [0016](0016.network-stack-harness.md) | Каркас сетевого стека | ВЫПОЛНЕНО | PR-53..PR-62 |
 | [0017](0017.logscale-one-prompt.md) | logscale? | ВЫПОЛНЕНО | H1 3/3; цикл PASS |
 | [0018](0018.secure-go.md) | Ошибки: safety+security, Go | ВЫПОЛНЕНО | 4850; RG 15; skills |
+| [0019](0019.standards-methods.md) | Методики: ГОСТ/SSDF | ВЫПОЛНЕНО | 25/42/18; планы 0010+ |
