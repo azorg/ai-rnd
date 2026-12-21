@@ -32,6 +32,8 @@ description: 'Аудит кода и требований безопасност
 2. **Матрица требований:** класс/REQ → требование SPEC → реализация →
    тест/гейт → доказательство (лог/регресс/протокол). Пустая клетка —
    находка (нет требования, нет проверки, нет доказательства).
+   Применимость внешних норм — `doc/SPEC/NORM-MAP.tsv` (`make
+   norm-map-check`): `APPLIED` без артефакта/доказательства — находка.
 3. **Проверка классов по коду (общее + Go):**
    - C-01 пути/симлинки/TOCTOU/временные файлы/права/архивы;
    - C-02 границы/паника/OOM/лимиты парсинга и вложений;
@@ -121,5 +123,6 @@ description: 'Аудит кода и требований безопасност
 - `../safe-go/SKILL.md`, `../security-review/SKILL.md`.
 - `../../REGULATION.md` §6.9, §5.16, §13.F; `../../FAQ.md`.
 - `../../templates/SPEC-F-security.md` §7, §12;
-  `../../templates/SPEC-J-external-norms.md` §4a/§4b;
+  `../../templates/SPEC-J-external-norms.md` §4a/§4b/§4c;
+  `../../templates/NORM-MAP.tsv`;
   `../../checklists/secure-development.md`, `../../checklists/audit.md`.

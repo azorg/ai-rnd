@@ -1,5 +1,5 @@
 # ai-rnd — проверки комплекта (Linux: bash, python3, make).
-.PHONY: brief anon safe-go-scan check links docs skills doc-metrics tools-check godocmd readme-gen readme-check readme-all audit-projects list hooks pre-check terms abbr change-check change-archive plan-check decisions evidence-check debt-check idea-check idea-pdf features-pdf md-list-check changelog-check qa-check code-docrefs eval-check pilot pilot-init pilot-eval pilot-status glossary-check
+.PHONY: brief anon safe-go-scan check links docs skills doc-metrics tools-check godocmd readme-gen readme-check readme-all audit-projects list hooks pre-check terms abbr change-check change-archive plan-check decisions evidence-check debt-check idea-check idea-pdf features-pdf md-list-check changelog-check qa-check code-docrefs eval-check pilot pilot-init pilot-eval pilot-status glossary-check norm-map-check
 
 gates: check
 	@echo "gates: ok (ai-rnd)"
@@ -13,7 +13,7 @@ hooks: ## git-хуки комплекта: commit-msg (§5.12.1) и размер
 	@git config core.hooksPath templates/githooks
 	@echo "hooks: core.hooksPath=templates/githooks"
 
-check: links skills docs terms abbr anon pre-check md-list-check changelog-check qa-check change-check plan-check decisions evidence-check debt-check idea-check doc-metrics trace-check tools-check glossary-check readme-check code-docrefs eval-check ## синтаксис скриптов + файлы + ссылки + скилы + документы + термины + README
+check: links skills docs terms abbr anon pre-check md-list-check changelog-check qa-check change-check plan-check decisions evidence-check debt-check idea-check doc-metrics trace-check tools-check glossary-check norm-map-check readme-check code-docrefs eval-check ## синтаксис скриптов + файлы + ссылки + скилы + документы + термины + README
 	@for f in tools/*.sh templates/scripts/*.sh templates/githooks/*; do bash -n "$$f" && echo "ok: $$f"; done
 	@for f in README.md FEATURES.md FEATURES.pdf AGENTS.md REGULATION.md COMPARISON.md \
 	          playbooks/A-legacy-to-ai.md playbooks/B-improve-existing.md playbooks/C-greenfield.md \
@@ -43,6 +43,7 @@ check: links skills docs terms abbr anon pre-check md-list-check changelog-check
 	          templates/doc/ai/quality/SAST-EXCEPTIONS.tsv \
 	          templates/TOOLS.md templates/GLOSSARY.md \
 	          templates/SPEC-P-glossary.md templates/scripts/check-glossary.py \
+	          templates/NORM-MAP.tsv templates/scripts/check-norm-map.py \
 	          templates/scripts/index.sh templates/tools/idx/idx.py \
 	          templates/scripts/secdev-check.py templates/scripts/safe-go-scan.py \
 	          templates/doc/ai/quality/SAFE-GO-BASELINE.tsv \
@@ -148,6 +149,11 @@ idea-pdf: md-list-check ## IDEA.md -> IDEA.pdf (производный арте�
 
 features-pdf: md-list-check ## презентация: FEATURES.md -> FEATURES.pdf
 	@python3 tools/build_features.py
+
+norm-map-check: ## матрица применимости норм (шаблон + doc/SPEC)
+	@python3 templates/scripts/check-norm-map.py --self-test
+	@python3 templates/scripts/check-norm-map.py --file templates/NORM-MAP.tsv
+	@python3 templates/scripts/check-norm-map.py --root .
 
 glossary-check: ## заготовка глоссария: негативный self-test и машинный блок
 	@python3 templates/scripts/check-glossary.py --self-test

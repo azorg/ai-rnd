@@ -994,6 +994,26 @@ def test_safe_go_scan():
 
 
 
+# spec: AC-DOC-9
+def test_norm_map_gate():
+    """Матрица применимости: APPLIED с доказательством, N/A с причиной."""
+    script = os.path.join(ROOT, "templates/scripts/check-norm-map.py")
+    res = subprocess.run([PY, script, "--self-test"],
+                         capture_output=True, text=True)
+    assert res.returncode == 0, res.stdout + res.stderr
+    res = subprocess.run([PY, script, "--file",
+                          os.path.join(ROOT, "templates/NORM-MAP.tsv")],
+                         capture_output=True, text=True)
+    assert res.returncode == 0, res.stdout + res.stderr
+    with tempfile.TemporaryDirectory() as tmp:
+        os.makedirs(os.path.join(tmp, "doc/SPEC"))
+        p = os.path.join(tmp, "doc/SPEC/NORM-MAP.tsv")
+        write(p, "id\tsource\tclause\ttitle\tstatus\tartifact\tevidence\towner\treview\treason\n")
+        res = subprocess.run([PY, script, "--root", tmp],
+                             capture_output=True, text=True)
+        assert res.returncode == 1, res.stdout + res.stderr
+
+
 def main():
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     failed = 0

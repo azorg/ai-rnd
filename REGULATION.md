@@ -2089,10 +2089,13 @@ sast-update`, `--write-baseline`, `metrics --write`) с причиной в
   база классов/методов — `doc/ai/research/artifacts/0018/`.
 * **Шаблоны безопасной разработки** (`templates/SPEC-F-security.md`,
   `checklists/secure-development.md`, `templates/SPEC-J-external-norms.md`)
-  учитывают мировой опыт: OWASP ASVS/Top 10, CWE Top 25, NIST SP 800-218
-  (SSDF), SLSA/OpenSSF Scorecard, ГОСТ Р 56939, ISO/IEC 27034, CERT/MISRA
-  (C/Go-границы); контроли — в чек-листах новых возможностей/дефектов/
-  аудита, гейт `secdev`/аналог проекта.
+  ориентируются на мировой опыт: OWASP ASVS/Top 10, CWE Top 25,
+  NIST SP 800-218 (SSDF), SLSA/OpenSSF Scorecard, ГОСТ Р 56939—2024,
+  ISO/IEC 27034, CERT/MISRA (C/Go-границы), NIST SP 800-188 (для
+  обезличивания данных). Применение фиксируется в `SPEC-J` и матрице
+  `doc/SPEC/NORM-MAP.tsv` (гейт `check-norm-map.py` / `make
+  norm-map-check`); контроли — в чек-листах, гейт `secdev`/аналог.
+  Формулировка «соответствует» без сертификата запрещена.
 * Негативные тесты обязательны (повреждённый вход, неверная подпись,
   просроченный ACL, чужой сертификат).
 

@@ -21,6 +21,7 @@ need = [
  'playbooks/G-eval-effectiveness.md','templates/eval-task.md',
  'templates/eval-eval.md','templates/eval-report.md',
  'templates/eval-note.md',
+ 'templates/NORM-MAP.tsv','templates/scripts/check-norm-map.py',
 ]
 bad=[]
 for f in need:
