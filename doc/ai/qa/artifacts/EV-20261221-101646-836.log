@@ -1,0 +1,40 @@
+$ python3 tools/test_gates.py
+exit=0 duration=5.153s
+--- stdout ---
+ok   test_abbr_registry_complete: Сокращения: перечень полон, неизвестное сокращение — находка.
+ok   test_anon_sources: Обезличивание: путь проекта и внешний список запрещённых имён.
+ok   test_brief: Справка: открытые пункты, долг, планы, ADR считаются по статусам.
+ok   test_bug_closure_gate: Закрытый дефект нового образца: без поля «Закрытие» — BUG-03.
+ok   test_change_package_gate: Пакет изменения: валидный проходит, без дельты — CHG-01.
+ok   test_changelog_order: CHANGELOG: старые записи ниже новых; обратный порядок — CL-01.
+ok   test_debt_gate: Техдолг: чистый реестр PASS; сводка/поля/статусы/флаги — находки.
+ok   test_decision_queue_gate: Очередь решений: класс/статус проверяются, brief сортирует B.
+ok   test_derived_requirement_gate: Пакет изменения: без секции «Производное требование» — CHG-06.
+ok   test_doc_header_filename: Шапка | Файл | совпадает с именем файла (дефект 0016).
+ok   test_eval_check_module_path: Чекер T-000: модуль с многосегментным путём (github.com/...) — PASS.
+ok   test_eval_check_rejects_zero_impl: Чекер T-000: нулевая реализация — FAIL F-14/F-15 (не PASS/NaN).
+ok   test_evidence_stale: Evidence: запись проходит, правка файла делает STALE.
+ok   test_gate_artifacts_stamp: Самопроверка и штамп: шаблоны полны, приёмка без штампа — ACC-01.
+ok   test_glossary_playbook_gate: Плейбук в подконтрольном проекте: без глоссария GLOSS-01, с гейтом — чисто.
+ok   test_handoff_notice_state: HANDOFF/HAND-01, записка/CONS-01, развилка и дрейф в шаблонах.
+ok   test_idea_spec_gate: IDEA↔SPEC: структура, карта принципов, отпечаток PDF.
+ok   test_idx_template_security: Заготовка индексатора: tmp/права 0600, симлинки вне корня, лимиты.
+ok   test_json_clean_with_report: Отчёт и JSON вместе: stdout — только JSON.
+ok   test_knowledge_records: Классы знания: шаблоны полны, неполная запись — INV/PIT/BENCH-01.
+ok   test_md_list_preflight: MD -> PDF: список после абзаца без пустой строки — MD-01.
+ok   test_old_school_templates: Шаблоны содержат основание, действия, возражения, приёмку.
+ok   test_plan_dor_waves: План 0005+: DoR, волны и findings; открытый B — PLAN-02.
+ok   test_precheck_fixtures: Предкодовый контроль: чистая песочница — PASS, посеянные дефекты — FAIL.
+ok   test_protocol_fields: Протокол qa/: полный PASS, без поля — QA-01.
+ok   test_protocol_method_link: Новый протокол: без поля «Методика» со ссылкой — QA-02.
+ok   test_report_has_fields: Отчёт проверки содержит код, шкалу, «учтено», дельту и раздел BLOCKED.
+ok   test_research_final_report: Итоговый отчёт: MD+PDF и отпечаток REPORT-SHA256.
+ok   research 0018: требования, скилы, база и safety/security
+ok   test_research_security_validation: Класс/норма/скилы/база: полный комплект и валидация присутствуют.
+ok   test_safe_go_scan: Детекторы Go research 0018: self-test и --gate на фикстурах.
+ok   test_template_gates: Заготовки гейтов: mutation SKIP без инструмента, инвентари валидны.
+ok   test_term_detector: Синоним в нормативном документе — находка; упоминание в правилах — нет.
+ok   test_terminology_unified: Единая терминология: §13.F, FAQ, ABBREVIATIONS согласованы.
+ok   test_todo_hygiene: Гигиена списка: ≤ 6 пунктов — нет находки, 7 — находка TODO-01.
+gates: 34/34
+--- stderr ---
