@@ -23,6 +23,8 @@ need = [
  'templates/eval-note.md',
  'templates/NORM-MAP.tsv','templates/scripts/check-norm-map.py',
  'templates/SECURITY-ADVISORY.md','templates/scripts/sbom.py',
+ 'templates/DEIDENTIFICATION.md','checklists/deidentification.md',
+ 'templates/DEID-RELEASES.tsv',
 ]
 bad=[]
 for f in need:

@@ -278,3 +278,7 @@ DERIVED | templates/scripts/check-norm-map.py | действует | владе�
 WORK | doc/SPEC/NORM-MAP.tsv | действует | владелец | make norm-map-check
 NORM | templates/SECURITY-ADVISORY.md | действует | владелец | make check
 DERIVED | templates/scripts/sbom.py | действует | владелец | make check
+NORM | templates/DEIDENTIFICATION.md | действует | владелец | make deid-check
+NORM | checklists/deidentification.md | действует | владелец | make deid-check
+NORM | templates/DEID-RELEASES.tsv | действует | владелец | make deid-check
+WORK | doc/ai/research/DEID-ASSESSMENT.md | ОЦЕНКА | владелец | make deid-check

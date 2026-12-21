@@ -1054,6 +1054,26 @@ def test_secure_process_artifacts():
         assert res.returncode == 1, res.stdout + res.stderr
 
 
+# spec: AC-DOC-9
+def test_deidentification_gate():
+    """Обезличивание данных: self-test, реестр выпусков, оценка."""
+    script = os.path.join(ROOT, "tools/check-anon.py")
+    res = subprocess.run([PY, script, "--self-test"],
+                         capture_output=True, text=True)
+    assert res.returncode == 0, res.stdout + res.stderr
+    res = subprocess.run([PY, script, "--release"],
+                         capture_output=True, text=True)
+    assert res.returncode == 0, res.stdout + res.stderr
+    for rel, toks in {
+        "templates/DEIDENTIFICATION.md": ["Five Safes", "DRB", "Малые"],
+        "checklists/deidentification.md": ["Five Safes", "check-anon"],
+        "doc/ai/research/DEID-ASSESSMENT.md": ["Риск", "Мониторинг"],
+    }.items():
+        text = open(os.path.join(ROOT, rel), encoding="utf-8").read()
+        for tok in toks:
+            assert tok in text, (rel, tok)
+
+
 def main():
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     failed = 0

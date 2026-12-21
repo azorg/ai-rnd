@@ -145,7 +145,9 @@ C-01..C-12, повторяемость; повтор класса → требо
 квазиидентификаторов, пороги малых групп, проверка полезности и
 защиты, мониторинг после выпуска. Для кода продукта это не замена
 SAST/SCA/threat model. Шаблон — `doc/ai/research/artifacts/0019/deid-map.tsv`
-(план 0012); статус — в `NORM-MAP.tsv`.
+(план 0012); шаблон — `templates/DEIDENTIFICATION.md`, чек-лист —
+`checklists/deidentification.md`, гейт `make deid-check`; статус — в
+`NORM-MAP.tsv`.
 
 ## 5. ФСТЭК и сертификация СЗИ
 
