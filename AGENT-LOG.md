@@ -2212,3 +2212,16 @@
    multi-agent/security-audit/safe-go, тест `test_agent_adaptation_gate`.
  * Пилоты — по отдельному указанию владельца.
  * ПРОВЕРЕНО: `make check` — PASS.
+
+## 2026-12-21 [Пн] (AI-ассистент) <agent>
+
+ * RESEARCH 0020: уроки пилотов по индексации файлов и статическим
+   картам: замеры по 5 проектам (обезличенно P1..P5), почему боковой
+   MCP/индекс не используется агентами (opencode 0/487 сессий),
+   целевой паттерн (карты в git + `we idx` в поставке + MCP-мост
+   `we idx mcp` для opencode/pi/codewhale), антипаттерны.
+ * Предложены CR (режим 2, отдельно): `skills/context-index` под
+   `we idx`, `templates/tools/idx` DEPRECATED, шаблон раздела
+   «Навигация» в AGENTS, паттерн навигации, REGULATION §7.5.
+ * ПРОВЕРЕНО: `make links skills docs md-list-check` — PASS;
+   `tools/doc-metrics.py` — PASS.
