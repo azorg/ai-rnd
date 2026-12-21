@@ -2180,3 +2180,15 @@
    (`make norm-map-check`, self-test + тест `test_norm_map_gate`);
    обновлены SPEC-J §4a/§4c/§6, чек-лист, скил security-audit.
  * ПРОВЕРЕНО: `make check` — PASS.
+
+## 2026-12-21 [Пн] (AI-ассистент) <agent>
+
+ * PLAN 0011 (каркас) ВЫПОЛНЕНО: роли/обучение/ревью (SPEC-K §7a),
+   триггеры пересмотра модели угроз и календарный аудит (SPEC-F),
+   SBOM/подпись/архив/EOL (SPEC-M, `templates/scripts/sbom.py`,
+   `templates/Makefile` sbom-check/release-check), SLA/advisory/мониторинг
+   (`templates/SECURITY-ADVISORY.md`, `SECURITY.md`, SPEC-F §10),
+   обновлены REGULATION §6.9, чек-листы и тест.
+ * W4 (пилоты) отложена до 2026-12-28: нужно отдельное указание
+   владельца и чистое рабочее дерево пилотов.
+ * ПРОВЕРЕНО: `make check` — PASS.

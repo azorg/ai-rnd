@@ -276,3 +276,5 @@ WORK | doc/ai/plans/0013.findings.md | действует | владелец | p
 NORM | templates/NORM-MAP.tsv | действует | владелец | make norm-map-check
 DERIVED | templates/scripts/check-norm-map.py | действует | владелец | make norm-map-check
 WORK | doc/SPEC/NORM-MAP.tsv | действует | владелец | make norm-map-check
+NORM | templates/SECURITY-ADVISORY.md | действует | владелец | make check
+DERIVED | templates/scripts/sbom.py | действует | владелец | make check
