@@ -2443,6 +2443,12 @@ sast-update`, `--write-baseline`, `metrics --write`) с причиной в
   молча».
 * Заготовки: [`templates/tools/idx/`](templates/tools/idx/),
   [`templates/scripts/index.sh`](templates/scripts/index.sh).
+* Инструкция агенту обязательна: подключённый инструмент модель не
+  выбирает сама (0 вызовов при поднятом сервере). Вставка «Навигация по
+  репозиторию» в `AGENTS.md` проекта —
+  [`templates/NAVIGATION.md`](templates/NAVIGATION.md); проверка —
+  замером (не меньше одного вызова индекса на навигационную сессию),
+  иначе честно фиксируется CLI-путь без MCP.
 
 ### 7.6. Несколько агентов в одном дереве
 
@@ -2952,6 +2958,7 @@ RACI по активностям:
 | Файл | Назначение |
 |---|---|
 | [`templates/AGENTS.md`](templates/AGENTS.md) | корневой/подпроектный AGENTS.md |
+| `templates/NAVIGATION.md` | вставка «Навигация» в AGENTS.md |
 | [`templates/CODING-STANDARD.md`](templates/CODING-STANDARD.md) | стандарт кода |
 | [`templates/IDEA.md`](templates/IDEA.md) | идея проекта/подпроекта |
 | [`templates/SPEC.md`](templates/SPEC.md) | ядро SPEC (ТЗ ГОСТ + ИИ) |

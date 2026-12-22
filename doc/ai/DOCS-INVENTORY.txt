@@ -103,6 +103,7 @@ NORM | templates/SPEC-<A..U>.md | действует | владелец | docs-c
 NORM | templates/load-report.md | действует | владелец | ревью
 NORM | templates/GLOSSARY.md | действует | владелец | ревью
 NORM | templates/TOOLS.md | действует | владелец | ревью
+NORM | templates/NAVIGATION.md | действует | владелец | ревью
 NORM | patterns/ | действует | владелец | CR
 NORM | templates/ | действует | владелец | CR
 NORM | checklists/ | действует | владелец | CR

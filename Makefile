@@ -41,7 +41,7 @@ check: links skills docs terms abbr anon deid-check pre-check md-list-check chan
 	          templates/gitlab-ci.yml templates/acceptance.md \
 	          templates/load-report.md \
 	          templates/doc/ai/quality/SAST-EXCEPTIONS.tsv \
-	          templates/TOOLS.md templates/GLOSSARY.md \
+	          templates/TOOLS.md templates/GLOSSARY.md templates/NAVIGATION.md \
 	          templates/SPEC-P-glossary.md templates/scripts/check-glossary.py \
 	          templates/NORM-MAP.tsv templates/scripts/check-norm-map.py \
 	          templates/SECURITY-ADVISORY.md templates/scripts/sbom.py \
