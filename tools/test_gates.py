@@ -168,7 +168,7 @@ def test_anon_sources():
 
 # spec: AC-SELF-4
 def test_brief():
-    """Справка: открытые пункты, долг, планы, ADR считаются по статусам."""
+    """Справка: открытые пункты, долг, планы, аудиты, дефекты, ADR по статусам."""
     with tempfile.TemporaryDirectory() as tmp:
         write(os.path.join(tmp, "TODO.md"),
               "# TODO\n\n| [ ] XL-0100 | одна |\n| [ ] XL-0101 | две |\n")
@@ -186,6 +186,14 @@ def test_brief():
               "# План\n\n| Статус | В РАБОТЕ |\n")
         write(os.path.join(tmp, "doc/ai/adr/0001.dec.md"),
               "# ADR\n\n| Статус | ПРЕДЛОЖЕНО |\n")
+        write(os.path.join(tmp, "doc/ai/bugs/0001.open.md"),
+              "# Дефект\n\n| Статус | ОТКРЫТ |\n")
+        write(os.path.join(tmp, "doc/ai/bugs/0002.closed.md"),
+              "# Дефект\n\n| Статус | ИСПРАВЛЕН |\n")
+        write(os.path.join(tmp, "doc/ai/bugs/0003.prose.md"),
+              "# Дефект\n\nСтатус: НЕ ВОСПРОИЗВЕДЁН.\n")
+        write(os.path.join(tmp, "doc/ai/bugs/README.md"),
+              "| [0001](0001.open.md) | пример | ОТКРЫТ |\n")
         res = subprocess.run(
             ["bash", os.path.join(ROOT, "templates/scripts/brief.sh"), tmp],
             capture_output=True, text=True)
@@ -193,6 +201,7 @@ def test_brief():
         assert "TODO: 2" in out, out
         assert "долг: 1" in out, out
         assert "Планы: 1" in out, out
+        assert "дефекты: 1 [0001]" in out, out
         assert "ADR: 1" in out, out
 
 

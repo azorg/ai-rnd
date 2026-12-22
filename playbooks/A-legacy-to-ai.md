@@ -350,10 +350,12 @@ A4/A5 не закрываются и playbook A не завершён.
    [`../templates/CODING-STANDARD.md`](../templates/CODING-STANDARD.md).
 4. `doc/ai/STATE.md` — снимок состояния.
 4a. Гейты и артефакты: скопировать скрипты из `templates/scripts/`
-   (`gates`, `arch-check`, `itest`, `sast-gate`, `quality-metrics`,
+   (`brief`, `gates`, `arch-check`, `itest`, `sast-gate`, `quality-metrics`,
    `checksums`, `check-glossary`), шаблон `templates/SPEC-P-glossary.md`,
-   `templates/gitlab-ci.yml` и базы `templates/doc/ai/quality/*.tsv`
-   (§6.3–§6.5, §6.9, §10; глоссарий и гейт — A3a/`REQ-SELF-026`).
+   `templates/gitlab-ci.yml` и базы `templates/doc/ai/quality/*.tsv`;
+   добавить цель `brief` в `Makefile` (`make brief` — справка первой
+   реплики: TODO, долг, планы, аудиты, незакрытые дефекты, ADR)
+   (§5.1; §6.3–§6.5, §6.9, §10; глоссарий и гейт — A3a/`REQ-SELF-026`).
 5. `agents/` — обязательно (§7.6): `cp -r ../ai-rnd/templates/agents/* agents/`;
    `STATUS`/`coord.sh`/`locks/`/`README.md` + `.gitignore` (`chat.log`,
    локи не в git).
@@ -451,6 +453,8 @@ A4/A5 не закрываются и playbook A не завершён.
 - [ ] `CODING-STANDARD.md` отражает реальный код, не копию.
 - [ ] `doc/ai` дерево, шаблоны, `STATE` есть.
 - [ ] Гейт L0+L1 работает; baseline и храповики зафиксированы.
+- [ ] `scripts/brief.sh` и цель `make brief` есть; справка первой реплики
+      считает TODO, долг, планы, аудиты, незакрытые дефекты, ADR.
 - [ ] Индекс собран (`make index`), `index-check` в `make check`,
       карты `doc/ai/index/` и скил `context-index` на месте.
 - [ ] Пилотный дефект закрыт с регрессом и отчётом.

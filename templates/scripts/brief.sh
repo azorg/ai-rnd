@@ -3,8 +3,8 @@
 #
 # Регламент §5.1: в начале сессии агент читает AGENTS.md и даёт краткую
 # справку по открытым работам, а не начинает с правок. Состав справки:
-# TODO, техдолг, планы, незакрытые аудиты, нереализованные ADR; порядок
-# выбора — §5.14b.
+# TODO, техдолг, планы, незакрытые аудиты, незакрытые дефекты,
+# нереализованные ADR; порядок выбора — §5.14b.
 #
 #   scripts/brief.sh [путь]        # по умолчанию текущий каталог
 #
@@ -89,6 +89,35 @@ for f in doc/ai/audit/*.md doc/ai/audit/*.txt; do
 	fi
 done
 
+bugs=0; bugs_ids=""
+for f in doc/ai/bugs/*.md doc/ai/bugs/*.txt; do
+	[ -f "$f" ] || continue
+	case "$(basename "$f")" in README*) continue ;; esac
+	# статус — в шапке отчёта: строка таблицы «| Статус | … |» или проза
+	# «Статус: ИСПРАВЛЕН.»; регистр перечислен явно — LC_ALL=C не
+	# сворачивает кириллицу в grep -i. Документ без закрывающего маркера
+	# считается незакрытым.
+	hdr=$(head -20 "$f" 2>/dev/null || true)
+	st=$(printf '%s\n' "$hdr" | grep -m1 -E 'Статус[[:space:]]*[:|]' || true)
+	closed_re='ИСПРАВЛЕН|исправлен|Исправлен|ЗАКРЫТ|закрыт|Закрыт|РЕШЕН|решен|Решен|РЕШЁН|решён|Решён|ОТМЕН|отмен|Отмен|ПРИНЯТ|принят|Принят|НЕ ВОСПРОИЗВЕДЁН|НЕ ВОСПРОИЗВЕДЕН|не воспроизведён|не воспроизведен|Не воспроизведён|Не воспроизведен'
+	open_re='ОТКРЫТ|открыт|Открыт|В РАБОТЕ|в работе|В работе|АКТИВ|актив|Актив|NEW|НЕ ЗАКРЫТ|не закрыт|Не закрыт|НЕ ИСПРАВЛЕН|не исправлен|Не исправлен'
+	neg_re='(НЕ|не|Не)[[:space:]]+(ИСПРАВЛЕН|исправлен|Исправлен|ЗАКРЫТ|закрыт|Закрыт)'
+	if [ -n "$st" ]; then
+		if printf '%s' "$st" | grep -qE "$open_re"; then
+			bugs=$((bugs + 1)); bugs_ids="$bugs_ids$(basename "$f" | grep -oE '^[0-9]+' || true) "
+			continue
+		fi
+		printf '%s' "$st" | grep -qE "$closed_re" && continue
+	else
+		if printf '%s' "$hdr" | grep -qE "$neg_re"; then
+			bugs=$((bugs + 1)); bugs_ids="$bugs_ids$(basename "$f" | grep -oE '^[0-9]+' || true) "
+			continue
+		fi
+		printf '%s' "$hdr" | grep -qE "$closed_re" && continue
+	fi
+	bugs=$((bugs + 1)); bugs_ids="$bugs_ids$(basename "$f" | grep -oE '^[0-9]+' || true) "
+done
+
 adr=0; adr_ids=""
 for f in doc/ai/adr/*.md; do
 	[ -f "$f" ] || continue
@@ -102,7 +131,7 @@ done
 debt=${debt:-0}
 [ -n "$debt_ids" ] && debt_ids=$(printf '%s' "$debt_ids" | xargs || true)
 echo "[BRIEF] TODO: $todo${todo_top:+ (${todo_top% })} | долг: $debt${debt_ids:+ [$debt_ids]}${debt_flag:+ | красный флаг: $debt_flag}"
-echo "Планы: $plans${plans_ids:+ [${plans_ids% }]}${drafts:+ +${drafts} черновик} | аудиты: $audits | ADR: $adr${adr_ids:+ [${adr_ids% }]}"
+echo "Планы: $plans${plans_ids:+ [${plans_ids% }]}${drafts:+ +${drafts} черновик} | аудиты: $audits | дефекты: $bugs${bugs_ids:+ [${bugs_ids% }]} | ADR: $adr${adr_ids:+ [${adr_ids% }]}"
 if [ "$todo" -gt 6 ]; then
 	echo "Внимание: открытых пунктов больше 6 — §5.14a (список стал хранилищем)"
 fi

@@ -28,7 +28,7 @@ PHONY_OK=1
 help: ## эта справка
 	@grep -E '^[a-z0-9_-]+:.*##' $(MAKEFILE_LIST) | sed 's/:.*##/\t/' | column -t -s "$$(printf '\t')"
 
-brief: ## справка: TODO, долг, планы, аудиты, ADR (§5.1)
+brief: ## справка: TODO, долг, планы, аудиты, дефекты, ADR (§5.1)
 	@bash scripts/brief.sh .
 
 check: fmt-check vet lint test index-check readme-check plan-check change-check evidence-check debt-check idea-check code-docrefs glossary-check norm-map-check secdev-check safe-go-scan ## L0+L1, без записи
