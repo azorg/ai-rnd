@@ -301,3 +301,43 @@
 - Созданы планы 0010–0013 (ЧЕРНОВИК) с волнами и findings; статусы
   пилотов обезличены (P-A, P-B).
 - ПРОВЕРЕНО: `make check` — PASS.
+
+## 2026-12-21: планы 0010–0013 выполнены (каркас)
+
+- 0010: нормативная база (ГОСТ Р 56939—2024, NIST SSDF/800-188),
+  матрица применимости `NORM-MAP.tsv`, гейт `norm-map-check`.
+- 0011: роли/обучение/ревью, SBOM/подпись/EOL, SLA/advisory.
+- 0012: обезличивание данных — `DEIDENTIFICATION.md`, реестр выпусков,
+  `deid-check`; 0013: агент как актор угроз, `AGENT-REVIEW.md`,
+  `checklists/agent-development.md`.
+- Пилоты W4 — по отдельному указанию владельца.
+
+## 2026-12-21: research 0020 и шаблон NAVIGATION
+
+- `doc/ai/research/0020.static-maps-and-we-index.md`: замеры 5 проектов
+  (P1..P5), целевой паттерн — статические карты в git + `we idx`
+  (CLI/MCP) + инструкция агенту; антипаттерны (свой индекс, кэш в git).
+- `templates/NAVIGATION.md` и пункт §7.5 про обязательную инструкцию.
+
+## 2026-12-22: уроки пилотов и техдолг закрыты
+
+- Внесены уроки audit5–audit9, full-history-audit, postmortem, `we`
+  (index-maps, stage-report, glossary, skill-drift, secdev-index) —
+  реестр `doc/ai/quality/LESSONS.md` (L-01..L-27), шаблон
+  `templates/LESSONS.md`; правила в `REGULATION.md`, `SPEC-F`,
+  чек-листах, шаблонах и `playbooks/C-greenfield.md`.
+- research 0020 CR: `skills/context-index` переписан под `we idx` и
+  статические карты; `templates/tools/idx`/`index.sh` — `DEPRECATED`;
+  `patterns/navigation.md`; §7.5 обновлён (индекс — функция поставки).
+- Гейт свежести генерируемых артефактов: §2.8/§6.3, playbook C6,
+  чек-лист документации; DoD — строка трассировки/паритета (§6.7);
+  абсолютные пути `$(CURDIR)` в `templates/Makefile`; digest-only
+  журнал решений (§7.13, SPEC-F §8.2); парный RU/EN гейт (§6.8).
+- `tools/test_gates.py`: `__main__` перенесён в конец — два теста
+  (`test_index_playbooks`, `test_spec_readme_template_clean`) снова
+  исполняются; устранены их расхождения (ABBREVIATIONS: OCR, DACL,
+  ACE, EXIT/INT/TERM).
+- Красные гейты закрыты: `evidence-check` (пере-запись AC-0016-1/2),
+  `doc-metrics` (новые файлы в `DOC-WIDTH.tsv`).
+- Учёт: `AGENT-LOG.md`, `DOCS-INVENTORY.txt` (14 пилотных файлов и
+  новые шаблоны); `make check` — PASS.

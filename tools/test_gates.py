@@ -1112,11 +1112,6 @@ def main():
     return 1 if failed else 0
 
 
-if __name__ == "__main__":
-    sys.exit(main())
-
-
-
 # spec: AC-DOC-9
 def test_index_playbooks():
     """Индекс кода/документации перенесён во все playbook'и с командами."""
@@ -1130,7 +1125,7 @@ def test_index_playbooks():
             "make index", "index-check", "context-index",
         ],
         "playbooks/C-greenfield.md": [
-            "templates/scripts/index.sh", "templates/tools/idx",
+            "scripts/index.sh", "templates/tools/idx",
             "make index", "index-check", "context-index",
         ],
         "playbooks/D-txt-to-md.md": [
@@ -1146,7 +1141,7 @@ def test_index_playbooks():
         "playbooks/G-eval-effectiveness.md": [
             "make index", "context-index",
         ],
-        "REGULATION.md": ["обязателен в каркасе проекта", "IDX-01"],
+        "REGULATION.md": ["Навигация агента (обязательна в каркасе проекта", "IDX-01", "we idx", "patterns/navigation.md"],
         "templates/AGENTS.md": [
             "scripts/index.sh check", "make index", "context-index",
         ],
@@ -1179,3 +1174,7 @@ def test_spec_readme_template_clean():
             bad.append(f"playbooks/C-greenfield.md: missing {tok!r}")
     assert not bad, "\n".join(bad)
     print("ok   test_spec_readme_template_clean: шаблон README без путей комплекта")
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -25,7 +25,9 @@
 ./templates/EXTERNAL.md	0	0
 ./templates/GLOSSARY.md	0	0
 ./templates/IDEA.md	0	0
+./templates/LESSONS.md	0	0
 ./templates/MODEL-CALIBRATION.md	0	0
+./templates/NAVIGATION.md	0	0
 ./templates/PLAN.md	0	0
 ./templates/README.md	0	0
 ./templates/SECURITY-ADVISORY.md	0	0
@@ -114,6 +116,11 @@
 ./pilot/2026-12-21-audit5-lessons.md	1	0
 ./pilot/2026-12-21-audit6-lessons.md	1	0
 ./pilot/2026-12-21-audit7-lessons.md	0	0
+./pilot/2026-12-21-audit8-lessons.md	1	0
+./pilot/2026-12-21-audit9-lessons.md	1	5
+./pilot/2026-12-22-audit-failure-postmortem-lessons.md	2	0
+./pilot/2026-12-22-we-index-maps-gate-lesson.md	3	1
+./pilot/2026-12-full-history-audit-lessons.md	3	0
 ./playbooks/A-legacy-to-ai.md	4	0
 ./playbooks/B-improve-existing.md	8	9
 ./playbooks/C-greenfield.md	6	2
@@ -147,6 +154,7 @@
 ./skills/lang-bash/SKILL.md	0	0
 ./skills/lang-typescript/SKILL.md	0	0
 ./skills/multi-agent/SKILL.md	0	1
+./skills/full-project-audit/SKILL.md	0	1
 ./skills/lang-go/SKILL.md	0	0
 ./skills/lang-lua/SKILL.md	0	0
 ./skills/spec-first/SKILL.md	0	1
@@ -173,6 +181,7 @@
 ./patterns/git-workflow.md	0	0
 ./patterns/idea-exchange.md	0	0
 ./patterns/iso-gost.md	3	5
+./patterns/navigation.md	0	0
 ./patterns/planning.md	0	0
 ./patterns/risk-capa.md	0	0
 ./patterns/testing.md	2	0
@@ -182,6 +191,7 @@
 ./doc/ai/STATE.md	3	2
 ./doc/ai/quality/AUDIT-WAIVERS.txt	0	0
 ./doc/ai/quality/DECISIONS.md	0	0
+./doc/ai/quality/LESSONS.md	0	0
 ./doc/ai/adr/0001.semver-githash.md	0	0
 ./doc/ai/adr/README.md	0	0
 ./doc/ai/research/0001.rfc-vs-md.md	33	21
@@ -205,6 +215,7 @@
 ./doc/ai/research/0018.final-report.md	0	0
 ./doc/ai/research/0018.secure-go.md	0	0
 ./doc/ai/research/0019.standards-methods.md	0	0
+./doc/ai/research/0020.static-maps-and-we-index.md	0	0
 ./doc/ai/research/DEID-ASSESSMENT.md	0	0
 ./doc/ai/research/README.md	5	3
 ./doc/ai/plans/0001.plan-dogfooding.md	0	0

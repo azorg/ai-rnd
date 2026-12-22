@@ -82,7 +82,7 @@ GitHub topics: `ai-rnd`, `spec-driven-development`, `sdd`,
 | [`patterns/`](patterns/) | процессные паттерны: архитектура, CR/CCB, ISO/ГОСТ, риски/CAPA, тестирование, TODO/PLAN, справка CLI, **цикл агента (loop)**, **git-поток**, **портфель практик `PR-NN`** |
 | [`templates/scripts/`](templates/scripts/) | гейты и артефакты: `gates.sh` (уровни fast/full/night), `arch-check.sh` (границы), `itest.sh` (наборы + известные падения), `sast-gate.sh` (секреты+SAST с базой), `quality-metrics.sh` (история метрик), `checksums.sh` (суммы/подпись), `check-glossary.py` (глоссарий RU/EN: жаргонизмы + негативный self-test), `build-docs.sh` (TXT/ODT/PDF) |
 | [`templates/gitlab-ci.yml`](templates/gitlab-ci.yml) | CI теми же целями, что локально (§6.3) |
-| [`templates/scripts/index.sh`](templates/scripts/index.sh), [`templates/tools/idx/`](templates/tools/idx/) | поисковый/векторный индекс: SQLite FTS5 + опционально локальные эмбеддинги |
+| [`templates/scripts/index.sh`](templates/scripts/index.sh), [`templates/tools/idx/`](templates/tools/idx/) | DEPRECATED: заготовка индекса (SQLite FTS5); замена — карты + `we idx` (§7.5) |
 | [`templates/agents/`](templates/agents/) | координация агентов: STATUS, locks, chat, sweep, watcher, HANDOFF |
 | [`templates/Makefile`](templates/Makefile), [`templates/gitignore.template`](templates/gitignore.template) | единые цели `check/gates/index/docs/hooks` и игнор артефактов |
 | [`templates/githooks/`](templates/githooks/) | `commit-msg` (Conventional Commits, §5.12.1) и лимит размера commit/push (16 МиБ, `AI_RND_MAX_MB`) |
@@ -186,6 +186,7 @@ cp <ai-rnd>/templates/doc/release/release-docs.tsv doc/release/
 cp <ai-rnd>/templates/Makefile                   Makefile
 cp <ai-rnd>/templates/gitignore.template         .gitignore
 cp -r <ai-rnd>/templates/agents                  agents
+# DEPRECATED (fallback без we): инструмент индекса и его обёртка
 cp -r <ai-rnd>/templates/tools/idx               tools/idx
 cp <ai-rnd>/templates/scripts/index.sh           scripts/index.sh
 cp -r <ai-rnd>/templates/githooks                .githooks

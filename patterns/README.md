@@ -14,6 +14,7 @@
 | [`git-workflow.md`](git-workflow.md) | ветки, коммиты, rebase, merge | §5.12.1 |
 | [`adoption.md`](adoption.md) | перенос практики в проект | портфель `PR-NN`, план |
 | [`idea-exchange.md`](idea-exchange.md) | идея проекта → правило комплекта | CR, `D-*`, записи |
+| [`navigation.md`](navigation.md) | навигация агента | карты, `we idx`, NAVIGATION |
 
 Правила:
 

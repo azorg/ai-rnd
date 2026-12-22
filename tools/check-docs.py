@@ -26,6 +26,8 @@ need = [
  'templates/DEIDENTIFICATION.md','checklists/deidentification.md',
  'templates/DEID-RELEASES.tsv',
  'templates/AGENT-REVIEW.md','checklists/agent-development.md',
+ 'doc/ai/quality/LESSONS.md','templates/LESSONS.md',
+ 'patterns/navigation.md',
 ]
 bad=[]
 for f in need:
@@ -171,6 +173,41 @@ if os.path.isfile(rf_md) and os.path.isfile(rf_pdf):
             digest = hashlib.sha256(open(rf_md, 'rb').read()).hexdigest()
             if f'REPORT-SHA256:{digest}' not in pr.stdout:
                 bad.append('final-report.pdf: REPORT-SHA256 != md (stale PDF)')
+# lessons register, navigation pattern, deprecated index fallbacks
+lessons = open('doc/ai/quality/LESSONS.md', encoding='utf-8').read()
+for kw in ('L-01', 'ЗАКРЫТ', 'Где исправлено'):
+    if kw not in lessons:
+        bad.append(f'LESSONS.md: missing {kw!r}')
+nav = open('patterns/navigation.md', encoding='utf-8').read()
+for kw in ('we idx', 'NAVIGATION', 'DEPRECATED', 'Критерии приёмки'):
+    if kw not in nav:
+        bad.append(f'patterns/navigation.md: missing {kw!r}')
+ci = open('skills/context-index/SKILL.md', encoding='utf-8').read()
+if 'we idx' not in ci:
+    bad.append('skills/context-index: missing we idx')
+if 'DEPRECATED' not in open('templates/tools/idx/README.md', encoding='utf-8').read():
+    bad.append('templates/tools/idx/README.md: missing DEPRECATED')
+if 'DEPRECATED' not in open('templates/scripts/index.sh', encoding='utf-8').read():
+    bad.append('templates/scripts/index.sh: missing DEPRECATED')
+reg2 = open('REGULATION.md', encoding='utf-8').read()
+for kw in ('Гейт свежести обязателен', 'patterns/navigation.md', 'we idx',
+           'digest-only', 'docs-i18n-check', 'DEPRECATED'):
+    if kw not in reg2:
+        bad.append(f'REGULATION: missing {kw!r}')
+sf2 = open('templates/SPEC-F-security.md', encoding='utf-8').read()
+for kw in ('12.6.', 'DACL', 'fchmodat2', 'digest-only', 'Keystore'):
+    if kw not in sf2:
+        bad.append(f'SPEC-F: missing {kw!r}')
+cd2 = open('checklists/secure-development.md', encoding='utf-8').read()
+for kw in ('DACL', 'AceSize', 'fchmodat2', 'escapesRoot', 'pdftotext'):
+    if kw not in cd2:
+        bad.append(f'checklists/secure-development: missing {kw!r}')
+if 'CURDIR' not in open('templates/Makefile', encoding='utf-8').read():
+    bad.append('templates/Makefile: missing CURDIR note')
+if 'трассировки' not in open('templates/plan.md', encoding='utf-8').read():
+    bad.append('templates/plan.md: missing trace row requirement')
+if 'we idx' not in open('templates/AGENTS.md', encoding='utf-8').read():
+    bad.append('templates/AGENTS.md: missing we idx')
 for line in bad:
     print(line, file=sys.stderr)
 print(f'docs: checked={len(need)}, bad={len(bad)}, version={version}')

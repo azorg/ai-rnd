@@ -114,6 +114,7 @@
 - `N/A, N/R` — не применимо / не выполнено (с причиной)
 - `NFR` — non-functional requirement — нефункциональное требование
 - `NIST` — National Institute of Standards and Technology — институт стандартов США
+- `OCR` — Optical Character Recognition — оптическое распознавание текста
 - `OMG` — Object Management Group — консорциум стандартов
 - `OWASP` — Open Worldwide Application Security Project — проект по безопасности
 - `P0 / P1 / P2` — приоритет находки: блокер / важное / прочее
@@ -229,6 +230,7 @@
 - `CFR` — change failure rate — доля неудачных выпусков
 - `CVE` — Common Vulnerabilities and Exposures — реестр уязвимостей
 - `ENV` — environment — окружение, переменные окружения
+- `EXIT/INT/TERM` — сигналы завершения/прерывания (trap)
 - `GNU` — GNU is Not Unix — проект свободного ПО
 - `GSD` — Git. Ship. Done. — фазовый цикл разработки
 - `GOARM` — переменная Go: версия набора команд ARM
@@ -262,3 +264,5 @@
 - `DP` — differential privacy — дифференциальная приватность
 - `DRB` — disclosure review board — комиссия по раскрытию данных
 - `DUA` — data use agreement — соглашение об использовании данных
+- `DACL` — Discretionary Access Control List — список управления доступом (Windows)
+- `ACE` — Access Control Entry — элемент списка управления доступом

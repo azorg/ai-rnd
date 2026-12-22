@@ -252,12 +252,14 @@ glossary-check` PASS (self-test + скан), новые термины внес�
 3. Baseline (покрытие, время) — с датой/ревизией; храповик «не хуже».
 4. CI: те же команды; красный — блокирует merge; без `allow_failure`.
 5. Секреты: скан (grep/secret scanner), `.gitignore`, запрет в логах.
-6. Индекс кода и документации: `make index` (`scripts/index.sh` +
-   `tools/idx/idx.py` из `templates/` для Python-проектов или нативный
-   инструмент по образцу `tools/ctermidx` с командами
-   `check/search/sym/refs/file/map/stats`), кэш вне git 0600, карты
-   `doc/ai/index/`; `index-check` в `make check` (предупреждение, не
-   блокер); скил `context-index` в `.agents/skills/`.
+6. Навигация и индекс: статические карты `doc/ai/index/` одной
+   командой `make index` + гейт свежести `index-check` в `make check`
+   (сверка без записи, изменчивые штампы вне сравнения, заголовок без
+   YAML front matter, набор карт проверяется атомарно); для `we` —
+   `we idx` (CLI/MCP) и вставка `templates/NAVIGATION.md` в `AGENTS.md`;
+   скил `context-index` в `.agents/skills/`. Заготовки
+   `scripts/index.sh` + `templates/tools/idx/` — DEPRECATED (fallback,
+   если `we` недоступен); свой индекс-инструмент не заводится.
 7. Безопасная разработка: скилы `.agents/skills/{safe-go,security-audit}`,
    `checklists/secure-development.md`, `templates/bug.md` (блок
    «0. Классификация ошибки»), требования `SPEC-F` §7/§7.3/§12 и

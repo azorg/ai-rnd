@@ -1,5 +1,11 @@
 # idx — заготовка поискового/векторного индекса по репозиторию
 
+> **DEPRECATED 2026-12-22.** Целевой паттерн — статические карты
+> `doc/ai/index/*` в git + индекс поставки `we idx` (CLI/MCP);
+> см. `REGULATION.md` §7.5 и `patterns/navigation.md`. Заготовка
+> остаётся fallback для проектов без `we`; в новые проекты не
+> тиражируется (см. `templates/scripts/index.sh`).
+
 | Поле | Значение |
 |---|---|
 | Файл | `tools/idx/README.md` |

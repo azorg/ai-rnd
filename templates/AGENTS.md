@@ -34,9 +34,10 @@
 2. `doc/SPEC/SPEC.md` (или `doc/SPEC/SPEC.md`) и приложения
    `doc/SPEC/A..U`.
 3. `doc/ai/STATE.md` — что открыто, где стенды, что не работает.
-4. `doc/ai/index/` (карта) или `<index-tool>`: `scripts/index.sh check`
-   / `make index` (скил `context-index`); генерируемые карты руками не
-   править; раздел «Навигация по репозиторию» — `templates/NAVIGATION.md`.
+4. `doc/ai/index/` (карта), затем `we idx` (CLI/MCP); `scripts/index.sh check`
+   / `make index` — fallback (DEPRECATED); генерируемые карты руками не
+   править; раздел «Навигация по репозиторию» — `templates/NAVIGATION.md`
+   (скил `context-index`).
 5. `doc/ai/plans/README.md`, открытые `bugs/audit/debt`,
    `quality/DECISIONS.md`.
 6. Последние записи `AGENT-LOG.md` (корень и затронутые пакеты).

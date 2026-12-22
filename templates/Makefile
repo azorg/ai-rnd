@@ -194,6 +194,10 @@ test: ## unit-тесты + гейт реестра внешних модулей
 	@$(GO) test ./...
 	@$(MAKE) --no-print-directory check-external
 
+# Цели e2e/PTY: путь к бинарнику и артефактам передавать абсолютным
+# (`$(CURDIR)/...`) или резолвить от корня репозитория — `go test ./e2e`
+# запускается с cwd пакета и относительный путь ищет не там.
+
 # Реестр внешних модулей (REGULATION §2.10): pkg/EXTERNAL.md.
 check-external: ## сверить go.mod с pkg/EXTERNAL.md
 	@if [ -x scripts/check-external.sh ]; then scripts/check-external.sh; \
@@ -230,10 +234,12 @@ lint: ## линтер Go (golangci-lint), если установлен
 test-race: ## тесты с детектором гонок
 	@$(GO) test -race -count=1 ./...
 
-index: ## пересобрать поисковый/векторный индекс
+# DEPRECATED 2026-12-22: замена — `we idx` и статические карты
+# (REGULATION §7.5, templates/NAVIGATION.md). Цели оставлены как fallback.
+index: ## пересобрать поисковый/векторный индекс (DEPRECATED: we idx)
 	@$(IDX) index
 
-index-check: ## предупредить, если индекс устарел (не блокер)
+index-check: ## проверить свежесть индекса (DEPRECATED: we idx check)
 	@[ -x "$(IDX)" ] && $(IDX) check || true
 
 hooks: ## git-хуки: формат коммита (commit-msg), лимит размера

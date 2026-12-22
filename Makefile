@@ -31,7 +31,7 @@ check: links skills docs terms abbr anon deid-check pre-check md-list-check chan
 	          tools/doc-metrics.py tools/txt2md.py tools/md2txt.py \
 	          tools/journal2md.py tools/trace.py \
 	          templates/tracker-export.md templates/loop-prompt.md templates/qa-report.md templates/debt.md tools/debt_check.py \
-	          patterns/agent-loop.md patterns/adoption.md \
+	          patterns/agent-loop.md patterns/adoption.md patterns/navigation.md \
 	          agents/coord.sh templates/agents/README.md \
 	          templates/scripts/gates.sh templates/scripts/arch-check.sh \
 	          templates/scripts/itest.sh templates/scripts/sast-gate.sh \
@@ -45,7 +45,7 @@ check: links skills docs terms abbr anon deid-check pre-check md-list-check chan
 	          templates/SPEC-P-glossary.md templates/scripts/check-glossary.py \
 	          templates/NORM-MAP.tsv templates/scripts/check-norm-map.py \
 	          templates/SECURITY-ADVISORY.md templates/scripts/sbom.py \
-	          templates/DEIDENTIFICATION.md checklists/deidentification.md \
+	          templates/DEIDENTIFICATION.md templates/LESSONS.md checklists/deidentification.md \
 	          templates/DEID-RELEASES.tsv templates/AGENT-REVIEW.md \
 	          checklists/agent-development.md templates/scripts/index.sh templates/tools/idx/idx.py \
 	          templates/scripts/secdev-check.py templates/scripts/safe-go-scan.py \

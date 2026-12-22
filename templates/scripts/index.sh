@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
 # File: "index.sh"
 #
+# DEPRECATED 2026-12-22: замена — статические карты doc/ai/index/*
+# и индекс поставки `we idx` (REGULATION §7.5, patterns/navigation.md).
+# Обёртка оставлена как fallback для проектов без `we`.
+#
 # Обёртка над tools/idx/idx.py: единая точка для агента и человека.
 # Индекс — вне git (.cache/idx/index.db), права 0600, секреты вырезаются.
 #
