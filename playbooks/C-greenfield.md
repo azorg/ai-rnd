@@ -66,6 +66,7 @@ cp /path/to/ai-rnd/templates/scripts/check-glossary.py scripts/
 cp /path/to/ai-rnd/templates/scripts/{index.sh,secdev-check.py,safe-go-scan.py} scripts/
 cp /path/to/ai-rnd/templates/scripts/{gates,arch-check,itest}.sh scripts/
 cp /path/to/ai-rnd/templates/scripts/{sast-gate,quality-metrics,checksums}.sh scripts/
+cp /path/to/ai-rnd/templates/scripts/brief.sh scripts/
 cp -r /path/to/ai-rnd/templates/tools/idx tools/idx
 cp /path/to/ai-rnd/checklists/secure-development.md checklists/
 cp /path/to/ai-rnd/templates/bug.md templates/bug.md
@@ -79,7 +80,8 @@ printf 'IDLE\n' > agents/STATUS && : > agents/locks/.gitkeep
 cp /path/to/ai-rnd/templates/doc/release/release.conf doc/release/
 cp /path/to/ai-rnd/templates/doc/release/release-docs.tsv doc/release/
 chmod +x scripts/build-docs.sh scripts/check-glossary.py \
-         scripts/index.sh scripts/secdev-check.py scripts/safe-go-scan.py
+         scripts/index.sh scripts/secdev-check.py scripts/safe-go-scan.py \
+         scripts/brief.sh
 ```
 
 `.gitignore` (минимум):
@@ -100,7 +102,9 @@ build/
 `Makefile` (минимум, расширять по мере роста):
 
 ```make
-.PHONY: check test docs release clean
+.PHONY: brief check test docs release clean
+brief: ## справка первой реплики: TODO, долг, планы, аудиты, дефекты, ADR (§5.1)
+	@bash scripts/brief.sh .
 check: ## L0+L1
 	@bash -n scripts/*.sh
 	@go build ./...
@@ -347,6 +351,8 @@ cp templates/AGENTS.md       <sub>/AGENTS.md   # локальный оверле
 - [ ] IDEA.pdf собран, `make idea-check` PASS и входит в `make check`.
 - [ ] AGENTS/стандарт проверены новым агентом.
 - [ ] `make check`/`gates` работают; baseline есть.
+- [ ] `make brief` работает: TODO, долг, планы, аудиты, незакрытые
+      дефекты, ADR.
 - [ ] Первый срез закрыт по DoD; трассировка работает.
 - [ ] `doc/ai` ведётся; `CHANGELOG.md`/`ChangeLog` не тронуты без указания.
 - [ ] Релиз и документы собираются одной командой.

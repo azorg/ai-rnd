@@ -341,3 +341,12 @@
   `doc-metrics` (новые файлы в `DOC-WIDTH.tsv`).
 - Учёт: `AGENT-LOG.md`, `DOCS-INVENTORY.txt` (14 пилотных файлов и
   новые шаблоны); `make check` — PASS.
+
+## 2026-12-23: справка учитывает дефекты
+
+- `templates/scripts/brief.sh` (`make brief`) выводит `дефекты: N [NNNN]`
+  по незакрытым `doc/ai/bugs`; статусы в шапке (таблица/проза), закрытые
+  маркеры — `ИСПРАВЛЕН/ЗАКРЫТ/НЕ ВОСПРОИЗВЕДЁН/ПРИНЯТ/ОТМЕН`.
+- Обновлены `REGULATION.md` §5.1, `checklists/session.md`, `templates/AGENTS.md`,
+  `Makefile`/`templates/Makefile`, playbooks A/B/C/D/E и регресс-тест
+  `test_brief` (`tools/test_gates.py`, 40/40).
