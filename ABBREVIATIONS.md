@@ -40,6 +40,7 @@
 - `CMMI` — Capability Maturity Model Integration — модель зрелости процессов
 - `CMP` — compare — операция сравнения
 - `CPU` — central processing unit — процессор
+- `CRLF` — carriage return + line feed — перевод строки Windows
 - `CR` — Change Request — запрос на изменение
 - `CSI` — Control Sequence Introducer — ввод управляющей последовательности
 - `CSPRNG` — Cryptographically Secure Pseudo-Random Number Generator —
@@ -59,6 +60,7 @@
 - `EARS` — Easy Approach to Requirements Syntax — шаблоны формулировок требований
 - `EBNF` — Extended Backus-Naur Form — расширенная форма Бэкуса — Наора (грамматики)
 - `EOF` — end of file — признак конца файла
+- `ENOSYS` — errno: function not implemented — функция не реализована
 - `EOL` — end of line — признак конца строки
 - `ERC` — electrical rule check — проверка электрических цепей (PCB)
 - `ESM` — ECMAScript modules — модули ECMAScript
@@ -178,6 +180,7 @@
 - `SPDX` — Software Package Data Exchange — формат состава ПО
 - `SPEC` — specification — нормативная спецификация, источник истины
 - `SQAP` — Software Quality Assurance Plan — план обеспечения качества
+- `SQL` — Structured Query Language — язык запросов (SQLite)
 - `SRE` — site reliability engineering — инженерия надёжности
 - `SSH` — Secure Shell — протокол защищённого доступа
 - `SSDF` — Secure Software Development Framework — основы безопасной разработки
