@@ -25,13 +25,14 @@ g1-audit:
   script:
     - mkdir -p dist
     - ./tools/ai-rnd-check.sh --report dist/audit.md --json . > dist/audit.json || true
-    - python3 - <<'PY'
-import json
-d = json.load(open("dist/audit.json"))
-print(f"score={d['score']}/{d['max']} level={d['level']}")
-if d["p0"]:
-    raise SystemExit("P0 findings: " + "; ".join(d["p0"]))
-PY
+    - |
+      python3 - <<'PY'
+      import json
+      d = json.load(open("dist/audit.json"))
+      print(f"score={d['score']}/{d['max']} level={d['level']}")
+      if d["p0"]:
+          raise SystemExit("P0 findings: " + "; ".join(d["p0"]))
+      PY
   artifacts:
     when: always
     paths: [dist/audit.md, dist/audit.json]
@@ -47,5 +48,6 @@ g2-release:
       when: manual
       allow_failure: true
   script:
-    - echo "Тег ставится по решению владельца после сборки (D-27/D-28, §5.9):"
-    - echo "  git tag -a v\$(cat VERSION.txt) -m 'release: ai-rnd \$(cat VERSION.txt)'"
+    - |
+      echo "Тег ставится по решению владельца после сборки (D-27/D-28, §5.9):"
+      echo "  git tag -a v\$(cat VERSION.txt) -m 'release: ai-rnd \$(cat VERSION.txt)'"

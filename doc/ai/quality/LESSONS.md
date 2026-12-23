@@ -158,3 +158,12 @@
   `playbooks/A-legacy-to-ai.md`, `checklists/documentation.md`. Источник:
   `we` (`pilot/2026-12-23-we-debt-separate-files-lesson.md`). ЗАКРЫТ
   2026-12-23.
+- **L-29** Ссылки и упоминания рабочих документов обязаны содержать
+  категорию и номер (`ADR-NNNN`, `план NNNN`, `BUG NNNN`, `исследование`/
+  `research NNNN`, `TD-NNN`, `протокол NNNN`), а не голое `NNNN`: иначе
+  непонятно, план это, ADR, исследование или техдолг; Markdown-ссылка
+  ведёт на файл категории. Единый порядок — `REGULATION.md` §4.2/§4.2.1;
+  гейт `tools/check-links.py`; шаблон `templates/LESSONS.md`, чек-лист
+  `checklists/documentation.md`; в `we` — `REQ-DOC-034`, `AC-DOC-07`,
+  `SPEC-N` §3.1. Источник: `we`
+  (`pilot/2026-12-23-we-document-ids-lesson.md`). ЗАКРЫТ 2026-12-23.

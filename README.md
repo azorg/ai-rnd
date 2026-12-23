@@ -22,7 +22,7 @@
 ## Теги проекта
 
 Чтобы проект находили по тем же запросам, что и аналоги (исследование
-[`0014`](doc/ai/research/0014.github-analogs.md)), ниже — парный список
+[исследование 0014](doc/ai/research/0014.github-analogs.md)), ниже — парный список
 тегов. GitHub topics — латинские варианты; список отражает содержимое,
 а не обещает того, чего в комплекте нет.
 
@@ -97,7 +97,7 @@ GitHub topics: `ai-rnd`, `spec-driven-development`, `sdd`,
 карточки задач, методика Q/C/цены, промпты ролей; процедура —
 [`playbooks/G-eval-effectiveness.md`](playbooks/G-eval-effectiveness.md).
 
-Текущее состояние (0.0.3): план [`0007`](doc/ai/plans/0007.plan-harness-borrowings.md)
+Текущее состояние (0.0.3): план [план 0007](doc/ai/plans/0007.plan-harness-borrowings.md)
 выполнен — практики RSCH-0016 (`PR-53..PR-62`) и единая терминология;
 6 пилотных проектов мигрированы на этот каркас (отчёт
 `pilot/2026-12-15-ai-rnd-0007-migration.md`, обезличенно; код пилотов

@@ -1,13 +1,38 @@
 #!/usr/bin/env python3
-"""Проверка относительных Markdown-ссылок в комплекте ai-rnd."""
+"""Проверка относительных Markdown-ссылок и категорий документов ai-rnd."""
 import os
 import re
 import sys
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else "."
-LINK = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
+LINK = re.compile(r"\[([^]]*)]\(([^)]+)\)")
+DOC_REF = re.compile(r"(?:^|/)(?:doc/ai)/(adr|plans|bugs|research|debt|qa)/(\d{3,4})")
+CAT_LABEL = {
+    "adr": [r"ADR-(\d+)", r"adr/(\d+)"],
+    "plans": [r"(?:план|plan)\s*(\d+)", r"PLAN-(\d+)", r"plans/(\d+)"],
+    "bugs": [r"BUG[-\s]?(\d+)", r"bugs/(\d+)"],
+    "research": [r"(?:исследование|research)\s*(\d+)", r"(?:RSCH|RESEARCH)-(\d+)", r"research/(\d+)"],
+    "debt": [r"TD-(\d+)", r"debt/(\d+)"],
+    "qa": [r"(?:протокол|protocol)\s*(\d+)", r"QA-(\d+)", r"qa/(\d+)"],
+}
 bad = []
 checked = 0
+
+
+def doc_ref_label_ok(label: str, cat: str, num: str) -> bool:
+    patterns = CAT_LABEL[cat] + [rf"{re.escape(cat)}/(\d+)"]
+    for pat in patterns:
+        for m in re.finditer(pat, label, re.IGNORECASE):
+            if int(m.group(1)) == int(num):
+                return True
+    return False
+
+
+def code_spans(text: str):
+    """Диапазоны inline-кода: примеры ссылок внутри кода не проверяются."""
+    for m in re.finditer(r"(`+)[^`\n]*?\1", text):
+        yield m.start(), m.end()
+
 
 for dirpath, dirnames, filenames in os.walk(ROOT):
     dirnames[:] = [d for d in dirnames if d not in {".git", "dist", "bin", "build", ".cache", "testdata"}]
@@ -18,10 +43,13 @@ for dirpath, dirnames, filenames in os.walk(ROOT):
         if not name.endswith(".md"):
             continue
         path = os.path.join(dirpath, name)
-        text = open(path, encoding="utf-8").read()
-        for target in LINK.findall(text):
+        text = re.sub(r"```.*?```", "", open(path, encoding="utf-8").read(), flags=re.S)
+        spans = list(code_spans(text))
+        for m in LINK.finditer(text):
+            if any(start <= m.start() < end for start, end in spans):
+                continue
+            label, target = m.group(1), m.group(2)
             target = target.strip().split()[0]
-            # CommonMark angle-bracket destination: (<file.go#L1-L2>).
             if target.startswith("<") and target.endswith(">"):
                 target = target[1:-1].strip()
             if target.startswith(("http://", "https://", "mailto:", "#")):
@@ -33,6 +61,11 @@ for dirpath, dirnames, filenames in os.walk(ROOT):
             resolved = os.path.normpath(os.path.join(dirpath, target))
             if not os.path.exists(resolved):
                 bad.append(f"{path}: broken link -> {target}")
+            m = DOC_REF.search(target)
+            if m and not target.endswith("TECH-DEBT.md"):
+                cat, num = m.group(1), m.group(2)
+                if not doc_ref_label_ok(label, cat, num):
+                    bad.append(f"{path}: doc reference label lacks category/number ({cat}/{num}): [{label}]({target})")
 
 for item in bad:
     print(item, file=sys.stderr)
