@@ -1124,6 +1124,21 @@ def test_deidentification_gate():
 
 
 # spec: AC-DOC-9
+def test_agent_review_fields():
+    """Ревью: неподходящий снимок, самоодобрение и пропуски отклоняются."""
+    script = os.path.join(ROOT, 'templates/scripts/check-agent-review.py')
+    valid = dict(author='author-a', reviewer='reviewer-b', reviewed='snap-1',
+                 candidate='snap-1', decision='PASS', evidence='EV-001')
+    cases = [({}, 0), ({'reviewer': 'author-a'}, 1), ({'candidate': 'snap-2'}, 1),
+             ({'decision': 'FAIL'}, 1), ({'evidence': ''}, 1), ({'reviewer': None}, 2)]
+    for change, expected in cases:
+        args = [arg for key, value in (valid | change).items() if value is not None
+                for arg in (f'--{key}', value)]
+        result = subprocess.run([PY, script, *args], capture_output=True, text=True)
+        assert result.returncode == expected, (change, result.stderr)
+
+
+# spec: AC-DOC-9
 def test_agent_adaptation_gate():
     """Агентская адаптация: SPEC-F §8a, §7.13, чек-лист и записи."""
     need = {

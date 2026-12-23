@@ -5,3 +5,6 @@ N-01	GOST	5.9	Экспертиза кода	APPLIED	checklists/spec-review.md	л
 N-02	SSDF	PW.7.2	Проверка кода	APPLIED	checklists/spec-review.md	лог ревью	reviewer	2026-12-21	
 N-03	NIST-800-188	3.5	Five Safes	INFORMATIVE	—	—	owner	2026-12-21	
 N-04	GOST	5.22	Поддержка	NOT_APPLICABLE	—	—	owner	2026-12-21	Публичный OSS без SLA
+# Пример внутренней ИИ-меры, не отдельное требование ГОСТ.
+# До проверки фактической записи не заменяйте INFORMATIVE на APPLIED.
+N-05	GOST	5.9	Адаптация: независимое ревью	INFORMATIVE	REGULATION §7.13	—	owner	2027-06-30	Ожидается запись ревью точного снимка

@@ -4,3 +4,8 @@ N-02	SSDF	PO/PS/PW/RV	SSDF v1.1 (42 задачи)	APPLIED	SPEC-J §4a	artifacts/
 N-03	NIST-800-188	3-4	Обезличивание данных	INFORMATIVE	SPEC-J §4c	artifacts/0019/deid-map.tsv	владелец	2027-06-30	
 N-04	NIST-800-188	4.4.7	Формальные DP-гарантии	NOT_APPLICABLE	—	—	владелец	2027-06-30	Нет выпуска микроданных; пересмотр при выпуске
 N-05	GOST	5.22-5.25	Поддержка/выпуск/EOL	APPLIED	SPEC-M	artifacts/0019/gaps.tsv	владелец	2027-06-30	
+N-06	GOST	5.7	Адаптация: угрозы агента	INFORMATIVE	templates/SPEC-F-security.md §8a	doc/ai/plans/0017.findings.md	владелец	2027-06-30	Процедура проверена; модель проекта не оценивалась
+N-07	GOST	5.9	Адаптация: независимое ревью	APPLIED	REGULATION.md §7.13	doc/ai/plans/0017.findings.md	владелец	2027-06-30	Внутренний контроль; не заявление соответствия
+N-08	GOST	5.4, 5.8	Адаптация: ИИ-код и учёт инструментов	APPLIED	templates/CODING-STANDARD.md §14.7; templates/SPEC-R-tools.md §8	doc/ai/plans/0017.findings.md	владелец	2027-06-30	Правила комплекта; не оценка применения в пилотах
+N-09	GOST	5.12-5.17, 5.20-5.25	Адаптация: ИИ в сборке и поставке	INFORMATIVE	templates/SPEC-R-tools.md §8; templates/SPEC-M-release-process.md §7.5	doc/ai/plans/0017.findings.md	владелец	2027-06-30	Каркас; фактическая CI и поставка проверяются проектом
+N-10	GOST	5.2	Адаптация: обучение сотрудников	INFORMATIVE	templates/SPEC-K-roles.md §7a	doc/ai/plans/0017.findings.md	владелец	2027-06-30	Шаблон записи не доказывает прохождение обучения
