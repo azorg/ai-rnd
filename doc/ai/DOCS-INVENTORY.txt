@@ -345,3 +345,4 @@ WORK | doc/ai/research/artifacts/0025/upstream-summary.tsv | действует 
 WORK | doc/ai/research/artifacts/0025/option-tracks.tsv | действует | владелец | research
 WORK | doc/ai/plans/0019.plan-security-audit-skill-opt.md | ТРЕБУЕТ РЕШЕНИЯ | владелец | plan-check
 WORK | doc/ai/plans/0019.findings.md | действует | владелец | plan-check
+WORK | pilot/2026-12-23-weekly-adoption.md | действует | владелец | ревью
