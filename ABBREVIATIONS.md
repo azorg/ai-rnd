@@ -41,6 +41,7 @@
 - `CMP` — compare — операция сравнения
 - `CPU` — central processing unit — процессор
 - `CR` — Change Request — запрос на изменение
+- `CRLF` — carriage return + line feed — конец строки CR+LF (Windows)
 - `CSI` — Control Sequence Introducer — ввод управляющей последовательности
 - `CSPRNG` — Cryptographically Secure Pseudo-Random Number Generator —
 криптографически стойкий генератор псевдослучайных чисел (`crypto/rand`)
@@ -60,6 +61,7 @@
 - `EBNF` — Extended Backus-Naur Form — расширенная форма Бэкуса — Наора (грамматики)
 - `EOF` — end of file — признак конца файла
 - `EOL` — end of line — признак конца строки
+- `ENOSYS` — errno: функция не реализована — код ошибки вызова (Linux)
 - `ERC` — electrical rule check — проверка электрических цепей (PCB)
 - `ESM` — ECMAScript modules — модули ECMAScript
 - `EVAL` — evaluation — стенд оценки эффективности
@@ -178,6 +180,7 @@
 - `SPDX` — Software Package Data Exchange — формат состава ПО
 - `SPEC` — specification — нормативная спецификация, источник истины
 - `SQAP` — Software Quality Assurance Plan — план обеспечения качества
+- `SQL` — Structured Query Language — язык структурированных запросов
 - `SRE` — site reliability engineering — инженерия надёжности
 - `SSH` — Secure Shell — протокол защищённого доступа
 - `SSDF` — Secure Software Development Framework — основы безопасной разработки
