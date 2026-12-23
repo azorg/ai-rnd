@@ -1,0 +1,4 @@
+track	scope	node_gate	status	note
+core	ai-rnd and controlled projects: existing skills, checklists, rules	no Node in core; current gates unchanged	действует	Node не добавляется; общий security-audit не заменяется
+project-option	one project by author decision; isolated CI/container	pinned external toolkit; advisory first	требует решения	не на реализацию; D-* and optional SPEC-R entry required
+knowledge-transfer	selected attack classes/methods into core docs via mode 2 CR	no Node; separate CR and make check	отложено	only after pilot and owner decision

@@ -338,3 +338,9 @@ WORK | doc/ai/plans/0017.plan-gost-56939-ai.md | ЗАПЛАНИРОВАНО | в
 WORK | doc/ai/plans/0017.findings.md | действует | владелец | plan-check
 WORK | doc/ai/plans/0018.plan-migration-method.md | ЗАПЛАНИРОВАНО | владелец | plan-check
 WORK | doc/ai/plans/0018.findings.md | действует | владелец | plan-check
+WORK | doc/ai/research/0025.security-audit-skill.md | ВЫПОЛНЕНО | владелец | research
+WORK | doc/ai/research/artifacts/0025/README.md | действует | владелец | research
+WORK | doc/ai/research/artifacts/0025/upstream-summary.tsv | действует | владелец | research
+WORK | doc/ai/research/artifacts/0025/option-tracks.tsv | действует | владелец | research
+WORK | doc/ai/plans/0019.plan-security-audit-skill-opt.md | ТРЕБУЕТ РЕШЕНИЯ | владелец | plan-check
+WORK | doc/ai/plans/0019.findings.md | действует | владелец | plan-check

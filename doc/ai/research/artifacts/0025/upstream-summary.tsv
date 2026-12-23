@@ -1,0 +1,17 @@
+item	value	source
+repository	https://github.com/cloudflare/security-audit-skill	README.md
+commit	ff8913ca900023b4b50b7d0db54fb9c321d7d29f	git rev-parse HEAD
+commit_date	2026-12-17T12:50:39Z	git log -1
+license	MIT (Copyright Cloudflare, Inc.)	LICENSE
+skill_files	85	find skills/security-audit -type f
+skill_size	2.1M (1971.0 KB)	du/find skills/security-audit
+test_files	19 *.test.cjs	find skills/security-audit
+skill_md	288 lines / 39847 bytes	wc -l -c SKILL.md
+runtime	agent with sub-agents; Node.js 18+; git	README.md
+workflows	guidance; unit review; diff review; six-phase audit; threat model draft	README.md; SKILL.md
+full_audit_cost	1-2.5 h; USD 17-51 at effort medium	README.md
+six_phase_cost	120-150 agents; 6-9 h; mostly needs_validation without sandbox	README.md
+unit_diff_execution	no target code execution; model leads need confirmation	README.md
+container_requirements	read-only repo; writable output only; no home/socket; network restriction; limits	containers/README.md
+network_use	OSV/registries only with approval; dependency source fetch with approval	README.md; deps/scan-deps.cjs
+node_tests_status	not run: Node.js 18+ unavailable in current environment	research session 2026-12-23

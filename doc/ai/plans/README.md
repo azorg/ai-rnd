@@ -19,3 +19,4 @@
 | [0016](0016.plan-aecma-asd-notes.md) | ЗАПЛАНИРОВАНО | AECMA/ASD |
 | [0017](0017.plan-gost-56939-ai.md) | ЗАПЛАНИРОВАНО | ГОСТ 56939 и ИИ |
 | [0018](0018.plan-migration-method.md) | ЗАПЛАНИРОВАНО | методики миграции |
+| [0019](0019.plan-security-audit-skill-opt.md) | ТРЕБУЕТ РЕШЕНИЯ | опция security-audit |
