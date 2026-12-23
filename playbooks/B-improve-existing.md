@@ -138,7 +138,9 @@
 8. **Управление изменениями**: `patterns/change-control.md` — реестр CR,
    CCB, baselines; `patterns/architecture-change.md` — ADR/`D-*`.
 9. **ISO/ГОСТ**: `patterns/iso-gost.md` — карта «стандарт → артефакт →
-   запись»; без ложных заявлений о соответствии.
+   запись»; без ложных заявлений о соответствии. Если используется
+   ИИ-агент, по [чек-листу](../checklists/agent-development.md) проверьте
+   модель угроз и запись независимого ревью проверенной ревизии.
 10. **Журналы**: `AGENT-LOG.md` в корне (сводка) и в затронутых
     пакетах/подпроектах (детали); миграция legacy-имён —
     [`E-changelog-migration.md`](E-changelog-migration.md).
