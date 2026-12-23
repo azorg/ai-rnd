@@ -2373,3 +2373,14 @@
  * ТЕСТ: `tools/test_gates.py::test_brief` — открытый, закрытый, проза
    `НЕ ВОСПРОИЗВЕДЁН`, README исключён; `gates: 40/40`.
  * ПРОВЕРЕНО: `make check` — PASS (после пере-записи evidence).
+
+ * 2026-12-23 — УРОК ZERO-TRUST (L-30, закрытый пилот):
+ * СДЕЛАНО: REGULATION.md §6.9 — явная рамка zero-trust (границы доверия,
+   проверка в точке использования, перепроверка low-trust, fail-closed,
+   минимум прав/радиус, наблюдаемость библиотеки); §8.1 урок 43;
+   LESSONS L-30; pilot/2026-12-23-zero-trust-lesson.md; скилы safe-go,
+   security-audit, full-project-audit; checklists/secure-development.md;
+   templates/SPEC-F-security.md §2.5.
+ * ОСНОВАНИЕ: пилот 4 задачи x 2 варианта, 26.5→29.5 из 32 (+9.4 п.п.),
+   ограничения n=1/не слепое зафиксированы; отдельный ZT-скил не создаётся.
+ * ПРОВЕРЕНО: make check — PASS (evidence пере-записана).
