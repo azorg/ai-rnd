@@ -3,7 +3,7 @@
 | Поле | Значение |
 |---|---|
 | Версия | 0.0.3 DRAFT |
-| Дата | 2026-12-21 |
+| Дата | 2026-12-23 |
 | Статус | активная работа; пилоты; TODO ≤ 6 |
 | Сделано | git-поток (§5.12.1, D-25), `agents/` (дефект 0003, D-22),
 аудит `AG-01..AG-03`, разбор 0005 (14 кандидатов `PR-14..PR-27`); портфель практик `PR-NN` (`patterns/adoption.md`), триада
@@ -350,3 +350,19 @@
 - Обновлены `REGULATION.md` §5.1, `checklists/session.md`, `templates/AGENTS.md`,
   `Makefile`/`templates/Makefile`, playbooks A/B/C/D/E и регресс-тест
   `test_brief` (`tools/test_gates.py`, 40/40).
+
+## 2026-12-23: техдолг — отдельные файлы и генерируемый реестр
+
+- Урок пилота `we` `L-28` (`pilot/2026-12-23-we-debt-separate-files-lesson.md`):
+  записи техдолга — отдельные файлы `doc/ai/debt/NNNN.<тема>.md`
+  (4-значная нумерация каталога; `TD-NNN` ↔ номер файла), реестр
+  `TECH-DEBT.md` — генерируемые сводка и индекс.
+- `tools/debt_check.py` сканирует файлы записей, генерирует сводку и
+  индекс, проверяет имя/заголовок/номер-ID/дубли/legacy, негативные
+  тесты `test_debt_gate`/`test_brief` (`tools/test_gates.py` — 40/40).
+- Обновлены `REGULATION.md` §5.7, `doc/SPEC/SPEC.md` (`REQ-DOC-004`/
+  `AC-DOC-9`), `templates/debt.md`, `templates/TECH-DEBT.md`,
+  `checklists/`, `patterns/planning.md`, `playbooks/A`, `playbooks/B`,
+  `templates/scripts/brief.sh`; собственный долг переведён на файлы;
+  `IDEA.md` §4.3 дополнена фактом пилота, `IDEA.pdf` пересобран.
+- Проверки: `make debt-check` PASS; `make check` PASS.

@@ -341,6 +341,7 @@ A4/A5 не закрываются и playbook A не завершён.
    cp ../ai-rnd/templates/bug.md doc/ai/bugs/0000.template.md
    cp ../ai-rnd/templates/plan.md doc/ai/plans/0000.template.md
    cp ../ai-rnd/templates/debt.md doc/ai/debt/0000.template.md
+   cp ../ai-rnd/templates/TECH-DEBT.md doc/ai/debt/TECH-DEBT.md
    ```
 2. `AGENTS.md` — из шаблона, **тонкий** (≤500 строк), с точными командами
    сборки/тестов и ссылками на SPEC. Шаблон:

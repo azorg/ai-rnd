@@ -1,27 +1,32 @@
 #!/usr/bin/env python3
 """Гейт управления техническим долгом (REGULATION §5.7).
 
-Реестр — единственный источник состояния долга:
-`doc/ai/debt/TECH-DEBT.md`. Сводка в файле генерируется этим инструментом
-между маркерами `<!-- DEBT-SUMMARY:BEGIN -->` / `<!-- DEBT-SUMMARY:END -->`
-и руками не правится; расхождение — находка `DB-03`.
+Записи долга — отдельные файлы `doc/ai/debt/NNNN.<тема>.md` (4 цифры,
+сквозная нумерация каталога, как у остальных документов `doc/ai`).
+Реестр `doc/ai/debt/TECH-DEBT.md` — индекс и сводка; сводка и таблица
+индекса генерируются этим инструментом между маркерами
+`<!-- DEBT-SUMMARY:BEGIN -->` / `<!-- DEBT-SUMMARY:END -->` и
+`<!-- DEBT-INDEX:BEGIN -->` / `<!-- DEBT-INDEX:END -->` и руками не
+правятся; расхождение — находка `DB-03`.
 
 Использование:
   python3 tools/debt_check.py [--check] [--update] [--brief] [--root PATH]
                               [--today YYYY-MM-DD]
 
-  --check   проверить формат, поля, статусы, сводку и красные флаги (default)
-  --update  перегенерировать сводку между маркерами
+  --check   проверить формат файлов, поля, статусы, сводку/индекс и
+            красные флаги (default)
+  --update  перегенерировать сводку и индекс в реестре
   --brief   одна строка для справки первой реплики (код 0)
   --today   дата для проверки сроков (по умолчанию текущая UTC)
 
 Коды находок:
-  DB-01 структура записи (нет заголовка/дубли ID/неизвестный формат)
+  DB-01 структура записи (имя файла/заголовок/дубли ID/неизвестный формат,
+        в т.ч. legacy-записи `### TD-NNN` в реестре)
   DB-02 поле или статус (нет обязательного поля, недопустимый статус/дата)
-  DB-03 сводка не совпадает с реестром
+  DB-03 сводка или индекс не совпадают с записями
   DB-04 красный флаг долга (блокер, > 3 активных, > 30 дней без движения,
         просрочен пересмотр)
-  DB-05 нет реестра/маркеров сводки
+  DB-05 нет реестра/каталога/маркеров сводки или индекса
 
 Выход: 0 — чисто, 1 — находки (включая красный флаг), 2 — ошибка.
 """
@@ -40,10 +45,16 @@ MAX_IDLE_DAYS = 30
 
 BEGIN = "<!-- DEBT-SUMMARY:BEGIN -->"
 END = "<!-- DEBT-SUMMARY:END -->"
+INDEX_BEGIN = "<!-- DEBT-INDEX:BEGIN -->"
+INDEX_END = "<!-- DEBT-INDEX:END -->"
+SKIP_FILES = ("README.md", "TECH-DEBT.md")
 
 REG_REL = os.path.join("doc", "ai", "debt", "TECH-DEBT.md")
+DEBT_DIR_REL = os.path.join("doc", "ai", "debt")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
-ID_RE = re.compile(r"^TD-\d{3,}$")
+ID_RE = re.compile(r"^TD-(\d{3,})$")
+RECORD_RE = re.compile(r"^(\d{4})\.([a-z0-9][a-z0-9._-]*)\.md$")
+TITLE_RE = re.compile(r"^#\s+ТЕХНИЧЕСКИЙ ДОЛГ\s+(TD-\d{3,})(?:\s*:.*)?$")
 STATUS_RE = re.compile(
     r"^(" + "|".join(sorted(STATUSES, key=len, reverse=True)) +
     r")\s+(\d{4}-\d{2}-\d{2})$"
@@ -100,48 +111,76 @@ def read_registry(root):
     return path, text
 
 
-def parse_entries(text):
-    """Разбирает записи ### TD-NNN. Возвращает (entries, findings)."""
+def scan_records(root):
+    """Читает отдельные файлы записей doc/ai/debt/NNNN.<тема>.md."""
     findings = []
+    entries = []
+    debt_dir = os.path.join(root, DEBT_DIR_REL)
+    if not os.path.isdir(debt_dir):
+        return entries, [("DB-05", f"no debt directory {DEBT_DIR_REL}")]
+    seen = set()
+    for name in sorted(os.listdir(debt_dir)):
+        path = os.path.join(debt_dir, name)
+        if not os.path.isfile(path) or not name.endswith(".md"):
+            continue
+        if name in SKIP_FILES:
+            continue
+        m = RECORD_RE.match(name)
+        if not m:
+            findings.append(
+                ("DB-01", f"{name}: file name must be NNNN.<slug>.md"))
+            continue
+        num, _slug = m.groups()
+        if num == "0000":
+            # Заготовка шаблона, не запись долга.
+            continue
+        text = open(path, encoding="utf-8").read()
+        lines = text.splitlines()
+        first = next((i for i, line in enumerate(lines) if line.strip()), None)
+        title = lines[first] if first is not None else ""
+        tm = TITLE_RE.match(title)
+        if not tm:
+            findings.append((
+                "DB-01",
+                f"{name}: missing heading '# ТЕХНИЧЕСКИЙ ДОЛГ TD-NNN'"))
+            continue
+        tid = tm.group(1)
+        n = ID_RE.match(tid).group(1)
+        expected = f"{int(n):04d}"
+        if num != expected:
+            findings.append((
+                "DB-01",
+                f"{name}: file prefix {num} != {tid} (expect {expected})"))
+        if tid in seen:
+            findings.append(("DB-01", f"{tid}: duplicate id"))
+        seen.add(tid)
+        fields, extra = parse_record_fields(lines[first + 1:])
+        for err in extra:
+            findings.append(("DB-01", f"{tid} ({name}): {err}"))
+        entries.append({"id": tid, "file": name, "fields": fields})
+    return entries, findings
+
+
+def parse_legacy_entries(text):
+    """Разбирает монолитный реестр (legacy `### TD-NNN`) для brief."""
     entries = []
     current = None
     for line in text.splitlines():
         m = re.match(r"^###\s+(TD-\d{3,})\s*$", line)
         if m:
-            if current is not None:
-                entries.append(current)
-            current = {"id": m.group(1), "lines": []}
+            current = {"id": m.group(1), "file": "TECH-DEBT.md", "lines": []}
+            entries.append(current)
             continue
         if line.startswith("## "):
-            if current is not None:
-                entries.append(current)
-                current = None
+            current = None
             continue
         if current is not None:
             current["lines"].append(line)
-    if current is not None:
-        entries.append(current)
-
-    seen = set()
     out = []
-    for rec in entries:
-        tid = rec["id"]
-        if tid in seen:
-            findings.append(("DB-01", f"{tid}: duplicate id"))
-        seen.add(tid)
-        fields, extra = parse_record_fields(rec["lines"])
-        for err in extra:
-            findings.append(("DB-01", f"{tid}: {err}"))
-        out.append({"id": tid, "fields": fields})
-    # Старый построчный формат (TD-NNN. ...) без ### запрещён.
-    body = text
-    if BEGIN in body:
-        body = body.split(BEGIN, 1)[1]
-    if END in body:
-        body = body.split(END, 1)[1]
-    if not entries and re.search(r"(?m)^TD-\d{3}\.", body):
-        findings.append(("DB-01", "legacy format: use '### TD-NNN' blocks"))
-    return out, findings
+    for entry in entries:
+        fields, _extra = parse_record_fields(entry["lines"])
+        out.append({"id": entry["id"], "file": entry["file"], "fields": fields})
+    return out
 
 
 def validate_entry(entry, today):
@@ -214,45 +253,82 @@ def compute_summary(entries, today):
     return "\n".join(lines), active, red
 
 
-def extract_summary(text):
-    if BEGIN not in text or END not in text:
-        return None
-    part = text.split(BEGIN, 1)[1]
-    if END not in part:
-        return None
-    return part.split(END, 1)[0].strip("\n")
+def compute_index(entries):
+    if not entries:
+        return "Записей нет."
+    rows = ["| ID | Файл | Приоритет | Статус |", "|---|---|---|---|"]
+    for entry in sorted(entries, key=lambda e: int(ID_RE.match(e["id"]).group(1))):
+        f = entry["fields"]
+        status = f.get("Статус", "").replace("|", "/")
+        priority = f.get("Приоритет", "").replace("|", "/")
+        rows.append(
+            f"| `{entry['id']}` | [{entry['file'][:4]}]({entry['file']}) | "
+            f"{priority} | {status} |")
+    return "\n".join(rows)
 
 
-def replace_summary(text, summary):
-    if BEGIN not in text or END not in text:
-        # Вставляем блок сводки после шапки (перед первым ## Реестр).
-        block = f"{BEGIN}\n{summary}\n{END}\n\n"
-        m = re.search(r"(?m)^##\s+", text)
+def extract_block(text, begin, end):
+    if begin not in text or end not in text:
+        return None
+    part = text.split(begin, 1)[1]
+    if end not in part:
+        return None
+    return part.split(end, 1)[0].strip("\n")
+
+
+def replace_block(text, begin, end, body, before_pattern=None):
+    if begin in text and end in text:
+        before = text.split(begin, 1)[0]
+        after = text.split(end, 1)[1]
+        return f"{before}{begin}\n{body}\n{end}{after}"
+    block = f"{begin}\n{body}\n{end}\n"
+    if before_pattern:
+        m = re.search(before_pattern, text, re.M)
         if m:
-            return text[:m.start()] + block + text[m.start():]
-        return text.rstrip("\n") + "\n\n" + block
-    before = text.split(BEGIN, 1)[0]
-    after = text.split(END, 1)[1]
-    return f"{before}{BEGIN}\n{summary}\n{END}{after}"
+            prefix = text[:m.start()]
+            if prefix and not prefix.endswith("\n\n"):
+                prefix = prefix.rstrip("\n") + "\n\n"
+            return prefix + block + "\n" + text[m.start():]
+    return text.rstrip("\n") + "\n\n" + block
 
 
 def check(root, today, update=False):
     path, text = read_registry(root)
     if path is None:
         return ["DB-05: no registry doc/ai/debt/TECH-DEBT.md"], []
-    entries, findings = parse_entries(text)
+    entries, findings = scan_records(root)
+    # Старый монолитный формат записей в реестре запрещён.
+    if not entries and re.search(r"(?m)^###\s+TD-\d{3,}\s*$", text):
+        findings.append((
+            "DB-01",
+            "legacy registry entries: use doc/ai/debt/NNNN.<slug>.md files"))
     for entry in entries:
         for tid, field, why in validate_entry(entry, today):
             findings.append(("DB-02", f"{tid}: {field}: {why}"))
-    if not entries:
-        findings.append(("DB-01", "no '### TD-NNN' entries"))
     summary, active, red = compute_summary(entries, today)
-    if BEGIN not in text or END not in text:
-        findings.append(("DB-05", "summary markers missing"))
-    elif extract_summary(text) != summary:
-        findings.append(("DB-03", "summary is stale; run debt_check.py --update"))
+    index = compute_index(entries)
+    has_summary = extract_block(text, BEGIN, END) is not None
+    has_index = extract_block(text, INDEX_BEGIN, INDEX_END) is not None
+    if not has_summary:
+        if not update:
+            findings.append(("DB-05", "summary markers missing"))
+    elif extract_block(text, BEGIN, END) != summary:
+        if not update:
+            findings.append((
+                "DB-03", "summary is stale; run debt_check.py --update"))
+    if not has_index:
+        if not update:
+            findings.append(("DB-05", "index markers missing"))
+    elif extract_block(text, INDEX_BEGIN, INDEX_END) != index:
+        if not update:
+            findings.append((
+                "DB-03", "registry index is stale; run debt_check.py --update"))
     if update:
-        new_text = replace_summary(text, summary)
+        new_text = replace_block(
+            text, BEGIN, END, summary, before_pattern=r"(?m)^##\s+")
+        new_text = replace_block(
+            new_text, INDEX_BEGIN, INDEX_END, index,
+            before_pattern=r"(?m)^##\s+Журнал")
         with open(path, "w", encoding="utf-8") as fh:
             fh.write(new_text)
     for msg in red:
@@ -278,7 +354,9 @@ def main(argv=None):
         if path is None:
             print("долг: нет реестра | красный флаг: НЕТ")
             return 0
-        entries, _ = parse_entries(text)
+        entries, _ = scan_records(args.root)
+        if not entries:
+            entries = parse_legacy_entries(text)
         for entry in entries:
             validate_entry(entry, today)
         summary, active, red = compute_summary(entries, today)

@@ -1,3 +1,26 @@
+## 2026-12-23 [Ср] (модель DeepSeek 4.1, AI-ассистент) <debt-files>
+
+ * УРОК ПИЛОТА `we` (L-28): техдолг — отдельные файлы `NNNN.<тема>.md`
+   (4-значная нумерация каталога; `TD-NNN` ↔ номер файла), реестр
+   `TECH-DEBT.md` — генерируемые сводка и индекс. Пилот-файл:
+   `pilot/2026-12-23-we-debt-separate-files-lesson.md`; опыт внесён в
+   `IDEA.md` §4.3 (и `IDEA.pdf` пересобран).
+ * `REGULATION.md` §5.7 (записи/реестр/сводка+индекс/шаблоны),
+   `doc/SPEC/SPEC.md` (`REQ-DOC-004`, `AC-DOC-9`),
+   `doc/ai/quality/LESSONS.md` (`L-28`), `doc/ai/STATE.md`.
+ * `templates/debt.md` (запись), новый `templates/TECH-DEBT.md` (реестр),
+   `tools/debt_check.py` (файлы записей, сводка+индекс, legacy/имя/ID),
+   `tools/test_gates.py` (негативные фикстуры, 40/40),
+   `tools/check-docs.py`, `Makefile`, `doc/ai/DOCS-INVENTORY.txt`.
+ * Процесс: `checklists/documentation.md`, `checklists/session.md`,
+   `patterns/planning.md`, `playbooks/A-legacy-to-ai.md`,
+   `playbooks/B-improve-existing.md`, `templates/scripts/brief.sh`,
+   `doc/ai/debt/README.md`, `doc/ai/README.md`, `tests/test-plan/self.md`.
+ * Собственный долг переведён на файлы `0001,0003..0008.<тема>.md`;
+   реестр `doc/ai/debt/TECH-DEBT.md` — сгенерированные сводка и индекс.
+ * ПРОВЕРЕНО: `python3 tools/test_gates.py` — 40/40 PASS; `make check`
+   — PASS (после пере-записи evidence).
+
 ## 2026-12-20 [Вс] (модель DeepSeek 4.1, AI-ассистент) <AI/pi>
 
  * ШАБЛОН SPEC-README И PLAYBOOK C (дефект 0019, урок пилота `we`):

@@ -172,16 +172,18 @@ def test_brief():
     with tempfile.TemporaryDirectory() as tmp:
         write(os.path.join(tmp, "TODO.md"),
               "# TODO\n\n| [ ] XL-0100 | одна |\n| [ ] XL-0101 | две |\n")
-        write(os.path.join(tmp, "doc/ai/debt/TECH-DEBT.md"),
-              "# Долг\n\n### TD-001\n- Приоритет: P2\n"
+        write(os.path.join(tmp, "doc/ai/debt/TECH-DEBT.md"), "# Долг\n")
+        write(os.path.join(tmp, "doc/ai/debt/0001.first.md"),
+              "# ТЕХНИЧЕСКИЙ ДОЛГ TD-001\n- Приоритет: P2\n"
               "- Статус: ОТКРЫТ 2026-12-01\n- Тема: пример\n"
               "- Пакеты: pkg/x\n- Источник: тест\n"
               "- Симптом/место: x\n- Риск: x\n- Решение/объём: x\n"
-              "- Пересмотр: 2027-01-01\n- Обновлено: 2026-12-01\n\n"
-              "### TD-002\n- Приоритет: P3\n"
+              "- Пересмотр: 2027-01-01\n- Обновлено: 2026-12-01\n")
+        write(os.path.join(tmp, "doc/ai/debt/0002.closed.md"),
+              "# ТЕХНИЧЕСКИЙ ДОЛГ TD-002\n- Приоритет: P3\n"
               "- Статус: ЗАКРЫТ 2026-12-01\n- Тема: пример\n"
               "- Пакеты: pkg/x\n- Источник: тест\n"
-              "- Доказательство: Test_X\n\n")
+              "- Доказательство: Test_X\n")
         write(os.path.join(tmp, "doc/ai/plans/0001.plan-x.md"),
               "# План\n\n| Статус | В РАБОТЕ |\n")
         write(os.path.join(tmp, "doc/ai/adr/0001.dec.md"),
@@ -694,20 +696,25 @@ def test_idea_spec_gate():
 
 # spec: AC-DOC-9
 def test_debt_gate():
-    """Техдолг: чистый реестр PASS; сводка/поля/статусы/флаги — находки."""
-    def reg(entries, summary=""):
-        return ("# Долг\n\n"
-                "<!-- DEBT-SUMMARY:BEGIN -->\n" + summary +
-                "<!-- DEBT-SUMMARY:END -->\n\n## Реестр\n\n" + entries)
+    """Техдолг: файлы NNNN.<тема>.md; сводка/индекс/поля/статусы/флаги — находки."""
+    REG = """# Долг
+
+<!-- DEBT-SUMMARY:BEGIN -->
+<!-- DEBT-SUMMARY:END -->
+
+## Реестр
+
+<!-- DEBT-INDEX:BEGIN -->
+<!-- DEBT-INDEX:END -->
+"""
 
     def closed(tid="TD-001"):
-        return (f"### {tid}\n"
-                "- Приоритет: P2\n"
+        return ("- Приоритет: P2\n"
                 "- Статус: ЗАКРЫТ 2026-12-01\n"
                 "- Тема: пример\n"
                 "- Пакеты: pkg/x\n"
                 "- Источник: тест\n"
-                "- Доказательство: Test_X\n\n")
+                "- Доказательство: Test_X\n")
 
     def active(tid="TD-002", status="ОТКРЫТ", date="2026-12-10"):
         extra = ("- Симптом/место: file.go:1\n"
@@ -717,78 +724,111 @@ def test_debt_gate():
                  "- Обновлено: 2026-12-10\n")
         if status == "ЗАБЛОКИРОВАН":
             extra += "- Условие/блокер: нужен стенд\n- Владелец: владелец\n"
-        return (f"### {tid}\n"
-                "- Приоритет: P2\n"
+        return ("- Приоритет: P2\n"
                 f"- Статус: {status} {date}\n"
                 "- Тема: пример\n"
                 "- Пакеты: pkg/x\n"
-                "- Источник: тест\n" + extra + "\n")
+                "- Источник: тест\n" + extra)
+
+    def set_records(tmp, records):
+        d = os.path.join(tmp, "doc/ai/debt")
+        os.makedirs(d, exist_ok=True)
+        for name in os.listdir(d):
+            if name.endswith(".md") and name != "TECH-DEBT.md":
+                os.remove(os.path.join(d, name))
+        for tid, body in records.items():
+            num = int(tid.split("-")[1])
+            name = f"{num:04d}.example.md"
+            write(os.path.join(d, name),
+                  f"# ТЕХНИЧЕСКИЙ ДОЛГ {tid}\n\n{body}")
+        return os.path.join(d, "TECH-DEBT.md")
 
     with tempfile.TemporaryDirectory() as tmp:
         path = os.path.join(tmp, "doc/ai/debt/TECH-DEBT.md")
-        write(path, reg(closed()))
+        write(path, REG)
+        set_records(tmp, {"TD-001": closed()})
         res = run("debt_check.py", "--update", "--today", "2026-12-18", "--root", tmp)
         assert res.returncode == 0, res.stdout
         res = run("debt_check.py", "--check", "--today", "2026-12-18", "--root", tmp)
         assert res.returncode == 0, res.stdout
 
         # Сводка не совпадает — DB-03.
-        write(path, open(path, encoding="utf-8").read().replace(
-            "Не активный: 1", "Не активный: 9"))
+        text = open(path, encoding="utf-8").read()
+        write(path, text.replace("Не активный: 1", "Не активный: 9"))
         res = run("debt_check.py", "--check", "--today", "2026-12-18", "--root", tmp)
         assert res.returncode == 1 and "DB-03" in res.stdout, res.stdout
+        write(path, text)
+
+        # Индекс не совпадает — DB-03.
+        write(path, text.replace("0001.example.md", "0001.other.md"))
+        res = run("debt_check.py", "--check", "--today", "2026-12-18", "--root", tmp)
+        assert res.returncode == 1 and "DB-03" in res.stdout, res.stdout
+        write(path, text)
 
         # Закрыт без доказательства — DB-02.
-        write(path, reg(closed().replace("- Доказательство: Test_X", "- Доказательство: —")))
+        set_records(tmp, {"TD-001": closed().replace(
+            "- Доказательство: Test_X", "- Доказательство: —")})
         res = run("debt_check.py", "--check", "--today", "2026-12-18", "--root", tmp)
         assert res.returncode == 1 and "DB-02" in res.stdout, res.stdout
 
         # Передано без подтверждения получателя — DB-02.
-        transferred = ("### TD-003\n- Приоритет: P3\n- Статус: ПЕРЕДАНО 2026-12-02\n"
+        transferred = ("- Приоритет: P3\n- Статус: ПЕРЕДАНО 2026-12-02\n"
                        "- Тема: пример\n- Пакеты: pkg/x\n- Источник: тест\n"
                        "- Куда: projB\n- Подтверждение: нет\n")
-        write(path, reg(transferred))
+        set_records(tmp, {"TD-003": transferred})
         res = run("debt_check.py", "--check", "--today", "2026-12-18", "--root", tmp)
         assert res.returncode == 1 and "DB-02" in res.stdout, res.stdout
-        write(path, reg(transferred.replace("Подтверждение: нет",
-                                            "Подтверждение: projB:TD-001@2026-12-18")))
+        set_records(tmp, {"TD-003": transferred.replace(
+            "Подтверждение: нет", "Подтверждение: projB:TD-001@2026-12-18")})
         res = run("debt_check.py", "--update", "--today", "2026-12-18", "--root", tmp)
         assert res.returncode == 0, res.stdout
         res = run("debt_check.py", "--check", "--today", "2026-12-18", "--root", tmp)
         assert res.returncode == 0, res.stdout
 
         # Активный: очередь FIFO и обязательные поля.
-        write(path, reg(active()))
+        set_records(tmp, {"TD-002": active()})
         res = run("debt_check.py", "--update", "--today", "2026-12-18", "--root", tmp)
         assert res.returncode == 0, res.stdout
         out = open(path, encoding="utf-8").read()
         assert "Очередь возврата (FIFO): TD-002" in out, out
-        write(path, reg(active().replace("- Пересмотр: 2027-01-10\n", "")))
+        set_records(tmp, {"TD-002": active().replace("- Пересмотр: 2027-01-10\n", "")})
         res = run("debt_check.py", "--check", "--today", "2026-12-18", "--root", tmp)
         assert res.returncode == 1 and "DB-02" in res.stdout, res.stdout
 
         # Заблокирован — красный флаг DB-04.
-        write(path, reg(active(status="ЗАБЛОКИРОВАН")))
+        set_records(tmp, {"TD-002": active(status="ЗАБЛОКИРОВАН")})
         res = run("debt_check.py", "--update", "--today", "2026-12-18", "--root", tmp)
         assert res.returncode == 1 and "DB-04" in res.stdout, res.stdout
 
         # > 3 активных — красный флаг DB-04.
-        four = "".join(active(f"TD-{i:03d}") for i in range(10, 14))
-        write(path, reg(four))
+        set_records(tmp, {f"TD-{i:03d}": active(f"TD-{i:03d}")
+                          for i in range(10, 14)})
         res = run("debt_check.py", "--update", "--today", "2026-12-18", "--root", tmp)
         assert res.returncode == 1 and "DB-04" in res.stdout, res.stdout
 
         # > 30 дней без движения и просроченный пересмотр — DB-04.
-        old = active(date="2026-10-01").replace("Обновлено: 2026-12-10",
-                                                "Обновлено: 2026-10-01").replace(
+        old = active(date="2026-10-01").replace(
+            "Обновлено: 2026-12-10", "Обновлено: 2026-10-01").replace(
             "Пересмотр: 2027-01-10", "Пересмотр: 2026-11-01")
-        write(path, reg(old))
+        set_records(tmp, {"TD-002": old})
         res = run("debt_check.py", "--update", "--today", "2026-12-18", "--root", tmp)
         assert res.returncode == 1 and "DB-04" in res.stdout, res.stdout
 
-        # Старый построчный формат без ### — DB-01.
-        write(path, "# Долг\n\n<!-- DEBT-SUMMARY:BEGIN -->\n<!-- DEBT-SUMMARY:END -->\n\n"
-                    "TD-001. P2. Старое. Статус: ЗАКРЫТ 2026-12-01.\n")
+        # Legacy-записи ### TD-NNN в реестре — DB-01.
+        set_records(tmp, {})
+        write(path, REG + "\n### TD-001\n- Приоритет: P2\n")
+        res = run("debt_check.py", "--check", "--today", "2026-12-18", "--root", tmp)
+        assert res.returncode == 1 and "DB-01" in res.stdout, res.stdout
+
+        # Неверное имя файла и несоответствие номера/ID — DB-01.
+        write(path, REG)
+        write(os.path.join(tmp, "doc/ai/debt/example.md"),
+              "# ТЕХНИЧЕСКИЙ ДОЛГ TD-001\n\n" + closed())
+        res = run("debt_check.py", "--check", "--today", "2026-12-18", "--root", tmp)
+        assert res.returncode == 1 and "DB-01" in res.stdout, res.stdout
+        os.remove(os.path.join(tmp, "doc/ai/debt/example.md"))
+        write(os.path.join(tmp, "doc/ai/debt/0002.example.md"),
+              "# ТЕХНИЧЕСКИЙ ДОЛГ TD-001\n\n" + closed())
         res = run("debt_check.py", "--check", "--today", "2026-12-18", "--root", tmp)
         assert res.returncode == 1 and "DB-01" in res.stdout, res.stdout
 
