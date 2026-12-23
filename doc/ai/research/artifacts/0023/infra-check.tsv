@@ -1,0 +1,5 @@
+item	value	note
+md_files	330	исключены .git и tests/
+xml_files	0	XML/CSDB/IETP-инфраструктуры нет
+csdb	absent	CLI/БД/схем нет; хранение — git
+ietp	absent	интерактивных публикаций нет

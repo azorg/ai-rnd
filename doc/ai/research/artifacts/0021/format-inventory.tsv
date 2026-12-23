@@ -1,0 +1,6 @@
+format	files	note
+.md	330	исключены .git и tests/
+.txt	10	исключены .git и tests/
+.pdf	3	исключены .git и tests/
+.tsv	83	исключены .git и tests/
+.py	78	исключены .git и tests/

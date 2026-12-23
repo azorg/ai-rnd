@@ -1,0 +1,54 @@
+rule	section	text	prompt_status	prompt_rationale
+1.1	1	Use words that are: - Approved in the dictionary - Technical nouns - Technical verbs.	NO	категории словаря STE
+1.2	1	Use approved words from the dictionary only as the specified part of speech.	NO	словарь и часть речи STE
+1.3	1	Use approved words only with their approved meanings.	NO	словарь и значения STE
+1.4	1	Use only the approved forms of verbs and adjectives.	NO	формы слов из словаря STE
+1.5	1	You can use words that you can include in a technical noun category.	PARTIAL	термины предметной области допустимы
+1.6	1	Use a word that is not approved in the dictionary, only when it is a technical noun or part of a technical noun.	NO	ограничение словаря STE
+1.7	1	Do not use words that are technical nouns as verbs.	NO	грамматика словаря STE
+1.8	1	Use technical nouns that are approved in your company, industry, or subject field.	PARTIAL	утверждённая терминология проекта
+1.9	1	When you must select a technical noun, use one which is short and easy to understand.	PARTIAL	короткий термин проще для модели
+1.10	1	Do not use regional, slang, or jargon words as technical nouns.	DIRECT	без сленга и жаргона
+1.11	1	Do not use different technical nouns for the same item.	DIRECT	один термин на один объект
+1.12	1	You can use verbs that you can include in a technical verb category.	PARTIAL	технические глаголы предметной области
+1.13	1	Do not use technical verbs as nouns.	NO	словарь STE
+1.14	1	Use American English spelling unless other official directives tell you differently.	NO	американская орфография STE
+2.1	2	Write multi-word nouns of no more than three words.	DIRECT	без цепочек существительных >3
+2.2	2	When a technical noun has more than three words, write it in full. Then, you can use one of these methods to make the technical noun clear: - Give a shorter form of the technical noun. - Use hyphens (-) between words that you use as one unit.	PARTIAL	определения длинных терминов
+3.1	3	Use only the verb forms that are given in the dictionary.	NO	словарь форм глаголов STE
+3.2	3	Use only these verb forms and tenses of verbs: - The infinitive form - The imperative form (command form) - The simple present tense - The simple past tense - The simple future tense - The past participle form (as an adjective).	PARTIAL	простые времена и формы
+3.3	3	Use the past participle form as an adjective.	PARTIAL	причастие только как прилагательное
+3.4	3	Do not use auxiliary verbs to make complex verb constructions.	DIRECT	без сложных вспомогательных конструкций
+3.5	3	Use the “-ing” form of a verb only as a technical noun or as a modifier in a technical noun.	DIRECT	без неоднозначных -ing/деепричастий
+3.6	3	Use the active voice. In descriptive writing, you can use the passive voice only when the agent is unknown.	DIRECT	активный залог и названный исполнитель
+3.7	3	Use an approved verb to describe an action, not a noun or other parts of speech.	PARTIAL	глагол вместо отглагольного существительного
+4.1	4	Write short and clear sentences.	DIRECT	короткие и ясные предложения
+4.2	4	Do not omit words or use contractions to make your sentences shorter.	DIRECT	без сокращений и пропусков слов
+4.3	4	Use a vertical list for complex texts.	DIRECT	вертикальный список для сложного текста
+4.4	4	Use connecting words and connecting phrases to connect sentences that contain related topics.	PARTIAL	связки между предложениями
+4.5	4	When applicable, use an article (the, a, an) or a demonstrative adjective (this, these) before a noun or a multi-word noun.	PARTIAL	явные артикулы/детерминаторы (в русском — явное указание)
+5.1	5	Write short sentences. Use a maximum of 20 words in each sentence.	DIRECT	инструкция: не более 20 слов
+5.2	5	Write only one instruction in each sentence unless two or more actions occur at the same time.	DIRECT	одна инструкция на предложение
+5.3	5	Write instructions in the imperative (command) form.	DIRECT	повелительное наклонение
+5.4	5	When there is a condition that the reader must know about first, start the instruction with a descriptive statement. Then, divide that descriptive statement from the command with a comma.	DIRECT	условие — в начале инструкции
+5.5	5	Write notes only to give information, not instructions.	DIRECT	примечания только для информации
+6.1	6	Give information gradually.	PARTIAL	подавать информацию постепенно
+6.2	6	Use key words and key phrases to give your text a logical structure.	PARTIAL	ключевые слова и структура
+6.3	6	Write short sentences. Use a maximum of 25 words in each sentence.	PARTIAL	описание: не более 25 слов
+6.4	6	Use paragraphs to show related information.	DIRECT	абзацы по смыслу
+6.5	6	Make sure that each paragraph has only one topic.	DIRECT	один абзац — одна тема
+6.6	6	Make sure that no paragraph has more than six sentences.	DIRECT	абзац не более 6 предложений
+7.1	7	Use an applicable word (for example, “warning” or “caution”) to identify the level of risk.	PARTIAL	метка уровня риска/остановки
+7.2	7	Start a safety instruction with a clear and accurate command or condition.	DIRECT	команда или условие в начале
+7.3	7	Give an explanation to show the risk or possible result.	PARTIAL	пояснение риска/последствия
+8.1	8	You can use all standard English punctuation marks but not the semicolon (;).	PARTIAL	не использовать точку с запятой
+8.2	8	Use hyphens (-) to connect words that are directly related.	PARTIAL	дефисы для связанных слов
+8.3	8	You can use parentheses: - To make references to illustrations or text - To include letters or numbers that identify items on an illustration or in a text - To identify the work steps in a procedure - To include abbreviations - To give the singular and plural forms of a noun at the same time - To explain words or a part of a sentence - To include an alternative.	PARTIAL	скобки для ссылок и пояснений
+8.4	8	In a vertical list, a colon (:) has the same effect on word count as a period and shows the end of a sentence.	NO	подсчёт слов в списке STE
+8.5	8	When you put text in parentheses, it counts as one word in that sentence.	NO	подсчёт слов в скобках STE
+8.6	8	Count each of these elements as one word: - Numbers - Numbers together with units of measurement - Abbreviations - Alphanumeric identifiers - Quoted text - Titles, headings, placards, and labels - Proper nouns of individuals, groups, organizations, and geopolitical entities.	NO	правила подсчёта слов STE
+8.7	8	Hyphenated words count as one word.	NO	правила подсчёта слов STE
+9.1	9	Use a different sentence construction to write a sentence when a word-for-word replacement is not sufficient.	PARTIAL	иная конструкция вместо пословной
+9.2	9	Use each approved word correctly.	PARTIAL	правильное употребление термина
+9.3	9	When you use two words together, do not make phrasal verbs.	PARTIAL	без фразовых глаголов
+9.4	9	When you select terminology or wording, always use a consistent style.	DIRECT	единый стиль и терминология

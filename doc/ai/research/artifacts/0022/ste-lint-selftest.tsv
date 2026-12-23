@@ -1,0 +1,10 @@
+case	result	note
+clean-1	PASS	expected=[]; got=[]
+contraction	PASS	expected=['4.2']; got=['4.2']
+semicolon	PASS	expected=['8.1']; got=['8.1']
+passive	PASS	expected=['3.6']; got=['3.6']
+perfect	PASS	expected=['3.4']; got=['3.4']
+long	PASS	expected=['5.1']; got=['5.1']
+ing	PASS	expected=['3.5']; got=['3.5']
+para	PASS	expected=['6.6']; got=['6.6']
+self-test	8/8	unit-test линтера, не сертификация STE

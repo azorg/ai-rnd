@@ -1,0 +1,9 @@
+id	principle	ai_rnd_analogue	status	check	evidence
+P-01	Малый самодостаточный модуль контента (data module)	один документ — одна тема	DONE	FOUND	doc/ai/research/README.md
+P-02	Единый контролируемый источник (CSDB)	git-репозиторий с историей и ревью	DONE	FOUND	.git/
+P-03	Уникальная идентификация и метаданные	ID артефактов (REQ/BUG/D/CR/RSCH/AC)	PARTIAL	FOUND	doc/SPEC/SPEC.md
+P-04	Переиспользование и сборка публикаций из модулей	единый источник + ссылки/трассировка (TRACE)	PARTIAL	FOUND	doc/ai/index/TRACE.txt,tools/trace.py
+P-05	Машиночитаемые бизнес-правила (BREX)	гейты make check и проверки tools/check-*.py	DONE	FOUND	Makefile,tools/check-links.py
+P-06	Автоматическая валидация модулей	линтеры, check-*.py, trace-check, doc-metrics	DONE	FOUND	tools/check-docs.py,tools/trace.py
+P-07	Управление изменениями и выпусками	CR/CCB, change packages, ADR, git-flow	DONE	FOUND	doc/ai/changes/README.md,doc/ai/adr/README.md
+P-08	XML/CSDB/IETP-формат и схема данных	Markdown + git; XML/CSDB не используются	NOT_APPLICABLE	ABSENT	

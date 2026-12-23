@@ -1,0 +1,13 @@
+metric	value
+files	147
+sentences	9269
+sentences_over20	383
+sentences_over20_pct	4.1
+sentences_over25	183
+sentences_over25_pct	2.0
+word_avg	7.5
+paragraphs	2828
+paragraphs_over6	111
+paragraphs_over6_pct	3.9
+one_sentence_paragraphs	1863
+one_sentence_share_pct	65.9

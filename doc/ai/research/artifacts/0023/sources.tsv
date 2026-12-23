@@ -1,0 +1,8 @@
+source_id	source	edition	file_external	sha256	scope	use
+S-01	ASD-STE100 Simplified Technical English	Issue 9, 2025-01-15	ASD-STE100-ISSUE9.pdf	d1f4ea9e7cd6e46b47aa9057209f99e78c0e9cfc4e27a5b07895b05c1a166431	Контролируемый английский для технической документации	линия AECMA → ASD, правила/словарь
+S-02	S-Series IPS Specifications: S1000D, S2000M, S3000L, S4000P, S5000F, S6000T, SX000i	просмотрено 2026-12-23 (S1000D: Issue 6; Issue 7 анонсирован)	—	—	Спецификации интегрированной поддержки продукта (IPS/ILS)	состав семейства, назначение, применимость
+S-03	S1000D: принципы data modules, CSDB, BREX (описание и официальные материалы S1000D)	просмотрено 2026-12-23	—	—	Технические публикации в XML, единый источник, бизнес-правила	переносимые принципы и их аналоги в ai-rnd
+S-04	DIN-Normenausschuss Luft- und Raumfahrt. Die Struktur der Luft- und Raumfahrtnormung	PDF, просмотрено 2026-12-23	din_asdstan.pdf	5710cfb01ad42142d684f4687db67e3d1d0b636d7d0cdf089f14782ea57f8910	Домены ASD-STAN (ранее AECMA-STAN), рабочие группы	домены 1–10, 12 и их применимость
+S-05	EverybodyWiki / Wikipedia: ASD-STAN, S-Series, S1000D, Simplified Technical English	просмотрено 2026-12-23	—	—	Историческая справка (1973, 1986, 2004, 1989) и обзор	только вторичный фон; не нормативный источник
+S-06	ASD-STAN / stan-shop.org: официальные страницы	попытка 2026-12-23: HTTP 403 (гео-блокировка CloudFront)	—	—	Каталог EN/prEN/TR ASD-STAN	ограничение доступа; каталог не выгружался
+S-07	EN 9100 series (IAQG), EN 2032-001 (каталоги BSI/ANSI/IAQG)	просмотрено 2026-12-23	—	—	Примеры отраслевых стандартов: СМК, металлические материалы	подтверждение домена, не основной источник
