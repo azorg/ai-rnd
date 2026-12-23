@@ -30,7 +30,7 @@ check: links skills docs terms abbr anon deid-check pre-check md-list-check chan
           templates/eval-eval.md templates/eval-report.md templates/eval-note.md \
 	          tools/doc-metrics.py tools/txt2md.py tools/md2txt.py \
 	          tools/journal2md.py tools/trace.py \
-	          templates/tracker-export.md templates/loop-prompt.md templates/qa-report.md templates/debt.md tools/debt_check.py \
+	          templates/tracker-export.md templates/loop-prompt.md templates/qa-report.md templates/debt.md templates/TECH-DEBT.md tools/debt_check.py \
 	          patterns/agent-loop.md patterns/adoption.md patterns/navigation.md \
 	          agents/coord.sh templates/agents/README.md \
 	          templates/scripts/gates.sh templates/scripts/arch-check.sh \

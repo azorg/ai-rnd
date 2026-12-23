@@ -206,6 +206,15 @@ WORK | doc/ai/qa/0004.protocol-eval-T-000.md | действует | владел
 NORM | doc/ai/debt/README.md | действует | владелец | ревью
 NORM | tools/debt_check.py | действует | владелец | ревью
 NORM | templates/debt.md | действует | владелец | ревью
+NORM | templates/TECH-DEBT.md | действует | владелец | ревью
+WORK | doc/ai/debt/0001.heuristic-audit-incomplete.md | действует | владелец | debt-check
+WORK | doc/ai/debt/0003.parity-cdialog-transfer.md | действует | владелец | debt-check
+WORK | doc/ai/debt/0004.doc-width-ratchet.md | действует | владелец | debt-check
+WORK | doc/ai/debt/0005.mutation-runs.md | действует | владелец | debt-check
+WORK | doc/ai/debt/0006.ui-inventory-template.md | действует | владелец | debt-check
+WORK | doc/ai/debt/0007.config-registry-template.md | действует | владелец | debt-check
+WORK | doc/ai/debt/0008.anonymization-history-leak.md | действует | владелец | debt-check
+WORK | pilot/2026-12-23-we-debt-separate-files-lesson.md | действует | владелец | сессия
 WORK | doc/ai/research/0018.secure-go.md | ИДЁТ | владелец | сессия
 WORK | doc/ai/research/artifacts/0018/ | план | владелец | research
 WORK | doc/ai/research/0018.external-sources.md | ИДЁТ | владелец | research

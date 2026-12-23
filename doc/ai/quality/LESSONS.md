@@ -147,3 +147,14 @@
   (повторяющийся класс/отчёты), `templates/SPEC-F-security.md` §12.6.
   Источник: `pilot/2026-12-22-audit-failure-postmortem-lessons.md`.
   ЗАКРЫТ 2026-12-22.
+- **L-28** Записи техдолга — отдельные файлы `NNNN.<тема>.md` с
+  4-значной сквозной нумерацией каталога (как остальные документы
+  `doc/ai`; `TD-NNN` ↔ номер файла), реестр `TECH-DEBT.md` — только
+  генерируемые сводка и индекс. Монолитный реестр с телами записей
+  смешивает запись и производный реестр; переход — перенос без потерь,
+  гейт с негативами (имя/ID, дубль, legacy, устаревший индекс). Где:
+  `REGULATION.md` §5.7, `doc/SPEC/SPEC.md` (`REQ-DOC-004`),
+  `templates/debt.md`, `templates/TECH-DEBT.md`, `tools/debt_check.py`,
+  `playbooks/A-legacy-to-ai.md`, `checklists/documentation.md`. Источник:
+  `we` (`pilot/2026-12-23-we-debt-separate-files-lesson.md`). ЗАКРЫТ
+  2026-12-23.
