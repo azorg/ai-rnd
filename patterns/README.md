@@ -11,6 +11,7 @@
 | [`iso-gost.md`](iso-gost.md) | нужна управляемая разработка «по ISO/ГОСТ» без сертификации | карта соответствия, записи, аудит, обзор |
 | [`risk-capa.md`](risk-capa.md) | риск, инцидент, повторяющийся дефект, аудит | реестр рисков, CAPA, уроки |
 | [`testing.md`](testing.md) | тесты, автоматизация, Android/UI, повторяющиеся дефекты | тесты/гейты/матрица, протокол ручного |
+| [`ai-review.md`](ai-review.md) | ИИ-ревью, вердикт, override | rubric, запись, тесты |
 | [`git-workflow.md`](git-workflow.md) | ветки, коммиты, rebase, merge | §5.12.1 |
 | [`adoption.md`](adoption.md) | перенос практики в проект | портфель `PR-NN`, план |
 | [`idea-exchange.md`](idea-exchange.md) | идея проекта → правило комплекта | CR, `D-*`, записи |

@@ -27,7 +27,8 @@ need = [
  'templates/DEID-RELEASES.tsv',
  'templates/AGENT-REVIEW.md','checklists/agent-development.md',
  'doc/ai/quality/LESSONS.md','templates/LESSONS.md',
- 'patterns/navigation.md',
+ 'patterns/navigation.md','patterns/ai-review.md','checklists/ai-review.md',
+ 'templates/KNOWN-REGRESSIONS.tsv','templates/scripts/check-regressions.py',
 ]
 bad=[]
 for f in need:

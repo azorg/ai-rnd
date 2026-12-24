@@ -461,3 +461,18 @@ D-53, L-31: проверены 96 документов. У 65 есть расх�
   5.1–5.12 (отдельные CR); Hindsight — только опция проекта после A/B;
   Langflow — продуктовая опция проекта.
 - ПРОВЕРЕНО: `make check` — PASS.
+
+## 2026-12-24: план 0020 выполнен (D-54)
+
+- Внедрены самые выгодные практики research 0026: ИИ-ревью-гейт с
+  fail-safe, защитой rubric и override как уликой; §6.3 —
+  advisory не гейт; швы/стабы, LLM-судья отдельно, path-фильтры CI;
+  факты решения/ADR с источником, датой сверки, уверенностью;
+  реестр известных регрессий выпуска и его гейт.
+- Новые артефакты: `patterns/ai-review.md`,
+  `checklists/ai-review.md`, `templates/KNOWN-REGRESSIONS.tsv`,
+  `templates/scripts/check-regressions.py`.
+- Обновлены: `REGULATION.md` §4.7/§5.9/§6.1/§6.3/§7.13, `FAQ.md`,
+  `COMPARISON.md`, шаблоны/чек-листы/скилы, `templates/Makefile`,
+  тесты `tools/test_gates.py` и инвентарь.
+- ПРОВЕРЕНО: `make check` — PASS, `gates: 45/45`; пилоты не затронуты.

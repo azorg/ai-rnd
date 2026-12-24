@@ -174,6 +174,9 @@ tools-check: ## регрессионные тесты инструментов
 	@python3 tools/test_md2txt.py
 	@python3 tools/test_txt2md.py
 	@python3 tools/test_gates.py
+	@python3 templates/scripts/check-agent-review.py --self-test
+	@python3 templates/scripts/check-regressions.py --self-test
+	@python3 templates/scripts/check-regressions.py --check templates/KNOWN-REGRESSIONS.tsv
 	@python3 tools/test_journal2md.py
 	@python3 tools/trace.py --write >/dev/null
 	@bash templates/scripts/check-external.sh --self-test

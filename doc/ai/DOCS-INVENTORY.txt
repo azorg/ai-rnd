@@ -347,3 +347,9 @@ WORK | doc/ai/plans/0019.plan-security-audit-skill-opt.md | ТРЕБУЕТ РЕ�
 WORK | doc/ai/plans/0019.findings.md | действует | владелец | plan-check
 WORK | pilot/2026-12-23-weekly-adoption.md | действует | владелец | ревью
 WORK | doc/ai/research/0026.hindsight-langflow.md | ВЫПОЛНЕНО | владелец | research
+NORM | patterns/ai-review.md | действует | владелец | ревью
+NORM | checklists/ai-review.md | действует | владелец | ревью
+NORM | templates/KNOWN-REGRESSIONS.tsv | действует | владелец | release-check
+DERIVED | templates/scripts/check-regressions.py | действует | владелец | tools-check
+WORK | doc/ai/plans/0020.plan-ai-platform-practices.md | ВЫПОЛНЕНО | владелец | plan-check
+WORK | doc/ai/plans/0020.findings.md | действует | владелец | plan-check

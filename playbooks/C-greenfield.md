@@ -63,6 +63,7 @@ cp /path/to/ai-rnd/templates/SPEC-P-glossary.md   doc/SPEC/SPEC-P-glossary.md
 cp /path/to/ai-rnd/templates/doc-ai-README.md    doc/ai/README.md
 cp /path/to/ai-rnd/templates/scripts/build-docs.sh scripts/
 cp /path/to/ai-rnd/templates/scripts/check-glossary.py scripts/
+cp /path/to/ai-rnd/templates/scripts/check-regressions.py scripts/
 cp /path/to/ai-rnd/templates/scripts/{index.sh,secdev-check.py,safe-go-scan.py} scripts/
 cp /path/to/ai-rnd/templates/scripts/{gates,arch-check,itest}.sh scripts/
 cp /path/to/ai-rnd/templates/scripts/{sast-gate,quality-metrics,checksums}.sh scripts/

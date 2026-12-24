@@ -20,3 +20,4 @@
 | [0017](0017.plan-gost-56939-ai.md) | ВЫПОЛНЕНО | ГОСТ 56939 и ИИ |
 | [0018](0018.plan-migration-method.md) | ЗАПЛАНИРОВАНО | методики миграции |
 | [0019](0019.plan-security-audit-skill-opt.md) | ТРЕБУЕТ РЕШЕНИЯ | опция security-audit |
+| [0020](0020.plan-ai-platform-practices.md) | ВЫПОЛНЕНО | Практики research 0026 |

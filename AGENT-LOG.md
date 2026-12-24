@@ -2411,3 +2411,16 @@
    `doc/ai/research/README.md`, `doc/ai/STATE.md`,
    `doc/ai/DOCS-INVENTORY.txt`.
  * ПРОВЕРЕНО: `make check` — PASS.
+
+## 2026-12-24 [Чт] (ИИ-ассистент) <plan-0020>
+
+ * Режим 2, план 0020 (D-54): внедрены практики research 0026 —
+   ИИ-ревью-гейт (паттерн/чек-лист/запись/self-test), advisory≠гейт,
+   override как улика; швы/строгие стабы/LLM-evals/фильтры CI;
+   факты решения и ADR (источник, дата сверки, уверенность);
+   реестр известных регрессий выпуска (`KNOWN-REGRESSIONS.tsv`,
+   `check-regressions.py`, release-check).
+ * Обновлены `REGULATION.md`, `FAQ.md`, `COMPARISON.md`, `PLAN.md`,
+   шаблоны/чек-листы/скилы, `Makefile`/`templates/Makefile`,
+   `tools/test_gates.py`, `tools/check-docs.py`, `doc/ai/*`.
+ * ПРОВЕРЕНО: `make check` — PASS (`gates: 45/45`); пилоты не затронуты.

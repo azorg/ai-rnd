@@ -12,6 +12,7 @@ DOCS      ?= ./scripts/build-docs.sh
 SECDEV    ?= ./scripts/secdev-check.py
 SAFEGO    ?= ./scripts/safe-go-scan.py
 SBOM      ?= ./scripts/sbom.py
+REGRESSIONS ?= doc/ai/quality/KNOWN-REGRESSIONS.tsv
 SAFEGO_BASE ?= doc/ai/quality/SAFE-GO-BASELINE.tsv
 MODULE    ?= example.com/<project>
 GIT_HASH  := $(shell git rev-parse --short=7 HEAD 2>/dev/null)
@@ -23,7 +24,7 @@ LDFLAGS   := -X $(MODULE)/version.Version=$(VERSION) \
 AI_RND    ?= $(HOME)/work/ai-rnd
 
 PHONY_OK=1
-.PHONY: help brief check gates gates-fast gates-full gates-night test build fmt-check fmt simplify vet lint test-race index index-check docs hooks clean readme readme-check check-external arch-check itest sast-gate sast-update contracts contracts-check metrics checksums sbom sbom-check release-check code-docrefs idea-check idea-pdf debt-check glossary-check norm-map-check secdev-check safe-go-scan
+.PHONY: help brief check gates gates-fast gates-full gates-night test build fmt-check fmt simplify vet lint test-race index index-check docs hooks clean readme readme-check check-external arch-check itest sast-gate sast-update contracts contracts-check metrics checksums sbom sbom-check release-check regressions-check code-docrefs idea-check idea-pdf debt-check glossary-check norm-map-check secdev-check safe-go-scan
 
 help: ## эта справка
 	@grep -E '^[a-z0-9_-]+:.*##' $(MAKEFILE_LIST) | sed 's/:.*##/\t/' | column -t -s "$$(printf '\t')"
@@ -189,7 +190,14 @@ sbom-check: ## проверить актуальность SBOM
 	@if [ -f "$(SBOM)" ]; then $(PY) "$(SBOM)" --root . --out $(or $(SBOM_OUT),dist/sbom.json) --check; \
 	else echo "sbom-check: SKIP (no $(SBOM))"; fi
 
-release-check: check sbom-check ## предполётная проверка выпуска
+regressions-check: ## реестр известных регрессий (если есть)
+	@if [ -f "$(REGRESSIONS)" ] && [ -f scripts/check-regressions.py ]; then \
+		$(PY) scripts/check-regressions.py --check "$(REGRESSIONS)"; \
+	elif [ -f "$(REGRESSIONS)" ]; then \
+		echo "regressions-check: FAIL: no scripts/check-regressions.py" >&2; exit 1; \
+	else echo "regressions-check: SKIP (no $(REGRESSIONS))"; fi
+
+release-check: check sbom-check regressions-check ## предполётная проверка выпуска
 	@if [ -f scripts/checksums.sh ]; then \
 		CHECKSUMS=$(or $(DIST),dist)/CHECKSUMS.txt bash scripts/checksums.sh check $(or $(DIST),dist); \
 	else echo "release-check: SKIP (no checksums.sh)"; fi

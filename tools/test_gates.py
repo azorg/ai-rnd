@@ -1169,6 +1169,99 @@ def test_agent_adaptation_gate():
     assert not bad, "\n".join(bad)
 
 
+def test_ai_review_gate_docs():
+    """ИИ-ревью-гейт: паттерн, чек-лист, запись и self-test скрипта."""
+    req = {
+        "REGULATION.md": ["Автоматический ИИ-ревью-гейт", "fail-safe",
+                          "авто-подавление", "Advisory ≠ гейт"],
+        "patterns/ai-review.md": ["## 1.", "Fail-safe", "защищённой ветки",
+                                  "Override", "Антипаттерны"],
+        "checklists/ai-review.md": ["## Включение", "## Гейт",
+                                    "## Обратная связь", "## DoD"],
+        "templates/AGENT-REVIEW.md": ["Режим ревью", "Rubric/скрипт", "3.4."],
+        "checklists/agent-development.md": ["ИИ-ревью-гейт", "fail-safe",
+                                            "ai-review.md"],
+        "patterns/README.md": ["ai-review.md"],
+    }
+    for rel, tokens in req.items():
+        text = open(os.path.join(ROOT, rel), encoding="utf-8").read()
+        for token in tokens:
+            assert token in text, (rel, token)
+    res = subprocess.run(
+        [PY, os.path.join(ROOT, "templates/scripts/check-agent-review.py"),
+         "--self-test"], capture_output=True, text=True)
+    assert res.returncode == 0, res.stdout + res.stderr
+
+
+def test_testing_seams_and_evals():
+    """Швы/стабы, LLM-судья отдельно, advisory и path-фильтры CI."""
+    req = {
+        "REGULATION.md": ["Швы и недетерминизм", "неизвестный вызов — FAIL",
+                          "одиночный прогон не блокирует merge"],
+        "patterns/testing.md": ["## 12.", "Тесты швов", "неописанном вызове",
+                                "независимым судьёй", "path-фильтры"],
+        "checklists/testing.md": ["Швы, LLM и фильтры CI", "строгим стабом",
+                                   "N≥3", "новый путь без фильтра"],
+        "templates/SPEC-G-test-basis.md": ["## 6a.", "blackbox-тестом",
+                                            "LLM-поведение", "не гейт"],
+        "patterns/architecture-change.md": ["датой сверки"],
+    }
+    for rel, tokens in req.items():
+        text = open(os.path.join(ROOT, rel), encoding="utf-8").read()
+        for token in tokens:
+            assert token in text, (rel, token)
+
+
+def test_decision_facts():
+    """Факты решения/ADR: источник, дата сверки, уверенность."""
+    req = {
+        "REGULATION.md": ["Факты решения.", "дата сверки", "уверенность"],
+        "templates/decision.md": ["Факты и источники", "Дата сверки",
+                                   "Уверенность", "не применимо"],
+        "templates/adr.md": ["1a. Факты и источники", "Дата сверки",
+                             "Уверенность", "не применимо"],
+        "checklists/architecture-change.md": ["дата сверки", "уверенность"],
+        "checklists/spec-review.md": ["дата сверки", "уверенность"],
+    }
+    for rel, tokens in req.items():
+        text = open(os.path.join(ROOT, rel), encoding="utf-8").read()
+        for token in tokens:
+            assert token in text, (rel, token)
+
+
+def test_known_regressions_gate():
+    """Реестр известных регрессий: self-test, шаблон и негативная фикстура."""
+    script = os.path.join(ROOT, "templates/scripts/check-regressions.py")
+    res = subprocess.run([PY, script, "--self-test"],
+                         capture_output=True, text=True)
+    assert res.returncode == 0, res.stdout + res.stderr
+    res = subprocess.run(
+        [PY, script, "--check", os.path.join(ROOT, "templates/KNOWN-REGRESSIONS.tsv")],
+        capture_output=True, text=True)
+    assert res.returncode == 0, res.stdout + res.stderr
+    for rel, tokens in {
+        "REGULATION.md": ["KNOWN-REGRESSIONS.tsv", "blocking"],
+        "templates/SPEC-M-release-process.md": ["KNOWN-REGRESSIONS.tsv",
+                                                "regressions-check"],
+        "checklists/release.md": ["regressions-check", "ship_with_note"],
+        "skills/release/SKILL.md": ["regressions-check", "blocking"],
+        "templates/Makefile": ["regressions-check", "KNOWN-REGRESSIONS.tsv"],
+    }.items():
+        text = open(os.path.join(ROOT, rel), encoding="utf-8").read()
+        for token in tokens:
+            assert token in text, (rel, token)
+    with tempfile.TemporaryDirectory() as tmp:
+        header = ("id\tstatus\tarea\tsymptom\tfirst_bad\tlast_good\t"
+                  "resolved_in\tworkaround\tfix\towner\tdue\n")
+        bad = os.path.join(tmp, "bad.tsv")
+        open(bad, "w", encoding="utf-8").write(
+            header + "REG-001\tblocking\tapi\tx\t1.0\t0.9\t\t\t\towner\t\n")
+        res = subprocess.run([PY, script, "--check", bad],
+                             capture_output=True, text=True)
+        assert res.returncode == 1, res.stdout + res.stderr
+        assert "blocking needs due" in res.stderr, res.stderr
+
+
 def main():
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     failed = 0

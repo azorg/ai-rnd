@@ -124,6 +124,7 @@
 - `PAUSED / RESOLVED` — статусы заметки/блокера испытания
 - `PCB` — printed circuit board — печатная плата
 - `PDF` — Portable Document Format — формат документа
+- `PR` — pull request — запрос на слияние
 - `PEP` — Python Enhancement Proposal — предложение по улучшению Python (PEP 257 — docstrings)
 - `PII` — personally identifiable information — персональные данные
 - `PKI` — public key infrastructure — инфраструктура открытых ключей
