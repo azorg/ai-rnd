@@ -76,7 +76,7 @@ audits=0
 for f in doc/ai/audit/*.md doc/ai/audit/*.txt; do
 	[ -f "$f" ] || continue
 	case "$(basename "$f")" in README*) continue ;; esac
-	if grep -qiE 'Статус[:|][^|]*\b(ОТКРЫТ|В РАБОТЕ|НЕ ЗАКРЫТ)' "$f" 2>/dev/null; then
+	if grep -qiE '^[|* -]*Статус[ *]*[:|][ *]*(ОТКРЫТ|В РАБОТЕ|НЕ ЗАКРЫТ)' "$f" 2>/dev/null; then
 		audits=$((audits + 1))
 	fi
 done
