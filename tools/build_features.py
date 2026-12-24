@@ -40,8 +40,9 @@ body { margin: 0; }
 .cover .sub { font-size: 15pt; color: #d9eef6; margin: 0 0 8mm; }
 .cover .line { width: 44mm; height: 2.2mm; background: #f2a65a; margin: 0 0 12mm; }
 .cover .lead { font-size: 12pt; line-height: 1.5; color: #e8f4f8; max-width: 145mm; }
-.cover .meta { position: absolute; bottom: 22mm; left: 24mm; right: 24mm; display: flex; gap: 10mm;
+.cover .meta { position: absolute; bottom: 22mm; left: 24mm; right: 24mm; display: flex;
   border-top: 1px solid rgba(255,255,255,.35); padding-top: 5mm; font-size: 9pt; color: #cfe6ef; }
+.cover .meta > div { margin-right: 10mm; }
 .cover .meta b { color: #fff; font-weight: 700; }
 .toc { display: block; page-break-after: always; break-after: page; margin-top: 4mm; }
 .toc h2 { font-size: 20pt; color: #0d2a4a; border: 0; margin: 0 0 6mm; }
