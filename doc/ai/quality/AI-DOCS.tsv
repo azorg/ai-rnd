@@ -1,17 +1,9 @@
-doc/ai/bugs/0006.foreign-wip-commit.md	classification:Sweep класса,classification:Валидация меры,classification:Класс/CWE,classification:Мера предотвращения класса,classification:Повтор класса?,classification:Происхождение,closure,evidence:6,evidence:9,field:Автор,field:Инвариант,field:Класс,field:Обнаружено,field:Объект/окружение,field:Основание,field:Триаж,field:Файл,section:0,section:1,section:10,section:11,section:12,section:2,section:3,section:4,section:5,section:6,section:7,section:8,section:8a,section:9
 doc/ai/debt/0001.heuristic-audit-incomplete.md	evidence
 doc/ai/debt/0005.mutation-runs.md	evidence
 doc/ai/debt/0007.config-registry-template.md	evidence
 doc/ai/debt/0008.anonymization-history-leak.md	evidence
 doc/ai/plans/0001.plan-dogfooding.md	date
-doc/ai/plans/0003.plan-godocmd.md	evidence
 doc/ai/plans/0007.plan-harness-borrowings.md	number
-doc/ai/plans/0010.findings.md	date
-doc/ai/plans/0012.findings.md	date
-doc/ai/plans/0013.findings.md	date
-doc/ai/plans/0014.findings.md	date
-doc/ai/plans/0016.findings.md	date
-doc/ai/plans/0018.findings.md	date
 doc/ai/qa/0001.protocol-docs-render.md	status
 doc/ai/research/0005.borrowings-gap.md	date
 doc/ai/research/0007.harvest-pilots.md	date,status

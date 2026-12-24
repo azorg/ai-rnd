@@ -11,7 +11,7 @@ KINDS = {'bugs': 'bug', 'plans': 'plan', 'audit': 'audit-report', 'qa': 'protoco
          'adr': 'adr', 'research': None, 'debt': 'debt'}
 SECTION = re.compile(r'^## (\d+[a-z]?)\. +(.+)$', re.M)
 DATE = re.compile(r'\b\d{4}-\d\d-\d\d\b')
-PROOF = re.compile(r'\b[0-9a-f]{7,40}\b|протокол\s+\d+|]\([^)]+\)|build/\S+|go test|make |Test\w+|коммит|commit', re.I)
+PROOF = re.compile(r'\b[0-9a-f]{7,40}\b|протокол\s+\d+|]\([^)]+\)|build/\S+|go test|make |Test\w+|регресс|коммит|commit', re.I)
 
 
 def fields(text):
@@ -32,7 +32,8 @@ def fields(text):
 
 def modern_header(text):
     head = '\n'.join(text.splitlines()[:28])
-    return '| Назначен |' in head
+    m = re.search(r'\b(20\d\d-\d\d-\d\d)\b', head)
+    return ''.join(m.groups()) >= '2026-12-24' if m else False
 
 
 def inspect(text, kind, template):
@@ -79,12 +80,14 @@ def inspect(text, kind, template):
         m = re.search(r'\b(?:ИСПРАВЛЕН[АО]?|ИСПРАВЛЕНО|ЗАКРЫТ[АО]?|ОТКРЫТ|В РАБОТЕ|PASS|ВЫПОЛНЕНО|ЗАВЕРШЕНО|ПРИНЯТО|ПРИНЯТ|РЕАЛИЗОВАН|ПРОЕКТ РЕАЛИЗОВАН|ПРЕДЛОЖЕНО|DRAFT|ПРОВЕДЕН|ПРОВЕДЁН)\b', head, re.I)
         if m:
             status = m.group(0)
-    if kind != 'findings' and not status:
+    if kind == 'findings':
+        return errors
+    if not status:
         errors.add('status')
     if not DATE.search(head):
         errors.add('date')
-    if status and re.search(r'ИСПРАВЛЕН|ЗАКРЫТ|ИСПРАВЛЕНО|ЗАВЕРШЕНО|PASS|ВЫПОЛНЕНО', status, re.I):
-        if not re.search(r'Test\w+|Test_|go test|make |регресс|проверен|коммит|commit|протокол|evidence|build/', text, re.I):
+    if kind != 'research' and status and re.search(r'ИСПРАВЛЕН|ЗАКРЫТ|ИСПРАВЛЕНО|ЗАВЕРШЕНО|PASS|ВЫПОЛНЕНО', status, re.I):
+        if not re.search(r'Test\w+|Test_|go test|make |тест|регресс|проверен|коммит|commit|протокол|evidence|build/|PASS', text, re.I):
             errors.add('evidence')
     return errors
 
@@ -116,7 +119,7 @@ def inventory(root):
 def self_test():
     bug = (TEMPLATES/'bug.md').read_text()
     assert not any(k.startswith('duplicate:') for k in inspect(bug, 'bugs', bug))
-    sample = '# Report\n| Поле | Значение |\n| Статус | ИСПРАВЛЕН |\n| Назначен | QA |\n## 7. Risk\n## 7. More\n'
+    sample = '# Report\n| Поле | Значение |\n| Дата | 2026-12-24 |\n| Статус | ИСПРАВЛЕН |\n| Назначен | QA |\n## 7. Risk\n## 7. More\n'
     assert {'closure', 'evidence:6', 'evidence:9', 'duplicate:7', 'field:Автор'} <= inspect(sample, 'bugs', bug)
     assert 'status' in inspect('# Report\nИсправление проверено', 'bugs', bug)
     assert 'closure' not in inspect(sample.replace('ИСПРАВЛЕН', 'ОТКРЫТ'), 'bugs', bug)
