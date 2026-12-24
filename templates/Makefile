@@ -31,7 +31,11 @@ help: ## эта справка
 brief: ## справка: TODO, долг, планы, аудиты, дефекты, ADR (§5.1)
 	@bash scripts/brief.sh .
 
-check: fmt-check vet lint test index-check readme-check plan-check change-check evidence-check debt-check idea-check code-docrefs glossary-check norm-map-check secdev-check safe-go-scan ## L0+L1, без записи
+.PHONY: ai-docs-check
+ai-docs-check: ## verify numbered work documents and closure evidence
+	@python3 "$(AI_RND)/tools/ai_docs_check.py" --root .
+
+check: ai-docs-check fmt-check vet lint test index-check readme-check plan-check change-check evidence-check debt-check idea-check code-docrefs glossary-check norm-map-check secdev-check safe-go-scan ## L0+L1, без записи
 	@echo "check: ok ($(PROJECT) $(VERSION))"
 
 plan-check: ## DoR, волны и findings планов (если есть каталог)

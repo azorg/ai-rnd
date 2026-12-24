@@ -196,6 +196,10 @@ def test_brief():
               "# Дефект\n\nСтатус: НЕ ВОСПРОИЗВЕДЁН.\n")
         write(os.path.join(tmp, "doc/ai/bugs/README.md"),
               "| [0001](0001.open.md) | пример | ОТКРЫТ |\n")
+        write(os.path.join(tmp, "doc/ai/bugs/0004.missing.md"),
+              "# Дефект\n\nИсправление и регресс: проверка ожидается.\n")
+        write(os.path.join(tmp, "doc/ai/bugs/0005.history.md"),
+              "# Дефект\n\nСтатус: неизвестен. Ранее закрыт.\n")
         res = subprocess.run(
             ["bash", os.path.join(ROOT, "templates/scripts/brief.sh"), tmp],
             capture_output=True, text=True)
@@ -203,7 +207,7 @@ def test_brief():
         assert "TODO: 2" in out, out
         assert "долг: 1" in out, out
         assert "Планы: 1" in out, out
-        assert "дефекты: 1 [0001]" in out, out
+        assert "дефекты: 3 [0001 0004 0005]" in out, out
         assert "ADR: 1" in out, out
 
 
