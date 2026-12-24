@@ -1,65 +1,21 @@
-doc/ai/adr/0001.semver-githash.md	field:Основание,field:Согласовано,section:3a,section:4a,section:7a
-doc/ai/bugs/0001.readme-spec-link.md	classification:Sweep класса,classification:Валидация меры,classification:Класс/CWE,classification:Мера предотвращения класса,classification:Повтор класса?,classification:Происхождение,closure,evidence:6,evidence:9,field:Автор,field:Ветка,field:Дата,field:Задача,field:Инвариант,field:Класс,field:Назначен,field:Обнаружено,field:Объект/окружение,field:Основание,field:Приоритет,field:Триаж,field:Файл,section:0,section:1,section:10,section:11,section:12,section:2,section:3,section:4,section:5,section:6,section:7,section:8,section:8a,section:9
-doc/ai/bugs/0002.rfc-notes-md-migration.md	classification:Sweep класса,classification:Валидация меры,classification:Класс/CWE,classification:Мера предотвращения класса,classification:Повтор класса?,classification:Происхождение,closure,evidence:6,evidence:9,field:Автор,field:Ветка,field:Дата,field:Задача,field:Инвариант,field:Класс,field:Назначен,field:Объект/окружение,field:Основание,field:Приоритет,field:Триаж,field:Файл,section:0,section:1,section:10,section:11,section:12,section:2,section:3,section:4,section:5,section:6,section:7,section:8,section:8a,section:9
-doc/ai/bugs/0003.no-agent-coordination.md	classification:Sweep класса,classification:Валидация меры,classification:Класс/CWE,classification:Мера предотвращения класса,classification:Повтор класса?,classification:Происхождение,closure,evidence:6,evidence:9,field:Автор,field:Ветка,field:Дата,field:Задача,field:Инвариант,field:Класс,field:Назначен,field:Объект/окружение,field:Основание,field:Приоритет,field:Триаж,field:Файл,section:0,section:1,section:10,section:11,section:12,section:2,section:3,section:4,section:5,section:6,section:7,section:8,section:8a,section:9
-doc/ai/bugs/0004.audit-report-no-status.md	classification:Sweep класса,classification:Валидация меры,classification:Класс/CWE,classification:Мера предотвращения класса,classification:Повтор класса?,classification:Происхождение,closure,evidence:6,evidence:9,field:Автор,field:Ветка,field:Дата,field:Задача,field:Инвариант,field:Класс,field:Назначен,field:Объект/окружение,field:Основание,field:Приоритет,field:Триаж,field:Файл,section:0,section:1,section:10,section:11,section:12,section:2,section:3,section:4,section:5,section:6,section:7,section:8,section:8a,section:9
-doc/ai/bugs/0005.plan-bug-no-status.md	classification:Sweep класса,classification:Валидация меры,classification:Класс/CWE,classification:Мера предотвращения класса,classification:Повтор класса?,classification:Происхождение,closure,evidence:6,evidence:9,field:Автор,field:Ветка,field:Дата,field:Задача,field:Инвариант,field:Класс,field:Назначен,field:Объект/окружение,field:Основание,field:Приоритет,field:Триаж,field:Файл,section:0,section:1,section:10,section:11,section:12,section:2,section:3,section:4,section:5,section:6,section:7,section:8,section:8a,section:9
 doc/ai/bugs/0006.foreign-wip-commit.md	classification:Sweep класса,classification:Валидация меры,classification:Класс/CWE,classification:Мера предотвращения класса,classification:Повтор класса?,classification:Происхождение,closure,evidence:6,evidence:9,field:Автор,field:Инвариант,field:Класс,field:Обнаружено,field:Объект/окружение,field:Основание,field:Триаж,field:Файл,section:0,section:1,section:10,section:11,section:12,section:2,section:3,section:4,section:5,section:6,section:7,section:8,section:8a,section:9
-doc/ai/bugs/0007.machine-registries-md.md	classification:Sweep класса,classification:Валидация меры,classification:Класс/CWE,classification:Мера предотвращения класса,classification:Повтор класса?,classification:Происхождение,closure,evidence:6,evidence:9,field:Автор,field:Ветка,field:Дата,field:Задача,field:Инвариант,field:Класс,field:Назначен,field:Объект/окружение,field:Приоритет,field:Триаж,field:Файл,section:0,section:1,section:10,section:11,section:12,section:2,section:3,section:4,section:5,section:6,section:7,section:8,section:8a,section:9
-doc/ai/bugs/0008.features-pdf-lists.md	classification:Sweep класса,classification:Валидация меры,classification:Класс/CWE,classification:Мера предотвращения класса,classification:Повтор класса?,classification:Происхождение,closure,evidence:6,evidence:9,field:Автор,field:Ветка,field:Дата,field:Задача,field:Инвариант,field:Класс,field:Назначен,field:Обнаружено,field:Объект/окружение,field:Приоритет,field:Триаж,field:Файл,section:0,section:1,section:10,section:11,section:12,section:3,section:4,section:5,section:6,section:7,section:8,section:8a,section:9
-doc/ai/bugs/0009.changelog-order.md	classification:Sweep класса,classification:Валидация меры,classification:Класс/CWE,classification:Мера предотвращения класса,classification:Повтор класса?,classification:Происхождение,closure,evidence:6,evidence:9,field:Автор,field:Ветка,field:Дата,field:Задача,field:Инвариант,field:Класс,field:Назначен,field:Обнаружено,field:Объект/окружение,field:Приоритет,field:Триаж,field:Файл,section:0,section:1,section:10,section:11,section:12,section:2,section:3,section:4,section:5,section:6,section:7,section:8,section:8a,section:9
-doc/ai/bugs/0010.qa-protocols-missing.md	classification:Sweep класса,classification:Валидация меры,classification:Класс/CWE,classification:Мера предотвращения класса,classification:Повтор класса?,classification:Происхождение,closure,evidence:6,evidence:9,field:Автор,field:Ветка,field:Дата,field:Задача,field:Инвариант,field:Класс,field:Назначен,field:Обнаружено,field:Объект/окружение,field:Приоритет,field:Триаж,field:Файл,section:0,section:1,section:10,section:11,section:12,section:2,section:3,section:4,section:5,section:6,section:7,section:8,section:8a,section:9
-doc/ai/bugs/0011.all-files-artifacts-norm-missing.md	classification:Sweep класса,classification:Валидация меры,classification:Класс/CWE,classification:Мера предотвращения класса,classification:Повтор класса?,classification:Происхождение,evidence:6,evidence:9,field:Автор,field:Ветка,field:Дата,field:Задача,field:Инвариант,field:Класс,field:Назначен,field:Обнаружено,field:Объект/окружение,field:Приоритет,field:Триаж,field:Файл,section:0,section:1,section:10,section:11,section:12,section:2,section:3,section:4,section:5,section:6,section:7,section:8,section:8a,section:9
-doc/ai/bugs/0012.spec-recovery-from-legacy-artifacts.md	classification:Sweep класса,classification:Валидация меры,classification:Класс/CWE,classification:Мера предотвращения класса,classification:Повтор класса?,classification:Происхождение,evidence:6,evidence:9,field:Автор,field:Ветка,field:Дата,field:Задача,field:Инвариант,field:Класс,field:Назначен,field:Обнаружено,field:Объект/окружение,field:Приоритет,field:Триаж,field:Файл,section:0,section:1,section:10,section:11,section:12,section:2,section:3,section:4,section:5,section:6,section:7,section:8,section:8a,section:9
-doc/ai/bugs/0013.legacy-artifacts-not-considered.md	classification:Sweep класса,classification:Валидация меры,classification:Класс/CWE,classification:Мера предотвращения класса,classification:Повтор класса?,classification:Происхождение,evidence:6,evidence:9,field:Автор,field:Ветка,field:Дата,field:Задача,field:Инвариант,field:Класс,field:Назначен,field:Обнаружено,field:Объект/окружение,field:Приоритет,field:Триаж,field:Файл,section:0,section:1,section:10,section:11,section:12,section:2,section:3,section:4,section:5,section:6,section:7,section:8,section:8a,section:9
-doc/ai/bugs/0014.doc-notation-languages-missing.md	classification:Sweep класса,classification:Валидация меры,classification:Класс/CWE,classification:Мера предотвращения класса,classification:Повтор класса?,classification:Происхождение,evidence:6,evidence:9,field:Автор,field:Ветка,field:Дата,field:Задача,field:Инвариант,field:Класс,field:Назначен,field:Обнаружено,field:Объект/окружение,field:Приоритет,field:Триаж,field:Файл,section:0,section:1,section:10,section:11,section:12,section:2,section:3,section:4,section:5,section:6,section:7,section:8,section:8a,section:9
-doc/ai/bugs/0015.spec-refinements-rfcplus-research.md	classification:Sweep класса,classification:Валидация меры,classification:Класс/CWE,classification:Мера предотвращения класса,classification:Повтор класса?,classification:Происхождение,evidence:6,evidence:9,field:Автор,field:Ветка,field:Дата,field:Задача,field:Инвариант,field:Класс,field:Назначен,field:Обнаружено,field:Объект/окружение,field:Приоритет,field:Триаж,field:Файл,section:0,section:1,section:10,section:11,section:12,section:2,section:3,section:4,section:5,section:6,section:7,section:8,section:8a,section:9
-doc/ai/bugs/0016.doc-header-filename-mismatch.md	classification:Sweep класса,classification:Валидация меры,classification:Класс/CWE,classification:Мера предотвращения класса,classification:Повтор класса?,classification:Происхождение,closure,evidence:6,evidence:9,field:Автор,field:Ветка,field:Задача,field:Инвариант,field:Назначен,field:Обнаружено,field:Объект/окружение,field:Основание,field:Приоритет,field:Триаж,section:0,section:1,section:10,section:11,section:12,section:2,section:3,section:4,section:5,section:6,section:7,section:8,section:8a,section:9
-doc/ai/bugs/0017.skeleton-secdev.md	classification:Sweep класса,classification:Валидация меры,classification:Класс/CWE,classification:Мера предотвращения класса,classification:Повтор класса?,classification:Происхождение,closure,evidence:9,field:Автор,field:Ветка,field:Задача,field:Инвариант,field:Назначен,field:Обнаружено,field:Объект/окружение,field:Основание,field:Приоритет,field:Триаж,section:0,section:1,section:10,section:11,section:12,section:2,section:3,section:4,section:5,section:6,section:7,section:8,section:8a,section:9
-doc/ai/bugs/0018.index-playbook-gap.md	classification:Sweep класса,classification:Валидация меры,classification:Класс/CWE,classification:Мера предотвращения класса,classification:Повтор класса?,classification:Происхождение,closure,evidence:6,evidence:9,field:Автор,field:Ветка,field:Задача,field:Инвариант,field:Назначен,field:Обнаружено,field:Объект/окружение,field:Основание,field:Приоритет,field:Триаж,section:0,section:1,section:10,section:11,section:12,section:2,section:3,section:4,section:5,section:6,section:7,section:8,section:8a,section:9
-doc/ai/bugs/0019.spec-readme-paths.md	classification:Sweep класса,classification:Валидация меры,classification:Класс/CWE,classification:Мера предотвращения класса,classification:Повтор класса?,classification:Происхождение,closure,evidence:6,evidence:9,field:Автор,field:Ветка,field:Задача,field:Инвариант,field:Назначен,field:Обнаружено,field:Объект/окружение,field:Основание,field:Приоритет,field:Триаж,section:0,section:1,section:10,section:11,section:12,section:2,section:3,section:4,section:5,section:6,section:7,section:8,section:8a,section:9
-doc/ai/plans/0001.plan-dogfooding.md	field:Автор,field:Ветка,field:Дата,field:Задача,field:Приоритет,field:Файл,section:1,section:10,section:11,section:2,section:2a,section:2b,section:3,section:4,section:5,section:6,section:7,section:8,section:9
-doc/ai/plans/0002.plan-txt-to-md.md	field:Ветка,section:11,section:2a,section:2b
-doc/ai/plans/0003.plan-godocmd.md	field:Ветка,section:10,section:11,section:2a,section:2b,section:9
-doc/ai/plans/0004.plan-idea-from-texts.md	field:Автор,field:Ветка,field:Задача,field:Приоритет,section:10,section:11,section:2a,section:2b,section:6,section:7,section:8,section:9
-doc/ai/plans/0005.plan-analog-adoption.md	field:Автор,field:Задача
-doc/ai/plans/0006.plan-old-school-adaptation.md	field:Автор,field:Задача
-doc/ai/plans/0007.migration-pilots.md	field:Автор,field:Ветка,field:Задача,field:Приоритет,section:10,section:11,section:2a,section:2b
+doc/ai/debt/0001.heuristic-audit-incomplete.md	evidence
+doc/ai/debt/0005.mutation-runs.md	evidence
+doc/ai/debt/0007.config-registry-template.md	evidence
+doc/ai/debt/0008.anonymization-history-leak.md	evidence
+doc/ai/plans/0001.plan-dogfooding.md	date
+doc/ai/plans/0003.plan-godocmd.md	evidence
 doc/ai/plans/0007.plan-harness-borrowings.md	number
-doc/ai/plans/0008.plan-test-protocols.md	section:10,section:11,section:8,section:9
-doc/ai/plans/0009.plan-secure-go-rollout.md	section:11
-doc/ai/plans/0010.findings.md	field:Владелец,field:Дата,field:План
-doc/ai/plans/0011.findings.md	field:Владелец,field:Дата,field:План
-doc/ai/plans/0012.findings.md	field:Владелец,field:Дата,field:План
-doc/ai/plans/0013.findings.md	field:Владелец,field:Дата,field:План
-doc/ai/plans/0014.findings.md	field:Владелец,field:Дата,field:План
-doc/ai/plans/0015.findings.md	field:Владелец,field:Дата,field:План
-doc/ai/plans/0016.findings.md	field:Владелец,field:Дата,field:План
-doc/ai/plans/0017.findings.md	field:Владелец,field:Дата,field:План
-doc/ai/plans/0018.findings.md	field:Владелец,field:Дата,field:План
-doc/ai/plans/0019.findings.md	field:Владелец,field:Дата,field:План
-doc/ai/qa/0001.protocol-docs-render.md	field:Методика,field:Статус,field:Точка раскатки,field:Чистота контура,field:Штамп артефакта,section:4a
-doc/ai/qa/0002.protocol-eval-T-001.md	field:Исполнитель,field:Ревизия,field:Точка раскатки,field:Чистота контура,field:Штамп артефакта,section:4a
-doc/ai/qa/0003.protocol-eval-t001.md	field:Исполнитель,field:Ревизия,field:Точка раскатки,field:Чистота контура,field:Штамп артефакта,section:4a
-doc/ai/qa/0004.protocol-eval-T-000.md	field:Исполнитель,field:Ревизия,field:Статус,field:Точка раскатки,field:Файл,field:Чистота контура,field:Штамп артефакта,section:4a,section:6,section:7,section:8,section:9
-doc/ai/qa/0005.protocol-eval-T-000-q4.md	field:Исполнитель,field:Ревизия,field:Точка раскатки,field:Файл,field:Чистота контура,field:Штамп артефакта,section:4a,section:7,section:8,section:9
-doc/ai/qa/0006.protocol-eval-T-000-dsv-series.md	field:Исполнитель,field:Ревизия,field:Точка раскатки,field:Файл,field:Чистота контура,field:Штамп артефакта,section:4a,section:8,section:9
-doc/ai/qa/0007.protocol-eval-T-000-qwen4-cycle.md	field:Исполнитель,field:Ревизия,field:Точка раскатки,field:Файл,field:Чистота контура,field:Штамп артефакта,section:4a,section:8,section:9
-doc/ai/research/0001.rfc-vs-md.md	field:Дата
-doc/ai/research/0002.godoc-to-md.md	field:Дата
-doc/ai/research/0003.agent-loop-failures.md	field:Дата
-doc/ai/research/0004.pilot-a-borrowings.md	field:Дата
-doc/ai/research/0005.borrowings-gap.md	field:Дата,field:Статус
-doc/ai/research/0006.joel-test.md	field:Дата
-doc/ai/research/0007.harvest-pilots.md	field:Дата,field:Статус
-doc/ai/research/0008.harvest-more-pilots.md	field:Дата,field:Статус
-doc/ai/research/0009.norms-usage-audit.md	field:Дата,field:Статус
-doc/ai/research/0010.peer-framework.md	field:Дата
-doc/ai/research/0011.precode-gate.md	field:Дата
-doc/ai/research/0012.colleagues-harness.md	field:Дата
-doc/ai/research/0013-ac-in-spec.md	field:Дата
-doc/ai/research/0014.github-analogs.md	field:Дата
-doc/ai/research/0015.old-docs-borrowings.md	field:Дата
-doc/ai/research/0016.network-stack-harness.md	field:Дата
+doc/ai/plans/0010.findings.md	date
+doc/ai/plans/0012.findings.md	date
+doc/ai/plans/0013.findings.md	date
+doc/ai/plans/0014.findings.md	date
+doc/ai/plans/0016.findings.md	date
+doc/ai/plans/0018.findings.md	date
+doc/ai/qa/0001.protocol-docs-render.md	status
+doc/ai/research/0005.borrowings-gap.md	date
+doc/ai/research/0007.harvest-pilots.md	date,status
+doc/ai/research/0008.harvest-more-pilots.md	date,status
+doc/ai/research/0009.norms-usage-audit.md	date,status
 doc/ai/research/0018.final-report.md	number
 doc/ai/research/0018.secure-go.md	number

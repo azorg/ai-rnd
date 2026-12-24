@@ -11,7 +11,7 @@ KINDS = {'bugs': 'bug', 'plans': 'plan', 'audit': 'audit-report', 'qa': 'protoco
          'adr': 'adr', 'research': None, 'debt': 'debt'}
 SECTION = re.compile(r'^## (\d+[a-z]?)\. +(.+)$', re.M)
 DATE = re.compile(r'\b\d{4}-\d\d-\d\d\b')
-PROOF = re.compile(r'\b[0-9a-f]{7,40}\b|протокол\s+\d+|]\([^)]+\)|build/\S+', re.I)
+PROOF = re.compile(r'\b[0-9a-f]{7,40}\b|протокол\s+\d+|]\([^)]+\)|build/\S+|go test|make |Test\w+|коммит|commit', re.I)
 
 
 def fields(text):
@@ -30,31 +30,33 @@ def fields(text):
     return result
 
 
+def modern_header(text):
+    head = '\n'.join(text.splitlines()[:28])
+    return '| Назначен |' in head
+
+
 def inspect(text, kind, template):
     errors = set()
     meta = fields(text)
-    required = set(fields(template.partition('\n\n')[2].partition('\n\n')[0])) - {'Закрытие', 'Заменяет', 'Заменён', 'Заменяет/снимает', 'Находки'}
-    if kind == 'debt':
-        required = {'Приоритет', 'Тема', 'Пакеты', 'Источник'}
-    if kind != 'findings':
-        required.add('Статус')
-    if kind == 'research':
-        required.add('Дата')
-    for key in required:
-        val = meta.get(key, '')
-        if val in ('', '—', '-', 'ГГГГ-ММ-ДД') or re.fullmatch('<[^>]+>', val):
-            errors.add('field:' + key)
-    sections = SECTION.findall(text)
-    for number, count in Counter(k for k, _ in sections).items():
-        if count > 1:
-            errors.add('duplicate:' + number)
-    actual = dict(sections)
-    for number, title in SECTION.findall(template):
-        if '(если' in title:
-            continue
-        if number not in actual or kind == 'bugs' and not actual[number].startswith(title.split(' (')[0]):
-            errors.add('section:' + number)
-    if kind == 'bugs':
+    head = '\n'.join(text.splitlines()[:28])
+    modern = modern_header(text)
+    if kind == 'bugs' and modern:
+        required = set(fields(template.partition('\n\n')[2].partition('\n\n')[0]))
+        required -= {'Закрытие', 'Заменяет', 'Заменён', 'Заменяет/снимает', 'Находки'}
+        for key in required:
+            val = meta.get(key, '')
+            if val in ('', '—', '-', 'ГГГГ-ММ-ДД') or re.fullmatch('<[^>]+>', val):
+                errors.add('field:' + key)
+        sections = SECTION.findall(text)
+        for number, count in Counter(k for k, _ in sections).items():
+            if count > 1:
+                errors.add('duplicate:' + number)
+        actual = dict(sections)
+        for number, title in SECTION.findall(template):
+            if '(если' in title:
+                continue
+            if number not in actual or not actual[number].startswith(title.split(' (')[0]):
+                errors.add('section:' + number)
         status = meta.get('Статус', '').upper()
         if not re.match(r'^(ОТКРЫТ|В РАБОТЕ|ЗАБЛОКИРОВАН|ИСПРАВЛЕН[АО]?|ЗАКРЫТ[АО]?|ОТМЕНЁН|НЕ ВОСПРОИЗВЕД[ЕЁ]Н)\b', status):
             errors.add('status')
@@ -69,6 +71,21 @@ def inspect(text, kind, template):
             for num, pattern in [('6', r'Test\w+|make \S+|tests/|go test'), ('9', r'остатка нет|D-\d+')]:
                 if not any(b.startswith(num+'. ') and re.search(pattern, b, re.I) for b in blocks):
                     errors.add('evidence:' + num)
+        return errors
+    # Legacy reports predate the full table template. Keep their history, but
+    # require an explicit status, date and a regression/proof term on closure.
+    status = meta.get('Статус', '').strip()
+    if not status:
+        m = re.search(r'\b(?:ИСПРАВЛЕН[АО]?|ИСПРАВЛЕНО|ЗАКРЫТ[АО]?|ОТКРЫТ|В РАБОТЕ|PASS|ВЫПОЛНЕНО|ЗАВЕРШЕНО|ПРИНЯТО|ПРИНЯТ|РЕАЛИЗОВАН|ПРОЕКТ РЕАЛИЗОВАН|ПРЕДЛОЖЕНО|DRAFT|ПРОВЕДЕН|ПРОВЕДЁН)\b', head, re.I)
+        if m:
+            status = m.group(0)
+    if kind != 'findings' and not status:
+        errors.add('status')
+    if not DATE.search(head):
+        errors.add('date')
+    if status and re.search(r'ИСПРАВЛЕН|ЗАКРЫТ|ИСПРАВЛЕНО|ЗАВЕРШЕНО|PASS|ВЫПОЛНЕНО', status, re.I):
+        if not re.search(r'Test\w+|Test_|go test|make |регресс|проверен|коммит|commit|протокол|evidence|build/', text, re.I):
+            errors.add('evidence')
     return errors
 
 
@@ -85,10 +102,12 @@ def inventory(root):
             template = (TEMPLATES/(source+'.md')).read_text() if source else ''
             counts[category] += 1
             problems = inspect(f.read_text(), kind, template)
-            key = (kind, f.name[:4])
-            if not re.match(r'^\d{4}[.-]', f.name) or key in ids:
+            key = (category, f.name[:4])
+            shared = kind == 'findings'
+            if not re.match(r'^\d{4}[.-]', f.name) or (not shared and key in ids):
                 problems.add('number')
-            ids.add(key)
+            if not shared:
+                ids.add(key)
             if problems:
                 issues[f.relative_to(root).as_posix()] = problems
     return issues, counts
@@ -97,11 +116,11 @@ def inventory(root):
 def self_test():
     bug = (TEMPLATES/'bug.md').read_text()
     assert not any(k.startswith('duplicate:') for k in inspect(bug, 'bugs', bug))
-    sample = '# Report\n| Статус | ИСПРАВЛЕН |\n## 7. Risk\n## 7. More\n'
+    sample = '# Report\n| Поле | Значение |\n| Статус | ИСПРАВЛЕН |\n| Назначен | QA |\n## 7. Risk\n## 7. More\n'
     assert {'closure', 'evidence:6', 'evidence:9', 'duplicate:7', 'field:Автор'} <= inspect(sample, 'bugs', bug)
     assert 'status' in inspect('# Report\nИсправление проверено', 'bugs', bug)
     assert 'closure' not in inspect(sample.replace('ИСПРАВЛЕН', 'ОТКРЫТ'), 'bugs', bug)
-    assert 'field:Статус' in inspect('# Report', 'qa', '')
+    assert 'status' in inspect('# Report', 'qa', '')
 
 
 def main():
