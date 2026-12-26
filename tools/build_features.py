@@ -94,6 +94,9 @@ def main():
     ap.add_argument("--out", default=None)
     ap.add_argument("--weasyprint", default=os.environ.get("WEASYPRINT", "weasyprint"))
     ap.add_argument("--chromium", default=os.environ.get("CHROMIUM", ""))
+    ap.add_argument("--root", default=None,
+                    help="project root for VERSION.txt/src/out (default: "
+                         "two levels above this script)")
     args = ap.parse_args()
     if args.profile == "idea":
         args.src = args.src or "IDEA.md"
@@ -104,7 +107,10 @@ def main():
     else:
         args.src = args.src or "FEATURES.md"
         args.out = args.out or "FEATURES.pdf"
-    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    if args.root:
+        root = os.path.abspath(args.root)
+    else:
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     src = os.path.join(root, args.src)
     out = os.path.join(root, args.out)
     checker = os.path.join(root, "tools/check-md-lists.py")
