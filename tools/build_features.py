@@ -26,7 +26,7 @@ CSS = r"""
 @page {
   size: A4;
   margin: 20mm 17mm 20mm 17mm;
-  @top-left { content: "ai-rnd · возможности и доказательства"; font: 8pt "Lato"; color: #6b7a90; }
+  @top-left { content: "Возможности и доказательства"; font: 8pt "Lato"; color: #6b7a90; }
   @top-right { content: "__VERSION__"; font: 8pt "Lato"; color: #6b7a90; }
   @bottom-center { content: counter(page); font: 8pt "Lato"; color: #6b7a90; }
 }
@@ -136,21 +136,21 @@ def main():
     if idea_profile:
         digest = hashlib.sha256(text.encode("utf-8")).hexdigest()
         marker = f"IDEA-SHA256:{digest}"
-        css = css.replace("ai-rnd · возможности и доказательства",
-                          "ai-rnd · замысел (IDEA)")
+        css = css.replace("Возможности и доказательства",
+                          "Замысел (IDEA)")
         css += ("\n.cover .stamp { position: absolute; bottom: 9mm;"
                 " left: 24mm; right: 24mm; font-size: 6pt; color: #cfe6ef;"
                 " word-break: break-all; }\n")
     if report_profile:
         digest = hashlib.sha256(text.encode("utf-8")).hexdigest()
         marker = f"REPORT-SHA256:{digest}"
-        css = css.replace("ai-rnd · возможности и доказательства",
-                          "ai-rnd · отчёт исследования")
+        css = css.replace("Возможности и доказательства",
+                          "Отчёт исследования")
         css += ("\n.cover .stamp { position: absolute; bottom: 9mm;"
                 " left: 24mm; right: 24mm; font-size: 6pt; color: #cfe6ef;"
                 " word-break: break-all; }\n")
     lines = text.splitlines()
-    title = "ai-rnd"
+    title = "Документ проекта"
     if lines and lines[0].startswith("# "):
         title = lines[0][2:].strip()
         lines = lines[1:]
@@ -227,14 +227,14 @@ pre { background-color: #eef2f6; padding: 4mm 5mm; line-height: 1.35;
             "report" if report_profile else "features")
     page_title = (html.escape(title) if (idea_profile or report_profile)
                   else f"{html.escape(title)} — возможности и доказательства")
-    kicker = (f"AI-RND · IDEA · {version}" if idea_profile else
-              f"AI-RND · ОТЧЁТ ИССЛЕДОВАНИЯ · {version}"
-              if report_profile else f"AI-RND · {version}")
+    kicker = (f"IDEA · {version}" if idea_profile else
+              f"ОТЧЁТ ИССЛЕДОВАНИЯ · {version}"
+              if report_profile else f"{version}")
     subtitle = ("Замысел-спецификация на спецификацию" if idea_profile else
                 "Итоговый отчёт исследования 0018" if report_profile else
                 "Возможности, доказательства и границы")
     lead = ("Принципы, обязательные подходы, оценка эффективности и границы"
-            " каркаса ИИ-разработки." if idea_profile else
+            " проекта." if idea_profile else
             "Корпус ошибок, классификация, RG-01/RG-02, методы и Go-скилы."
             if report_profile else
             "Спецификация, процесс и доказательства для совместной\n"
