@@ -27,7 +27,7 @@ CSS = r"""
   size: A4;
   margin: 20mm 17mm 20mm 17mm;
   @top-left { content: "ai-rnd · возможности и доказательства"; font: 8pt "Lato"; color: #6b7a90; }
-  @top-right { content: "__VERSION__ DRAFT"; font: 8pt "Lato"; color: #6b7a90; }
+  @top-right { content: "__VERSION__"; font: 8pt "Lato"; color: #6b7a90; }
   @bottom-center { content: counter(page); font: 8pt "Lato"; color: #6b7a90; }
 }
 @page :first { margin: 0; @top-left { content: none; } @top-right { content: none; } @bottom-center { content: none; } }
@@ -227,9 +227,9 @@ pre { background-color: #eef2f6; padding: 4mm 5mm; line-height: 1.35;
             "report" if report_profile else "features")
     page_title = (html.escape(title) if (idea_profile or report_profile)
                   else f"{html.escape(title)} — возможности и доказательства")
-    kicker = (f"AI-RND · IDEA · {version} DRAFT" if idea_profile else
-              f"AI-RND · ОТЧЁТ ИССЛЕДОВАНИЯ · {version} DRAFT"
-              if report_profile else f"AI-RND · {version} DRAFT")
+    kicker = (f"AI-RND · IDEA · {version}" if idea_profile else
+              f"AI-RND · ОТЧЁТ ИССЛЕДОВАНИЯ · {version}"
+              if report_profile else f"AI-RND · {version}")
     subtitle = ("Замысел-спецификация на спецификацию" if idea_profile else
                 "Итоговый отчёт исследования 0018" if report_profile else
                 "Возможности, доказательства и границы")
@@ -263,7 +263,7 @@ pre { background-color: #eef2f6; padding: 4mm 5mm; line-height: 1.35;
   <div class="sub">{subtitle}</div>
   <div class="line"></div>
   <div class="lead">{lead}</div>
-  <div class="meta"><div><b>Версия</b><br>{version} (DRAFT)</div>
+  <div class="meta"><div><b>Версия</b><br>{version}</div>
   <div><b>Дата</b><br>{doc_date}</div><div><b>Лицензия</b><br>MIT</div>
   <div><b>Среда</b><br>Linux · bash · git</div></div>{stamp}
 </section>
