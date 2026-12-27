@@ -33,9 +33,10 @@ SKIP_DIRS = {".git", "dist", "build", "bin", "vendor", "node_modules",
              "third_party", "__pycache__", ".cache", ".playwright-mcp",
              "tests"}
 SKIP_PREFIXES = ("tests/pilot/", "eval/etalons/",
-                 "doc/ai/research/artifacts/", ".tmp-stand/")
-SCAN_DIRS = ("doc", "patterns", "checklists", "templates", "skills",
-             "playbooks", "pilot")
+                 "doc/ai/research/artifacts/", "doc/ai/index/",
+                 ".tmp-stand/")
+SCAN_DIRS = ("doc/ai", "doc/SPEC", "patterns", "checklists", "templates",
+             "skills", "playbooks", "pilot")
 SCAN_FILES = ("REGULATION.md", "AGENTS.md", "README.md", "FAQ.md",
               "AGENT-LOG.md", "COMPARISON.md", "NORMS.md", "FEATURES.md",
               "IDEA.md", "PLAN.md", "TODO.md", "ABBREVIATIONS.md",
