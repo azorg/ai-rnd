@@ -63,7 +63,7 @@ WORD_PREFIX = {
 WORD_RE = re.compile(
     r"(?i)(?<![\w-])(" + "|".join(sorted(WORD_PREFIX, key=len,
                                           reverse=True)) +
-    r")\s+`?(\d{3,5})\b")
+    r")\s+`?(\d{3,5})(?![0-9])")
 # TD-NNN — признанный алиас DEPT-NNNN (записи долга и заголовки);
 # массовая замена не требуется. Мигрируют: RSCH/RESEARCH → RS, AUD → AUDIT.
 LEGACY = {
