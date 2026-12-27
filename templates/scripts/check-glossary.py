@@ -30,7 +30,8 @@ BLOCK_RE = re.compile(
 
 DOC_FILES = (
     "README.md", "README.en.md", "FEATURES.md", "IDEA.md", "AGENTS.md",
-    "PLAN.md", "TODO.md", "doc/ARCHITECTURE.md", "doc/CODING-STANDARD.md",
+    "PLAN.md", "TODO.md", "INSTALL.md", "FAQ.md", "TOOLS.md",
+    "ABBREVIATIONS.md", "doc/ARCHITECTURE.md", "doc/CODING-STANDARD.md",
     "pkg/EXTERNAL.md",
 )
 DOC_GLOBS = (
@@ -42,6 +43,8 @@ DOC_GLOBS = (
 GLOSSARY_CANDIDATES = (
     "doc/SPEC/SPEC-P-glossary.md",
     "doc/SPEC/P.glossary.md",
+    "SPEC-P-glossary.md",
+    "doc/ai/GLOSSARY.md",
 )
 
 

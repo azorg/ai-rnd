@@ -1262,6 +1262,40 @@ def test_known_regressions_gate():
         assert "blocking needs due" in res.stderr, res.stderr
 
 
+# spec: AC-DOC-9
+def test_pilot_lessons_0_0_3():
+    """Уроки пилота 0.0.3: debt --migrate, pin-tools, secdev self-test."""
+    with tempfile.TemporaryDirectory() as tmp:
+        d = os.path.join(tmp, "doc/ai/debt")
+        os.makedirs(d)
+        reg = ("# Долг\n\n<!-- DEBT-SUMMARY:BEGIN -->\n<!-- DEBT-SUMMARY:END -->\n\n"
+               "## Реестр\n\n<!-- DEBT-INDEX:BEGIN -->\n<!-- DEBT-INDEX:END -->\n\n"
+               "### TD-001\n- Приоритет: P2\n- Статус: ЗАКРЫТ 2026-12-01\n"
+               "- Тема: пример\n- Пакеты: p\n- Источник: t\n"
+               "- Доказательство: Test_X\n")
+        write(os.path.join(d, "TECH-DEBT.md"), reg)
+        # legacy-запись всегда DB-01, даже при наличии файлов
+        write(os.path.join(d, "0002.other.md"),
+              "# ТЕХНИЧЕСКИЙ ДОЛГ TD-002\n\n- Приоритет: P2\n"
+              "- Статус: ЗАКРЫТ 2026-12-01\n- Тема: x\n- Пакеты: p\n"
+              "- Источник: t\n- Доказательство: d\n")
+        res = run("debt_check.py", "--check", "--today", "2026-12-18", "--root", tmp)
+        assert res.returncode == 1 and "legacy" in res.stdout, res.stdout
+        # --migrate переносит запись в файл и обновляет реестр
+        res = run("debt_check.py", "--migrate", "--today", "2026-12-18", "--root", tmp)
+        assert res.returncode == 0, res.stdout + res.stderr
+        assert os.path.isfile(os.path.join(d, "0001.legacy.md")), os.listdir(d)
+        res = run("debt_check.py", "--check", "--today", "2026-12-18", "--root", tmp)
+        assert res.returncode == 0, res.stdout
+    script = os.path.join(ROOT, "templates/scripts/pin-tools.py")
+    res = subprocess.run([PY, script, "--self-test"], capture_output=True, text=True)
+    assert res.returncode == 0, res.stdout + res.stderr
+    script = os.path.join(ROOT, "templates/scripts/secdev-check.py")
+    res = subprocess.run([PY, script, "--self-test"], capture_output=True, text=True)
+    assert res.returncode == 0, res.stdout + res.stderr
+    print("ok   test_pilot_lessons_0_0_3: --migrate, pin-tools, secdev профили")
+
+
 # spec: AC-DOC-12
 def test_lessons_gate():
     """Уроки: карточки LESSON-NNNN, статусы, LN-01..LN-05, brief, SKIP."""

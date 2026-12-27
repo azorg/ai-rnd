@@ -241,12 +241,18 @@ fi
 gl_ok=0
 gl_check_ok=0
 if [ -n "$GLOSS_SCRIPT" ]; then
-    if has_target glossary-check; then
-        if grep -qE '^check:.*(^|[[:space:]])glossary-check([[:space:]]|$)' Makefile; then
-            gl_ok=1
-        else
-            p1 "GLOSS-04|цель glossary-check не входит в make check — гейт не блокирует (P-19, REQ-SELF-026)"
+    # Агрегирующая цель (check/gates/process-check), содержащая glossary-check,
+    # эквивалентна: шаблон не навязывает одно имя цели.
+    gtarget=""
+    for _gt in check gates process-check ci; do
+        if grep -qE "^$_gt:.*(^|[[:space:]])glossary-check([[:space:]]|$)" Makefile 2>/dev/null; then
+            gtarget=$_gt; break
         fi
+    done
+    if [ -n "$gtarget" ]; then
+        gl_ok=1
+    elif has_target glossary-check; then
+        p1 "GLOSS-04|цель glossary-check не входит в check/gates/process-check — гейт не блокирует (P-19, REQ-SELF-026)"
     else
         p1 "GLOSS-03|нет цели glossary-check в Makefile (P-19, REQ-SELF-026)"
     fi

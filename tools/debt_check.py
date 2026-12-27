@@ -98,6 +98,9 @@ def parse_record_fields(lines):
         elif line.strip() and line[:1] in (" ", "\t") and last:
             # Продолжение значения поля (перенос длинной строки).
             fields[last] = (fields[last] + " " + line.strip()).strip()
+        elif line.strip().startswith("## "):
+            # Заголовок раздела (например «История») завершает поля.
+            break
         elif line.strip() and not line.lstrip().startswith((" ", "\t")):
             extra.append(f"unstructured line: {line.strip()[:60]}")
     return fields, extra
@@ -297,11 +300,14 @@ def check(root, today, update=False):
     if path is None:
         return ["DB-05: no registry doc/ai/debt/TECH-DEBT.md"], []
     entries, findings = scan_records(root)
-    # Старый монолитный формат записей в реестре запрещён.
-    if not entries and re.search(r"(?m)^###\s+TD-\d{3,}\s*$", text):
+    # Старый монолитный формат записей в реестре запрещён — всегда,
+    # даже когда рядом уже есть отдельные файлы записей.
+    legacy = parse_legacy_entries(text)
+    if legacy:
         findings.append((
             "DB-01",
-            "legacy registry entries: use doc/ai/debt/NNNN.<slug>.md files"))
+            f"legacy registry entries ({len(legacy)}): use "
+            "doc/ai/debt/NNNN.<slug>.md files (--migrate)"))
     for entry in entries:
         for tid, field, why in validate_entry(entry, today):
             findings.append(("DB-02", f"{tid}: {field}: {why}"))
@@ -337,10 +343,92 @@ def check(root, today, update=False):
     return [f"{code}: {msg}" for code, msg in findings], active
 
 
+def migrate(root):
+    """Переносит legacy-записи `### TD-NNN` из реестра в файлы NNNN.<slug>.md.
+
+    Поля и история сохраняются; реестр очищается от тел записей.
+    Возвращает (перенесено, ошибки).
+    """
+    path, text = read_registry(root)
+    if path is None:
+        return 0, ["DB-05: no registry doc/ai/debt/TECH-DEBT.md"]
+    legacy = parse_legacy_entries(text)
+    if not legacy:
+        return 0, []
+    debt_dir = os.path.join(root, DEBT_DIR_REL)
+    os.makedirs(debt_dir, exist_ok=True)
+    moved = 0
+    errors = []
+    existing_ids = set()
+    for name in os.listdir(debt_dir):
+        m = RECORD_RE.match(name)
+        if m and name.endswith(".md"):
+            try:
+                first = next((ln for ln in open(
+                    os.path.join(debt_dir, name), encoding="utf-8")
+                    if ln.strip()), "")
+            except OSError:
+                continue
+            tm = TITLE_RE.match(first.strip())
+            if tm:
+                existing_ids.add(tm.group(1))
+    for entry in legacy:
+        tid = entry["id"]
+        if tid in existing_ids:
+            errors.append(f"DB-01: {tid}: already exists as a file")
+            continue
+        m = ID_RE.match(tid)
+        if not m:
+            errors.append(f"DB-01: {tid}: bad id")
+            continue
+        num = f"{int(m.group(1)):04d}"
+        fields = entry["fields"]
+        status = fields.get("Статус", "")
+        sm = STATUS_RE.match(status)
+        status_word = sm.group(1) if sm else ""
+        slug = re.sub(r"[^a-z0-9._-]+", "-",
+                      (fields.get("Тема", "") or "legacy").lower()).strip("-")
+        if not slug:
+            slug = "legacy"
+        slug = slug[:40].rstrip("-")
+        name = f"{num}.{slug}.md"
+        target = os.path.join(debt_dir, name)
+        lines = [f"# ТЕХНИЧЕСКИЙ ДОЛГ {tid}", ""]
+        for key, value in fields.items():
+            if not value:
+                continue
+            lines.append(f"- {key}: {value}")
+        lines.append("")
+        lines.append("## История")
+        lines.append("")
+        lines.append(f"{dt.date.today().isoformat()}: перенесено из "
+                     "TECH-DEBT.md (legacy-запись).")
+        with open(target, "w", encoding="utf-8") as fh:
+            fh.write("\n".join(lines) + "\n")
+        existing_ids.add(tid)
+        moved += 1
+    # Удаляем тела legacy-записей из реестра (оставляем остальной текст).
+    out_lines = []
+    skipping = False
+    for line in text.splitlines():
+        if re.match(r"^###\s+TD-\d{3,}\s*$", line):
+            skipping = True
+            continue
+        if skipping and (line.startswith("## ") or line.startswith("<!--")):
+            skipping = False
+        if not skipping:
+            out_lines.append(line)
+    new_text = "\n".join(out_lines).rstrip("\n") + "\n"
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(new_text)
+    return moved, errors
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Tech debt registry gate")
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--update", action="store_true")
+    ap.add_argument("--migrate", action="store_true")
     ap.add_argument("--brief", action="store_true")
     ap.add_argument("--root", default=".")
     ap.add_argument("--today", default="")
@@ -350,6 +438,14 @@ def main(argv=None):
     if today is None:
         print("debt_check: bad --today (YYYY-MM-DD)", file=sys.stderr)
         return 2
+    if args.migrate:
+        moved, errors = migrate(args.root)
+        for e in errors:
+            print(e, file=sys.stderr)
+        if not errors:
+            check(args.root, today, update=True)
+        print(f"debt-migrate: moved={moved}, errors={len(errors)}")
+        return 1 if errors else 0
     if args.brief:
         path, text = read_registry(args.root)
         if path is None:

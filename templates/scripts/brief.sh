@@ -7,10 +7,51 @@
 # нереализованные ADR; порядок выбора — §5.14b.
 #
 #   scripts/brief.sh [путь]        # по умолчанию текущий каталог
+#   scripts/brief.sh --self-test   # фикстуры форматов отчётов
 #
 # Выход: текст (≤ 12 строк). Код 0 всегда: справка — не гейт.
 
 set -uo pipefail
+
+if [ "${1:-}" = "--self-test" ]; then
+	SELF=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/$(basename "${BASH_SOURCE[0]}")
+	ok=1
+	with_tmp() {
+		TMP=$(mktemp -d)
+		"$@"
+	}
+	check_case() { # name expected_substr
+		local name=$1 want=$2 dir=$3
+		local out
+		out=$(bash "$SELF" "$dir" 2>&1) || true
+		if ! printf '%s' "$out" | grep -qF -- "$want"; then
+			echo "brief self-test: FAIL $name: want '$want' in:" >&2
+			printf '%s\n' "$out" >&2
+			ok=0
+		fi
+	}
+	# 1. Табличная шапка отчёта: Статус в строке таблицы, закрытые не считаются.
+	d1=$(mktemp -d)
+	mkdir -p "$d1/doc/ai/bugs"
+	printf '# Дефект\n\n| Поле | Значение |\n|---|---|\n| Автор: a | Статус: ИСПРАВЛЕНО 2026-12-01 |\n' > "$d1/doc/ai/bugs/0001.table.md"
+	printf '# Дефект\n\n| Поле | Значение |\n|---|---|\n| Статус | ОТКРЫТ |\n' > "$d1/doc/ai/bugs/0002.open.md"
+	printf '# Дефект\n\nСтатус: ОТКРЫТ\n' > "$d1/doc/ai/bugs/0003.prose.md"
+	check_case "table-format" "дефекты: 2" "$d1"
+	# 2. Нераспознанный статус не делает все отчёты открытыми: отказ от
+	#    догадок — отчёт без статуса считается открытым, но с явным статусом
+	#    в любом месте шапки — закрытым.
+	d2=$(mktemp -d)
+	mkdir -p "$d2/doc/ai/bugs"
+	printf '# Дефект\n\nДата: 2026-12-01 Статус: ЗАКРЫТ\n' > "$d2/doc/ai/bugs/0001.inline.md"
+	check_case "inline-format" "дефекты: 0" "$d2"
+	# 3. Пустой каталог: нули и порядок.
+	d3=$(mktemp -d)
+	check_case "empty" "TODO: 0" "$d3"
+	rm -rf "$d1" "$d2" "$d3"
+	if [ "$ok" -eq 1 ]; then echo "brief self-test: ok"; return 0 2>/dev/null || exit 0; fi
+	exit 1
+fi
+
 ROOT=${1:-.}
 cd "$ROOT" 2>/dev/null || { echo "brief: нет каталога $ROOT"; exit 0; }
 
@@ -91,8 +132,12 @@ for f in doc/ai/bugs/*.md doc/ai/bugs/*.txt; do
 	while IFS= read -r line; do
 		((++rows <= 20)) || break
 		[[ $line == '## '* ]] && break
-		if [[ $line =~ ^[\|*\ -]*Статус[\ *]*[:\|][\ *]*([^\|]*) ]]; then
-			st=${BASH_REMATCH[1]}
+		# Статус может быть в ячейке таблицы («| Автор: a | Статус: ... |»),
+		# строкой «Статус: ...» или в одной строке с датой; ищем первое
+		# явное поле Статус и берём значение до «|» или конца строки.
+		if [[ $line =~ (^|[\|*\ -])Статус[\ *]*[:\|][\ *]*([^\|]*) ]]; then
+			st=${BASH_REMATCH[2]}
+			st=${st%"${st##*[![:space:]]}"}
 			break
 		fi
 	done < "$f"

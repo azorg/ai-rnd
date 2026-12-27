@@ -374,3 +374,4 @@ NORM | templates/lesson.md | действует | владелец | ревью
 NORM | templates/lessons-README.md | действует | владелец | ревью
 WORK | doc/ai/lessons/README.md | действует | владелец | lessons-check
 DERIVED | tools/lessons_check.py | действует | владелец | tools-check
+NORM | templates/scripts/pin-tools.py | действует | владелец | tools-check
