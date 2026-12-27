@@ -23,6 +23,8 @@
 | `bugs/` | `NNNN.<тема>.md` | воспроизведённые дефекты |
 | `audit/` | `NNNN.<тема>.md` | находки без воспроизведения |
 | `debt/` | `NNNN.<тема>.md` | осознанно отложенное + реестр |
+| `backlog/` | `NNNN.<slug>.md` | намеченное до решения (`BL-NNNN`) |
+| `lessons/` | `NNNN.<slug>.md` | уроки: факт → мера (`LESSON-NNNN`) |
 | `research/` | `NNNN.<тема>.md` | исследования и эксперименты |
 | `adr/` | `NNNN.<тема>.md` | архитектурные решения (ADR) |
 | `quality/` | реестры `*.md`/`*.txt` | DECISIONS, RISKS, CAPA, BASELINES, CHANGE-CONTROL, LESSONS, AUDIT-WAIVERS |

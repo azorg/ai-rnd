@@ -68,11 +68,15 @@ WORD_PREFIX = {
     "бэклогом": "BL", "бэклогам": "BL", "backlog": "BL",
     "техдолг": "DEPT", "техдолга": "DEPT", "техдолгом": "DEPT",
     "techdebt": "DEPT",
+    "урок": "LESSON", "урока": "LESSON", "уроков": "LESSON",
+    "уроку": "LESSON", "уроком": "LESSON", "уроке": "LESSON",
+    "урокам": "LESSON", "уроками": "LESSON", "уроках": "LESSON",
+    "lesson": "LESSON",
 }
 WORD_RE = re.compile(
     r"(?i)(?<![\w-])(" + "|".join(sorted(WORD_PREFIX, key=len,
                                           reverse=True)) +
-    r")\s+`?(\d{3,5})(?![0-9])")
+    r")\s+`?(\d{3,5})(?![0-9])(?!-\d\d-\d\d)")
 # TD-NNN — признанный алиас DEPT-NNNN (записи долга и заголовки);
 # массовая замена не требуется. Мигрируют: RSCH/RESEARCH → RS, AUD → AUDIT.
 LEGACY = {
@@ -91,8 +95,8 @@ IGNORE_END = "<!-- doc-ids:ignore:end -->"
 
 CAT_PREFIX = {
     "adr": "ADR", "audit": "AUDIT", "backlog": "BL", "bugs": "BUG",
-    "changes": "CHG", "debt": "DEPT", "dept": "DEPT", "plans": "PLAN",
-    "qa": "QA", "research": "RS",
+    "changes": "CHG", "debt": "DEPT", "dept": "DEPT", "lessons": "LESSON",
+    "plans": "PLAN", "qa": "QA", "research": "RS",
 }
 
 

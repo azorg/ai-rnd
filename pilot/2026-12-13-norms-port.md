@@ -32,7 +32,7 @@
 | правка | удалены строки EOF |
 | `make trace-check` | ok |
 
-Файлы: `doc/openwrt/…`, `doc/ai/analyses/0010`, `0027`,
+Файлы: `doc/openwrt/…`, `doc/ai/analyses/0010`, `0027`, <!-- doc-ids:ignore -->
 `plans/0095`, `bugs/0110`. Метрики: документы 341, долг 12.
 
 ## 4. пилот C

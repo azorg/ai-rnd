@@ -142,5 +142,14 @@ if [ "$debt_flag" = "ДА" ]; then
 	echo "КРАСНЫЙ ФЛАГ ДОЛГА: новые функции не брать до решения владельца (§5.7.5)."
 fi
 [ -n "$backlog" ] && echo "$backlog"
+lessons=""
+for tool in "$ROOT/tools/lessons_check.py" "${AI_RND:-$HOME/work/ai-rnd}/tools/lessons_check.py" \
+            "$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." 2>/dev/null && pwd)/tools/lessons_check.py"; do
+	if [ -f "$tool" ] && command -v python3 >/dev/null 2>&1; then
+		line=$(python3 "$tool" --brief --root "$ROOT" 2>/dev/null || true)
+		if [ -n "$line" ]; then lessons=$line; break; fi
+	fi
+done
+[ -n "$lessons" ] && echo "$lessons"
 echo "Порядок: класс I (без решений) → II (§5.14b): TODO, долг, аудит, планы, остатки."
 # EOF: "brief.sh"

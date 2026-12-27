@@ -30,6 +30,8 @@ need = [
  'patterns/navigation.md','patterns/ai-review.md','checklists/ai-review.md',
  'templates/KNOWN-REGRESSIONS.tsv','templates/scripts/check-regressions.py',
  'templates/backlog.md','templates/backlog-README.md','tools/backlog_check.py',
+ 'templates/lesson.md','templates/lessons-README.md','tools/lessons_check.py',
+ 'doc/ai/lessons/README.md',
  'templates/DOC-IDS.tsv','tools/doc_ids.py',
 ]
 bad=[]

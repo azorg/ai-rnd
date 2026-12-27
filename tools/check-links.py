@@ -7,7 +7,7 @@ import sys
 ROOT = sys.argv[1] if len(sys.argv) > 1 else "."
 LINK = re.compile(r"\[([^]]*)]\(([^)]+)\)")
 DOC_REF = re.compile(
-    r"(?:^|/)(?:doc/ai)/(adr|audit|backlog|plans|bugs|research|debt|qa)/"
+    r"(?:^|/)(?:doc/ai)/(adr|audit|backlog|lessons|plans|bugs|research|debt|qa)/"
     r"(\d{3,5})")
 # Строгие метки ссылок: префикс класса и номер (PLAN-0021, BUG-0167).
 CAT_LABEL = {
@@ -19,6 +19,7 @@ CAT_LABEL = {
     "research": [r"RS-(\d+)", r"research/(\d+)"],
     "debt": [r"DEPT-(\d+)", r"debt/(\d+)"],
     "qa": [r"QA-(\d+)", r"qa/(\d+)"],
+    "lessons": [r"LESSON-(\d+)", r"lessons/(\d+)"],
 }
 bad = []
 checked = 0

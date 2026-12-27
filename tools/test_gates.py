@@ -1262,6 +1262,51 @@ def test_known_regressions_gate():
         assert "blocking needs due" in res.stderr, res.stderr
 
 
+# spec: AC-DOC-12
+def test_lessons_gate():
+    """Уроки: карточки LESSON-NNNN, статусы, LN-01..LN-05, brief, SKIP."""
+    with tempfile.TemporaryDirectory() as tmp:
+        res = run("lessons_check.py", "--check", "--root", tmp)
+        assert res.returncode == 0 and "SKIP" in res.stdout, res.stdout
+        d = os.path.join(tmp, "doc/ai/lessons")
+        good = ("# УРОК LESSON-0001: пример\n\n- Номер: LESSON-0001\n"
+                "- Статус: ОТКРЫТ 2026-12-27\n- Дата: 2026-12-27\n"
+                "- Источник: пилот\n- Класс: процесс\n"
+                "- Наблюдение: факт\n- Урок: правило\n"
+                "- Запрос на изменение: правка\n- Мера: правка\n"
+                "- Обновлено: 2026-12-27\n")
+        write(os.path.join(d, "0001.one.md"), good)
+        write(os.path.join(d, "README.md"),
+              "# УРОКИ\n\n<!-- LESSONS-SUMMARY:BEGIN -->\n"
+              "<!-- LESSONS-SUMMARY:END -->\n\n"
+              "<!-- LESSONS-INDEX:BEGIN -->\n<!-- LESSONS-INDEX:END -->\n")
+        res = run("lessons_check.py", "--check", "--root", tmp)
+        assert res.returncode == 1 and "LN-05" in res.stdout, res.stdout
+        res = run("lessons_check.py", "--update", "--root", tmp)
+        assert res.returncode == 0, res.stdout
+        res = run("lessons_check.py", "--check", "--root", tmp)
+        assert res.returncode == 0, res.stdout
+        res = run("lessons_check.py", "--brief", "--root", tmp)
+        assert res.stdout.strip() == "Уроки: 1 [LESSON-0001]", res.stdout
+        # LN-02: пустое поле
+        write(os.path.join(d, "0001.one.md"),
+              good.replace("- Урок: правило", "- Урок:"))
+        res = run("lessons_check.py", "--check", "--root", tmp)
+        assert res.returncode == 1 and "LN-02" in res.stdout, res.stdout
+        # LN-03: ВНЕСЁН без Где применено/Проверки
+        write(os.path.join(d, "0001.one.md"),
+              good.replace("ОТКРЫТ 2026-12-27", "ВНЕСЁН 2026-12-27"))
+        run("lessons_check.py", "--update", "--root", tmp)
+        res = run("lessons_check.py", "--check", "--root", tmp)
+        assert res.returncode == 1 and "LN-03" in res.stdout, res.stdout
+        # LN-01: заголовок/номер
+        write(os.path.join(d, "0001.one.md"),
+              good.replace("LESSON-0001", "LS-0001"))
+        res = run("lessons_check.py", "--check", "--root", tmp)
+        assert res.returncode == 1 and "LN-01" in res.stdout, res.stdout
+    print("ok   test_lessons_gate: карточки, статусы, LN-01..LN-05, brief, SKIP")
+
+
 # spec: AC-DOC-9
 def test_gate_boundaries():
     """Границы гейтов: 0000-метка, --update при ошибке, `make -C`, NORM-MAP, --root."""

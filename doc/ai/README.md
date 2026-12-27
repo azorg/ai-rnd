@@ -2,11 +2,11 @@
 
 Правила: один документ — одна тема, `NNNN`, статусы, без удаления
 истории. Каталоги: `plans/`, `bugs/`, `audit/`, `debt/`, `research/`, `adr/`,
-`backlog/`, `changes/`, `quality/`, `qa/`, `index/`, `STATE.md`,
+`backlog/`, `lessons/`, `changes/`, `quality/`, `qa/`, `index/`, `STATE.md`,
 `DOCS-INVENTORY.txt`, `DOC-IDS.tsv`. Нормативное — в
 `REGULATION.md`/`doc/SPEC/`. Ссылки на документы — строго с префиксом
 класса (`PLAN-NNNN`, `BUG-NNNN`, `RS-NNNN`, `DEPT-NNNN`, `BL-NNNN`,
-`QA-NNNN`, `AUDIT-NNNN`, `ADR-NNNN`; реестр — `DOC-IDS.tsv`,
+`LESSON-NNNN`, `QA-NNNN`, `AUDIT-NNNN`, `ADR-NNNN`; реестр — `DOC-IDS.tsv`,
 `REGULATION.md` §4.2.1).
 
 - `STATE.md` — снимок состояния.
@@ -16,6 +16,9 @@
 - `backlog/` — бэклог (`BL-NNNN`, степень внедрения: В ПЛАНАХ,
   В ПРОЦЕССЕ РЕАЛИЗАЦИИ, ОТЛОЖЕНО, РЕАЛИЗОВАНО, ВНЕДРЕНО, ОТМЕНЕНО;
   реестр `README.md`; это не техдолг, §5.14c).
+- `lessons/` — уроки (`LESSON-NNNN`): запрос на изменение по отмеченному
+  факту (наблюдение → правило → мера → проверка; реестр `README.md`;
+  это не дефект, §8.1а).
 - `changes/` — пакеты изменения SPEC и архив.
 - `research/` — исследования и эксперименты (стенд в `tools/research/`).
 - `adr/` — архитектурные решения (ADR `NNNN`, ссылка на `D-*`).

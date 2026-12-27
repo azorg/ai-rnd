@@ -94,6 +94,7 @@
 - `JSONL` — JSON Lines — построчный JSON (логи прогонов)
 - `JVM` — Java Virtual Machine — виртуальная машина Java
 - `KPI` — key performance indicator — ключевой показатель эффективности
+- `LESSON` — запись реестра уроков `doc/ai/lessons` (`LESSON-NNNN`)
 - `L0–L6` — уровни проверок (fmt/lint → приёмка/аудит), §6.2
 - `LF` — line feed — перевод строки
 - `LLM` — large language model — большая языковая модель
