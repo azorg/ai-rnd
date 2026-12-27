@@ -115,7 +115,7 @@ test:
 docs:
 	@bash scripts/build-docs.sh
 release: check
-	@bash scripts/release-check.sh
+	@bash scripts/release-check.sh # только шаблон
 clean:
 	@rm -rf bin dist
 ```

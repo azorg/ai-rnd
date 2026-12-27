@@ -36,6 +36,9 @@ brief: ## справка: TODO, долг, планы, аудиты, дефект
 ai-docs-check: ## verify numbered work documents and closure evidence
 	@python3 "$(AI_RND)/tools/ai_docs_check.py" --root .
 
+# Порядок проверок: prerequisite слева блокирует правые при провале —
+# диагностический провал prerequisite скрывает рецепт. Длительные цели
+# (cve-scan, itest, mutation) в check не входят, а запускаются отдельно.
 check: ai-docs-check fmt-check vet lint test index-check readme-check plan-check change-check evidence-check debt-check backlog-check lessons-check doc-ids-check idea-check code-docrefs glossary-check norm-map-check secdev-check safe-go-scan ## L0+L1, без записи
 	@echo "check: ok ($(PROJECT) $(VERSION))"
 
@@ -91,6 +94,16 @@ lessons-check: ## реестр уроков doc/ai/lessons: поля, стату
 			$(PY) "$(AI_RND)/tools/lessons_check.py" --check --root .; \
 		else echo "lessons-check: SKIP (no ai-rnd tool)"; fi; \
 	else echo "lessons-check: SKIP (no doc/ai/lessons)"; fi
+
+template-refs: ## ссылки шаблонов на поставляемые скрипты/цели (§5.13)
+	@if [ -f "$(AI_RND)/tools/check-template-refs.py" ]; then \
+		$(PY) "$(AI_RND)/tools/check-template-refs.py" --root .; \
+	else echo "template-refs: SKIP (no ai-rnd tool)"; fi
+
+section-refs: ## ссылки §N.M внутри документа на его разделы (§4.8)
+	@if [ -f "$(AI_RND)/tools/check-section-refs.py" ]; then \
+		$(PY) "$(AI_RND)/tools/check-section-refs.py" --root .; \
+	else echo "section-refs: SKIP (no ai-rnd tool)"; fi
 
 doc-ids-check: ## строгие ID документов doc/ai (§4.2.1)
 	@if [ -d doc/ai ]; then \
@@ -282,6 +295,8 @@ test-race: ## тесты с детектором гонок
 index: ## пересобрать поисковый/векторный индекс (DEPRECATED: we idx)
 	@$(IDX) index
 
+# `make index` перегенерирует карты и может обновить храповики
+# (DOC-WIDTH/docs-baseline): просматривайте их отдельно от смысловых правок.
 index-check: ## проверить свежесть индекса (DEPRECATED: we idx check)
 	@[ -x "$(IDX)" ] && $(IDX) check || true
 

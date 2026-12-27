@@ -154,17 +154,77 @@ def archive(root, cid):
     return 1
 
 
+def spec_diff_ids(root):
+    """REQ/AC/INV ids added or edited in doc/SPEC since HEAD (incl. untracked)."""
+    import glob
+    changed_ids = set()
+    def collect(text):
+        return set(re.findall(
+            r"\b(?:REQ|AC|INV)-[A-Z0-9]+-\d+\b", text or ""))
+    for path in sorted(glob.glob(os.path.join(root, "doc", "SPEC", "*.md"))):
+        rel = os.path.relpath(path, root)
+        try:
+            p = subprocess.run(["git", "-C", root, "diff", "-U0", "HEAD", "--", rel],
+                               capture_output=True, text=True)
+        except Exception:
+            return None
+        cur = read(path)
+        if p.returncode == 0 and p.stdout.strip():
+            lines = p.stdout.splitlines()
+            before = "\n".join(l[1:] for l in lines
+                                if l.startswith("-") and not l.startswith("---"))
+            after = "\n".join(l[1:] for l in lines
+                               if l.startswith("+") and not l.startswith("+++"))
+            added = collect(after) - collect(before)
+            changed_ids |= added
+        # untracked SPEC file: all ids are new
+        q = subprocess.run(["git", "-C", root, "ls-files", "--others",
+                            "--exclude-standard", "--", rel],
+                           capture_output=True, text=True)
+        if q.returncode == 0 and q.stdout.strip():
+            changed_ids |= collect(cur)
+    return changed_ids
+
+
+def package_ids(path):
+    ids = set()
+    for name in ("proposal.md", "spec-delta.md"):
+        p = os.path.join(path, name)
+        if os.path.isfile(p):
+            ids |= set(REQ_RE.findall(read(p))) | set(AC_RE.findall(read(p)))
+    return ids
+
+
+def check_spec_delta(root):
+    """CHG-07: changed REQ/AC/INV in doc/SPEC must belong to an active package."""
+    changed = spec_diff_ids(root)
+    if not changed:
+        return []
+    covered = set()
+    for path in find_active(root):
+        covered |= package_ids(path)
+    missing = sorted(changed - covered)
+    if not missing:
+        return []
+    return [f"CHG-07: changed SPEC ids outside active CHG package: "
+            + ", ".join(missing[:8])]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--archive", metavar="CHG")
     ap.add_argument("--root", default=os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    ap.add_argument("--no-spec-diff", action="store_true",
+                    help="skip CHG-07 (SPEC diff coverage) check")
     args = ap.parse_args()
     if args.archive:
         return archive(args.root, args.archive)
     bad = []
     for path in find_active(args.root):
         bad.extend(f"{os.path.basename(path)}: {b}" for b in check_package(path))
+    if not args.no_spec_diff:
+        bad.extend(check_spec_delta(args.root))
     for b in bad:
         print(b)
     print(f"change-check: packages={len(find_active(args.root))}, findings={len(bad)}")

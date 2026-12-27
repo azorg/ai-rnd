@@ -1,9 +1,9 @@
 id	source	clause	title	status	artifact	evidence	owner	review	reason
-N-01	GOST	5.1-5.25	ГОСТ Р 56939—2024	APPLIED	REGULATION §6.9; SPEC-F	artifacts/0019/gost-map.tsv	владелец	2027-06-30	
-N-02	SSDF	PO/PS/PW/RV	SSDF v1.1 (42 задачи)	APPLIED	SPEC-J §4a	artifacts/0019/ssdf-map.tsv	владелец	2027-06-30	
-N-03	NIST-800-188	3-4	Обезличивание данных	INFORMATIVE	SPEC-J §4c	artifacts/0019/deid-map.tsv	владелец	2027-06-30	
+N-01	GOST	5.1-5.25	ГОСТ Р 56939—2024	APPLIED	REGULATION §6.9; SPEC-F	artifacts/0019/gost-map.tsv	владелец	2027-06-30
+N-02	SSDF	PO/PS/PW/RV	SSDF v1.1 (42 задачи)	APPLIED	SPEC-J §4a	artifacts/0019/ssdf-map.tsv	владелец	2027-06-30
+N-03	NIST-800-188	3-4	Обезличивание данных	INFORMATIVE	SPEC-J §4c	artifacts/0019/deid-map.tsv	владелец	2027-06-30
 N-04	NIST-800-188	4.4.7	Формальные DP-гарантии	NOT_APPLICABLE	—	—	владелец	2027-06-30	Нет выпуска микроданных; пересмотр при выпуске
-N-05	GOST	5.22-5.25	Поддержка/выпуск/EOL	APPLIED	SPEC-M	artifacts/0019/gaps.tsv	владелец	2027-06-30	
+N-05	GOST	5.22-5.25	Поддержка/выпуск/EOL	APPLIED	SPEC-M	artifacts/0019/gaps.tsv	владелец	2027-06-30
 N-06	GOST	5.7	Адаптация: угрозы агента	INFORMATIVE	templates/SPEC-F-security.md §8a	doc/ai/plans/0017.findings.md	владелец	2027-06-30	Процедура проверена; модель проекта не оценивалась
 N-07	GOST	5.9	Адаптация: независимое ревью	APPLIED	REGULATION.md §7.13	doc/ai/plans/0017.findings.md	владелец	2027-06-30	Внутренний контроль; не заявление соответствия
 N-08	GOST	5.4, 5.8	Адаптация: ИИ-код и учёт инструментов	APPLIED	templates/CODING-STANDARD.md §14.7; templates/SPEC-R-tools.md §8	doc/ai/plans/0017.findings.md	владелец	2027-06-30	Правила комплекта; не оценка применения в пилотах

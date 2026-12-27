@@ -32,6 +32,9 @@ need = [
  'templates/backlog.md','templates/backlog-README.md','tools/backlog_check.py',
  'templates/lesson.md','templates/lessons-README.md','tools/lessons_check.py',
  'templates/scripts/pin-tools.py',
+ 'templates/doc/ai/quality/AI-DOCS.tsv',
+ 'templates/TOOL-REGISTRY.md',
+ 'tools/check-template-refs.py',
  'doc/ai/lessons/README.md',
  'templates/DOC-IDS.tsv','tools/doc_ids.py',
 ]

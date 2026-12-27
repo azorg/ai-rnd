@@ -1296,6 +1296,53 @@ def test_pilot_lessons_0_0_3():
     print("ok   test_pilot_lessons_0_0_3: --migrate, pin-tools, secdev профили")
 
 
+# spec: AC-DOC-2
+def test_change_spec_diff_coverage():
+    """CHG-07: правка REQ/AC в SPEC вне активного пакета — находка."""
+    import subprocess as sp
+    with tempfile.TemporaryDirectory() as tmp:
+        sp.run(["git", "init", "-q", tmp], check=True)
+        sp.run(["git", "-C", tmp, "config", "user.email", "a@b.c"], check=True)
+        sp.run(["git", "-C", tmp, "config", "user.name", "t"], check=True)
+        write(os.path.join(tmp, "doc/SPEC/SPEC.md"), "REQ-A-001 текст\n")
+        sp.run(["git", "-C", tmp, "add", "-A"], check=True)
+        sp.run(["git", "-C", tmp, "commit", "-qm", "init"], check=True)
+        # без пакета: изменение REQ — CHG-07
+        write(os.path.join(tmp, "doc/SPEC/SPEC.md"),
+              "REQ-A-001 текст\nREQ-A-002 новое\n")
+        res = run("change_check.py", "--check", "--root", tmp)
+        assert res.returncode == 1 and "CHG-07" in res.stdout, res.stdout
+        # с активным пакетом, покрывающим REQ-A-002 — чисто
+        base = os.path.join(tmp, "doc/ai/changes/0001-test")
+        write(os.path.join(base, "proposal.md"),
+              "| Поле | Значение |\n|---|---|\n| CHG | CHG-0001 |\n"
+              "| Статус | DRAFT |\n| Владелец | роль |\n"
+              "| Дата | 2026-12-27 |\n| Решение | нет |\n"
+              "| Основание | дефект |\n\n"
+              "## 2a. Производное требование\n\n- Условия: тест.\n")
+        write(os.path.join(base, "spec-delta.md"),
+              "## ADDED\n\n### REQ-A-002\nТекст.\n\n- AC: AC-A-2\n"
+              "- Сценарий: TC-A-2\n")
+        write(os.path.join(base, "tasks.md"),
+              "| Шаг | Что | Владелец | Проверка | Статус |\n"
+              "|---|---|---|---|---|\n| 1 | x | роль | TC-A-2 | НЕ НАЧАТО |\n"
+              "## Приёмка\n| AC | TC |\n|---|---|\n| AC-A-2 | TC-A-2 |\n")
+        res = run("change_check.py", "--check", "--root", tmp)
+        assert res.returncode == 0, res.stdout
+
+
+# spec: AC-DOC-9
+def test_template_and_section_refs():
+    """Ссылки шаблонов на скрипты/цели и §N.M внутри документа."""
+    for script in ("check-template-refs.py", "check-section-refs.py"):
+        res = run(script, "--self-test")
+        assert res.returncode == 0, res.stdout + res.stderr
+    res = run("check-template-refs.py", "--root", ROOT)
+    assert res.returncode == 0, res.stdout + res.stderr
+    res = run("check-section-refs.py", "--root", ROOT)
+    assert res.returncode == 0, res.stdout + res.stderr
+
+
 # spec: AC-DOC-12
 def test_lessons_gate():
     """Уроки: карточки LESSON-NNNN, статусы, LN-01..LN-05, brief, SKIP."""

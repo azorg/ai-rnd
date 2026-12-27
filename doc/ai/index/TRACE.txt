@@ -6,6 +6,7 @@ AC-DOC-1 | tools/test_gates.py:test_bug_closure_gate | -
 AC-DOC-10 | tools/test_gates.py:test_backlog_gate | -
 AC-DOC-11 | tools/test_gates.py:test_doc_ids_gate | -
 AC-DOC-12 | tools/test_gates.py:test_lessons_gate | -
+AC-DOC-2 | tools/test_gates.py:test_change_spec_diff_coverage | -
 AC-DOC-2 | tools/test_gates.py:test_derived_requirement_gate | -
 AC-DOC-3 | tools/test_gates.py:test_protocol_method_link | -
 AC-DOC-4 | tools/test_gates.py:test_old_school_templates | -
@@ -27,6 +28,7 @@ AC-DOC-9 | tools/test_gates.py:test_norm_map_gate | -
 AC-DOC-9 | tools/test_gates.py:test_pilot_lessons_0_0_3 | -
 AC-DOC-9 | tools/test_gates.py:test_secure_process_artifacts | -
 AC-DOC-9 | tools/test_gates.py:test_spec_readme_template_clean | -
+AC-DOC-9 | tools/test_gates.py:test_template_and_section_refs | -
 AC-SELF-1 | tools/test_gates.py:test_abbr_registry_complete | -
 AC-SELF-1 | tools/test_gates.py:test_term_detector | -
 AC-SELF-1 | tools/test_gates.py:test_terminology_unified | -

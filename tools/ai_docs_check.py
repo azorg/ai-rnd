@@ -145,7 +145,11 @@ def main():
     baseline = args.root/'doc/ai/quality/AI-DOCS.tsv'
     if baseline.exists() and not args.strict:
         for line in baseline.read_text().splitlines():
-            path, problems = line.split('\t')
+            if not line.strip() or line.startswith('#'):
+                continue
+            if '\t' not in line:
+                continue
+            path, problems = line.split('\t', 1)
             known[path] = set(problems.split(','))
     failed = False
     for path in sorted(set(issues) | set(known)):

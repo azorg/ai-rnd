@@ -72,7 +72,7 @@ L0–L1 затронутых модулей; L2 при внешнем повед
 
 ## 8. Трассировка и метрики
 
-`// spec:`/`// origin:`; `scripts/trace.sh` → `TRACE.txt`; покрытие
+`// spec:`/`// origin:`; `scripts/trace.sh` (только шаблон) → `TRACE.txt`; покрытие
 требований, mutation, flaky rate, время гейтов, доля ручных проверок.
 
 ## 9. DoD

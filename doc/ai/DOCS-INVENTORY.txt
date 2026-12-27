@@ -375,3 +375,7 @@ NORM | templates/lessons-README.md | действует | владелец | р�
 WORK | doc/ai/lessons/README.md | действует | владелец | lessons-check
 DERIVED | tools/lessons_check.py | действует | владелец | tools-check
 NORM | templates/scripts/pin-tools.py | действует | владелец | tools-check
+NORM | templates/doc/ai/quality/AI-DOCS.tsv | действует | владелец | ai-docs-check
+NORM | templates/TOOL-REGISTRY.md | действует | владелец | ревью
+DERIVED | tools/check-template-refs.py | действует | владелец | tools-check
+DERIVED | tools/check-section-refs.py | действует | владелец | tools-check
