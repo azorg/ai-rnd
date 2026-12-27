@@ -131,10 +131,10 @@ def scan_records(root):
                 ("DB-01", f"{name}: file name must be NNNN.<slug>.md"))
             continue
         num, _slug = m.groups()
-        if num == "0000":
-            # Заготовка шаблона, не запись долга.
-            continue
         text = open(path, encoding="utf-8").read()
+        if num == "0000" and "<!-- debt:template -->" in text:
+            # Явно помеченная заготовка шаблона — не запись долга.
+            continue
         lines = text.splitlines()
         first = next((i for i, line in enumerate(lines) if line.strip()), None)
         title = lines[first] if first is not None else ""
@@ -323,7 +323,8 @@ def check(root, today, update=False):
         if not update:
             findings.append((
                 "DB-03", "registry index is stale; run debt_check.py --update"))
-    if update:
+    hard = [f for f in findings if f[0] in ("DB-01", "DB-02")]
+    if update and not hard:
         new_text = replace_block(
             text, BEGIN, END, summary, before_pattern=r"(?m)^##\s+")
         new_text = replace_block(

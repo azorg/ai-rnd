@@ -354,17 +354,25 @@ if command -v python3 >/dev/null 2>&1; then
 import glob, os, re
 IDRE = re.compile(r'^(REQ|INV|AC|FEAT)-[A-Z0-9]+-[0-9]+$')
 IDSCAN = re.compile(r'\b(REQ|INV|AC|FEAT)-[A-Z0-9]+-[0-9]+\b')
+SKIP_DIRS = {'.git', 'vendor', 'node_modules', 'dist', 'build', 'target',
+             'bin', '.venv', '__pycache__'}
 defined = set()
-for d in ('doc/SPEC', 'SPEC'):
-    for p in glob.glob(d + '/*.md') + glob.glob(d + '/*.txt'):
-        defined |= {m.group(0) for m in IDSCAN.finditer(
-            open(p, encoding='utf-8', errors='replace').read())}
+scopes = set()
+for root, dirs, files in os.walk('.'):
+    dirs[:] = [d for d in dirs if d not in SKIP_DIRS]
+    for fn in files:
+        if fn.startswith('SPEC') and fn.endswith(('.md', '.txt')):
+            scopes.add(root)
+            defined |= {m.group(0) for m in IDSCAN.finditer(
+                open(os.path.join(root, fn), encoding='utf-8',
+                     errors='replace').read())}
 if defined:
     refs = set()
     files = glob.glob('**/*_test.go', recursive=True) + \
         glob.glob('**/*.sh', recursive=True)
     for p in files:
-        if '/vendor/' in p or '/node_modules/' in p or 'tools/research/' in p:
+        if any(s in '/' + p for s in ('/node_modules/', '/vendor/',
+                                      '/dist/', '/build/')):
             continue
         for line in open(p, encoding='utf-8', errors='replace'):
             m = re.search(r'(?://|#)\s*spec:\s*(.+)$', line)
@@ -376,7 +384,8 @@ if defined:
                     refs.add(tok)
     missing = sorted(refs - defined)
     if missing:
-        print(' '.join(missing[:5]))
+        print(' '.join(missing[:5]) + f" (found {len(missing)}, scopes: "
+              + ', '.join(sorted(scopes)) + ')')
 PY
 )
     [ -n "$phantom" ] && p1 "TR-03|ссылки spec: на несуществующие ID: $phantom — фантомная ссылка (§4.6, PR-02)"

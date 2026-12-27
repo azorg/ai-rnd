@@ -1262,6 +1262,84 @@ def test_known_regressions_gate():
         assert "blocking needs due" in res.stderr, res.stderr
 
 
+# spec: AC-DOC-9
+def test_gate_boundaries():
+    """Границы гейтов: 0000-метка, --update при ошибке, `make -C`, NORM-MAP, --root."""
+    with tempfile.TemporaryDirectory() as tmp:
+        d = os.path.join(tmp, "doc/ai/debt")
+        os.makedirs(d)
+        reg = ("# Долг\n\n<!-- DEBT-SUMMARY:BEGIN -->\n<!-- DEBT-SUMMARY:END -->\n\n"
+               "## Реестр\n\n<!-- DEBT-INDEX:BEGIN -->\n<!-- DEBT-INDEX:END -->\n")
+        write(os.path.join(d, "TECH-DEBT.md"), reg)
+        # 0000 без метки — настоящая запись TD-0000, попадает в сводку.
+        write(os.path.join(d, "0000.example.md"),
+              "# ТЕХНИЧЕСКИЙ ДОЛГ TD-0000\n\n"
+              "- Приоритет: P2\n- Статус: ЗАКРЫТ 2026-12-01\n- Тема: x\n"
+              "- Пакеты: p\n- Источник: t\n- Доказательство: d\n")
+        res = run("debt_check.py", "--update", "--today", "2026-12-18", "--root", tmp)
+        assert res.returncode == 0, res.stdout
+        text = open(os.path.join(d, "TECH-DEBT.md"), encoding="utf-8").read()
+        assert "TD-0000" in text, text
+        # Явно помеченная заготовка — пропускается.
+        write(os.path.join(d, "0000.example.md"),
+              "<!-- debt:template -->\n# ТЕХНИЧЕСКИЙ ДОЛГ TD-0000\n")
+        res = run("debt_check.py", "--check", "--today", "2026-12-18", "--root", tmp)
+        assert "DB-01" not in res.stdout, res.stdout
+        # --update при DB-01/DB-02 не перезаписывает сводку.
+        write(os.path.join(d, "0001.bad.md"), "# не тот заголовок\n")
+        before = open(os.path.join(d, "TECH-DEBT.md"), encoding="utf-8").read()
+        res = run("debt_check.py", "--update", "--today", "2026-12-18", "--root", tmp)
+        assert res.returncode == 1, res.stdout
+        assert open(os.path.join(d, "TECH-DEBT.md"), encoding="utf-8").read() == before
+    # check-norm-map: явный отсутствующий файл — FAIL (не SKIP), «—» в APPLIED — FAIL.
+    script = os.path.join(ROOT, "templates/scripts/check-norm-map.py")
+    res = subprocess.run([PY, script, "--file",
+                          "/nonexistent-ai-rnd-norm-map.tsv"],
+                         capture_output=True, text=True)
+    assert res.returncode == 2, res.stdout + res.stderr
+    with tempfile.TemporaryDirectory() as tmp:
+        p = os.path.join(tmp, "n.tsv")
+        write(p, "id\tsource\tclause\ttitle\tstatus\tartifact\tevidence\towner\treview\treason\n"
+                 "N-01\tGOST\t5.9\tРевью\tAPPLIED\t—\t—\towner\t2026-12-21\t\n")
+        res = subprocess.run([PY, script, "--file", p],
+                             capture_output=True, text=True)
+        assert res.returncode == 1, res.stdout + res.stderr
+    # check-skills: `make -C demo verify` — цель in, -C разбирается, вне корня — FAIL.
+    with tempfile.TemporaryDirectory() as tmp:
+        write(os.path.join(tmp, "Makefile"), "check:\n\t@true\n")
+        write(os.path.join(tmp, "demo", "Makefile"), "verify:\n\t@true\n")
+        sk = os.path.join(tmp, "skills", "demo")
+        os.makedirs(sk)
+        base = ("---\nname: demo\ndescription: demo skill for Makefile target check\n---\n\n# Demo\n\n")
+        write(os.path.join(sk, "SKILL.md"), base + "`make check`\n")
+        script = os.path.join(ROOT, "tools/check-skills.py")
+        res = subprocess.run([PY, script, os.path.join(tmp, "skills")],
+                             capture_output=True, text=True)
+        assert res.returncode == 0, res.stdout + res.stderr
+        write(os.path.join(sk, "SKILL.md"), base + "`make -C demo verify`\n")
+        res = subprocess.run([PY, script, os.path.join(tmp, "skills")],
+                             capture_output=True, text=True)
+        assert res.returncode == 0, res.stdout + res.stderr
+        write(os.path.join(sk, "SKILL.md"), base + "`make -C demo absent`\n")
+        res = subprocess.run([PY, script, os.path.join(tmp, "skills")],
+                             capture_output=True, text=True)
+        assert res.returncode == 1, res.stdout + res.stderr
+        write(os.path.join(sk, "SKILL.md"), base + "`make -C ../outside verify`\n")
+        res = subprocess.run([PY, script, os.path.join(tmp, "skills")],
+                             capture_output=True, text=True)
+        assert res.returncode == 1, res.stdout + res.stderr
+    # evidence.py record без --root пишет в cwd, а не в корень комплекта.
+    with tempfile.TemporaryDirectory() as tmp:
+        write(os.path.join(tmp, "a.txt"), "x\n")
+        res = subprocess.run(
+            [PY, os.path.join(ROOT, "tools", "evidence.py"), "record",
+             "--plan", "0005", "--ac", "AC-A-1", "--risk", "none",
+             "--files", "a.txt", "--", PY, "-c", "pass"],
+            capture_output=True, text=True, cwd=tmp)
+        assert res.returncode == 0, res.stdout + res.stderr
+        assert os.path.isfile(os.path.join(tmp, "doc/ai/quality/EVIDENCE.tsv"))
+
+
 def main():
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     failed = 0

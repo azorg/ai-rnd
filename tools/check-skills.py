@@ -36,27 +36,35 @@ def check(root_dir):
             bad.append(f"{p}: {len(text.splitlines())} lines > 200")
     # PR-47: targets `make X` named in skills must exist.
     root = project_root(root_dir)
-    targets = set()
-    # Skills describe project commands: take targets from the kit Makefile
-    # and from the project template (templates/Makefile).
+    kit_targets = set()
     for mk in (os.path.join(root, "Makefile"),
                os.path.join(root, "templates", "Makefile")):
-        if not os.path.isfile(mk):
+        kit_targets |= read_targets(mk)
+    for d in sorted(os.listdir(root_dir)):
+        p = os.path.join(root_dir, d, "SKILL.md")
+        if not os.path.isfile(p):
             continue
-        for line in open(mk, encoding="utf-8"):
-            m = re.match(r"^([A-Za-z0-9_.-]+):", line)
-            if m:
-                targets.add(m.group(1))
-
-    if targets:
-        for d in sorted(os.listdir(root_dir)):
-            p = os.path.join(root_dir, d, "SKILL.md")
-            if not os.path.isfile(p):
+        text = open(p, encoding="utf-8").read()
+        for mkdir, target in parse_make_invocations(text):
+            if mkdir is None:
+                if not kit_targets:
+                    continue
+                if target not in kit_targets:
+                    bad.append(
+                        f"{p}: make {target} — цели нет в Makefile (PR-47)")
                 continue
-            text = open(p, encoding="utf-8").read()
-            for m in re.finditer(r"`make\s+([A-Za-z0-9_.-]+)", text):
-                if m.group(1) not in targets:
-                    bad.append(f"{p}: make {m.group(1)} — цели нет в Makefile (PR-47)")
+            base = os.path.realpath(root)
+            cand = os.path.realpath(os.path.join(root, mkdir))
+            if cand != base and not cand.startswith(base + os.sep):
+                bad.append(f"{p}: make -C {mkdir} — вне корня (PR-47)")
+                continue
+            mk = os.path.join(cand, "Makefile")
+            if not os.path.isfile(mk):
+                bad.append(f"{p}: make -C {mkdir} — нет Makefile (PR-47)")
+                continue
+            if target not in read_targets(mk):
+                bad.append(
+                    f"{p}: make -C {mkdir} {target} — цели нет (PR-47)")
 
     # REQ drift: cited requirement IDs/ranges must match project SPEC.
     spec_ids = {}
@@ -134,6 +142,57 @@ def self_test():
                 ok = False
     print("check-skills self-test: " + ("ok" if ok else "FAIL"))
     return 0 if ok else 1
+
+
+
+
+
+def read_targets(path):
+    targets = set()
+    if not os.path.isfile(path):
+        return targets
+    for line in open(path, encoding="utf-8", errors="replace"):
+        m = re.match(r"^([A-Za-z0-9_.-]+):", line)
+        if m:
+            targets.add(m.group(1))
+    return targets
+
+
+def parse_make_invocations(text):
+    """Parse `make ...` invocations in skill text.
+
+    Yields (dir_or_None, target). Reads options (-C/--directory, -f/--file)
+    and takes the first non-option, non-assignment token as the target.
+    Stops at shell operators so `make clean && make` yields only `clean`.
+    """
+    out = []
+    for m in re.finditer(r"(?<![\w-])make\s+([^`;&|\n]+)", text):
+        tokens = m.group(1).split()
+        directory = None
+        target = ""
+        i = 0
+        while i < len(tokens):
+            tok = tokens[i]
+            if tok in ("-C", "--directory"):
+                if i + 1 < len(tokens):
+                    directory = tokens[i + 1]
+                    i += 2
+                    continue
+            if tok.startswith("-C") and len(tok) > 2:
+                directory = tok[2:]
+                i += 1
+                continue
+            if tok in ("-f", "--file"):
+                i += 2
+                continue
+            if tok.startswith("-") or "=" in tok:
+                i += 1
+                continue
+            target = tok
+            break
+        if target and re.match(r"^[A-Za-z0-9_][A-Za-z0-9_.-]*$", target):
+            out.append((directory, target))
+    return out
 
 
 if __name__ == "__main__":

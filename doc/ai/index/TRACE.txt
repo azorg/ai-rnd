@@ -18,6 +18,7 @@ AC-DOC-9 | tools/test_gates.py:test_debt_gate | -
 AC-DOC-9 | tools/test_gates.py:test_deidentification_gate | -
 AC-DOC-9 | tools/test_gates.py:test_eval_check_module_path | -
 AC-DOC-9 | tools/test_gates.py:test_eval_check_rejects_zero_impl | -
+AC-DOC-9 | tools/test_gates.py:test_gate_boundaries | -
 AC-DOC-9 | tools/test_gates.py:test_glossary_playbook_gate | -
 AC-DOC-9 | tools/test_gates.py:test_idx_template_security | -
 AC-DOC-9 | tools/test_gates.py:test_index_playbooks | -

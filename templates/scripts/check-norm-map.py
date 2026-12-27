@@ -59,7 +59,8 @@ def check(path):
                 errors.append(f"line {n}: placeholder {col}")
         if status == "APPLIED":
             for col in ("artifact", "evidence"):
-                if not (row.get(col) or "").strip():
+                val = (row.get(col) or "").strip()
+                if not val or val in ("—", "-", "–"):
                     errors.append(f"line {n}: APPLIED needs {col}")
         if status == "NOT_APPLICABLE" and not (row.get("reason") or "").strip():
             errors.append(f"line {n}: NOT_APPLICABLE needs reason")
@@ -92,6 +93,10 @@ def main(argv=None):
     path = args.file or os.path.join(
         args.root, "doc/SPEC/NORM-MAP.tsv")
     if not os.path.isfile(path):
+        if args.file:
+            print(f"norm-map-check: FAIL (explicit file not found: {path})",
+                  file=sys.stderr)
+            return 2
         print("norm-map-check: SKIP (no doc/SPEC/NORM-MAP.tsv)")
         return 0
     errors = check(path)

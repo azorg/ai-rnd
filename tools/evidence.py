@@ -75,7 +75,10 @@ def read_rows(path):
 
 
 def record(args):
-    root = args.root
+    root = os.path.abspath(args.root) if args.root else os.getcwd()
+    if not os.path.isdir(root):
+        print(f"EV-01 root is not a directory: {root}")
+        return 2
     plan, ac = args.plan, args.ac
     if not PLAN_RE.match(plan):
         print("EV-01 plan must be NNNN")
@@ -162,13 +165,15 @@ def main():
     rec.add_argument("--verifier", default="agent")
     rec.add_argument("--files", default="")
     rec.add_argument("--artifact", default="")
-    rec.add_argument("--root", default=os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    rec.add_argument("--root", default=None)
     rec.add_argument("--file", default="doc/ai/quality/EVIDENCE.tsv")
     rec.add_argument("command", nargs=argparse.REMAINDER)
     chk = sub.add_parser("check")
-    chk.add_argument("--root", default=os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    chk.add_argument("--root", default=None)
     chk.add_argument("--file", default="doc/ai/quality/EVIDENCE.tsv")
     args = ap.parse_args()
+    if args.root is None:
+        args.root = os.getcwd()
     if args.cmd == "record":
         cmd = args.command
         if cmd and cmd[0] == "--":
