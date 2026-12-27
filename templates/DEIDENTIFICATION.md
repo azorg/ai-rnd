@@ -74,4 +74,4 @@
 ## 8. Ссылки
 
 NIST SP 800-188 §§3–4; `checklists/deidentification.md`;
-`templates/DEID-RELEASES.tsv`; research 0019 `deid-map.tsv`.
+`templates/DEID-RELEASES.tsv`; RS-0019 `deid-map.tsv`.

@@ -99,7 +99,7 @@
 - `LLM` — large language model — большая языковая модель
 - `LSP` — Language Server Protocol — протокол языковых серверов
 - `MAC` — message authentication code — код аутентификации сообщения
-- `MAST` — Multi-Agent System failure Taxonomy — таксономия отказов MAS (RSCH-0003)
+- `MAST` — Multi-Agent System failure Taxonomy — таксономия отказов MAS (RS-0003)
 - `MCP` — Model Context Protocol — протокол контекста моделей
 - `MD` — Markdown — язык разметки
 - `MD / TXT / TSV / JSON / YAML / ODT / PDF` — форматы файлов

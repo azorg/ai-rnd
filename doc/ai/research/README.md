@@ -21,15 +21,15 @@
 | [0012](0012.colleagues-harness.md) | Обвязка коллег: сверка | ВЫПОЛНЕНО | 2 взято; 4 ждут |
 | [0013](0013-ac-in-spec.md) | AC в SPEC комплекта | ИДЁТ | 3 варианта; A |
 | [0014](0014.github-analogs.md) | Аналоги: теги, поиск | ВЫПОЛНЕНО | 90/7278; 58; AR-33..36 |
-| [0015](0015.old-docs-borrowings.md) | Старая школа → doc/ai | ВЫПОЛНЕНО | план 0006 |
+| [0015](0015.old-docs-borrowings.md) | Старая школа → doc/ai | ВЫПОЛНЕНО | PLAN-0006 |
 | [0016](0016.network-stack-harness.md) | Каркас сетевого стека | ВЫПОЛНЕНО | PR-53..PR-62 |
 | [0017](0017.logscale-one-prompt.md) | logscale? | ВЫПОЛНЕНО | H1 3/3; цикл PASS |
 | [0018](0018.secure-go.md) | Ошибки: safety+security, Go | ВЫПОЛНЕНО | 4850; RG 15; skills |
-| [0019](0019.standards-methods.md) | Методики: ГОСТ/SSDF | ВЫПОЛНЕНО | 25/42/18; планы 0010+ |
+| [0019](0019.standards-methods.md) | Методики: ГОСТ/SSDF | ВЫПОЛНЕНО | 25/42/18; PLAN-0010+ |
 | [0020](0020.static-maps-and-we-index.md) | Статические карты | ВЫПОЛНЕНО | уроки пилотов |
 | [0021](0021.gost-58049.md) | ГОСТ Р 58049—2017 | ВЫПОЛНЕНО | не про docs |
 | [0022](0022.asd-ste100-prompts.md) | ASD-STE100 | ВЫПОЛНЕНО | 53 правила; RU |
-| [0023](0023.aecma-standards.md) | AECMA/ASD | ВЫПОЛНЕНО | 12 семейств |
-| [0024](0024.gost-56939-ai.md) | ГОСТ 56939 и ИИ | ВЫПОЛНЕНО | 5/15/0 |
-| [0025](0025.security-audit-skill.md) | внешний аудит-скил | ВЫПОЛНЕНО | опция проекта; план 0019 |
-| [0026](0026.hindsight-langflow.md) | Hindsight и Langflow | ВЫПОЛНЕНО | практики; опции |
+| [RS-0023](0023.aecma-standards.md) | AECMA/ASD | ВЫПОЛНЕНО | 12 семейств |
+| [RS-0024](0024.gost-56939-ai.md) | ГОСТ 56939 и ИИ | ВЫПОЛНЕНО | 5/15/0 |
+| [RS-0025](0025.security-audit-skill.md) | внешний аудит-скил | ВЫПОЛНЕНО | опция; PLAN-0019 |
+| [RS-0026](0026.hindsight-langflow.md) | Hindsight и Langflow | ВЫПОЛНЕНО | практики; опции |

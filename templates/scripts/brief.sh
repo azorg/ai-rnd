@@ -113,6 +113,25 @@ for f in doc/ai/adr/*.md; do
 done
 
 debt=${debt:-0}
+backlog=""
+for tool in "$ROOT/tools/backlog_check.py" "${AI_RND:-$HOME/work/ai-rnd}/tools/backlog_check.py" \
+            "$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." 2>/dev/null && pwd)/tools/backlog_check.py"; do
+	if [ -f "$tool" ] && command -v python3 >/dev/null 2>&1; then
+		line=$(python3 "$tool" --brief --root "$ROOT" 2>/dev/null || true)
+		if [ -n "$line" ]; then backlog=$line; break; fi
+	fi
+done
+if [ -z "$backlog" ] && [ -d doc/ai/backlog ]; then
+	bn=0; bids=""
+	for f in doc/ai/backlog/[0-9]*.md; do
+		[ -f "$f" ] || continue
+		case "$(basename "$f")" in README*) continue ;; esac
+		st=$(grep -m1 -E '^- Статус:' "$f" 2>/dev/null | sed 's/^- Статус:[[:space:]]*//' || true)
+		case "$st" in В\ ПЛАНАХ*|В\ ПРОЦЕССЕ*|ОТЛОЖЕНО*) bn=$((bn+1));
+			bids="$bids BL-$(basename "$f" | grep -oE '^[0-9]+')" ;; esac
+	done
+	if [ "$bn" -gt 0 ]; then backlog="Бэклог: $bn [$bids ]"; backlog=${backlog% ]}]; else backlog="Бэклог: 0"; fi
+fi
 [ -n "$debt_ids" ] && debt_ids=$(printf '%s' "$debt_ids" | xargs || true)
 echo "[BRIEF] TODO: $todo${todo_top:+ (${todo_top% })} | долг: $debt${debt_ids:+ [$debt_ids]}${debt_flag:+ | красный флаг: $debt_flag}"
 echo "Планы: $plans${plans_ids:+ [${plans_ids% }]}${drafts:+ +${drafts} черновик} | аудиты: $audits | дефекты: $bugs${bugs_ids:+ [${bugs_ids% }]} | ADR: $adr${adr_ids:+ [${adr_ids% }]}"
@@ -122,5 +141,6 @@ fi
 if [ "$debt_flag" = "ДА" ]; then
 	echo "КРАСНЫЙ ФЛАГ ДОЛГА: новые функции не брать до решения владельца (§5.7.5)."
 fi
+[ -n "$backlog" ] && echo "$backlog"
 echo "Порядок: класс I (без решений) → II (§5.14b): TODO, долг, аудит, планы, остатки."
 # EOF: "brief.sh"

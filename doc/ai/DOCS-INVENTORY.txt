@@ -353,3 +353,20 @@ NORM | templates/KNOWN-REGRESSIONS.tsv | действует | владелец |
 DERIVED | templates/scripts/check-regressions.py | действует | владелец | tools-check
 WORK | doc/ai/plans/0020.plan-ai-platform-practices.md | ВЫПОЛНЕНО | владелец | plan-check
 WORK | doc/ai/plans/0020.findings.md | действует | владелец | plan-check
+WORK | doc/ai/DOC-IDS.tsv | действует | владелец | doc-ids-check
+WORK | doc/ai/quality/DOC-IDS.tsv | действует | владелец | doc-ids-check
+WORK | doc/ai/backlog/README.md | действует | владелец | backlog-check
+WORK | doc/ai/backlog/0001.agent-reference-drift.md | В ПЛАНАХ | владелец | backlog-check
+WORK | doc/ai/backlog/0002.feature-design-package.md | В ПЛАНАХ | владелец | backlog-check
+WORK | doc/ai/backlog/0003.expand-contract-migrations.md | В ПЛАНАХ | владелец | backlog-check
+WORK | doc/ai/backlog/0004.type-ratchet-and-gate-tests.md | В ПЛАНАХ | владелец | backlog-check
+WORK | doc/ai/backlog/0005.skills-references.md | В ПЛАНАХ | владелец | backlog-check
+WORK | doc/ai/plans/0021.plan-backlog-registry.md | ВЫПОЛНЕНО | владелец | plan-check
+WORK | doc/ai/plans/0021.findings.md | действует | владелец | plan-check
+WORK | doc/ai/plans/0022.plan-strict-doc-ids.md | ВЫПОЛНЕНО | владелец | plan-check
+WORK | doc/ai/plans/0022.findings.md | действует | владелец | plan-check
+NORM | templates/backlog.md | действует | владелец | ревью
+NORM | templates/backlog-README.md | действует | владелец | ревью
+NORM | templates/DOC-IDS.tsv | действует | владелец | doc-ids-check
+DERIVED | tools/backlog_check.py | действует | владелец | tools-check
+DERIVED | tools/doc_ids.py | действует | владелец | tools-check

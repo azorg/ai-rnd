@@ -1340,5 +1340,103 @@ def test_spec_readme_template_clean():
     print("ok   test_spec_readme_template_clean: шаблон README без путей комплекта")
 
 
+# spec: AC-DOC-10
+def test_backlog_gate():
+    """Бэклог: валидный PASS, нарушения BL-01..BL-05, brief и SKIP."""
+    with tempfile.TemporaryDirectory() as tmp:
+        items = [("0001.one.md", "В ПЛАНАХ"),
+                 ("0002.two.md", "ВНЕДРЕНО")]
+        for name, status in items:
+            bid = "BL-" + name[:4]
+            extra = ("- Доказательство: тест\n" if status == "ВНЕДРЕНО"
+                     else "")
+            write(os.path.join(tmp, "doc/ai/backlog", name),
+                  f"# БЭКЛОГ {bid}: тема\n\n"
+                  f"- Номер: {bid}\n- Статус: {status} 2026-12-27\n"
+                  "- Приоритет: P2\n- Тема: тема\n- Владелец: владелец\n"
+                  "- Источник: тест\n- Обновлено: 2026-12-27\n"
+                  "- Обоснование/ценность: выгода\n- Объём: малый\n"
+                  + extra)
+        write(os.path.join(tmp, "doc/ai/backlog/README.md"),
+              "# Бэклог\n\n<!-- BACKLOG-SUMMARY:BEGIN -->\n"
+              "<!-- BACKLOG-SUMMARY:END -->\n\n"
+              "<!-- BACKLOG-INDEX:BEGIN -->\n"
+              "<!-- BACKLOG-INDEX:END -->\n")
+        res = run("backlog_check.py", "--check", "--root", tmp)
+        assert res.returncode == 1 and "BL-05" in res.stdout, res.stdout
+        res = run("backlog_check.py", "--update", "--root", tmp)
+        assert res.returncode == 0, res.stdout
+        res = run("backlog_check.py", "--check", "--root", tmp)
+        assert res.returncode == 0, res.stdout
+        res = run("backlog_check.py", "--brief", "--root", tmp)
+        assert res.stdout.strip() == "Бэклог: 1 [BL-0001]", res.stdout
+        # BL-02: пустое поле
+        p = os.path.join(tmp, "doc/ai/backlog/0001.one.md")
+        text = open(p, encoding="utf-8").read()
+        open(p, "w", encoding="utf-8").write(
+            text.replace("- Тема: тема", "- Тема:"))
+        res = run("backlog_check.py", "--check", "--root", tmp)
+        assert res.returncode == 1 and "BL-02" in res.stdout, res.stdout
+        # BL-03: В ПРОЦЕССЕ без Плана
+        open(p, "w", encoding="utf-8").write(
+            text.replace("В ПЛАНАХ 2026-12-27",
+                         "В ПРОЦЕССЕ РЕАЛИЗАЦИИ 2026-12-27"))
+        run("backlog_check.py", "--update", "--root", tmp)
+        res = run("backlog_check.py", "--check", "--root", tmp)
+        assert res.returncode == 1 and "BL-03" in res.stdout, res.stdout
+        # BL-01: номер 10000
+        write(os.path.join(tmp, "doc/ai/backlog/10000.bad.md"),
+              "# БЭКЛОГ BL-10000: x\n\n- Номер: BL-10000\n")
+        res = run("backlog_check.py", "--check", "--root", tmp)
+        assert "BL-01" in res.stdout, res.stdout
+        os.remove(os.path.join(tmp, "doc/ai/backlog/10000.bad.md"))
+        # SKIP без каталога
+        with tempfile.TemporaryDirectory() as empty:
+            res = run("backlog_check.py", "--check", "--root", empty)
+            assert res.returncode == 0 and "SKIP" in res.stdout, res.stdout
+    print("ok   test_backlog_gate: бэклог PASS/FAIL/BL-01..05/brief/SKIP")
+
+
+# spec: AC-DOC-11
+def test_doc_ids_gate():
+    """Строгие ID: ID-01/02/05, fix, suggest, baseline-храповик."""
+    with tempfile.TemporaryDirectory() as tmp:
+        os.makedirs(os.path.join(tmp, "doc/ai/plans"), exist_ok=True)
+        os.makedirs(os.path.join(tmp, "doc/ai/bugs"), exist_ok=True)
+        write(os.path.join(tmp, "doc/ai/plans/0007.plan-x.md"),
+              "# PLAN-0007: x\n")
+        write(os.path.join(tmp, "doc/ai/bugs/0003.x.md"),
+              "# BUG-0003: x\n")
+        p = os.path.join(tmp, "doc/ai/STATE.md")
+        write(p, "по плану 0007, дефект 0003 и RSCH-0002; TD-001.\n")
+        res = run("doc_ids.py", "--check", "--root", tmp)
+        assert res.returncode == 1, res.stdout
+        assert "ID-01" in res.stdout and "ID-02" in res.stdout, res.stdout
+        res = run("doc_ids.py", "--fix", "--root", tmp)
+        assert res.returncode == 0, res.stdout
+        text = open(p, encoding="utf-8").read()
+        assert "PLAN-0007" in text and "BUG-0003" in text, text
+        assert "RS-0002" in text, text
+        # голый номер — ID-03; baseline храповик
+        write(p, "ссылка на 0007 без префикса\n")
+        res = run("doc_ids.py", "--check", "--root", tmp)
+        assert res.returncode == 1, res.stdout
+        bl = os.path.join(tmp, "bl.tsv")
+        run("doc_ids.py", "--write-baseline", bl, "--root", tmp)
+        res = run("doc_ids.py", "--check", "--baseline", bl, "--root", tmp)
+        assert res.returncode == 0, res.stdout
+        # рост находок — FAIL
+        write(p, "ссылка на 0007 и 0003\n")
+        res = run("doc_ids.py", "--check", "--baseline", bl, "--root", tmp)
+        assert res.returncode == 1, res.stdout
+        # несовпадение заголовка и файла — ID-05
+        write(p, "чисто\n")
+        write(os.path.join(tmp, "doc/ai/bugs/0003.x.md"),
+              "# BUG-0009: x\n")
+        res = run("doc_ids.py", "--check", "--root", tmp)
+        assert res.returncode == 1 and "ID-05" in res.stdout, res.stdout
+    print("ok   test_doc_ids_gate: строгие ID, fix, baseline, ID-05")
+
+
 if __name__ == "__main__":
     sys.exit(main())

@@ -29,6 +29,8 @@ need = [
  'doc/ai/quality/LESSONS.md','templates/LESSONS.md',
  'patterns/navigation.md','patterns/ai-review.md','checklists/ai-review.md',
  'templates/KNOWN-REGRESSIONS.tsv','templates/scripts/check-regressions.py',
+ 'templates/backlog.md','templates/backlog-README.md','tools/backlog_check.py',
+ 'templates/DOC-IDS.tsv','tools/doc_ids.py',
 ]
 bad=[]
 for f in need:
@@ -209,6 +211,15 @@ if 'трассировки' not in open('templates/plan.md', encoding='utf-8').r
     bad.append('templates/plan.md: missing trace row requirement')
 if 'we idx' not in open('templates/AGENTS.md', encoding='utf-8').read():
     bad.append('templates/AGENTS.md: missing we idx')
+reg3 = open('REGULATION.md', encoding='utf-8').read()
+for kw in ('### 5.14c. Бэклог', 'ДОКУМЕНТА', 'tools/doc_ids.py',
+           'templates/DOC-IDS.tsv', 'BL-NNNN', 'BL-01'):
+    if kw != 'ДОКУМЕНТА' and kw not in reg3:
+        bad.append(f'REGULATION: missing {kw!r}')
+spec3 = open('doc/SPEC/SPEC.md', encoding='utf-8').read()
+for kw in ('REQ-DOC-015', 'REQ-DOC-016', 'AC-DOC-10', 'AC-DOC-11'):
+    if kw not in spec3:
+        bad.append(f'SPEC: missing {kw!r}')
 for line in bad:
     print(line, file=sys.stderr)
 print(f'docs: checked={len(need)}, bad={len(bad)}, version={version}')

@@ -1,5 +1,5 @@
 # ai-rnd — проверки комплекта (Linux: bash, python3, make).
-.PHONY: brief anon deid-check safe-go-scan check links docs skills doc-metrics tools-check godocmd readme-gen readme-check readme-all audit-projects list hooks pre-check terms abbr change-check change-archive plan-check decisions evidence-check debt-check idea-check idea-pdf features-pdf md-list-check changelog-check qa-check code-docrefs eval-check pilot pilot-init pilot-eval pilot-status glossary-check norm-map-check
+.PHONY: brief anon deid-check safe-go-scan check links docs skills doc-metrics tools-check godocmd readme-gen readme-check readme-all audit-projects list hooks pre-check terms abbr change-check change-archive plan-check decisions evidence-check debt-check idea-check idea-pdf features-pdf md-list-check changelog-check qa-check code-docrefs eval-check pilot pilot-init pilot-eval pilot-status glossary-check norm-map-check backlog-check doc-ids-check doc-ids-fix doc-ids-suggest
 
 gates: check
 	@echo "gates: ok (ai-rnd)"
@@ -17,7 +17,7 @@ hooks: ## git-хуки комплекта: commit-msg (§5.12.1) и размер
 ai-docs-check: ## verify numbered work documents and closure evidence
 	@python3 tools/ai_docs_check.py --root .
 
-check: ai-docs-check links skills docs terms abbr anon deid-check pre-check md-list-check changelog-check qa-check change-check plan-check decisions evidence-check debt-check idea-check doc-metrics trace-check tools-check glossary-check norm-map-check readme-check code-docrefs eval-check ## синтаксис скриптов + файлы + ссылки + скилы + документы + термины + README
+check: ai-docs-check links skills docs terms abbr anon deid-check pre-check md-list-check changelog-check qa-check change-check plan-check decisions evidence-check debt-check backlog-check doc-ids-check idea-check doc-metrics trace-check tools-check glossary-check norm-map-check readme-check code-docrefs eval-check ## синтаксис скриптов + файлы + ссылки + скилы + документы + термины + README
 	@for f in tools/*.sh templates/scripts/*.sh templates/githooks/*; do bash -n "$$f" && echo "ok: $$f"; done
 	@for f in README.md FEATURES.md FEATURES.pdf AGENTS.md REGULATION.md COMPARISON.md \
 	          playbooks/A-legacy-to-ai.md playbooks/B-improve-existing.md playbooks/C-greenfield.md \
@@ -136,6 +136,18 @@ idea-check: ## гейт: IDEA↔SPEC (структура, карта, отпеч
 
 eval-check: ## реестр eval: задачи, карточки, оценки, реестр
 	@python3 tools/eval_check.py --check --root .
+
+backlog-check: ## реестр backlog: поля, статусы, сводка, индекс (§5.14c)
+	@python3 tools/backlog_check.py --check --root .
+
+doc-ids-check: ## строгие ID документов doc/ai: реестр префиксов и ссылки (§4.2.1)
+	@python3 tools/doc_ids.py --check --root . --baseline doc/ai/quality/DOC-IDS.tsv
+
+doc-ids-fix: ## автофикс однозначных ссылок ID (ручная, не в check)
+	@python3 tools/doc_ids.py --fix --root .
+
+doc-ids-suggest: ## подозрительные голые номера без префикса
+	@python3 tools/doc_ids.py --suggest --root .
 
 TASK ?= T-001
 MODE ?= treatment

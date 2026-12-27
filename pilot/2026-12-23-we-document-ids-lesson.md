@@ -10,9 +10,9 @@
 
 ## 1. Симптом
 
-В `we` в ROADMAP/отчётах использовались ссылки вида `0024`, `0101`, `0068`.
-На вопрос «Что такое `0024` в ROADMAP — план или ADR?» ответ потребовал
-уточнения: `0024` — это исследование
+В `we` в ROADMAP/отчётах использовались ссылки вида `RS-0024`, `QA-0101`, `RS-0068`.
+На вопрос «Что такое `0024` в ROADMAP — план или ADR?» <!-- doc-ids:ignore -->
+ответ потребовал уточнения: это исследование
 `doc/ai/research/0024.lua-api-maturity-pilot.md`, а не план и не ADR.
 Голый номер не различает категории (`plans/NNNN`, `adr/NNNN`,
 `research/NNNN`, `bugs/NNNN`, `debt/NNNN`, `qa/NNNN`) и провоцирует
@@ -43,7 +43,7 @@
 
 - `we`: `doc/SPEC/SPEC.md` (`REQ-DOC-034`), `SPEC-N` §3.1, `SPEC-Q`
   (`AC-DOC-07`), `doc/ai/README.md` §3, `ROADMAP.md` (ссылки на
-  исследование 0024), `TRACE-MAP.tsv`.
+  RS-0024), `TRACE-MAP.tsv`.
 - `ai-rnd`: `REGULATION.md` §4.2/§4.2.1 и §8.1 (урок 42), `L-29` в
   `doc/ai/quality/LESSONS.md`, `checklists/documentation.md`, гейт
   `tools/check-links.py` (проверяет категорию+номер у ссылок на
@@ -55,5 +55,5 @@
 - `python3 tools/check-links.py .` — PASS (включая негативную проверку
   отсутствия категории).
 - `we`: `make trace-check`, `make docs-i18n-check`, `make blanklines-check`,
-  `make index-check` — PASS; ссылки `ROADMAP` на исследование 0024
+  `make index-check` — PASS; ссылки `ROADMAP` на RS-0024
   исправлены.

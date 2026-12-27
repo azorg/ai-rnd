@@ -72,7 +72,7 @@
   `make glossary-check` в `make check`.
 - Нормативная и пользовательская документация `we` очищена; `SPEC`
   дополнена `REQ-DOC-031`, `REQ-PROC-006`, `AC-DOC-03`; добавлены
-  протокол `doc/ai/qa/glossary.md` и план 0062.
+  протокол `doc/ai/qa/glossary.md` и PLAN-0062.
 - Проверки пилота: `make glossary-check` PASS (self-test ok, docs=44,
   rules=9), `make check` PASS, `make trace-check` PASS.
 

@@ -6,14 +6,19 @@ import sys
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else "."
 LINK = re.compile(r"\[([^]]*)]\(([^)]+)\)")
-DOC_REF = re.compile(r"(?:^|/)(?:doc/ai)/(adr|plans|bugs|research|debt|qa)/(\d{3,4})")
+DOC_REF = re.compile(
+    r"(?:^|/)(?:doc/ai)/(adr|audit|backlog|plans|bugs|research|debt|qa)/"
+    r"(\d{3,5})")
+# Строгие метки ссылок: префикс класса и номер (PLAN-0021, BUG-0167).
 CAT_LABEL = {
     "adr": [r"ADR-(\d+)", r"adr/(\d+)"],
-    "plans": [r"(?:план|plan)\s*(\d+)", r"PLAN-(\d+)", r"plans/(\d+)"],
-    "bugs": [r"BUG[-\s]?(\d+)", r"bugs/(\d+)"],
-    "research": [r"(?:исследование|research)\s*(\d+)", r"(?:RSCH|RESEARCH)-(\d+)", r"research/(\d+)"],
-    "debt": [r"TD-(\d+)", r"debt/(\d+)"],
-    "qa": [r"(?:протокол|protocol)\s*(\d+)", r"QA-(\d+)", r"qa/(\d+)"],
+    "audit": [r"AUDIT-(\d+)", r"audit/(\d+)"],
+    "backlog": [r"BL-(\d+)", r"backlog/(\d+)"],
+    "plans": [r"PLAN-(\d+)", r"plans/(\d+)"],
+    "bugs": [r"BUG-(\d+)", r"bugs/(\d+)"],
+    "research": [r"RS-(\d+)", r"research/(\d+)"],
+    "debt": [r"DEPT-(\d+)", r"debt/(\d+)"],
+    "qa": [r"QA-(\d+)", r"qa/(\d+)"],
 }
 bad = []
 checked = 0

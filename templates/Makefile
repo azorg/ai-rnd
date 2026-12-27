@@ -24,7 +24,7 @@ LDFLAGS   := -X $(MODULE)/version.Version=$(VERSION) \
 AI_RND    ?= $(HOME)/work/ai-rnd
 
 PHONY_OK=1
-.PHONY: help brief check gates gates-fast gates-full gates-night test build fmt-check fmt simplify vet lint test-race index index-check docs hooks clean readme readme-check check-external arch-check itest sast-gate sast-update contracts contracts-check metrics checksums sbom sbom-check release-check regressions-check code-docrefs idea-check idea-pdf debt-check glossary-check norm-map-check secdev-check safe-go-scan
+.PHONY: help brief check gates gates-fast gates-full gates-night test build fmt-check fmt simplify vet lint test-race index index-check docs hooks clean readme readme-check check-external arch-check itest sast-gate sast-update contracts contracts-check metrics checksums sbom sbom-check release-check regressions-check code-docrefs idea-check idea-pdf debt-check backlog-check doc-ids-check doc-ids-fix doc-ids-suggest glossary-check norm-map-check secdev-check safe-go-scan
 
 help: ## эта справка
 	@grep -E '^[a-z0-9_-]+:.*##' $(MAKEFILE_LIST) | sed 's/:.*##/\t/' | column -t -s "$$(printf '\t')"
@@ -36,7 +36,7 @@ brief: ## справка: TODO, долг, планы, аудиты, дефект
 ai-docs-check: ## verify numbered work documents and closure evidence
 	@python3 "$(AI_RND)/tools/ai_docs_check.py" --root .
 
-check: ai-docs-check fmt-check vet lint test index-check readme-check plan-check change-check evidence-check debt-check idea-check code-docrefs glossary-check norm-map-check secdev-check safe-go-scan ## L0+L1, без записи
+check: ai-docs-check fmt-check vet lint test index-check readme-check plan-check change-check evidence-check debt-check backlog-check doc-ids-check idea-check code-docrefs glossary-check norm-map-check secdev-check safe-go-scan ## L0+L1, без записи
 	@echo "check: ok ($(PROJECT) $(VERSION))"
 
 plan-check: ## DoR, волны и findings планов (если есть каталог)
@@ -77,6 +77,30 @@ debt-check: ## реестр техдолга: поля, статусы, свод
 	@if [ -f doc/ai/debt/TECH-DEBT.md ] && [ -f "$(AI_RND)/tools/debt_check.py" ]; then \
 		python3 "$(AI_RND)/tools/debt_check.py" --check --root .; \
 	elif [ -f doc/ai/debt/TECH-DEBT.md ]; then echo "debt-check: SKIP (no ai-rnd tool)"; fi
+
+backlog-check: ## реестр backlog: поля, статусы, сводка, индекс (§5.14c)
+	@if [ -d doc/ai/backlog ]; then \
+		if [ -f "$(AI_RND)/tools/backlog_check.py" ]; then \
+			$(PY) "$(AI_RND)/tools/backlog_check.py" --check --root .; \
+		else echo "backlog-check: SKIP (no ai-rnd tool)"; fi; \
+	else echo "backlog-check: SKIP (no doc/ai/backlog)"; fi
+
+doc-ids-check: ## строгие ID документов doc/ai (§4.2.1)
+	@if [ -d doc/ai ]; then \
+		if [ -f "$(AI_RND)/tools/doc_ids.py" ]; then \
+			$(PY) "$(AI_RND)/tools/doc_ids.py" --check --root .; \
+		else echo "doc-ids-check: SKIP (no ai-rnd tool)"; fi; \
+	else echo "doc-ids-check: SKIP (no doc/ai)"; fi
+
+doc-ids-fix: ## автофикс однозначных ссылок ID (ручная)
+	@if [ -d doc/ai ] && [ -f "$(AI_RND)/tools/doc_ids.py" ]; then \
+		$(PY) "$(AI_RND)/tools/doc_ids.py" --fix --root .; \
+	else echo "doc-ids-fix: SKIP"; fi
+
+doc-ids-suggest: ## подозрительные голые номера
+	@if [ -d doc/ai ] && [ -f "$(AI_RND)/tools/doc_ids.py" ]; then \
+		$(PY) "$(AI_RND)/tools/doc_ids.py" --suggest --root .; \
+	else echo "doc-ids-suggest: SKIP"; fi
 
 idea-check: ## IDEA↔SPEC: принципы, карта, отпечаток PDF
 	@if [ -f IDEA.md ]; then \

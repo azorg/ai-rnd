@@ -1,10 +1,10 @@
-# Пилот: миграция шести проектов на каркас ai-rnd (план 0007)
+# Пилот: миграция шести проектов на каркас ai-rnd (PLAN-0007)
 
 | Поле | Значение |
 |---|---|
 | Дата | 2026-12-15 |
 | Объекты | 6 пилотов: 4 открытых, 2 закрытых |
-| Задача | миграция после плана 0007 |
+| Задача | миграция после PLAN-0007 |
 | Итог | 6/6; код и контракты не менялись |
 
 Закрытые пилоты названы обезличенно; их имена, пути и домены в комплект
@@ -25,17 +25,17 @@
 
 ## 2. Результаты по пилотам
 
-* **xlog**, план 0005: `make check`, `make audit` — PASS.
-* **cterm**, план 0017: `make check`, `make process-check`, `audit` — PASS.
-* **cdialog**, план 0005: `make check`, `make audit` — PASS; добавлена
+* **xlog**, PLAN-0005: `make check`, `make audit` — PASS.
+* **cterm**, PLAN-0017: `make check`, `make process-check`, `audit` — PASS.
+* **cdialog**, PLAN-0005: `make check`, `make audit` — PASS; добавлена
   цель `audit`.
-* **пилот D**, план 0101: `process-check`, `audit` — PASS; миграция
+* **пилот D**, PLAN-0101: `process-check`, `audit` — PASS; миграция
   выполнена в чистом `worktree` поверх `main` — рабочее дерево с чужими
   незавершёнными правками не трогалось.
-* **Закрытый пилот A**, план 0029: `process-check`, `audit`,
+* **Закрытый пилот A**, PLAN-0029: `process-check`, `audit`,
   `docs-metrics`, `abbr` — PASS; `make check` — BLOCKED из-за
   отсутствующего внешнего сканера (не регресс миграции).
-* **Закрытый пилот B**, план 0070: `process-check`, `audit` — PASS.
+* **Закрытый пилот B**, PLAN-0070: `process-check`, `audit` — PASS.
 
 ## 3. Очистка истории публичных пилотов
 

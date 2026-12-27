@@ -82,12 +82,12 @@
   инструмент не вызывается (0 вызовов на 487 сессий). Где:
   `REGULATION.md` §7.5, `templates/NAVIGATION.md`,
   `patterns/navigation.md`, `skills/context-index/SKILL.md`. Источник:
-  research 0020. ЗАКРЫТ 2026-12-22.
+  RS-0020. ЗАКРЫТ 2026-12-22.
 - **L-16** Свой индекс-инструмент в каждом проекте — антипаттерн (копии,
   дрейф, отставание на тысячи коммитов); заготовки `templates/tools/idx/`
   и `templates/scripts/index.sh` — `DEPRECATED`. Где: `REGULATION.md` §7.5,
   `templates/tools/idx/README.md`, `templates/scripts/index.sh`,
-  `templates/Makefile`. Источник: research 0020. ЗАКРЫТ 2026-12-22.
+  `templates/Makefile`. Источник: RS-0020. ЗАКРЫТ 2026-12-22.
 - **L-17** Генерируемый артефакт без гейта свежести деградирует молча;
   изменчивые штампы (`<sha>`, дата) мешают сравнению; один генератор —
   один атомарный гейт; заголовок без YAML front matter. Где:
@@ -203,4 +203,4 @@
   §6.7/§8.1 (урок 45), `templates/CODING-STANDARD.md` §6,
   `skills/lang-go/SKILL.md`, `patterns/testing.md` §5/§9,
   `checklists/testing.md`, `checklists/bugfix.md`. Источник: пилот
-  cdialog (`pilot/2026-12-12-cdialog.md`, баг 0002). ЗАКРЫТ 2026-12-27.
+  cdialog (`pilot/2026-12-12-cdialog.md`, BUG-0002). ЗАКРЫТ 2026-12-27.

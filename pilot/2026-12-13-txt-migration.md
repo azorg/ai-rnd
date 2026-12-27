@@ -4,7 +4,7 @@
 |---|---|
 | Дата | 2026-12-13 |
 | Автор | AI-ассистент (pi) |
-| Основание | RSCH-0001 (§7.1, §8), `REGULATION.md` §4.10, `D-13`, `playbooks/D-txt-to-md.md` |
+| Основание | RS-0001 (§7.1, §8), `REGULATION.md` §4.10, `D-13`, `playbooks/D-txt-to-md.md` |
 | Задача | AR-0010 (миграция проектов-потребителей) |
 | Метод | `git ls-files '*.txt'` по каждому репозиторию, классификация по типу, `tools/ai-rnd-check.sh` для зрелости |
 
@@ -73,7 +73,7 @@
 `:client:assembleDebug` PASS (понадобился lab-PKI: `scripts/pki.sh init-root`,
 `init-ca`, `make -C android pki-seed`). Гейты: пилот C G0 PASS, G1 PASS,
 G2a 4 падения — окружение/предсуществующее (нет GOST-провайдера; в манифесте
-остался `pkg/yconf`, удалённый планом 0065); пилот B: G0/G1/G2 PASS, G4 —
+остался `pkg/yconf`, удалённый PLAN-0065); пилот B: G0/G1/G2 PASS, G4 —
 рост находок относительно baseline из-за версий gosec/gitleaks (нужен пин
 версий или `--update` с обоснованием).
 
