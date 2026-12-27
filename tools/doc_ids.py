@@ -109,8 +109,14 @@ def load_registry(root):
     lpath = os.path.join(root, "doc", "ai", "DOC-IDS.tsv")
     if not os.path.isfile(tpath):
         tpath = os.path.join(ROOT_DEFAULT, "templates", "DOC-IDS.tsv")
-    rows = parse_registry(tpath) + parse_registry(lpath)
-    return rows
+    merged = {}
+    order = []
+    for row in parse_registry(tpath) + parse_registry(lpath):
+        key = (row["prefix"], row["cls"])
+        if key not in merged:
+            order.append(key)
+        merged[key] = row
+    return [merged[k] for k in order]
 
 
 def registry_maps(rows):
