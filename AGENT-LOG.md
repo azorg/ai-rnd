@@ -4,7 +4,20 @@
    проекта названием используемого каркаса на обложке и в колонтитуле.
    Версия проекта и отпечаток исходного документа сохранены.
 
-## 2026-12-26 [Сб] (модель Qwen4-35B-A3B, AI-ассистент) <build-features-root>
+## 2026-12-27 [Вс] (AI-ассистент) <pilot-cdialog-lesson>
+
+ * Режим 2, урок L-33 из пилота cdialog (`pilot/2026-12-12-cdialog.md`,
+   баг 0002): отказ `Init` не должен приводить к teardown
+   неинициализированного ресурса (`Fini`/`Close` только после успешного
+   `Init`); путь ошибки — чистый код без паники.
+ * Внесено: `REGULATION.md` §6.7 п.15, §8.1 урок 45,
+   `doc/ai/quality/LESSONS.md` (`L-33`),
+   `templates/CODING-STANDARD.md` §6.7, `skills/lang-go/SKILL.md`,
+   `patterns/testing.md` §5/§9, `checklists/testing.md`,
+   `checklists/bugfix.md`; обновлён отчёт пилота.
+ * ПРОВЕРЕНО: `make check` — PASS.
+
+## 2026-12-26 [Сб] (AI-ассистент) <build-features-root>
 
  * ИСПРАВЛЕНО `tools/build_features.py`: добавлен ключ `--root` —
    корень проекта, из которого берутся `VERSION.txt`, `src` и `out`.

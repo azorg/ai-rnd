@@ -194,3 +194,13 @@
   (`.agents/skills/safe-go/SKILL.md`, `.githooks/pre-commit`). Источник:
   пилот we (`pilot/2026-12-24-we-coding-standard-17-lesson.md`).
   ЗАКРЫТ 2026-12-24.
+- **L-33** Отказ инициализации не должен приводить к teardown
+  неинициализированного ресурса: `Fini`/`Close` вызывается только после
+  успешной инициализации, путь ошибки завершается чистым кодом без
+  паники. Для терминальных/UI-приложений негатив без TTY/`TERM=dumb`
+  (pipe/CI) входит в матрицу паритета; паритет с эталоном — исполняемая
+  матрица, визуальное совпадение не требуется. Где: `REGULATION.md`
+  §6.7/§8.1 (урок 45), `templates/CODING-STANDARD.md` §6,
+  `skills/lang-go/SKILL.md`, `patterns/testing.md` §5/§9,
+  `checklists/testing.md`, `checklists/bugfix.md`. Источник: пилот
+  cdialog (`pilot/2026-12-12-cdialog.md`, баг 0002). ЗАКРЫТ 2026-12-27.
