@@ -384,7 +384,7 @@ def run_check(root, baseline=None, write_baseline=None, fix=False,
     for path in files:
         rel = os.path.relpath(path, root).replace(os.sep, "/")
         try:
-            text = open(path, encoding="utf-8").read()
+            text = open(path, encoding="utf-8", errors="ignore").read()
         except OSError:
             continue
         if fix:
