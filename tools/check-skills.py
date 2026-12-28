@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check skill library: frontmatter, name=dir, size, targets, REQ refs."""
 import os, re, subprocess, sys
+from pathlib import Path
 
 
 def project_root(skill_root):
@@ -70,16 +71,10 @@ def check(root_dir):
     spec_ids = {}
     spec_dir = os.path.join(root, "doc", "SPEC")
     if os.path.isdir(spec_dir):
-        for name in sorted(os.listdir(spec_dir)):
-            if not name.startswith("SPEC") or not name.endswith(".md"):
-                continue
-            try:
-                spec_text = open(os.path.join(spec_dir, name), encoding="utf-8").read()
-            except OSError:
-                continue
+        for path in sorted(Path(spec_dir).rglob('*.md')):
+            spec_text = path.read_text(encoding='utf-8')
             for m in re.finditer(r"\bREQ-([A-Z0-9]+)-(\d{3})\b", spec_text):
                 spec_ids.setdefault(m.group(1), set()).add(int(m.group(2)))
-    if spec_ids:
         range_re = re.compile(
             r"\bREQ-([A-Z0-9]+)-(\d{3})\.\.(?:REQ-\1-)?(\d{3})\b")
         id_re = re.compile(r"\bREQ-([A-Z0-9]+)-(\d{3})\b")
@@ -94,7 +89,7 @@ def check(root_dir):
                 if ids is None:
                     bad.append(f"{p}: REQ-{prefix}-* — no such prefix in doc/SPEC")
                     continue
-                if lo > hi or lo not in ids or hi not in ids:
+                if lo > hi or not ids.issuperset(range(lo, hi + 1)):
                     bad.append(
                         f"{p}: REQ-{prefix}-{lo:03d}..{hi:03d} — not in doc/SPEC")
                 elif hi != max(ids):
@@ -105,7 +100,7 @@ def check(root_dir):
             for m in id_re.finditer(masked):
                 prefix, num = m.group(1), int(m.group(2))
                 ids = spec_ids.get(prefix)
-                if ids is not None and num not in ids:
+                if not ids or num not in ids:
                     bad.append(f"{p}: REQ-{prefix}-{num:03d} — not in doc/SPEC")
     return count, bad
 
@@ -129,6 +124,14 @@ def self_test():
             ("REQ-A-009\n", 1, "not in doc/SPEC"),
         ]
         script = os.path.abspath(__file__)
+        with open(os.path.join(spec, "B.md"), "w", encoding="utf-8") as fh:
+            fh.write("REQ-B-001\nREQ-B-003\n")
+        cases.extend([
+            ("REQ-B-001", 0, ""),
+            ("REQ-B-009", 1, "not in doc/SPEC"),
+            ("REQ-Z-001", 1, "not in doc/SPEC"),
+            ("REQ-B-001..003", 1, "not in doc/SPEC"),
+        ])
         for text, code, needle in cases:
             with open(skill, "w", encoding="utf-8") as fh:
                 fh.write(base + text)
@@ -140,6 +143,11 @@ def self_test():
                 print(f"self-test: FAIL {text.strip()} rc={res.returncode} "
                       f"stderr={res.stderr.strip()}", file=sys.stderr)
                 ok = False
+        os.remove(os.path.join(spec, "B.md"))
+        os.remove(os.path.join(spec, "SPEC.md"))
+        assert check(os.path.dirname(skill_dir))[1]
+        os.rmdir(spec)
+        assert not check(os.path.dirname(skill_dir))[1]
     print("check-skills self-test: " + ("ok" if ok else "FAIL"))
     return 0 if ok else 1
 

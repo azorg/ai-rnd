@@ -23,3 +23,4 @@
 | [0020](0020.plan-ai-platform-practices.md) | ВЫПОЛНЕНО | Практики RS-0026 |
 | [0021](0021.plan-backlog-registry.md) | ВЫПОЛНЕНО | Реестр backlog (`BL-NNNN`, гейт, brief) |
 | [0022](0022.plan-strict-doc-ids.md) | ВЫПОЛНЕНО | Строгие ID документов `doc/ai` |
+| [PLAN-0023](0023.plan-pilot-lessons.md) | В РАБОТЕ | Уроки пилотов |
