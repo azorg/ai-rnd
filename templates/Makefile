@@ -24,7 +24,7 @@ LDFLAGS   := -X $(MODULE)/version.Version=$(VERSION) \
 AI_RND    ?= $(HOME)/work/ai-rnd
 
 PHONY_OK=1
-.PHONY: help brief check gates gates-fast gates-full gates-night test build fmt-check fmt simplify vet lint test-race index index-check docs hooks clean readme readme-check check-external arch-check itest sast-gate sast-update contracts contracts-check metrics checksums sbom sbom-check release-check regressions-check code-docrefs idea-check idea-pdf debt-check backlog-check lessons-check doc-ids-check doc-ids-fix doc-ids-suggest glossary-check norm-map-check secdev-check safe-go-scan
+.PHONY: help brief check gates gates-fast gates-full gates-night test build fmt-check fmt simplify vet lint test-race index index-check docs hooks clean readme readme-check check-external arch-check itest sast-gate sast-update contracts contracts-check metrics checksums sbom sbom-check release-check regressions-check code-docrefs idea-check idea-pdf debt-check backlog-check lessons-check tool-registry-check doc-ids-check doc-ids-fix doc-ids-suggest glossary-check norm-map-check secdev-check safe-go-scan
 
 help: ## эта справка
 	@grep -E '^[a-z0-9_-]+:.*##' $(MAKEFILE_LIST) | sed 's/:.*##/\t/' | column -t -s "$$(printf '\t')"
@@ -39,7 +39,7 @@ ai-docs-check: ## verify numbered work documents and closure evidence
 # Порядок проверок: prerequisite слева блокирует правые при провале —
 # диагностический провал prerequisite скрывает рецепт. Длительные цели
 # (cve-scan, itest, mutation) в check не входят, а запускаются отдельно.
-check: ai-docs-check fmt-check vet lint test index-check readme-check plan-check change-check evidence-check debt-check backlog-check lessons-check doc-ids-check idea-check code-docrefs glossary-check norm-map-check secdev-check safe-go-scan ## L0+L1, без записи
+check: ai-docs-check fmt-check vet lint test index-check readme-check plan-check change-check evidence-check debt-check backlog-check lessons-check tool-registry-check doc-ids-check idea-check code-docrefs glossary-check norm-map-check secdev-check safe-go-scan ## L0+L1, без записи
 	@echo "check: ok ($(PROJECT) $(VERSION))"
 
 plan-check: ## DoR, волны и findings планов (если есть каталог)
@@ -94,6 +94,11 @@ lessons-check: ## реестр уроков doc/ai/lessons: поля, стату
 			$(PY) "$(AI_RND)/tools/lessons_check.py" --check --root .; \
 		else echo "lessons-check: SKIP (no ai-rnd tool)"; fi; \
 	else echo "lessons-check: SKIP (no doc/ai/lessons)"; fi
+
+tool-registry-check: ## advisory check of appendix R
+	@if [ -f "$(AI_RND)/tools/check_tool_registry.py" ]; then \
+		$(PY) "$(AI_RND)/tools/check_tool_registry.py"; \
+	else echo "tool-registry: SKIP (no ai-rnd tool)"; fi
 
 template-refs: ## ссылки шаблонов на поставляемые скрипты/цели (§5.13)
 	@if [ -f "$(AI_RND)/tools/check-template-refs.py" ]; then \
