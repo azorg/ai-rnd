@@ -138,7 +138,7 @@ def scan(root):
             findings.append(("LN-04", f"{lid}: дубль ID"))
         seen[lid] = name
         fields = parse_fields(lines[1:])
-        entries.append({"id": lid, "file": name, "fields": fields})
+        entries.append({"id": lid, "file": name, "fields": fields, "lines": lines})
     return entries, findings, True
 
 
@@ -175,6 +175,42 @@ def validate_conditional(entry):
         if not val or val.startswith("<") or val in ("—", "-"):
             bad.append((lid, name, "empty" if not val else val))
     return bad
+
+
+MATRIX = '| Пункт | Мера | Где применено | Проверка | Статус |'
+
+
+def matrix_error(entry):
+    fields, lines = entry['fields'], entry['lines']
+    scope = fields.get('Пункты источника', '')
+    if not scope or scope == 'один':
+        latest = max(fields.get('Дата', ''), fields.get('Обновлено', ''))
+        if MATRIX in lines or (not scope and latest >= '2026-12-28'):
+            return 'declare source items'
+        return None
+    expected = scope.split()
+    if len(set(expected)) != len(expected) or len(expected) < 2 or MATRIX not in lines:
+        return 'invalid source list or missing matrix'
+    seen = set()
+    for line in lines[lines.index(MATRIX) + 1:]:
+        if not line.startswith('|'):
+            break
+        if re.fullmatch(r'[| :\-]+', line):
+            continue
+        row = [v.strip() for v in line.strip('|').split('|')]
+        if len(row) != 5 or row[0] not in expected or row[0] in seen:
+            return 'unexpected, malformed or duplicate row: ' + line
+        item, action, location, proof, status = row
+        seen.add(item)
+        if status in ACTIVE and entry['status'] in ACTIVE:
+            continue
+        if status not in ('ВНЕСЁН', 'ОТКЛОНЁН'):
+            return item + ': unresolved item'
+        if any(not v or v in ('-', '—') or v.startswith('<') for v in row[1:4]):
+            return item + ': incomplete evidence or decision'
+    if seen != set(expected):
+        return 'missing: ' + ', '.join(sorted(set(expected) - seen))
+    return None
 
 
 def summary(entries):
@@ -241,6 +277,9 @@ def check(root, today, update=False):
             findings.append(("LN-02", f"{lid}: {field}: {why}"))
         for lid, field, why in validate_conditional(entry):
             findings.append(("LN-03", f"{lid}: {field}: {why}"))
+        problem = matrix_error(entry)
+        if problem:
+            findings.append(('LN-06', entry['id'] + ': ' + problem))
     text = summary(entries)[0]
     table = index_table(entries)
     path = os.path.join(root, README_REL)
@@ -322,6 +361,14 @@ def self_test():
         assert findings == [], findings
         line = brief_line(tmp, today)
         assert line == "Уроки: 1 [LESSON-0001]", line
+        first = '| 1 | fix | code | test | ВНЕСЁН |'
+        second = '| 2 | reason | decision | review | ОТКЛОНЁН |'
+        card = dict(entries[1], status='ВНЕСЁН', fields={'Пункты источника': '1 2'})
+        assert not matrix_error(dict(card, lines=[MATRIX, first, second]))
+        for tail in ['', first, second.replace('review', '—'), second.replace('ОТКЛОНЁН', 'ОТКРЫТ')]:
+            assert matrix_error(dict(card, lines=[MATRIX, first, tail]))
+        assert matrix_error(dict(card, lines=[]))
+        assert matrix_error(dict(card, fields={'Обновлено': '2026-12-28'}, lines=[]))
         # LN-02: пустое поле и статус
         put(tmp, "0001.example.md", good.replace("- Урок: правило",
                                                   "- Урок:"))
