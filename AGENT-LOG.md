@@ -2499,3 +2499,21 @@
    добавлены проверка реестра R и LN-06. LESSON-0036 открыт повторно:
    п. 1.12 не закрыт проверкой файла. `make check` прошёл, реестр R
    самого комплекта требует заполнения. Версия не менялась.
+
+## 2026-12-30 [Ср] (AI-ассистент) <lesson-0039>
+
+ * Режим 2, LESSON-0039: уроки закрытого пилота (12 предложений,
+   `pilot/2026-12-30-closed-pilot-audit-quality-lessons.md`) внедрены в
+   каркас. Новое: `templates/scripts/audit-check.py` (карточки аудита из
+   TSV, `--generate`, AC-01..AC-08), `templates/AUDIT-FINDINGS.tsv`,
+   `templates/audit-finding.md`, `templates/scripts/platform-check.sh`,
+   `templates/pilot-lessons.md`.
+ * Изменено: `tools/doc_ids.py` (внешние ID аудита), `tools/ai_docs_check.py`
+   (перепроверка, FAIL-до/PASS-после, source-guard), `templates/bug.md`,
+   `templates/external-audit*.md`, `templates/scripts/pin-tools.py`
+   (`--reason`), `templates/Makefile` (`audit-check`, `platform-check`,
+   `skills-check`, `quality-gates`), `templates/gitlab-ci.yml` (job
+   `g0-quality-gates`, `g0-platform`), чек-листы, `patterns/testing.md`,
+   `REGULATION.md` §4.2.1/§6.1/§6.3/§6.4/§8.2, `tools/test_gates.py`.
+ * ПРОВЕРЕНО: `make check` — PASS; `ai_docs_check`/`doc_ids`/
+   `audit-check`/`platform-check`/`pin-tools` самотесты; `gates: 55/55`.

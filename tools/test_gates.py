@@ -1642,5 +1642,110 @@ def test_doc_ids_gate():
     print("ok   test_doc_ids_gate: строгие ID, fix, baseline, ID-05")
 
 
+# spec: AC-SELF-1
+def test_external_audit_ids():
+    """Внешние ID аудита не legacy; внутренний AUD-NNN мигрирует."""
+    with tempfile.TemporaryDirectory() as tmp:
+        os.makedirs(os.path.join(tmp, "templates"), exist_ok=True)
+        shutil.copy(os.path.join(ROOT, "templates", "DOC-IDS.tsv"),
+                    os.path.join(tmp, "templates", "DOC-IDS.tsv"))
+        p = os.path.join(tmp, "doc", "ai", "STATE.md")
+        write(p, "Внешние: PROJ-AUD-012, PROJ-CHAIN-003, PROJ-FP-7, "
+                 "PROJ-NV-002\nвнутренний AUD-0005\n")
+        res = run("doc_ids.py", "--check", "--root", tmp)
+        assert res.returncode == 1 and "ID-02" in res.stdout, \
+            res.stdout + res.stderr
+        assert "PROJ-AUD-012" not in res.stdout, res.stdout
+        res = run("doc_ids.py", "--fix", "--root", tmp)
+        text = open(p, encoding="utf-8").read()
+        assert "PROJ-AUD-012" in text and "PROJ-FP-7" in text, text
+        assert "AUDIT-0005" in text, text
+    print("ok   test_external_audit_ids: внешние ID аудита не legacy")
+
+
+# spec: AC-SELF-1
+def test_audit_check_template():
+    """audit-check: самотест, SKIP без реестра, генерация, негатив AC-04."""
+    script = os.path.join(ROOT, "templates", "scripts", "audit-check.py")
+    res = subprocess.run([PY, script, "--self-test"], capture_output=True,
+                         text=True)
+    assert res.returncode == 0 and "self-test: ok" in res.stdout, \
+        res.stdout + res.stderr
+    with tempfile.TemporaryDirectory() as tmp:
+        res = subprocess.run([PY, script, "--check", "--root", tmp],
+                             capture_output=True, text=True)
+        assert res.returncode == 0 and "SKIP" in res.stdout, res.stdout
+        write(os.path.join(tmp, "doc/ai/audit/FINDINGS.tsv"),
+              "ID\tКритичность\tКласс\tЗаголовок\tФайл\tСтатус\tБаг-отчёт\n"
+              "PROJ-AUD-001\tP2\tC-01\tТема\tpkg/a.go:1\tОТКРЫТ\t"
+              "BUG-0001\n")
+        res = subprocess.run([PY, script, "--generate", "--root", tmp],
+                             capture_output=True, text=True)
+        assert res.returncode == 0, res.stdout + res.stderr
+        res = subprocess.run([PY, script, "--check", "--root", tmp],
+                             capture_output=True, text=True)
+        assert res.returncode == 0, res.stdout
+        card = os.path.join(tmp, "doc/ai/audit/findings/PROJ-AUD-001.md")
+        write(card, open(card, encoding="utf-8").read().replace(
+            "| Статус | ОТКРЫТ |", "| Статус | ЗАКРЫТ |"))
+        res = subprocess.run([PY, script, "--check", "--root", tmp],
+                             capture_output=True, text=True)
+        assert res.returncode == 1 and "AC-04" in res.stdout, res.stdout
+    print("ok   test_audit_check_template: карточки аудита и негатив")
+
+
+QUALITY_GATES = {"audit-check", "doc-ids-check", "plan-check",
+                 "secdev-check", "change-check", "glossary-check",
+                 "skills-check", "platform-check"}
+
+
+def _quality_contract(makefile, ci):
+    """Проверка состава quality-gates: цель, рецепт и job CI."""
+    problems = []
+    lines, body, grab = makefile.splitlines(), [], False
+    for line in lines:
+        if re.match(r"^quality-gates:", line):
+            grab = True
+            body.append(line.split(":", 1)[1])
+            continue
+        if grab:
+            if line.startswith(("\t", " ")):
+                body.append(line)
+            else:
+                break
+    text = " ".join(body)
+    present = {t for t in QUALITY_GATES
+               if re.search(r"(?<![\w-])" + re.escape(t) + r"(?![\w-])",
+                            text)}
+    missing = QUALITY_GATES - present
+    if missing:
+        problems.append("missing gates: " + ", ".join(sorted(missing)))
+    for t in sorted(QUALITY_GATES):
+        if not re.search(r"^" + re.escape(t) + r":", makefile, re.M):
+            problems.append("target not defined: " + t)
+    job = re.search(r"^g0-quality-gates:.*?(?=^\S|\Z)", ci, re.M | re.S)
+    if not job or "make quality-gates" not in job.group(0):
+        problems.append("CI job g0-quality-gates missing")
+    pjob = re.search(r"^g0-platform:.*?(?=^\S|\Z)", ci, re.M | re.S)
+    if not pjob or "make platform-check" not in pjob.group(0):
+        problems.append("CI job g0-platform missing")
+    return problems
+
+
+# spec: AC-SELF-1
+def test_quality_gates_contract():
+    """quality-gates: все цели в Makefile и CI; негатив на пропуск."""
+    mk = open(os.path.join(ROOT, "templates", "Makefile"),
+              encoding="utf-8").read()
+    ci = open(os.path.join(ROOT, "templates", "gitlab-ci.yml"),
+              encoding="utf-8").read()
+    assert not _quality_contract(mk, ci), _quality_contract(mk, ci)
+    broken = mk.replace("skills-check platform-check", "skills-check")
+    assert _quality_contract(broken, ci), "missing gate accepted"
+    broken_ci = ci.replace("make quality-gates", "make check")
+    assert _quality_contract(mk, broken_ci), "missing CI job accepted"
+    print("ok   test_quality_gates_contract: контракт состава гейтов")
+
+
 if __name__ == "__main__":
     sys.exit(main())

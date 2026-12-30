@@ -9,6 +9,10 @@
 запрещены. Коды гейтов/детекторов (`QA-01`, `BUG-03`, `DB-01`) — не ID
 документов: 2–3 цифры, различаются шириной.
 
+Внешние ID аудита вида `<ПРОЕКТ>-AUD-NNN`, `-CHAIN-NNN`, `-FP-NNN`,
+`-NV-NNN` — не legacy-`AUD-*` и не внутренние ID: маскируются до
+проверок ID-01/02/03 и не переписываются `--fix`.
+
 Использование:
   python3 tools/doc_ids.py [--check | --fix [--dry-run] | --suggest]
                            [--baseline PATH] [--write-baseline PATH]
@@ -83,6 +87,11 @@ LEGACY = {
     "RSCH": ("RS", 4), "RESEARCH": ("RS", 4), "AUD": ("AUDIT", 4),
 }
 LEGACY_RE = re.compile(r"\b(RSCH|RESEARCH|AUD)-(\d{1,5})((?:-\d+)?)\b")
+# Внешние ID аудита (`PROJ-AUD-012`, `PROJ-CHAIN-003`, `PROJ-FP-7`,
+# `PROJ-NV-002`): чужой префикс проекта, не legacy-`AUD-*`. Маскируются
+# до проверок, чтобы не попасть в ID-01/02/03 и не правиться `--fix`.
+EXTERNAL_AUDIT_RE = re.compile(
+    r"\b[A-Z][A-Z0-9]{1,15}-(?:AUD|CHAIN|FP|NV)-\d{1,5}\b")
 STRICT_RE = re.compile(r"\b([A-Z][A-Z0-9]{1,9})-(\d{4,5})\b")
 LINK_RE = re.compile(r"\[([^\]]*)\]\(([^)]+)\)")
 DOC_PATH_RE = re.compile(
@@ -235,6 +244,8 @@ def scan_text(text, rel, doc_index, prefix_dir, reserved):
         if ignore or IGNORE_RE.search(line):
             continue
         work = DATE_RE.sub("DATE", line)
+        work = EXTERNAL_AUDIT_RE.sub(
+            lambda m: "\x00" * len(m.group(0)), work)
         # ID-02 legacy
         for m in LEGACY_RE.finditer(work):
             canon, width = LEGACY[m.group(1)]
@@ -353,6 +364,16 @@ def replace_fix(text, rel, doc_index, prefix_dir, fix_suspects=False,
             out.append(line)
             continue
         orig = line
+        # Внешние ID аудита не переписываются: прячем их за токены.
+        masked, spans, pos = [], [], 0
+        for m in EXTERNAL_AUDIT_RE.finditer(line):
+            masked.append(line[pos:m.start()])
+            tok = "\x01" + chr(0xE000 + len(spans)) + "\x02"
+            spans.append((tok, m.group(0)))
+            masked.append(tok)
+            pos = m.end()
+        masked.append(line[pos:])
+        line = "".join(masked)
         # legacy → канон
         def legacy_sub(m):
             nonlocal changes
@@ -405,6 +426,8 @@ def replace_fix(text, rel, doc_index, prefix_dir, fix_suspects=False,
                 changes += 1
                 return f"{pref}-{tok}"
             line = BARE_RE.sub(bare_sub, line)
+        for tok, orig_tok in spans:
+            line = line.replace(tok, orig_tok)
         out.append(line)
     return "".join(out), changes
 
@@ -533,6 +556,20 @@ def self_test():
              encoding="utf-8").write("# BUG-0009: x\n")
         rc, found = run_check(old_t, baseline=bl)
         assert rc == 1, found
+        # внешние ID аудита не legacy и не правятся
+        p2 = os.path.join(tmp, "doc/ai/STATE.md")
+        ext = ("См. PROJ-AUD-012, PROJ-CHAIN-003, PROJ-FP-7, PROJ-NV-002;\n"
+               "внутренний AUD-0005 остаётся legacy.\n")
+        open(p2, "w", encoding="utf-8").write(ext)
+        rc, found = run_check(old_t, baseline=None)
+        id02 = [f for f in found if f[0] == "ID-02"]
+        assert len(id02) == 1 and "AUD-0005" in id02[0][3], found
+        assert not [f for f in found if f[0] in ("ID-01", "ID-03")], found
+        rc, found = run_check(old_t, fix=True)
+        txt3 = open(p2, encoding="utf-8").read()
+        assert "PROJ-AUD-012" in txt3, txt3
+        assert "PROJ-CHAIN-003" in txt3 and "PROJ-FP-7" in txt3, txt3
+        assert "AUDIT-0005" in txt3, txt3
     print("doc_ids self-test: ok")
 
 

@@ -43,7 +43,8 @@ def inspect(text, kind, template):
     modern = modern_header(text)
     if kind == 'bugs' and modern:
         required = set(fields(template.partition('\n\n')[2].partition('\n\n')[0]))
-        required -= {'Закрытие', 'Заменяет', 'Заменён', 'Заменяет/снимает', 'Находки'}
+        required -= {'Закрытие', 'Заменяет', 'Заменён', 'Заменяет/снимает',
+                     'Находки', 'Перепроверка'}
         for key in required:
             val = meta.get(key, '')
             if val in ('', '—', '-', 'ГГГГ-ММ-ДД') or re.fullmatch('<[^>]+>', val):
@@ -61,6 +62,10 @@ def inspect(text, kind, template):
         status = meta.get('Статус', '').upper()
         if not re.match(r'^(ОТКРЫТ|В РАБОТЕ|ЗАБЛОКИРОВАН|ИСПРАВЛЕН[АО]?|ЗАКРЫТ[АО]?|ОТМЕНЁН|НЕ ВОСПРОИЗВЕД[ЕЁ]Н)\b', status):
             errors.add('status')
+        if re.search(r'ЧАСТИЧНО|ТРЕБУЕТ_ПЕРЕПРОВЕРКИ', status):
+            errors.add('status:partial')
+        if re.search(r'ЧАСТИЧНО|ТРЕБУЕТ_ПЕРЕПРОВЕРКИ', status):
+            errors.add('status:partial')
         for key in ('Класс/CWE', 'Происхождение', 'Мера предотвращения класса', 'Повтор класса?', 'Sweep класса', 'Валидация меры'):
             if not re.search(r'^\| '+re.escape(key)+r' \| [^|\s].*\|', text, re.M):
                 errors.add('classification:' + key)
@@ -72,6 +77,29 @@ def inspect(text, kind, template):
             for num, pattern in [('6', r'Test\w+|make \S+|tests/|go test'), ('9', r'остатка нет|D-\d+')]:
                 if not any(b.startswith(num+'. ') and re.search(pattern, b, re.I) for b in blocks):
                     errors.add('evidence:' + num)
+            # LESSON-0039: доказательство закрытия — реальный тест,
+            # FAIL-до/PASS-после либо честная граница, независимая
+            # перепроверка; source-guard не заменяет поведенческий регресс.
+            recheck_field = meta.get('Перепроверка', '')
+            if (not DATE.search(recheck_field)
+                    or re.fullmatch(r'<[^>]+>', recheck_field.strip())):
+                errors.add('recheck')
+            if not any(b.startswith('6a. ') for b in blocks):
+                errors.add('recheck:6a')
+            sec6 = next((b for b in blocks if b.startswith('6. ')), '')
+            if sec6:
+                if not re.search(r'Test\w+|_test\.go|\btests?/[\w./-]+|'
+                                 r'\.(?:py|sh|go)\b', sec6):
+                    errors.add('evidence:6-test')
+                before = re.search(r'ДО\b|до\s+правк|FAIL', sec6)
+                after = re.search(r'ПОСЛЕ\b|после\s+правк|PASS', sec6)
+                boundary = re.search(r'границ|невозможн|недоступн|стенд',
+                                     sec6, re.I)
+                if not ((before and after) or boundary):
+                    errors.add('evidence:6-before-after')
+                if re.search(r'строк|исходник|source|strings\.Contains',
+                             sec6, re.I) and not boundary:
+                    errors.add('evidence:6-source-guard')
         return errors
     # Legacy reports predate the full table template. Keep their history, but
     # require an explicit status, date and a regression/proof term on closure.
@@ -124,6 +152,50 @@ def self_test():
     assert 'status' in inspect('# Report\nИсправление проверено', 'bugs', bug)
     assert 'closure' not in inspect(sample.replace('ИСПРАВЛЕН', 'ОТКРЫТ'), 'bugs', bug)
     assert 'status' in inspect('# Report', 'qa', '')
+    # LESSON-0039: доказательность закрытия современной карточки дефекта
+    req = set(fields(bug.partition('\n\n')[2].partition('\n\n')[0]))
+    req -= {'Закрытие', 'Заменяет', 'Заменён', 'Заменяет/снимает',
+            'Находки', 'Перепроверка'}
+
+    def card(status, recheck, sec6):
+        vals = {'Статус': status, 'Дата': '2026-12-30',
+                'Файл': 'doc/ai/bugs/0042.x.md'}
+        out = ['# BUG-0042: t', '', '| Поле | Значение |', '|---|---|']
+        out += [f'| {k} | {vals.get(k, "x")} |' for k in sorted(req)]
+        out += [f'| Перепроверка | {recheck} |',
+                '| Закрытие | 2026-12-30, коммит abcdef1 |', '']
+        out += ['| Поле | Значение |', '|---|---|']
+        for key in ('Класс/CWE', 'Происхождение',
+                    'Мера предотвращения класса', 'Повтор класса?',
+                    'Sweep класса', 'Валидация меры'):
+            out.append(f'| {key} | x |')
+        for num, title in SECTION.findall(bug):
+            if num == '6':
+                out += ['## 6. Регресс', '', sec6, '']
+            elif num == '6a':
+                out += ['## 6a. Независимая перепроверка', '', 'QA.', '']
+            elif num == '9':
+                out += ['## 9. Остаток', '', 'Остатка нет.', '']
+            else:
+                out += [f'## {num}. {title}', '']
+        return '\n'.join(out)
+
+    good6 = 'Тест TestX в foo_test.go: FAIL ДО, PASS ПОСЛЕ.'
+    ok = card('ИСПРАВЛЕН', '2026-12-30, QA, повтор', good6)
+    assert inspect(ok, 'bugs', bug) == set(), inspect(ok, 'bugs', bug)
+    assert 'recheck' in inspect(
+        card('ИСПРАВЛЕН', '<дата>', good6), 'bugs', bug)
+    assert 'status:partial' in inspect(
+        card('ИСПРАВЛЕН ЧАСТИЧНО', '2026-12-30, QA', good6),
+        'bugs', bug)
+    src_only = 'Структурная проверка строк исходника (source-guard).'
+    bad = inspect(card('ИСПРАВЛЕН', '2026-12-30, QA', src_only), 'bugs', bug)
+    assert {'evidence:6-test', 'evidence:6-before-after',
+            'evidence:6-source-guard'} <= bad, bad
+    boundary = 'Тест TestX: поведенческий невозможен, граница — нет стенда.'
+    assert not {'evidence:6-test', 'evidence:6-before-after',
+                'evidence:6-source-guard'} & inspect(
+        card('ИСПРАВЛЕН', '2026-12-30, QA', boundary), 'bugs', bug)
 
 
 def main():

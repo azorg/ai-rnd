@@ -5,6 +5,22 @@ stages: [static, unit, protocol, gate]
 variables:
   GOFLAGS: "-mod=readonly"
 
+# Обязательные процессные гейты (LESSON-0039): до тяжёлых стадий.
+# Состав job = цель quality-gates; контракт проверяет тест комплекта.
+g0-quality-gates:
+  stage: static
+  image: golang:1.27
+  script:
+    - make quality-gates
+  rules:
+    - if: $CI_PIPELINE_SOURCE != "schedule"
+
+g0-platform:
+  stage: static
+  image: golang:1.27
+  script:
+    - make platform-check
+
 g0-static:
   stage: static
   image: golang:1.27

@@ -8,15 +8,22 @@ verifies pinned tools against the manifest; `--update` rewrites the
 manifest from the current tool copies. No silent re-pinning: the gate
 message tells the operator to run `--update` and review the diff.
 
+Update is a standard command with a reason and date (LESSON-0039,
+REGULATION §6.4): when an existing manifest changes, `--reason TEXT` is
+required; the date/reason go to the manifest header and the report lists
+old/new hashes. Changing pins never weakens the gate.
+
 Usage:
   scripts/pin-tools.py --check [--root DIR] [--manifest FILE]
-  scripts/pin-tools.py --update [--root DIR] [--manifest FILE] [--tools DIR]
+  scripts/pin-tools.py --update [--reason TEXT] [--root DIR]
+                         [--manifest FILE] [--tools DIR]
   scripts/pin-tools.py --self-test
 
 Exit codes: 0 - ok, 1 - findings, 2 - usage error.
 All messages and comments are English.
 """
 import argparse
+import datetime as dt
 import hashlib
 import os
 import sys
@@ -38,6 +45,8 @@ def read_manifest(path):
     if not os.path.isfile(path):
         return entries
     for line in open(path, encoding="utf-8"):
+        if line.lstrip().startswith("#"):
+            continue
         parts = line.split()
         if len(parts) == 2:
             entries[parts[1]] = parts[0]
@@ -73,13 +82,13 @@ def check(root, manifest):
     return 0
 
 
-def update(root, manifest, tools_dir):
+def update(root, manifest, tools_dir, reason=""):
     entries = read_manifest(manifest)
     names = sorted(entries) or sorted(
         n for n in os.listdir(tools_dir)
         if n.endswith((".py", ".sh")) and os.path.isfile(
             os.path.join(tools_dir, n)))
-    lines = []
+    lines, new = [], {}
     for name in names:
         src = next((p for p in (
             os.path.join(tools_dir, name),
@@ -88,11 +97,32 @@ def update(root, manifest, tools_dir):
         if src is None:
             print(f"pin-tools: cannot find tool {name}", file=sys.stderr)
             return 1
-        lines.append(f"{sha256(src)}  {name}\n")
+        new[name] = sha256(src)
+        lines.append(f"{new[name]}  {name}\n")
+    changed = [n for n in sorted(new)
+               if n in entries and entries[n] != new[n]]
+    added = [n for n in sorted(new) if n not in entries]
+    removed = [n for n in sorted(entries) if n not in new]
+    if entries and (changed or removed) and not reason.strip():
+        print("pin-tools: FAIL --update changes pins; pass --reason TEXT "
+              "(date and reason are recorded, REGULATION §6.4)",
+              file=sys.stderr)
+        return 2
+    for name in removed:
+        print(f"pin-tools: removed {name}")
+    for name in added:
+        print(f"pin-tools: added {name} {new[name][:12]}")
+    for name in changed:
+        print(f"pin-tools: changed {name} {entries[name][:12]} -> "
+              f"{new[name][:12]}")
     os.makedirs(os.path.dirname(manifest) or ".", exist_ok=True)
+    today = dt.date.today().isoformat()
+    header = f"# pins updated: {today}; reason: {reason.strip() or 'initial'}\n"
     with open(manifest, "w", encoding="utf-8") as fh:
+        fh.write(header)
         fh.writelines(lines)
-    print(f"pin-tools: updated {manifest} ({len(lines)} tools)")
+    print(f"pin-tools: updated {manifest} ({len(lines)} tools), "
+          f"changed={len(changed)} added={len(added)} removed={len(removed)}")
     return 0
 
 
@@ -121,6 +151,19 @@ def self_test():
                            capture_output=True, text=True)
         if r.returncode != 1 or "sha256 mismatch" not in r.stderr:
             print("pin-tools self-test: FAIL mismatch not detected"); ok = False
+        # смена пина без причины отклоняется, с причиной — пишется дата
+        r = subprocess.run([sys.executable, script, "--update", "--root", tmp],
+                           capture_output=True, text=True)
+        if r.returncode != 2 or "FAIL" not in r.stderr:
+            print("pin-tools self-test: FAIL reason not required"); ok = False
+        r = subprocess.run([sys.executable, script, "--update", "--root", tmp,
+                            "--reason", "self-test"], capture_output=True,
+                           text=True)
+        if r.returncode != 0 or "changed tool.py" not in r.stdout:
+            print("pin-tools self-test: FAIL reason update"); ok = False
+        if "reason: self-test" not in open(
+                manifest, encoding="utf-8").read():
+            print("pin-tools self-test: FAIL reason not recorded"); ok = False
         with open(manifest, "w", encoding="utf-8") as fh:
             fh.write("")
         r = subprocess.run([sys.executable, script, "--check", "--root", tmp],
@@ -139,6 +182,7 @@ def main(argv=None):
     ap.add_argument("--root", default=".")
     ap.add_argument("--manifest", default="")
     ap.add_argument("--tools", default="")
+    ap.add_argument("--reason", default="")
     args = ap.parse_args(argv)
     if args.self_test:
         return self_test()
@@ -149,7 +193,7 @@ def main(argv=None):
         if not os.path.isdir(tools_dir):
             print(f"pin-tools: no tools dir: {tools_dir}", file=sys.stderr)
             return 2
-        return update(root, manifest, tools_dir)
+        return update(root, manifest, tools_dir, args.reason)
     return check(root, manifest)
 
 

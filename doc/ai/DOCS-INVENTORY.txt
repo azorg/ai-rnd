@@ -379,3 +379,10 @@ NORM | templates/doc/ai/quality/AI-DOCS.tsv | действует | владел�
 NORM | templates/TOOL-REGISTRY.md | действует | владелец | ревью
 DERIVED | tools/check-template-refs.py | действует | владелец | tools-check
 DERIVED | tools/check-section-refs.py | действует | владелец | tools-check
+NORM | templates/AUDIT-FINDINGS.tsv | действует | владелец | audit-check
+NORM | templates/audit-finding.md | действует | владелец | ревью
+DERIVED | templates/scripts/audit-check.py | действует | владелец | tools-check
+NORM | templates/scripts/platform-check.sh | действует | владелец | tools-check
+NORM | templates/pilot-lessons.md | действует | владелец | ревью
+WORK | doc/ai/lessons/0039.audit-quality-gates.md | ВНЕСЁН | владелец | lessons-check
+WORK | pilot/2026-12-30-closed-pilot-audit-quality-lessons.md | действует | владелец | ревью

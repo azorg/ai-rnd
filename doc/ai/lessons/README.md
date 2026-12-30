@@ -22,7 +22,7 @@
 ```
 <!-- LESSONS-SUMMARY:BEGIN -->
 Активные: 1 (ОТКРЫТ 0, В РАБОТЕ 1)
-Закрытые: 37 (ВНЕСЁН 37, ОТКЛОНЁН 0, УСТАРЕЛ 0)
+Закрытые: 38 (ВНЕСЁН 38, ОТКЛОНЁН 0, УСТАРЕЛ 0)
 Открытые (номер): LESSON-0036
 <!-- LESSONS-SUMMARY:END -->
 ```
@@ -71,6 +71,7 @@
 | `LESSON-0036` | [0036](0036.adoption-gates-completeness.md) | гейт | В РАБОТЕ |
 | `LESSON-0037` | [0037](0037.bug-audit-evidence-pair.md) | процесс | ВНЕСЁН |
 | `LESSON-0038` | [0038](0038.readme-migration.md) | документ | ВНЕСЁН |
+| `LESSON-0039` | [0039](0039.audit-quality-gates.md) | гейт | ВНЕСЁН |
 <!-- LESSONS-INDEX:END -->
 ```
 

@@ -30,6 +30,9 @@ AC-DOC-9 | tools/test_gates.py:test_secure_process_artifacts | -
 AC-DOC-9 | tools/test_gates.py:test_spec_readme_template_clean | -
 AC-DOC-9 | tools/test_gates.py:test_template_and_section_refs | -
 AC-SELF-1 | tools/test_gates.py:test_abbr_registry_complete | -
+AC-SELF-1 | tools/test_gates.py:test_audit_check_template | -
+AC-SELF-1 | tools/test_gates.py:test_external_audit_ids | -
+AC-SELF-1 | tools/test_gates.py:test_quality_gates_contract | -
 AC-SELF-1 | tools/test_gates.py:test_term_detector | -
 AC-SELF-1 | tools/test_gates.py:test_terminology_unified | -
 AC-SELF-2 | tools/test_gates.py:test_change_package_gate | -

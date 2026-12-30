@@ -37,6 +37,11 @@ need = [
  'tools/check-template-refs.py',
  'doc/ai/lessons/README.md',
  'templates/DOC-IDS.tsv','tools/doc_ids.py',
+ 'templates/AUDIT-FINDINGS.tsv','templates/audit-finding.md',
+ 'templates/scripts/audit-check.py','templates/scripts/platform-check.sh',
+ 'templates/pilot-lessons.md',
+ 'doc/ai/lessons/0039.audit-quality-gates.md',
+ 'pilot/2026-12-30-closed-pilot-audit-quality-lessons.md',
 ]
 bad=[]
 for f in need:
