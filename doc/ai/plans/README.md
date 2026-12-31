@@ -24,3 +24,4 @@
 | [0021](0021.plan-backlog-registry.md) | ВЫПОЛНЕНО | Реестр backlog (`BL-NNNN`, гейт, brief) |
 | [0022](0022.plan-strict-doc-ids.md) | ВЫПОЛНЕНО | Строгие ID документов `doc/ai` |
 | [PLAN-0023](0023.plan-pilot-lessons.md) | ВЫПОЛНЕНО | Уроки пилотов |
+| [PLAN-0024](0024.plan-review-records.md) | ВЫПОЛНЕНО | Записи ревью: конвенция и гейт |

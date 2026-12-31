@@ -21,9 +21,9 @@
 
 ```
 <!-- LESSONS-SUMMARY:BEGIN -->
-Активные: 1 (ОТКРЫТ 0, В РАБОТЕ 1)
-Закрытые: 38 (ВНЕСЁН 38, ОТКЛОНЁН 0, УСТАРЕЛ 0)
-Открытые (номер): LESSON-0036
+Активные: 0 (ОТКРЫТ 0, В РАБОТЕ 0)
+Закрытые: 39 (ВНЕСЁН 39, ОТКЛОНЁН 0, УСТАРЕЛ 0)
+Открытые (номер): нет
 <!-- LESSONS-SUMMARY:END -->
 ```
 
@@ -68,7 +68,7 @@
 | `LESSON-0033` | [0033](0033.init-fini-pair.md) | код | ВНЕСЁН |
 | `LESSON-0034` | [0034](0034.gate-boundaries.md) | гейт | ВНЕСЁН |
 | `LESSON-0035` | [0035](0035.pilot-0-0-3-migration.md) | процесс | ВНЕСЁН |
-| `LESSON-0036` | [0036](0036.adoption-gates-completeness.md) | гейт | В РАБОТЕ |
+| `LESSON-0036` | [0036](0036.adoption-gates-completeness.md) | гейт | ВНЕСЁН |
 | `LESSON-0037` | [0037](0037.bug-audit-evidence-pair.md) | процесс | ВНЕСЁН |
 | `LESSON-0038` | [0038](0038.readme-migration.md) | документ | ВНЕСЁН |
 | `LESSON-0039` | [0039](0039.audit-quality-gates.md) | гейт | ВНЕСЁН |

@@ -1,0 +1,5 @@
+# HISTORICAL OBJECTS WITHOUT AGENT-REVIEW RECORD (RATCHET)
+# Format: ID<TAB>date<TAB>reason (one object per line; do not grow without reason).
+# New applied CHG and completed plans require AGENT-REVIEW (REGULATION §7.13).
+# Check: make agent-review-check (scripts/check-agent-review.py --records --require).
+ID	date	reason

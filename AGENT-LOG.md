@@ -2517,3 +2517,28 @@
    `REGULATION.md` §4.2.1/§6.1/§6.3/§6.4/§8.2, `tools/test_gates.py`.
  * ПРОВЕРЕНО: `make check` — PASS; `ai_docs_check`/`doc_ids`/
    `audit-check`/`platform-check`/`pin-tools` самотесты; `gates: 55/55`.
+
+## 2026-12-31 [Чт] (AI-ассистент) <agent-review-records>
+
+ * Режим 2, PLAN-0024: закрыт пункт 1.12 LESSON-0036. Введена
+   конвенция хранения записи `AGENT-REVIEW` (реестр
+   `doc/ai/quality/AGENT-REVIEW.md` или файл
+   `AGENT-REVIEW-<дата>-<id>.md`) и два уровня доказательности:
+   дефект — поле `Перепроверка` карточки, CHG/приёмка плана —
+   запись `AGENT-REVIEW`.
+ * `templates/scripts/check-agent-review.py`: режимы `--records`
+   (поля записей, `PASS`, автор ≠ ревьюер, ссылки из задач/планов/
+   QA разрешаются в записи), `--require` (запись у применённого CHG и
+   выполненного плана), `--baseline` (храповик исторических объектов,
+   `templates/doc/ai/quality/AGENT-REVIEW-BASELINE.tsv`), самотесты с
+   негативными фикстурами.
+ * Обновлены `REGULATION.md` §7.13, `templates/AGENT-REVIEW.md`,
+   `checklists/agent-development.md`, `patterns/ai-review.md`,
+   `templates/Makefile` (цель `agent-review-check` в `check` и
+   `quality-gates`), `Makefile`, `tools/test_gates.py`,
+   LESSON-0036 (`ВНЕСЁН 2026-12-31`), PLAN-0024
+   (`doc/ai/plans/0024.plan-review-records.md`, findings).
+ * ПРОВЕРЕНО: `make check` — PASS; `python3 tools/test_gates.py` —
+   56/56; чтение реестров пилотов `--records` — 0 находок;
+   `--require` без baseline — 165 находок (исторические объекты).
+   Версия не менялась.

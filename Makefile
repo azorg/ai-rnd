@@ -1,5 +1,5 @@
 # ai-rnd — проверки комплекта (Linux: bash, python3, make).
-.PHONY: brief anon deid-check safe-go-scan check links docs skills doc-metrics tools-check godocmd readme-gen readme-check readme-all audit-projects list hooks pre-check terms abbr change-check change-archive plan-check decisions evidence-check debt-check idea-check idea-pdf features-pdf md-list-check changelog-check qa-check code-docrefs eval-check pilot pilot-init pilot-eval pilot-status glossary-check norm-map-check backlog-check lessons-check tool-registry-check doc-ids-check doc-ids-fix doc-ids-suggest template-refs section-refs
+.PHONY: brief anon deid-check safe-go-scan check links docs skills doc-metrics tools-check godocmd readme-gen readme-check readme-all audit-projects list hooks pre-check terms abbr change-check change-archive plan-check decisions evidence-check debt-check idea-check idea-pdf features-pdf md-list-check changelog-check qa-check code-docrefs eval-check pilot pilot-init pilot-eval pilot-status glossary-check norm-map-check backlog-check lessons-check tool-registry-check doc-ids-check doc-ids-fix doc-ids-suggest template-refs section-refs agent-review-check
 
 gates: check
 	@echo "gates: ok (ai-rnd)"
@@ -17,7 +17,7 @@ hooks: ## git-хуки комплекта: commit-msg (§5.12.1) и размер
 ai-docs-check: ## verify numbered work documents and closure evidence
 	@python3 tools/ai_docs_check.py --root .
 
-check: ai-docs-check links skills docs terms abbr anon deid-check pre-check md-list-check changelog-check qa-check change-check plan-check decisions evidence-check debt-check backlog-check lessons-check tool-registry-check doc-ids-check idea-check doc-metrics trace-check tools-check glossary-check norm-map-check template-refs section-refs readme-check code-docrefs eval-check ## синтаксис скриптов + файлы + ссылки + скилы + документы + термины + README
+check: ai-docs-check links skills docs terms abbr anon deid-check pre-check md-list-check changelog-check qa-check change-check plan-check decisions evidence-check debt-check backlog-check lessons-check tool-registry-check doc-ids-check idea-check doc-metrics trace-check tools-check glossary-check norm-map-check template-refs section-refs readme-check code-docrefs eval-check agent-review-check ## синтаксис скриптов + файлы + ссылки + скилы + документы + термины + README
 	@for f in tools/*.sh templates/scripts/*.sh templates/githooks/*; do bash -n "$$f" && echo "ok: $$f"; done
 	@for f in README.md FEATURES.md FEATURES.pdf AGENTS.md REGULATION.md COMPARISON.md \
 	          playbooks/A-legacy-to-ai.md playbooks/B-improve-existing.md playbooks/C-greenfield.md \
@@ -51,6 +51,7 @@ check: ai-docs-check links skills docs terms abbr anon deid-check pre-check md-l
 	          templates/SECURITY-ADVISORY.md templates/scripts/sbom.py \
 	          templates/DEIDENTIFICATION.md templates/LESSONS.md checklists/deidentification.md \
 	          templates/DEID-RELEASES.tsv templates/AGENT-REVIEW.md \
+	          templates/doc/ai/quality/AGENT-REVIEW-BASELINE.tsv \
 	          checklists/agent-development.md templates/scripts/index.sh templates/tools/idx/idx.py \
 	          templates/scripts/secdev-check.py templates/scripts/safe-go-scan.py \
 	          templates/doc/ai/quality/SAFE-GO-BASELINE.tsv \
@@ -143,6 +144,10 @@ backlog-check: ## реестр backlog: поля, статусы, сводка, 
 lessons-check: ## реестр уроков doc/ai/lessons: поля, статусы, сводка, индекс (§8.1)
 	@python3 tools/lessons_check.py --check --root .
 	@python3 tools/lessons_check.py --self-test
+
+agent-review-check: ## записи ревью и ссылки на них (REGULATION §7.13)
+	@python3 templates/scripts/check-agent-review.py --self-test
+	@python3 templates/scripts/check-agent-review.py --records --root .
 
 tool-registry-check: ## advisory check of appendix R
 	@python3 tools/check_tool_registry.py --self-test

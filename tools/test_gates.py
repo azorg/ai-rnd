@@ -1694,9 +1694,9 @@ def test_audit_check_template():
     print("ok   test_audit_check_template: карточки аудита и негатив")
 
 
-QUALITY_GATES = {"audit-check", "doc-ids-check", "plan-check",
-                 "secdev-check", "change-check", "glossary-check",
-                 "skills-check", "platform-check"}
+QUALITY_GATES = {"audit-check", "agent-review-check", "doc-ids-check",
+                 "plan-check", "secdev-check", "change-check",
+                 "glossary-check", "skills-check", "platform-check"}
 
 
 def _quality_contract(makefile, ci):
@@ -1745,6 +1745,74 @@ def test_quality_gates_contract():
     broken_ci = ci.replace("make quality-gates", "make check")
     assert _quality_contract(mk, broken_ci), "missing CI job accepted"
     print("ok   test_quality_gates_contract: контракт состава гейтов")
+
+
+# spec: AC-DOC-9
+def test_agent_review_records_gate():
+    """Записи ревью: конвенция, ссылки, --require и baseline (LESSON-0036)."""
+    script = os.path.join(ROOT, 'templates/scripts/check-agent-review.py')
+    res = subprocess.run([PY, script, "--self-test"],
+                         capture_output=True, text=True)
+    assert res.returncode == 0, res.stdout + res.stderr
+    req = {
+        "templates/AGENT-REVIEW.md": ["Хранение записи и гейт",
+                                      "AGENT-REVIEW-BASELINE.tsv",
+                                      "Перепроверка"],
+        "REGULATION.md": ["AGENT-REVIEW-BASELINE.tsv", "Два уровня"],
+        "checklists/agent-development.md": ["AGENT-REVIEW-BASELINE.tsv",
+                                            "Перепроверка"],
+        "patterns/ai-review.md": ["AGENT-REVIEW-BASELINE.tsv",
+                                  "agent-review-check"],
+        "templates/Makefile": ["agent-review-check:",
+                               "AGENT-REVIEW-BASELINE.tsv"],
+    }
+    for rel, tokens in req.items():
+        text = open(os.path.join(ROOT, rel), encoding="utf-8").read()
+        for token in tokens:
+            assert token in text, (rel, token)
+    baseline = os.path.join(ROOT, "templates/doc/ai/quality",
+                            "AGENT-REVIEW-BASELINE.tsv")
+    assert os.path.isfile(baseline), baseline
+    # Экземпляр с реестром-разделом, ссылкой и отдельным файлом записи.
+    record = ("# Запись CHG-0001\n\n| Поле | Значение |\n|---|---|\n"
+              "| Задача/ID | CHG-0001 |\n| Роль агента | dev |\n"
+              "| Модель/версия | model-x |\n"
+              "| Инструменты/MCP | bash; MCP — нет |\n"
+              "| Скилы/правила | AGENTS.md |\n"
+              "| Дата/снимок | 2026-12-31: HEAD abcdef1 |\n"
+              "| Режим ревью | агент |\n"
+              "| Rubric/скрипт | templates/AGENT-REVIEW.md |\n\n"
+              "3.1. Автор: `author-a`. Ревьюер: `reviewer-b`.\n"
+              "3.2. Решение: PASS.\n")
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        quality = os.path.join(tmp, "doc", "ai", "quality")
+        os.makedirs(quality)
+        open(os.path.join(quality, "AGENT-REVIEW-2026-12-31-chg-0001.md"),
+             "w", encoding="utf-8").write(record)
+        os.makedirs(os.path.join(tmp, "doc", "ai", "changes", "0001-demo"))
+        open(os.path.join(tmp, "doc", "ai", "changes", "0001-demo",
+                          "proposal.md"), "w", encoding="utf-8").write(
+            "| Поле | Значение |\n|---|---|\n| CHG | CHG-0001 |\n"
+            "| Статус | APPLIED |\n\nЗапись: "
+            "`doc/ai/quality/AGENT-REVIEW-2026-12-31-chg-0001.md`.\n")
+        open(os.path.join(quality, "AGENT-REVIEW-BASELINE.tsv"), "w",
+             encoding="utf-8").write("# ID\n")
+        r = subprocess.run(
+            [PY, script, "--records", "--require", "--root", tmp,
+             "--baseline", os.path.join(quality,
+                                        "AGENT-REVIEW-BASELINE.tsv")],
+            capture_output=True, text=True)
+        assert r.returncode == 0, r.stdout + r.stderr
+        os.remove(os.path.join(quality,
+                               "AGENT-REVIEW-2026-12-31-chg-0001.md"))
+        r = subprocess.run(
+            [PY, script, "--records", "--require", "--root", tmp,
+             "--baseline", os.path.join(quality,
+                                        "AGENT-REVIEW-BASELINE.tsv")],
+            capture_output=True, text=True)
+        assert r.returncode == 1 and "missing record" in r.stderr, r.stderr
+    print("ok   test_agent_review_records_gate: записи ревью и baseline")
 
 
 if __name__ == "__main__":

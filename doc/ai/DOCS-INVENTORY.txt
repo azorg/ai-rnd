@@ -386,3 +386,6 @@ NORM | templates/scripts/platform-check.sh | действует | владеле
 NORM | templates/pilot-lessons.md | действует | владелец | ревью
 WORK | doc/ai/lessons/0039.audit-quality-gates.md | ВНЕСЁН | владелец | lessons-check
 WORK | pilot/2026-12-30-closed-pilot-audit-quality-lessons.md | действует | владелец | ревью
+WORK | doc/ai/plans/0024.plan-review-records.md | ВЫПОЛНЕН | владелец | plan-check
+WORK | doc/ai/plans/0024.findings.md | действует | владелец | plan-check
+NORM | templates/doc/ai/quality/AGENT-REVIEW-BASELINE.tsv | действует | владелец | make check

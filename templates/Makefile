@@ -24,7 +24,7 @@ LDFLAGS   := -X $(MODULE)/version.Version=$(VERSION) \
 AI_RND    ?= $(HOME)/work/ai-rnd
 
 PHONY_OK=1
-.PHONY: help brief check gates gates-fast gates-full gates-night test build fmt-check fmt simplify vet lint test-race index index-check docs hooks clean readme readme-check check-external arch-check itest sast-gate sast-update contracts contracts-check metrics checksums sbom sbom-check release-check regressions-check code-docrefs idea-check idea-pdf debt-check backlog-check lessons-check tool-registry-check doc-ids-check doc-ids-fix doc-ids-suggest glossary-check norm-map-check secdev-check safe-go-scan audit-check platform-check skills-check quality-gates
+.PHONY: help brief check gates gates-fast gates-full gates-night test build fmt-check fmt simplify vet lint test-race index index-check docs hooks clean readme readme-check check-external arch-check itest sast-gate sast-update contracts contracts-check metrics checksums sbom sbom-check release-check regressions-check code-docrefs idea-check idea-pdf debt-check backlog-check lessons-check tool-registry-check doc-ids-check doc-ids-fix doc-ids-suggest glossary-check norm-map-check secdev-check safe-go-scan audit-check agent-review-check platform-check skills-check quality-gates
 
 help: ## эта справка
 	@grep -E '^[a-z0-9_-]+:.*##' $(MAKEFILE_LIST) | sed 's/:.*##/\t/' | column -t -s "$$(printf '\t')"
@@ -39,7 +39,7 @@ ai-docs-check: ## verify numbered work documents and closure evidence
 # Порядок проверок: prerequisite слева блокирует правые при провале —
 # диагностический провал prerequisite скрывает рецепт. Длительные цели
 # (cve-scan, itest, mutation) в check не входят, а запускаются отдельно.
-check: ai-docs-check audit-check fmt-check vet lint test index-check readme-check plan-check change-check evidence-check debt-check backlog-check lessons-check tool-registry-check doc-ids-check idea-check code-docrefs glossary-check norm-map-check secdev-check safe-go-scan ## L0+L1, без записи
+check: ai-docs-check audit-check agent-review-check fmt-check vet lint test index-check readme-check plan-check change-check evidence-check debt-check backlog-check lessons-check tool-registry-check doc-ids-check idea-check code-docrefs glossary-check norm-map-check secdev-check safe-go-scan ## L0+L1, без записи
 	@echo "check: ok ($(PROJECT) $(VERSION))"
 
 audit-check: ## согласованность карточек аудита и закрытия (шаблон)
@@ -47,6 +47,17 @@ audit-check: ## согласованность карточек аудита и 
 		$(PY) scripts/audit-check.py --self-test; \
 		$(PY) scripts/audit-check.py --check --root .; \
 	else echo "audit-check: SKIP (no scripts/audit-check.py)"; fi
+
+agent-review-check: ## записи ревью и ссылки на них (REGULATION §7.13)
+	@if [ -f scripts/check-agent-review.py ]; then \
+		$(PY) scripts/check-agent-review.py --self-test; \
+		if [ -f doc/ai/quality/AGENT-REVIEW-BASELINE.tsv ]; then \
+			$(PY) scripts/check-agent-review.py --records --require --root . \
+				--baseline doc/ai/quality/AGENT-REVIEW-BASELINE.tsv; \
+		else \
+			$(PY) scripts/check-agent-review.py --records --require --root .; \
+		fi; \
+	else echo "agent-review-check: SKIP (no scripts/check-agent-review.py)"; fi
 
 platform-check: ## кросс-платформенный контроль: сборки, тесты, теги
 	@if [ -f scripts/platform-check.sh ]; then \
@@ -60,9 +71,9 @@ skills-check: ## скилы: frontmatter, ссылки REQ, самотест
 	else echo "skills-check: SKIP (no skills or tool)"; fi
 
 quality-gates: ## обязательные процессные гейты перед тяжёлыми стадиями
-	@$(MAKE) -f $(lastword $(MAKEFILE_LIST)) audit-check doc-ids-check \
-		plan-check secdev-check change-check glossary-check \
-		skills-check platform-check
+	@$(MAKE) -f $(lastword $(MAKEFILE_LIST)) audit-check agent-review-check \
+		doc-ids-check plan-check secdev-check change-check \
+		glossary-check skills-check platform-check
 	@echo "quality-gates: ok"
 
 plan-check: ## DoR, волны и findings планов (если есть каталог)
