@@ -9,6 +9,9 @@ WORK | doc/ai/research/README.md | действует | владелец | се�
 WORK | doc/ai/research/0003.agent-loop-failures.md | ВЫПОЛНЕНО | владелец | сессия
 WORK | doc/ai/research/0004.pilot-a-borrowings.md | ВЫПОЛНЕНО | владелец | сессия
 NORM | playbooks/F-audit-and-harvest.md | действует | владелец | ревью
+NORM | templates/ARTIFACTS.md | действует | владелец | ревью
+NORM | templates/research.md | действует | владелец | ревью
+NORM | templates/FEATURES.md | действует | владелец | ревью
 NORM | templates/audit-report.md | действует | владелец | ревью
 NORM | templates/CODE-INVARIANTS.md | действует | владелец | ревью
 NORM | templates/pitfall.md | действует | владелец | ревью

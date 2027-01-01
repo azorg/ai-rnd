@@ -27,6 +27,7 @@ BL-05).
   BL-03 нет условного поля по статусу (План/Доказательство/Решение)
   BL-04 дубль номера/ID
   BL-05 нет README, маркеров, устаревшая сводка или индекс
+  BL-06 превышен лимит одновременно реализуемых карточек
 
 Выход: 0 — чисто/SKIP, 1 — находки, 2 — ошибка.
 """
@@ -253,6 +254,10 @@ def check(root, today, update=False):
             findings.append(("BL-02", f"{bid}: {field}: {why}"))
         for bid, field, why in validate_conditional(entry):
             findings.append(("BL-03", f"{bid}: {field}: {why}"))
+    # §5.14c: only implementation occupies a slot, not the whole active queue.
+    running = sorted(e['id'] for e in entries if e['status'] == 'В ПРОЦЕССЕ РЕАЛИЗАЦИИ')
+    if len(running) > 3:
+        findings.append(('BL-06', f'WIP {len(running)}/3: {", ".join(running)}'))
     text = summary(entries)[0]
     table = index_table(entries)
     path = os.path.join(root, README_REL)
@@ -316,6 +321,19 @@ def self_test():
             "- Тема: пример\n- Владелец: владелец\n- Источник: тест\n"
             "- Обновлено: 2026-12-27\n- Обоснование/ценность: выгода\n"
             "- Объём: небольшой\n")
+    with tempfile.TemporaryDirectory() as tmp:
+        running = good.replace("В ПЛАНАХ", "В ПРОЦЕССЕ РЕАЛИЗАЦИИ") + "- План: PLAN-0001\n"
+        put(tmp, "0001.example.md", good)
+        for n in range(2, 6):
+            put(tmp, f"{n:04}.example.md", running.replace("BL-0001", f"BL-{n:04}"))
+        check(tmp, today, update=True)
+        findings, _, _ = check(tmp, today)
+        assert findings == ["BL-06: WIP 4/3: BL-0002, BL-0003, BL-0004, BL-0005"], findings
+        put(tmp, "0005.example.md", good.replace("BL-0001", "BL-0005").replace(
+            "В ПЛАНАХ", "ОТЛОЖЕНО"))
+        check(tmp, today, update=True)
+        findings, _, _ = check(tmp, today)
+        assert findings == [], findings
     closed = good.replace("BL-0001", "BL-0002").replace(
         "В ПЛАНАХ 2026-12-27", "ВНЕДРЕНО 2026-12-27") + \
         "- Доказательство: коммит\n"

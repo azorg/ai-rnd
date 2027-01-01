@@ -78,6 +78,7 @@ GitHub topics: `ai-rnd`, `spec-driven-development`, `sdd`,
 | [`playbooks/D-txt-to-md.md`](playbooks/D-txt-to-md.md) | сценарий **D**: перевод документов TXT → Markdown |
 | [`playbooks/E-changelog-migration.md`](playbooks/E-changelog-migration.md) | сценарий **E**: миграция журналов (`ChangeLog.ai` и др.) к нормативу §2.7 (инвентарь, карта, переименование, гейты) |
 | [`playbooks/F-audit-and-harvest.md`](playbooks/F-audit-and-harvest.md) | сценарий **F**: аудит проекта и обратный перенос практик (отчёт, план, `PR-*`) |
+| [Формы](templates/ARTIFACTS.md) | выбор формы и проверка переходов |
 | [`templates/`](templates/) | заготовки: `AGENTS.md`, `CODING-STANDARD.md`, `IDEA.md`, `SPEC.md`, приложения J/R/S/U/G/N, отчёты (`qa-report`, `audit-report`, `CODE-INVARIANTS`, `pitfall`, `bench-log`, `drift-audit`, `notice`), решения, CR/ADR, риски/CAPA/baselines, `CLI-HELP.md`, `EXTERNAL.md`, `tracker-export.md`, `loop-prompt.md` |
 | [`patterns/`](patterns/) | процессные паттерны: архитектура, CR/CCB, ISO/ГОСТ, риски/CAPA, тестирование, TODO/PLAN, справка CLI, **цикл агента (loop)**, **git-поток**, **портфель практик `PR-NN`** |
 | [`templates/scripts/`](templates/scripts/) | гейты и артефакты: `gates.sh` (уровни fast/full/night), `arch-check.sh` (границы), `itest.sh` (наборы + известные падения), `sast-gate.sh` (секреты+SAST с базой), `quality-metrics.sh` (история метрик), `checksums.sh` (суммы/подпись), `check-glossary.py` (глоссарий RU/EN: жаргонизмы + негативный self-test), `build-docs.sh` (TXT/ODT/PDF) |

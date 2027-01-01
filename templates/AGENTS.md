@@ -246,6 +246,7 @@ bash agents/coord.sh done <me> "итог"        # DONE + все мои локи
 - Нормы: `doc/SPEC/J.external-norms`, `doc/SPEC/U.normative-refs` (ISO 9000/9001,
   безопасная разработка, ФСТЭК).
 - Сценарии: `ai-rnd/playbooks/{A,B,C}-*.md`.
+- Выбор формы и проверка перед передачей: `ai-rnd/templates/ARTIFACTS.md`.
 - Шаблоны: `ai-rnd/templates/`.
 - Чек-листы: `ai-rnd/checklists/`.
 - Сравнение с аналогами: `ai-rnd/COMPARISON.md`.
