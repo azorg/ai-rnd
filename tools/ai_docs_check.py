@@ -97,7 +97,11 @@ def inspect(text, kind, template):
                                      sec6, re.I)
                 if not ((before and after) or boundary):
                     errors.add('evidence:6-before-after')
-                if re.search(r'строк|исходник|source|strings\.Contains',
+                # Match explicit source checks, not row counts or identifiers
+                # such as TestResources. A reviewer still verifies behaviour.
+                if re.search(r'исходник|\bисходн(?:ый|ого)\s+код|\bsource\b|'
+                             r'source[-_]guard|strings\.Contains|'
+                             r'строк\w*\s+(?:в\s+)?(?:файл\w*\s+)?кода\b',
                              sec6, re.I) and not boundary:
                     errors.add('evidence:6-source-guard')
         return errors
@@ -188,6 +192,12 @@ def self_test():
     assert 'status:partial' in inspect(
         card('ИСПРАВЛЕН ЧАСТИЧНО', '2026-12-30, QA', good6),
         'bugs', bug)
+    for detail in ('три строки таблицы', 'TestExtensionResources', 'номера строк',
+                   'на исходном коде'):
+        assert not inspect(card('ЗАКРЫТ', '2027-01-01, QA', good6 + detail), 'bugs', bug)
+    for detail in ('source-guard', 'строки кода', 'исходный код', 'strings.Contains'):
+        sample = card('ЗАКРЫТ', '2027-01-01, QA', good6 + ' ' + detail)
+        assert 'evidence:6-source-guard' in inspect(sample, 'bugs', bug)
     src_only = 'Структурная проверка строк исходника (source-guard).'
     bad = inspect(card('ИСПРАВЛЕН', '2026-12-30, QA', src_only), 'bugs', bug)
     assert {'evidence:6-test', 'evidence:6-before-after',
